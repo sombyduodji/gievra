@@ -191,30 +191,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'Edellinen paras sarja yksikön kanssa: "62,5 kg × 6", aika "60 s" (käyttäjä 25.11.)',
-    (tester) async {
-      await tall(tester);
-      store.workouts = [
-        Workout(
-          date: DateTime(2026, 11, 9),
-          exercises: [
-            ExerciseEntry('Penkkipunnerrus', [SetEntry(60, 8), SetEntry(62.5, 6)]),
-            ExerciseEntry('Lankku', [SetEntry(0, 60), SetEntry(0, 45)]),
-          ],
-        ),
-      ];
-      addTearDown(() => store.workouts = []);
-      await logger(tester, 'Penkkipunnerrus');
-      String last() =>
-          tester.widget<Text>(find.byKey(const ValueKey('lastRow'))).textSpan!.toPlainText().replaceAll('\u00A0', ' ');
-      expect(last(), '62,5 kg × 6'); // vain paras sarja (käyttäjä 25.11.)
-      await tester.pumpWidget(const SizedBox()); // uusi näkymä, ei edellisen tilaa
-      await logger(tester, 'Lankku');
-      expect(last(), '60 s');
-      expect(find.textContaining('0×60', findRichText: true), findsNothing);
-    },
-  );
+  testWidgets('Edellinen paras sarja yksikön kanssa: "62,5 kg × 6", aika "60 s" (käyttäjä 25.11.)', (tester) async {
+    await tall(tester);
+    store.workouts = [
+      Workout(
+        date: DateTime(2026, 11, 9),
+        exercises: [
+          ExerciseEntry('Penkkipunnerrus', [SetEntry(60, 8), SetEntry(62.5, 6)]),
+          ExerciseEntry('Lankku', [SetEntry(0, 60), SetEntry(0, 45)]),
+        ],
+      ),
+    ];
+    addTearDown(() => store.workouts = []);
+    await logger(tester, 'Penkkipunnerrus');
+    String last() =>
+        tester.widget<Text>(find.byKey(const ValueKey('lastRow'))).textSpan!.toPlainText().replaceAll('\u00A0', ' ');
+    expect(last(), '62,5 kg × 6'); // vain paras sarja (käyttäjä 25.11.)
+    await tester.pumpWidget(const SizedBox()); // uusi näkymä, ei edellisen tilaa
+    await logger(tester, 'Lankku');
+    expect(last(), '60 s');
+    expect(find.textContaining('0×60', findRichText: true), findsNothing);
+  });
 
   testWidgets('Levylaskuri: levyt näkyvät ja omien levyjen muutos päivittää', (tester) async {
     await tall(tester);

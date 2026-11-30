@@ -62,9 +62,13 @@ class WatchCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        // Wrap: kapealla rivillä (tekstikoko 2,0) Health Connect -painike siirtyy otsikon alle, eikä otsikko
+        // katkea keskeltä sanaa ("WATC⏎H⏎DATA"; yötesti 30.11., käyttäjä 30.11.).
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.end,
           children: [
-            Expanded(child: SectionLabel(t('Kellon tiedot'))),
+            SectionLabel(t('Kellon tiedot')),
             // Syke ja kalorit kellosta Health Connectin kautta (Android) tai käsin napauttamalla ruutuja.
             if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
               Padding(

@@ -17,7 +17,7 @@ import '../session_compare.dart' show fmtDuration;
 import 'recovery_card.dart' show RecoveryCard;
 import 'sleep_stages_ui.dart' show showSleepStagesSheet;
 import 'start_panels.dart' show RingTile, showGymPanel;
-import 'widgets.dart' show fmtClock, shortDate, uiWeekdaysShort;
+import 'widgets.dart' show ScrollSafeArea, fmtClock, shortDate, uiWeekdaysShort;
 
 const _title = TextStyle(fontSize: 15, fontWeight: FontWeight.w600);
 
@@ -332,8 +332,10 @@ class SleepCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       sleepData.loading
-                          ? t('Haetaan öitä Health Connectista…')
-                          : t('Ei viime öitä. Kortti näyttää unen, kun kello tai sormus kirjaa sen Health Connectiin.'),
+                          ? t('Haetaan unitietoja Health Connectista…')
+                          : t(
+                              'Viime öiltä ei ole unitietoja. Kortti näyttää unen, kun kello tai sormus kirjaa sen Health Connectiin.',
+                            ),
                       style: TextStyle(color: cs.onSurfaceVariant),
                     ),
                   ),
@@ -911,7 +913,7 @@ class NightMetricsCard extends StatelessWidget {
 Future<void> showSleepTip(BuildContext context, String msg, Color c) => showModalBottomSheet<void>(
   context: context,
   showDragHandle: true,
-  builder: (ctx) => SafeArea(
+  builder: (ctx) => ScrollSafeArea(
     child: Padding(
       key: const ValueKey('sleepTipSheet'),
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),

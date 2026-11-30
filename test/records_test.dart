@@ -7,11 +7,8 @@ import 'package:treenipaivakirja/models.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   final today = DateTime(2026, 11, 23);
-  Workout w(int daysAgo, List<SetEntry> sets) => Workout(
-    date: addDays(today, -daysAgo),
-    title: 'A',
-    exercises: [ExerciseEntry('Takakyykky', sets)],
-  );
+  Workout w(int daysAgo, List<SetEntry> sets) =>
+      Workout(date: addDays(today, -daysAgo), title: 'A', exercises: [ExerciseEntry('Takakyykky', sets)]);
 
   test('painavin nosto millä tahansa toistomäärällä, lämmittely ei laske', () {
     final ws = [

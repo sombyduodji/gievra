@@ -517,7 +517,7 @@ Future<void> _chooseSession(BuildContext context, DateTime d, List<Workout> ws) 
   final r = await showModalBottomSheet<Object>(
     context: context,
     showDragHandle: true,
-    builder: (ctx) => SafeArea(
+    builder: (ctx) => ScrollSafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -1293,6 +1293,10 @@ class MonthCalendar extends StatelessWidget {
                   workout: byDate[d]?.first,
                   dots: byDate[d] == null ? const [] : {for (final w in byDate[d]!) ..._dots(w)}.toList(),
                   steps: stepsTabAvailable ? dailySteps.at(d) : null,
+                  // Taukopäivät korostusnauhana myös viikkonäkymässä (käyttäjä 29.11., nauha + kuvake 30.11.).
+                  pause: _calPause(d),
+                  joinLeft: d != days7.first && _samePause(d, d.subtract(const Duration(days: 1))),
+                  joinRight: d != days7.last && _samePause(d, d.add(const Duration(days: 1))),
                   onTap: d.isAfter(today) ? null : () => showDay(context, d),
                 ),
             ],
@@ -1381,8 +1385,16 @@ class MonthCalendar extends StatelessWidget {
           workout: byDay[d]?.first,
           dots: byDay[d] == null ? const [] : {for (final w in byDay[d]!) ..._dots(w)}.toList(),
           steps: stepsTabAvailable ? dailySteps.at(DateTime(month.year, month.month, d)) : null,
-          // Taukopäivät sinisellä pohjalla (myös etukäteen merkitty loma).
-          pause: settings.pauseOn(DateTime(month.year, month.month, d)) != null,
+          // Taukopäivät korostusnauhana (myös etukäteen merkitty loma); nauha katkeaa viikon rivin vaihtuessa.
+          pause: _calPause(DateTime(month.year, month.month, d)),
+          joinLeft:
+              (lead + d - 1) % 7 != 0 &&
+              d > 1 &&
+              _samePause(DateTime(month.year, month.month, d), DateTime(month.year, month.month, d - 1)),
+          joinRight:
+              (lead + d - 1) % 7 != 6 &&
+              d < days &&
+              _samePause(DateTime(month.year, month.month, d), DateTime(month.year, month.month, d + 1)),
           onTap: DateTime(month.year, month.month, d).isAfter(today)
               ? null
               : () => showDay(context, DateTime(month.year, month.month, d)),
@@ -1492,6 +1504,19 @@ class MonthCalendar extends StatelessWidget {
   }
 }
 
+/// Kaksi päivää samassa tauossa: korostusnauha jatkuu solusta toiseen.
+bool _samePause(DateTime a, DateTime b) {
+  final p = _calPause(a);
+  return p != null && identical(p, _calPause(b));
+}
+
+/// Kalenterin tauko päivälle: avoin tauko ("lopetan itse") vain tähän päivään asti, etukäteen merkitty
+/// päättymispäivä (esim. loma) näkyy myös tulevina päivinä (yötesti 30.11., käyttäjä 30.11.).
+Pause? _calPause(DateTime d) {
+  final p = settings.pauseOn(d);
+  return p != null && p.end == null && dateOnly(d).isAfter(dateOnly(DateTime.now())) ? null : p;
+}
+
 class _DayCell extends StatelessWidget {
   final int day;
 
@@ -1505,8 +1530,12 @@ class _DayCell extends StatelessWidget {
   /// Päivän askeleet (päivän askeleet päällä): rengas päivämäärän ympärillä.
   final int? steps;
 
-  /// Päivä on tauon aikana.
-  final bool pause;
+  /// Tauko, jonka aikana päivä on: korostusnauha syyn värillä (sairas korallinpunainen, loma keltainen, vamma
+  /// violetti) ja tauon ensimmäisen päivän alla syyn kuvake (käyttäjä 30.11., luonnos B).
+  final Pause? pause;
+
+  /// Nauha jatkuu vasemmalle / oikealle naapuripäivään (sama tauko samalla rivillä).
+  final bool joinLeft, joinRight;
 
   /// Etusivu: tänään keltaisella lihavoidulla numerolla, ei keltaista kehää.
   final bool yellowToday;
@@ -1519,8 +1548,17 @@ class _DayCell extends StatelessWidget {
     required this.dots,
     this.onTap,
     this.steps,
-    this.pause = false,
+    this.pause,
+    this.joinLeft = false,
+    this.joinRight = false,
   });
+
+  static const sickBand = Color(0xFFF28B82), holidayBand = Color(0xFFF5C400), injuryBand = Color(0xFFB39DDB);
+
+  /// Tauon nauhan väri (läpikuultava, päivämäärä näkyy läpi).
+  static Color bandColor(Pause p) => (p.injury ? injuryBand : (p.sick ? sickBand : holidayBand)).withValues(alpha: .42);
+  static String pauseEmoji(Pause p) => p.injury ? '🩹' : (p.sick ? '🤒' : '🏖');
+  static String pauseName(Pause p) => p.injury ? t('Vammatauko') : (p.sick ? t('Sairastauko') : t('Loma'));
 
   /// Askelrenkaan väri (kalenteri ja selite) ja täysi rengas: sama kuin etusivun kortin tavoiteviiva.
   static const stepsColor = stepsGoalColor;
@@ -1547,7 +1585,8 @@ class _DayCell extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: isToday ? (yellowToday ? FontWeight.w900 : FontWeight.w700) : FontWeight.w400,
-                  color: isToday && yellowToday
+                  // Keltainen numero ei erotu keltaiselta lomanauhalta: silloin tavallinen väri, lihavoitu.
+                  color: isToday && yellowToday && (pause == null || pause!.sick)
                       ? yellowText(context)
                       : (onTap == null ? cs.onSurfaceVariant : cs.onSurface),
                 ),
@@ -1563,7 +1602,7 @@ class _DayCell extends StatelessWidget {
       if (dots.contains(Sami.greenLight)) t('Liikunta'),
       if (dots.contains(Sami.yellow)) t('Ennätys'),
       if (steps != null && steps! > 0) t('{0} askelta', [thousandsSep(steps!)]),
-      if (pause) t('Tauko'),
+      if (pause != null) pauseName(pause!),
     ];
     final say =
         '${longDate(date)}${isToday ? ', ${t('Tänään').toLowerCase()}' : ''}${what.isEmpty ? '' : ': ${what.join(', ')}'}';
@@ -1572,46 +1611,103 @@ class _DayCell extends StatelessWidget {
       button: onTap != null,
       excludeSemantics: true,
       onTap: onTap,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        // Sisältö pienenee tarvittaessa (päivä ja pisteet kapeassa solussa).
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Tänään: keltainen kehä askelrenkaan ympärillä (luonnos viikko-askeleet B).
-              Container(
-                padding: const EdgeInsets.all(2),
-                decoration: (isToday && !yellowToday) || pause
-                    ? BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: pause ? Sami.blue.withValues(alpha: .38) : null,
-                        border: isToday && !yellowToday ? Border.all(color: Sami.yellow, width: 2) : null,
-                      )
-                    : null,
-                child: ring,
-              ),
-              SizedBox(
-                height: 9,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final c in dots)
-                      Container(
-                        width: 6,
-                        height: 6,
-                        margin: const EdgeInsets.fromLTRB(1, 3, 1, 0),
-                        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-                      ),
-                  ],
+      child: _BandBehind(
+        color: pause == null ? null : bandColor(pause!),
+        joinLeft: joinLeft,
+        joinRight: joinRight,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: onTap,
+          // Sisältö pienenee tarvittaessa (päivä ja pisteet kapeassa solussa).
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Tänään: keltainen kehä askelrenkaan ympärillä (luonnos viikko-askeleet B).
+                Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: isToday && !yellowToday
+                      ? BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Sami.yellow, width: 2),
+                        )
+                      : null,
+                  child: ring,
                 ),
-              ),
-            ],
+                SizedBox(
+                  height: 9,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Tauon ensimmäinen päivä (rivillä): syyn kuvake, ettei väriä tarvitse muistaa.
+                      if (pause != null && !joinLeft)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 1, 1, 0),
+                          child: Text(pauseEmoji(pause!), style: const TextStyle(fontSize: 7, height: 1)),
+                        ),
+                      for (final c in dots)
+                        Container(
+                          width: 6,
+                          height: 6,
+                          margin: const EdgeInsets.fromLTRB(1, 3, 1, 0),
+                          decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Tauon korostusnauha päivän numeron takana. Sisältö (rengas 34 + pisteet 9 = 34 × 43) pienenee solussa
+/// FittedBoxilla, joten nauhan korkeus ja paikka lasketaan samalla mittakaavalla; jatkuva nauha ylittää
+/// ruudukon 4 px:n välin (2 px kumpaankin suuntaan), joten peräkkäiset päivät näyttävät yhdeltä vedolta.
+class _BandBehind extends StatelessWidget {
+  final Color? color;
+  final bool joinLeft, joinRight;
+  final Widget child;
+  const _BandBehind({required this.color, required this.joinLeft, required this.joinRight, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (color == null) return child;
+    return LayoutBuilder(
+      builder: (context, c) {
+        final w = c.maxWidth, h = c.maxHeight;
+        final k = [1.0, w / 34, h / 43].reduce((a, b) => a < b ? a : b);
+        final cy = h / 2 - 43 * k / 2 + 17 * k;
+        final bh = 26 * k;
+        final left = joinLeft ? -2.0 : w / 2 - 16 * k;
+        final right = joinRight ? w + 2.0 : w / 2 + 16 * k;
+        final r = Radius.circular(bh / 2);
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: left,
+              width: right - left,
+              top: cy - bh / 2,
+              height: bh,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.horizontal(
+                    left: joinLeft ? Radius.zero : r,
+                    right: joinRight ? Radius.zero : r,
+                  ),
+                ),
+              ),
+            ),
+            Positioned.fill(child: child),
+          ],
+        );
+      },
     );
   }
 }
@@ -2864,7 +2960,7 @@ class _DaySleepRowState extends State<_DaySleepRow> {
     final picked = await showModalBottomSheet<SleepNight>(
       context: context,
       showDragHandle: true,
-      builder: (ctx) => SafeArea(
+      builder: (ctx) => ScrollSafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

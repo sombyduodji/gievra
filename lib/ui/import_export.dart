@@ -471,7 +471,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                   '${r.workouts.where((w) => w.activity != null).length} · '
                   '${fmtNum((r.workouts.fold<double>(0, (a, w) => a + (w.distanceKm ?? 0)) * 10).round() / 10)} km',
                 ),
-              if (r.first != null) _row(t('Aikaväli'), '${isoDate(r.first!)} – ${isoDate(r.last!)}'),
+              if (r.first != null)
+                _row(t('Aikaväli'), '${_noBreak(isoDate(r.first!))} – ${_noBreak(isoDate(r.last!))}'),
               // Päivän askeleet (askeleet.md): puuttuvat päivät lisätään, tämän laitteen luvut pysyvät.
               if (r.stepsMd != null)
                 _row(
@@ -620,13 +621,21 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     );
   }
 
+  // Wrap: jos arvo ei mahdu otsikon viereen, se siirtyy seuraavalle riville (pitkä aikaväli rivittyy viivan
+  // kohdalta), eikä otsikko katkea keskeltä sanaa ("Date rang⏎e"; yötesti 30.11., käyttäjä 30.11.). Ei LayoutBuilderia:
+  // AlertDialog mittaa sisältönsä (intrinsic).
   Widget _row(String a, String b) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 2),
-    child: Row(
-      children: [
-        Expanded(child: Text(a)),
-        Text(b, style: const TextStyle(fontWeight: FontWeight.w700)),
-      ],
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 8,
+        children: [
+          Text(a),
+          Text(b, style: const TextStyle(fontWeight: FontWeight.w700)),
+        ],
+      ),
     ),
   );
 
@@ -725,3 +734,6 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     );
   }
 }
+
+/// Päivämäärä ei katkea väliviivoista (2026-10-01): sananliittäjä viivojen ympärille.
+String _noBreak(String d) => d.replaceAll('-', '\u2060-\u2060');

@@ -541,9 +541,11 @@ Future<void> askWarmupAndStart(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
+    // Vieritettävä: puoliksi taitetussa Flip-puhelimessa (Flex-tila) Flutter näyttää paneelin vain saranan yläpuolella,
+    // jolloin Ohita/Aloita lämmittely jäivät näkymättömiin eikä treeniä voinut aloittaa (yötesti 30.11. Samsung).
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, set) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,

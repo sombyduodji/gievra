@@ -1364,7 +1364,8 @@ class _EditSetSheetState extends State<_EditSetSheet> {
   Widget build(BuildContext context) {
     final step = stepFor(widget.name);
     final rw = reserveWords(_m);
-    return Padding(
+    // Vieritettävä (Flex-tila, tekstikoko 2,0; yötesti 30.11.).
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(18, 0, 18, 18 + MediaQuery.of(context).viewInsets.bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,

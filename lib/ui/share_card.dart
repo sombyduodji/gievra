@@ -15,7 +15,7 @@ import '../program.dart';
 import '../session_compare.dart';
 import '../share_text.dart' show thousands;
 import '../theme.dart';
-import 'widgets.dart' show BarTitle, shortDate;
+import 'widgets.dart' show BarTitle, ScrollSafeArea, shortDate;
 import '../picker_guard.dart';
 
 // Jaa kuvana (käyttäjä 16.11.: "WhatsApp ym., kauniisti, kuvakaappauksen tyyliin"). Kortti näytetään ensin
@@ -345,7 +345,7 @@ Future<void> shareProgram(BuildContext context, Program program) async {
   final choice = await showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
-    builder: (ctx) => SafeArea(
+    builder: (ctx) => ScrollSafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

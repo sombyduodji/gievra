@@ -77,7 +77,7 @@ class _SleepRecoveryStatsViewState extends State<SleepRecoveryStatsView> {
           if (sleepData.enabled) ...[
             SectionLabel(t('Uni')),
             if (p.nights.isEmpty)
-              Text(t('Ei öitä tällä jaksolla.'), style: sub)
+              Text(t('Tältä jaksolta ei ole unitietoja.'), style: sub)
             else ...[
               _summary(context, p, prev, goal),
               const SizedBox(height: 12),

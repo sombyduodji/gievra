@@ -77,13 +77,17 @@ void main() {
             alignment: Alignment.topLeft,
             child: SizedBox(
               width: 90,
-              child: Column(children: [WordFit('Penkkipunnerrus'), WordFit('jätä vähän varaa')]),
+              child: Column(
+                children: [WordFit('Penkkipunnerrus'), WordFit('jätä vähän varaa'), WordFit('1234\u00A0kcal')],
+              ),
             ),
           ),
         ),
       ),
     );
     expect(find.descendant(of: find.byType(WordFit).first, matching: find.byType(FittedBox)), findsOneWidget);
-    expect(find.descendant(of: find.byType(WordFit).last, matching: find.byType(FittedBox)), findsNothing);
+    expect(find.descendant(of: find.byType(WordFit).at(1), matching: find.byType(FittedBox)), findsNothing);
+    // Sitova väli (kellon ruudun "luku\u00A0yksikkö") on yksi sana: pienenee eikä katkea keskeltä.
+    expect(find.descendant(of: find.byType(WordFit).last, matching: find.byType(FittedBox)), findsOneWidget);
   });
 }

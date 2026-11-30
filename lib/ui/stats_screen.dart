@@ -97,7 +97,7 @@ class _StatsScreenState extends State<StatsScreen> {
           Widget quick(String label, bool on, VoidCallback tap) =>
               ChoiceChip(label: Text(label), selected: on, showCheckmark: false, onSelected: (_) => set(tap));
           final lastSunday = addDays(weekStart(today), -1);
-          return SafeArea(
+          return ScrollSafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               child: Column(

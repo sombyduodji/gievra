@@ -1651,7 +1651,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
           padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
           children: _guard([
             const SamiBand(height: 4, pattern: false),
-            PauseReminder(),
+            PauseReminder(day: w.date),
             if (w.activity == null) ...[
               SportPicker(
                 onPick: (s) => setState(() {

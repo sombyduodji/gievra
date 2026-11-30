@@ -684,7 +684,10 @@ class WordFit extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (text.trim().contains(RegExp(r'\s'))) return Text(text, style: style, textAlign: textAlign);
+    // Vain tavallinen väli tekee tekstistä monisanaisen: sitova väli (\u00A0, esim. "52\u00A0min" kellon ruuduissa) pitää
+    // luvun ja yksikön yhtenä sanana, joka pienenee. RegExp(r'\s') täsmäisi myös sitovaan väliin, jolloin teksti ei
+    // pienentyisi eikä voisi rivittyä välistä vaan katkeaisi keskeltä ("52 mi⏎n").
+    if (text.trim().contains(RegExp('[ \t\n\r]'))) return Text(text, style: style, textAlign: textAlign);
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: textAlign == TextAlign.center ? Alignment.center : AlignmentDirectional.centerStart,
@@ -982,9 +985,23 @@ class WordFitText extends StatelessWidget {
   Widget build(BuildContext context) => Text(text, style: fitted(context, text, style, width), textAlign: textAlign);
 }
 
+/// Alapaneelin SafeArea, jonka sisältö vierii: puoliksi taitetussa Flip-puhelimessa (Flex-tila) paneeli näkyy vain
+/// saranan yläpuolella ja tekstikoolla 2,0 lyhytkin lista voi ylittää ruudun (yötesti 30.11., käyttäjä 30.11.:
+/// kaikki alapaneelit vieritettäviksi). Vain sisällölle, jossa ei ole Expanded/Flexible-lapsia pystysuunnassa.
+class ScrollSafeArea extends StatelessWidget {
+  final Widget child;
+  const ScrollSafeArea({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => SafeArea(child: SingleChildScrollView(child: child));
+}
+
 /// Tauko päällä treenin tai liikunnan aikana: ystävällinen muistutus (ei estä, ei lopeta taukoa; käyttäjä 16.11.).
+/// [day]: treenin päivä. Muistutus näkyy vain, jos päivä osuu taukoon, ja päivän numero lasketaan siitä
+/// (28.11. treeni ei näytä 30.11. alkanutta taukoa; yötesti 30.11., käyttäjä 30.11.).
 class PauseReminder extends StatelessWidget {
-  const PauseReminder({super.key});
+  final DateTime? day;
+  const PauseReminder({super.key, this.day});
 
   @override
   Widget build(BuildContext context) =>
@@ -992,13 +1009,14 @@ class PauseReminder extends StatelessWidget {
 
   Widget _build(BuildContext context) {
     final p = settings.activePause;
-    if (p == null) return const SizedBox.shrink();
+    if (p == null || (day != null && !p.covers(day!))) return const SizedBox.shrink();
+    final n = day == null ? p.days : dateOnly(day!).difference(p.start).inDays + 1;
     final cs = Theme.of(context).colorScheme;
     final title = p.injury
-        ? t('🩹 Vammatauko päällä · {0}. päivä', [p.days])
+        ? t('🩹 Vammatauko päällä · {0}. päivä', [n])
         : p.sick
-        ? t('🤒 Sairastauko päällä · {0}. päivä', [p.days])
-        : t('🏖 Loma päällä · {0}. päivä', [p.days]);
+        ? t('🤒 Sairastauko päällä · {0}. päivä', [n])
+        : t('🏖 Loma päällä · {0}. päivä', [n]);
     return Container(
       key: const ValueKey('pauseReminder'),
       margin: const EdgeInsets.only(top: 10),

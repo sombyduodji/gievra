@@ -9,6 +9,7 @@ import '../models.dart';
 import '../share_text.dart';
 import '../l10n.dart';
 import 'share_card.dart';
+import 'widgets.dart' show ScrollSafeArea;
 import '../picker_guard.dart';
 
 /// Jaa treeni: kuvana, yhteenveto tekstinä tai .md-tiedostona.
@@ -16,7 +17,7 @@ Future<void> shareWorkout(BuildContext context, Workout w) async {
   final choice = await showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
-    builder: (ctx) => SafeArea(
+    builder: (ctx) => ScrollSafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

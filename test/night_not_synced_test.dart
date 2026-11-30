@@ -62,7 +62,11 @@ void main() {
   testWidgets('Yöarvot-kortti: vanha yö harmaana omalla nimellään ja huomautus, ei poikkeamavihjettä', (tester) async {
     final now = dateOnly(DateTime.now());
     data(now, 1);
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: NightMetricsCard()))));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: NightMetricsCard())),
+      ),
+    );
     await tester.pump();
     expect(find.textContaining('Tämän yön arvoja ei vielä ole Health Connectissa'), findsOneWidget);
     expect(find.textContaining('poikkeaa tavallisesta'), findsNothing);

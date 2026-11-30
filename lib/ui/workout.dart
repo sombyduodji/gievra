@@ -199,7 +199,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
   Future<String?> _chooseAlt(PlanItem it) => showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
-    builder: (ctx) => SafeArea(
+    builder: (ctx) => ScrollSafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -765,7 +765,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     final v = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
-      builder: (ctx) => SafeArea(
+      builder: (ctx) => ScrollSafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1068,7 +1068,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
         children: _guard([
           const SamiBand(height: 4, pattern: false),
-          PauseReminder(),
+          PauseReminder(day: w.date),
           const InjuryReminder(),
           // Sykevyö: iso syke, alue ja minikäyrä treenin ajan.
           const Padding(padding: EdgeInsets.only(top: 4), child: HrLiveStrip()),

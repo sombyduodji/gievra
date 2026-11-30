@@ -13,6 +13,12 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.7.5.5',
+    Icons.event_busy,
+    'Taukopäivät näkyvämmin',
+    'Sairaus-, loma- ja vammapäivät näkyvät kalenterissa korostusnauhana omalla värillään ja kuvakkeella. Taittuvassa puhelimessa lämmittely ja muut alapaneelit vierivät. Suurella tekstillä otsikot eivät katkea keskeltä sanaa.',
+  ),
+  NewFeature(
     '0.7.5.4',
     Icons.notes,
     'Muistiinpanot yhteenvedossa',
