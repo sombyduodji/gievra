@@ -1463,7 +1463,12 @@ class MonthCalendar extends StatelessWidget {
               (Sami.redLight, t('Sali')),
               if (settings.sports) (Sami.greenLight, t('Liikunta')),
               if (!home) (Sami.yellow, t('Ennätys')),
-              if (settings.pauses.isNotEmpty) (Sami.blue.withValues(alpha: .45), t('Tauko')),
+              // Tauot: nauhan väri syyn mukaan (sama kuin päivissä), vain tallennettujen taukojen syyt. Ennen
+              // selite oli yksi sininen "Tauko", vaikka nauhat ovat korallinpunainen/keltainen/violetti (yötesti 1.12.).
+              for (final p in {
+                for (final p in settings.pauses) p.reason: p,
+              }.values.toList()..sort((a, b) => _pauseOrder(a).compareTo(_pauseOrder(b))))
+                (_DayCell.bandColor(p), _DayCell.pauseName(p)),
             ])
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -1503,6 +1508,9 @@ class MonthCalendar extends StatelessWidget {
     );
   }
 }
+
+/// Selitteen järjestys: sairas, loma, vamma.
+int _pauseOrder(Pause p) => p.injury ? 2 : (p.sick ? 0 : 1);
 
 /// Kaksi päivää samassa tauossa: korostusnauha jatkuu solusta toiseen.
 bool _samePause(DateTime a, DateTime b) {

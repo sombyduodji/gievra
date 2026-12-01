@@ -71,4 +71,27 @@ void main() {
     await show(tester, true);
     expect(find.bySemanticsLabel(RegExp('Loma')), findsNWidgets(7));
   });
+
+  testWidgets('Kuukauden selite näyttää taukojen syyt nauhan väreillä, ei sinistä "Tauko"', (tester) async {
+    // Yötesti 1.12. [Nothing]: selitteessä oli yhä sininen "Tauko", vaikka nauhat ovat syyn värisiä.
+    settings.pauses = [
+      Pause(DateTime(2020, 1, 6), 'vamma', DateTime(2020, 1, 8)),
+      Pause(DateTime(2020, 2, 3), 'sairas', DateTime(2020, 2, 4)),
+      Pause(DateTime(2020, 3, 2), 'sairas', DateTime(2020, 3, 3)),
+    ];
+    await show(tester, false);
+    expect(find.text('Tauko'), findsNothing);
+    expect(find.text('Sairastauko'), findsOneWidget);
+    expect(find.text('Vammatauko'), findsOneWidget);
+    expect(find.text('Loma'), findsNothing);
+    final dots = tester
+        .widgetList<Container>(find.byType(Container))
+        .map((c) => c.decoration)
+        .whereType<BoxDecoration>()
+        .where((d) => d.shape == BoxShape.circle && d.color != null)
+        .map((d) => d.color!.toARGB32())
+        .toSet();
+    expect(dots, contains(const Color(0xFFF28B82).withValues(alpha: .42).toARGB32()));
+    expect(dots, contains(const Color(0xFFB39DDB).withValues(alpha: .42).toARGB32()));
+  });
 }

@@ -83,6 +83,11 @@ void main() {
   });
 
   testWidgets('Yhteenvetolause: jakson treenit ja ero edelliseen (uusi ulkoasu)', (tester) async {
+    // Treeni tänään: kuun 1.–3. päivänä 3 päivän takainen treeni on edellisessä kuussa, jolloin 1 kk:n jakso
+    // (kalenterikuukausi) on tyhjä eikä yhteenvetolausetta ole (testi kaatui 1.12., yötesti).
+    store.workouts.add(
+      Workout(date: today, title: 'Koko keho B')..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(100, 5)])),
+    );
     await open(tester);
     expect(find.byKey(const ValueKey('statsHeadline')), findsOneWidget);
     expect(find.textContaining('treeniä'), findsWidgets);
@@ -90,10 +95,11 @@ void main() {
 
   testWidgets('Yhteenvetolause Kestävyys-välilehdellä: liikuntakerrat ja matka', (tester) async {
     store.workouts.addAll([
-      Workout(date: addDays(today, -2), title: 'Juoksu', activity: 'Juoksu')
+      // Molemmat tänään, jotta ne ovat kuluvassa kuussa myös kuun ensimmäisinä päivinä (kaatui 1.12.).
+      Workout(date: today, title: 'Juoksu', activity: 'Juoksu', session: 2)
         ..seconds = 1800
         ..distanceKm = 5.2,
-      Workout(date: addDays(today, -1), title: 'Kävely', activity: 'Kävely')
+      Workout(date: today, title: 'Kävely', activity: 'Kävely', session: 3)
         ..seconds = 2400
         ..distanceKm = 3,
     ]);

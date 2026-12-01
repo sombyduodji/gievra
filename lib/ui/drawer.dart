@@ -1654,7 +1654,8 @@ Future<void> showPauseDialog(BuildContext context, {Pause? edit}) async {
   var start = edit?.start ?? dateOnly(DateTime.now());
   DateTime? end = edit?.end;
   final today = dateOnly(DateTime.now());
-  String d(DateTime x) => '${x.day}.${x.month}.${x.year}';
+  // Päivämäärä kielen muodossa (englanniksi 12/1/2026; ennen aina suomalainen 1.12.2026, yötesti 1.12. Samsung en).
+  String d(DateTime x) => numDate(x, year: true);
   // Päivärivi: nimi vasemmalla yhdellä rivillä, arvo oikealla (pienenee tarvittaessa), koko rivi napautettava.
   Widget dateRow(
     Key key,
