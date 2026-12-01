@@ -33,7 +33,9 @@ class StatsScreen extends StatefulWidget {
 }
 
 class _StatsScreenState extends State<StatsScreen> {
-  String _span = 'month'; // month (1 kk), quarter (3 kk), half (6 kk), custom (oma aikaväli)
+  // month = viimeiset 30 päivää ("30 pv"; ennen 1.12.2026 kalenterikuukausi, joka oli kuun alussa tyhjä, käyttäjä
+  // 1.12.), quarter (3 kk), half (6 kk), custom (oma aikaväli)
+  String _span = 'month';
   int _offset = 0; // 0 = tämä jakso, 1 = edellinen … (ei omalla aikavälillä)
   DateTime? _from, _to; // oma aikaväli, molemmat päivät mukaan
   late String _kind = widget.kind ?? (settings.trainMode == 'cardio' ? 'cardio' : 'all');
@@ -51,13 +53,18 @@ class _StatsScreenState extends State<StatsScreen> {
   static int _days(DateTime a, DateTime b) =>
       DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
 
-  /// Jakso [back] jakson päähän: kalenterikuukausi tai tämän kuun kanssa päättyvät 3 / 6 kuukautta. Oma aikaväli:
+  /// Jakso [back] jakson päähän: viimeiset 30 päivää (tämä päivä mukaan) tai tämän kuun kanssa päättyvät 3 / 6
+  /// kuukautta. Oma aikaväli:
   /// [back] 1 = yhtä pitkä jakso juuri ennen (vertailu). Loppu on aina seuraava päivä (puoliavoin väli).
   (DateTime, DateTime) _period(int back) {
     final today = dateOnly(DateTime.now());
     if (_custom) {
       final len = _days(_from!, _to!) + 1;
       return (addDays(_from!, -len * back), addDays(_to!, 1 - len * back));
+    }
+    if (_span == 'month') {
+      final end = addDays(today, 1 - 30 * back);
+      return (addDays(end, -30), end);
     }
     final end = DateTime(today.year, today.month + 1 - _months * back);
     return (DateTime(end.year, end.month - _months), end);
@@ -174,7 +181,8 @@ class _StatsScreenState extends State<StatsScreen> {
 
   String _label(DateTime a, DateTime b) {
     if (_custom) return '${numDate(a, year: true)} – ${numDate(addDays(b, -1), year: true)}';
-    if (_months == 1) return _monthName(a);
+    // 30 pv: päivämäärät näkyvät, jotta jakson pituus on selvä (esim. "2.11. – 1.12.").
+    if (_span == 'month') return '${numDate(a)} – ${numDate(addDays(b, -1))}';
     if (_months > 1) return '${_monthName(a)} – ${_monthName(DateTime(b.year, b.month - 1))}';
     final e = addDays(b, -1);
     return t('viikko {0}.{1}.–{2}.{3}.', [a.day, a.month, e.day, e.month]);
@@ -207,7 +215,7 @@ class _StatsScreenState extends State<StatsScreen> {
     final r = recap(ws, a, b, kind: kind), p = recap(ws, pa, pb, kind: kind);
     // Pylväät päättyvät valitun jakson loppuun: viikot (viikko, kuukausi) tai kuukaudet (6 kk, vuosi).
     final lastDay = addDays(b, -1);
-    // 1 kk: 12 viikkoa, 3 kk: 13 viikkoa, 6 kk kuukausittain. Oma aikaväli: enintään noin 4 kk viikoittain,
+    // 30 pv: 12 viikkoa, 3 kk: 13 viikkoa, 6 kk kuukausittain. Oma aikaväli: enintään noin 4 kk viikoittain,
     // enintään 2 vuotta kuukausittain, pidempi vuosittain (ei satoja ohuita pylväitä).
     final span = _days(a, b);
     // Yksi päivä yksikössä (englanniksi muuten "1 days").
@@ -280,7 +288,7 @@ class _StatsScreenState extends State<StatsScreen> {
       SegmentedButton<String>(
         showSelectedIcon: false,
         segments: [
-          for (final (v, l) in [('month', t('1 kk')), ('quarter', t('3 kk')), ('half', t('6 kk'))])
+          for (final (v, l) in [('month', t('30 pv')), ('quarter', t('3 kk')), ('half', t('6 kk'))])
             ButtonSegment(
               value: v,
               label: FittedBox(fit: BoxFit.scaleDown, child: Text(l, maxLines: 1)),
@@ -343,7 +351,7 @@ class _StatsScreenState extends State<StatsScreen> {
         ]),
         'quarter' => t('Vertailu edelliseen 3 kuukauteen'),
         'half' => t('Vertailu edelliseen 6 kuukauteen'),
-        _ => t('Vertailu edelliseen kuukauteen'),
+        _ => t('Vertailu edellisiin 30 päivään'),
       }, style: sub),
     ];
 

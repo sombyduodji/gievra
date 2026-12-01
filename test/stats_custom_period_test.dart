@@ -11,7 +11,7 @@ import 'package:treenipaivakirja/ui/stats_screen.dart';
 import 'package:treenipaivakirja/ui/widgets.dart' show numDate;
 import 'package:treenipaivakirja/insights.dart' show weekStart;
 
-// Edistyminen ja tilastot: jaksot 1 kk, 3 kk, 6 kk ja oma aikaväli (alku ja loppu, pikapainikkeet
+// Edistyminen ja tilastot: jaksot 30 pv, 3 kk, 6 kk ja oma aikaväli (alku ja loppu, pikapainikkeet
 // Ensimmäisestä treenistä, Tänään ja Viime viikon loppu). Keksityt treenit päivinä tästä päivästä taaksepäin.
 void main() {
   final po = {
@@ -62,7 +62,7 @@ void main() {
     expect(find.text('1 krt · 45 min'), findsOneWidget);
   });
 
-  testWidgets('1 kk: 12 viikon kaavio päättyy kuluvaan viikkoon, ei tulevia tyhjiä viikkoja (päätös 14.11.)', (
+  testWidgets('30 pv: 12 viikon kaavio päättyy kuluvaan viikkoon, ei tulevia tyhjiä viikkoja (päätös 14.11.)', (
     tester,
   ) async {
     await open(tester);
@@ -83,8 +83,7 @@ void main() {
   });
 
   testWidgets('Yhteenvetolause: jakson treenit ja ero edelliseen (uusi ulkoasu)', (tester) async {
-    // Treeni tänään: kuun 1.–3. päivänä 3 päivän takainen treeni on edellisessä kuussa, jolloin 1 kk:n jakso
-    // (kalenterikuukausi) on tyhjä eikä yhteenvetolausetta ole (testi kaatui 1.12., yötesti).
+    // Treeni tänään (testi kaatui 1.12., kun 1 kk oli vielä kalenterikuukausi ja jakso kuun alussa tyhjä).
     store.workouts.add(
       Workout(date: today, title: 'Koko keho B')..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(100, 5)])),
     );
@@ -115,9 +114,11 @@ void main() {
     expect(find.textContaining('2 liikuntakertaa · 8,2 km'), findsOneWidget);
   });
 
-  testWidgets('Jaksot: 1 kk oletuksena, viikko ja vuosi poistuneet', (tester) async {
+  testWidgets('Jaksot: 30 pv oletuksena (viimeiset 30 päivää, käyttäjä 1.12.), viikko ja vuosi poistuneet', (
+    tester,
+  ) async {
     await open(tester);
-    for (final l in ['1 kk', '3 kk', '6 kk', 'Oma']) {
+    for (final l in ['30 pv', '3 kk', '6 kk', 'Oma']) {
       expect(find.text(l), findsOneWidget, reason: l);
     }
     // Viikko on oma välilehtensä, ei jakson vaihtoehto.
@@ -125,14 +126,29 @@ void main() {
     expect(find.text('Vuosi'), findsNothing);
     final seg = tester.widget<SegmentedButton<String>>(find.byType(SegmentedButton<String>).last);
     expect(seg.selected, {'month'});
-    // Kuluva kuukausi on kesken: verrataan edellisen kuukauden samoihin päiviin (ei koko kuukauteen), paitsi
-    // kuun viimeisenä päivänä, jolloin jakso on täysi.
-    final today = DateTime.now();
-    final lastDay = DateTime(today.year, today.month + 1, 0).day == today.day;
-    expect(
-      find.textContaining(lastDay ? 'Vertailu edelliseen kuukauteen' : 'Vertailu edellisen jakson samoihin päiviin'),
-      findsOneWidget,
+    // Jakson nimi on päivämääräväli (29 päivää sitten – tänään), vertailu edellisiin 30 päivään (täysi jakso).
+    expect(find.text('${numDate(addDays(today, -29))} – ${numDate(today)}'), findsOneWidget);
+    expect(find.text('Vertailu edellisiin 30 päivään'), findsOneWidget);
+  });
+
+  testWidgets('30 pv: treeni 29 päivää sitten mukana, 30 päivää sitten edellisessä jaksossa', (tester) async {
+    store.workouts
+      ..clear()
+      ..addAll([
+        Workout(date: addDays(today, -29), title: 'A')..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(100, 5)])),
+        Workout(date: addDays(today, -30), title: 'B')..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(100, 5)])),
+        Workout(date: addDays(today, -31), title: 'C')..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(100, 5)])),
+      ]);
+    await open(tester);
+    final headline = tester.widget<Text>(
+      find.descendant(of: find.byKey(const ValueKey('statsHeadline')), matching: find.byType(Text)).first,
     );
+    // A (29 päivää sitten) tässä jaksossa, B ja C (30 ja 31 päivää sitten) edellisessä.
+    expect(headline.data ?? headline.textSpan?.toPlainText(), '1 treeni, 1 vähemmän kuin edellisellä jaksolla');
+    // Edellinen jakso: päivämäärät siirtyvät 30 päivää taaksepäin.
+    await tester.tap(find.byTooltip('Edellinen jakso'));
+    await tester.pumpAndSettle();
+    expect(find.text('${numDate(addDays(today, -59))} – ${numDate(addDays(today, -30))}'), findsOneWidget);
   });
 
   testWidgets('Oma aikaväli: ensimmäisestä treenistä tähän päivään, vuosittaiset pylväät', (tester) async {

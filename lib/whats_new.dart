@@ -13,6 +13,12 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.7.5.7',
+    Icons.date_range,
+    'Tilastot: viimeiset 30 päivää',
+    'Kehitys-välilehden lyhin jakso on nyt viimeiset 30 päivää eikä kalenterikuukausi, joten se ei ole kuun alussa tyhjä. Jakson päivämäärät näkyvät otsikossa.',
+  ),
+  NewFeature(
     '0.7.5.5',
     Icons.event_busy,
     'Taukopäivät näkyvämmin',
