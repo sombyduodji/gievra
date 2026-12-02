@@ -8,77 +8,7 @@
 <link rel="icon" href="logo.png">
 <link rel="alternate" hreflang="fi" href="https://sombyduodji.github.io/gievra/">
 <link rel="alternate" hreflang="en" href="https://sombyduodji.github.io/gievra/en/">
-<style>
-:root{--bg:#f6f4ef;--surface:#fff;--text:#17191d;--muted:#5d636d;--line:#e4e1da;
-  --red:#d52b1e;--green:#007229;--yellow:#ffce00;--blue:#0035ad;--dark:#262a30}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--surface:#1c1f24;--text:#eceae5;--muted:#a3a8b0;--line:#2c3037}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.band{height:8px;background:linear-gradient(90deg,var(--red) 0 25%,var(--green) 25% 50%,var(--yellow) 50% 75%,var(--blue) 75%)}
-header{padding:40px 0 24px;text-align:center}
-header img{width:96px;height:96px;border-radius:22px}
-h1{font-size:clamp(28px,5vw,44px);margin:14px 0 4px;letter-spacing:-.5px}
-.slogan{font-size:20px;font-weight:600;margin:0}
-.sub{color:var(--muted);margin:6px 0 0}
-.bures{color:#b07d00;font-weight:600}
-@media (prefers-color-scheme:dark){.bures{color:var(--yellow)}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 8px}
-.btn{display:inline-block;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:700}
-.btn.primary{background:var(--red);color:#fff}
-.btn.secondary{border:2px solid var(--red);color:var(--red)}
-@media (prefers-color-scheme:dark){.btn.secondary{color:#ff6b5f;border-color:#ff6b5f}}
-.shots{display:flex;gap:14px;overflow-x:auto;padding:18px 4px 8px;scroll-snap-type:x mandatory;justify-content:center}
-.shots img{width:210px;flex:none;border-radius:22px;border:6px solid var(--dark);scroll-snap-align:center;background:#fff}
-@media (max-width:900px){.shots{justify-content:flex-start}}
-section{padding:26px 0}
-h2{font-size:26px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card ul{margin:0;padding-left:18px}
-.card li{margin:3px 0}
-.note{border-left:5px solid var(--yellow);background:var(--surface);border-radius:12px;padding:14px 16px}
-table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:14px;overflow:hidden}
-td,th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-td{overflow-wrap:anywhere}
-th{width:34%}
-code{background:var(--line);padding:1px 6px;border-radius:6px}
-section.video{text-align:center;padding-top:8px}
-section.video video{width:100%;max-width:960px;border-radius:16px;border:1px solid var(--line);background:#000;display:block;margin:0 auto}
-nav.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 0 0}
-nav.langs a{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;
-  background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:6px 12px 6px 8px}
-nav.langs a[aria-current="page"]{border-color:var(--red)}
-nav.langs a:hover{border-color:var(--muted)}
-nav.langs svg{width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
-.feature{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.feature img{width:230px;border-radius:22px;border:6px solid var(--dark);background:#fff;display:block}
-.feature ul{margin:6px 0 0;padding-left:18px}.feature li{margin:4px 0}
-.badge{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;vertical-align:middle;margin-left:6px}
-@media (max-width:640px){.feature{grid-template-columns:1fr;justify-items:center}.feature img{width:220px}}
-footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
-.zigzag{height:10px;margin:8px 0;background:
-  linear-gradient(135deg,transparent 33%,var(--red) 33% 50%,transparent 50%) 0 0/14px 10px,
-  linear-gradient(225deg,transparent 33%,var(--red) 33% 50%,transparent 50%) 0 0/14px 10px}
-.maphaku{scroll-margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
-.maphaku h3{margin:0 0 6px}
-.maphaku .haku{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
-.maphaku input,.maphaku select{font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
-.maphaku input{flex:1 1 220px;min-width:0}
-.maphaku input:focus,.maphaku select:focus{outline:none;border-color:var(--red)}
-.maphaku .tila{color:var(--muted);margin:6px 0 0;min-height:1.5em}
-.maphaku ul.tulokset{list-style:none;margin:8px 0 0;padding:0}
-.maphaku ul.tulokset li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
-.maphaku ul.tulokset li > div:first-child{flex:1 1 200px;min-width:0}
-.maphaku .alt{color:var(--muted)}
-.maphaku .btn{padding:8px 14px;border-radius:12px;font-size:15px;white-space:nowrap}
-.maphaku .linkit{display:flex;flex-wrap:wrap;gap:8px}
-.maphaku li.yleis{display:block!important}
-.maphaku li.yleis .linkit{margin-top:8px}
-.maphaku ol{margin:6px 0 0;padding-left:20px}
-</style>
+<link rel="stylesheet" href="tyyli.css">
 </head>
 <body>
 <div class="band"></div>
@@ -96,539 +26,17 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
     <a class="btn secondary" href="#maphaku">🗺️ Lataa offline-kartat</a>
     <a class="btn secondary" href="https://github.com/sombyduodji/gievra">Lähdekoodi</a>
   </div>
+  <nav class="toc" aria-label="Sivun osiot"><a href="#video">Video</a> · <a href="#ominaisuudet">Ominaisuudet</a> · <a href="#kartat">Kartat</a> · <a href="#yksityisyys">Yksityisyys</a> · <a href="#palaute">Palaute</a> · <a href="muutokset.html">Muutokset</a></nav>
 </header>
 
-<section>
-  <h2>Korjauksia <span class="badge">0.7.5.8</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Tilastojen kalenteri:</b> päivittyy heti, kun tauko aloitetaan tai muutetaan tai treeni tallennetaan.</li>
-      <li><b>30 päivän jakso:</b> otsikossa vuosi, kun jakso ei ole kokonaan tänä vuonna.</li>
-      <li><b>Ulkoasu:</b> tilastojen punainen laskumerkki ("↓ 2") ei leikkaudu suurella tekstillä, ja yksikkömuodot ovat oikein ("1 ennätys", "1 treeni").</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Tilastot: viimeiset 30 päivää <span class="badge">0.7.5.7</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Viimeiset 30 päivää:</b> Kehitys-välilehden lyhin jakso on nyt viimeiset 30 päivää ("30 pv") eikä kalenterikuukausi, joten se ei ole kuun alussa tyhjä. Otsikossa näkyvät jakson päivämäärät, ja vertailu tehdään edellisiin 30 päivään.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Korjauksia <span class="badge">0.7.5.6</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Kalenterin selite:</b> selite näyttää taukojen syyt samoilla väreillä kuin kalenterin nauhat (sairastauko, loma, vammatauko) yhden sinisen Tauko-pisteen sijaan.</li>
-      <li><b>Päivämäärät:</b> tauon paneelin alku- ja päättymispäivä näkyvät valitun kielen muodossa (englanniksi esim. 11/30/2026).</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Taukopäivät näkyvämmin ja korjauksia <span class="badge">0.7.5.5</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Taukopäivät kalenterissa:</b> sairaus-, loma- ja vammapäivät näkyvät viikko- ja kuukausinäkymässä korostusnauhana omalla värillään (sairaus korallinpunainen, loma keltainen, vamma violetti) ja ensimmäisen päivän alla kuvakkeella. Tauko ilman päättymispäivää näkyy tähän päivään asti.</li>
-      <li><b>Taittuvat puhelimet:</b> puoliksi taitetussa puhelimessa lämmittelypaneelin painikkeet jäivät piiloon, eikä salitreeniä voinut aloittaa. Lämmittely ja muut alapaneelit vierivät nyt.</li>
-      <li><b>Tauon muistutus:</b> vanhan treenin muokkauksessa tauon kortti näkyy vain, jos treenin päivä osuu taukoon.</li>
-      <li><b>Ulkoasu:</b> suurella tekstillä kellon tietojen otsikko, ruudut ja tuonnin yhteenveto eivät katkea keskeltä sanaa. Unikortin tekstit luontevammiksi.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Muistiinpanot yhteenvedossa ja korjauksia <span class="badge">0.7.5.4</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Muistiinpanot yhteenvedossa:</b> tallennetun salitreenin yhteenveto näyttää muistiinpanot (pitkä teksti lyhennettynä, napautus näyttää kaiken).</li>
-      <li><b>Treenin lopetus:</b> "Lopeta treeni" -painikkeen hidas kaksoisnapautus ei enää osu yhteenvedon Ohita-painikkeeseen eikä tallenna treeniä ilman fiilistä.</li>
-      <li><b>Ulkoasu:</b> suurella tekstillä pitkä yksisanainen liikkeen nimi ("Penkkipunnerrus") ja kellon tietojen ruudut pienenevät eivätkä katkea keskeltä sanaa.</li>
-      <li><b>Kirjastot:</b> tiedostonvalitsin ja SQLite päivitetty uusimpiin korjausversioihin.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Muistiinpanot suoraan ja ulkoasun korjauksia <span class="badge">0.7.5.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Muistiinpanot suoraan:</b> tallennetun salitreenin muistiinpanoihin voi kirjoittaa heti ilman "Muokataanko tallennettua treeniä?" -kysymystä, kuten liikunnassa. Muu treeni pysyy lukittuna.</li>
-      <li><b>Ulkoasu:</b> suurella tekstillä tavoiteväli ("6–10") ja varaus ("varaa 2–3") eivät katkea viivan jälkeen sarjan kirjauksessa, liikelistassa, ohjelmassa eivätkä palautuspalkissa.</li>
-      <li><b>Muistiinpanon pituus</b> on nyt rajattu 20 000 merkkiin; laskuri näkyy vasta rajan lähellä.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Korjauksia sarjan kirjaukseen ja yöarvoihin <span class="badge">0.7.5.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Muutettu paino säilyy</b> nyt myös ennen liikkeen ensimmäistä sarjaa, kun käyt välillä liikelistassa.</li>
-      <li><b>Paras 6 vk -tilassa</b> näkyy myös ohjelman tavoite ja tehtyjen sarjojen laskuri.</li>
-      <li><b>Tauon jälkeen</b> (loma, sairaus, vammatila) kehonpainoliikkeisiin kuten leuanvetoon ei enää ehdoteta lisäpainoa, ja kuorman ollessa ennallaan perustelussa lukee "normaalit kuormat" (ennen "kuormat −0 %").</li>
-      <li><b>Vanha yö harmaana:</b> jos tämän yön yösyke tai HRV ei vielä ole Health Connectissa, Palautuminen ja Yöarvot näyttävät edellisen yön harmaana eivätkä väritä sitä tämän päivän arvoksi.</li>
-      <li><b>Ulkoasu:</b> suurella tekstillä sarjat, tavoiteväli ("6–10"), varaa-teksti ja Painoehdotus-valinnat eivät katkea keskeltä sanaa.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: selkeämpi sarjan kirjaus ja painoehdotuksen valinta <span class="badge">0.7.5</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Selkeämpi sarjan kirjaus:</b> tavoite, ehdotus ja edellinen kerta omilla riveillään, luvut samassa linjassa; edellinen kerta näyttää parhaan sarjan. Kahden käsipainon liikkeissä paino kättä kohden, kahvakuulissa kuulaa kohden; kehonpainoliikkeissä "9 toistoa".</li>
-      <li><b>Painoehdotus valittavissa:</b> <i>Asetukset → Harjoittelu → Painoehdotus</i>: Ehdotus (kuten ennen), Paras 6 vk (paras sarja kuuden viikon ajalta) tai Pois.</li>
-      <li><b>Muutettu paino säilyy,</b> kun käyt välillä liikelistassa. <b>Uni:</b> jos yön uni ei vielä ole Health Connectissa, edellinen yö näkyy harmaana ja huomautus kertoo, miten tieto päivittyy.</li>
-      <li><b>Korjauksia:</b> puhelimessa sovellus pysyy pystyssä; pitkä liikkeen nimi rivittyy Valmis-painikkeessa; sykealueiden arkissa virheellinen pituus tai paino estää tallennuksen.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: ennätyskortit ja korjauksia <span class="badge">0.7.4.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Ennätykset korteiksi:</b> <i>Tilastot → Ennätykset</i> näyttää jokaiselle liikkeelle parhaan nostosi (painavin sarja millä tahansa toistomäärällä) ja arvioidun 1 toiston maksimin nyt (paras sarja 8 viikolta) rinnakkain. Sama tulos uudelleen ei ole uusi ennätys.</li>
-      <li><b>Korjauksia:</b> yösyke vain levosta (illan treenin syke ei enää näy yösykkeenä); aloituksessa ja sykekortissa outo pituus tai paino näkyy virheenä eikä ohitu hiljaa; unen keltainen raja sama kaikkialla (45 min alle oman tavallisen); univaiheiden luku kestää oudot arvot.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: univaiheet ja Uni ja palautuminen -tilastot <span class="badge">0.7.4</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Univaiheet:</b> napauta unta (Palautuminen-ruutu, Uni-kortin viime yö tai kalenterin päivä), niin näet yön kevyen, syvän ja REM-unen osuuksineen sekä hereillä olon ja sängyssä olon Health Connectista. Myös aiemmat yöt kalenterista.</li>
-      <li><b>Tilastot → Uni ja palautuminen:</b> uusi välilehti, kun Uni- tai Palautuminen-kortti on käytössä (pelkkä treenaaja ei näe sitä). Valitse jakso (1, 3, 6 kk tai oma): uni keskimäärin edelliseen jaksoon verrattuna, nukkumaanmeno ja herätys, säännöllisyys, tavoitteen alitukset, yöt pylväinä tuntiviivoin ja unitavoitteella, univaiheet keskimäärin, pisin ja lyhin yö sekä yösyke ja HRV jakson käyrinä.</li>
-      <li><b>Korjauksia:</b> saman yön päällekkäiset jaksot lasketaan vaiheissa vain kerran; suurella tekstillä ja saameksi nimet eivät katkea kesken sanan; ruudunlukija lukee yöt ja avaa niiden vaiheet.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: kaikki treenit Health Connectista <span class="badge">0.7.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Tuo Health Connectista:</b> <i>Lisää → Tuonti, vienti ja varmuuskopio</i> tuo kerralla kaikki kellon tai muun sovelluksen Health Connectiin tallentamat harjoitukset, myös sovelluksesta, jolla ei ole omaa vientiä. Valitse jakso (30 päivää, 12 kuukautta tai kaikki) ja tuotavat listasta. Jo Gievrassa olevia ei tuoda toiste – ei kahdesti tuotaessa eikä toisen sovelluksen kopiona – ja niihin voi täydentää puuttuvat tiedot (syke, kalorit, matka, askeleet) korvaamatta mitään. Tuonnin voi keskeyttää.</li>
-      <li><b>Viikon kuorma osineen:</b> olkapään, selän ja muiden osien riveillä näkyy myös tämän viikon sarjat sinisenä palkkina (tehty / suunniteltu). Lämmittelysarjoja ei lasketa tehdyiksi.</li>
-      <li><b>Korjauksia:</b> Avaa Health Connect toimii Android 14:ssä ja uudemmissa; salitreeni ei saa kellon matkaa; pyöräilyn kortissa km/h; alle minuutin treenit sekunteina; Hyvä-fiilis poistaa <i>Mikä painoi</i> -vastaukset; lukitun liikunnan muistiinpanot säilyvät; käsin syötetyille kellon tiedoille järkevät ylärajat; suurella tekstillä mikään ei mene reunan yli.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: rasitus sykkeestä ja vähemmän kysymyksiä <span class="badge">0.7.2.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Rasitus sykkeestä:</b> rasitusta ei enää kysytä. Kun liikunnassa on sykettä (sykevyö, kello tai sormus), rasitus lasketaan keskisykkeestä ja näkyy syke-kortissa, ja viikon reippaat minuutit tulevat sykkeestä minuutti minuutilta. Ilman sykettä riviä ei ole. Maksimisykkeeksi riittää syntymävuosi.</li>
-      <li><b>Vähemmän kysymyksiä:</b> hymiö tallentaa yhdellä napautuksella kaikissa lajeissa ja salissa. Vain Raskas tai Tahmea kysyy <i>Mikä painoi?</i> (esim. huonosti nukuttu, kipua), ja syyt näkyvät tilastoissa.</li>
-      <li><b>Korjauksia:</b> Health Connectista liikuntapaneelin kautta lisätty liikunta kysyy nyt fiiliksen; tallennetun liikunnan hymiön napautus tallentuu; CSV-viennissä rasitus ja <i>Mikä painoi</i>.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: yhteenveto heti treenin jälkeen <span class="badge">0.7.2.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Yhteenveto heti:</b> <i>Treeni valmis!</i> ja GPS-liikunnan <i>Lopeta ja tallenna</i> tallentavat heti ja avaavat tiiviin yhteenvedon (luvut, reitti, liikkeet, sykekäyrä). Fiilis tai <i>Ohita</i> vie etusivulle, ja reittiä voi korjata yhteenvedosta.</li>
-      <li><b>Kellon tiedot yhteenvedossa:</b> yhteenveto odottaa kellon tietoja Health Connectista ja kertoo, kun uutta on tullut; napauta ja valitse lisättävät.</li>
-      <li><b>Korjauksia:</b> pyöräilyn yhteenvedossa keskinopeus km/h; Health Connectista lisätty tai käsin syötetty liikunta tallentuu ilman ylimääräisiä välivaiheita; heti perään aloitettu treeni ei enää tarjoa edellisen treenin kellon tietoja.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: yöarvot unen lähteestä ja parempi ruudunlukijan tuki <span class="badge">0.7.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Yöarvot unen lähteestä:</b> yösyke ja HRV lasketaan vain valitsemastasi unen lähteestä, ja alin syke 5 minuutin jaksosta kuten esim. Ouran sovelluksessa (ennen noin lyönnin korkeampi).</li>
-      <li><b>Ilmoitukset estetty:</b> jos ilmoitukset on estetty, Palautusajastin-asetukset kertovat sen, ja painike vie sovelluksen asetuksiin.</li>
-      <li><b>Parempi ruudunlukijan tuki:</b> TalkBack lukee sarjan painon ja toistot, kertoo tallennetun sarjan ja kalenterin päivät kokonaisina, ja tehdyn sarjan voi poistaa toiminnoista.</li>
-      <li><b>Korjauksia:</b> treeniajan rengas ei pyöristä lyhyitä treenejä nollaan, neljän renkaan selitteet eivät mene päällekkäin, saamenkielinen etusivun päiväys ilman suomenkielistä viikonpäivää.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: etusivu pelkälle treenaajalle, palautumisen käyrät ja unen lähde <span class="badge">0.7.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Etusivu pelkälle treenaajalle:</b> ilman terveys- ja hyvinvointitoimintoja etusivulla treeniputki ohjelmasi treenipäivistä (ei WHO:n liikuntasuositusta), viikon sarjat ja treeniaika renkaina sekä voiman kehitys heti ensimmäisestä treenistä.</li>
-      <li><b>Palautumisen käyrät:</b> napauta Palautuminen-ruutua, niin näet arvon 30 päivältä tai 12 viikolta, oman tavallisen vaihtelusi vihreänä vyönä ja asteikon.</li>
-      <li><b>Unen lähde:</b> jos kaksi laitetta (esim. sormus ja kello) kirjaa saman yön, Uni-kortti kysyy kerran, kumpaa käytetään. Yksittäisen yön lähteen voi vaihtaa kalenterin päivästä, oletuksen asetuksista.</li>
-      <li><b>Paremmat ohjelmaehdotukset:</b> liikkeet valituilla välineillä kaikissa yhdistelmissä (esim. ei taljaliikkeitä vapaiden painojen ohjelmaan). Vammatilassa vaivalle hyvin siedetyt liikkeet ensin, ja muunnelmille samat ohjeet kuin perusliikkeelle.</li>
-      <li><b>Korjauksia:</b> Palautuminen-kortti kysyy sykeluvan, pikaohjelma mahduttaa viikon sarjat, GPS-liikunta alkaa vasta sijainnin löydyttyä, nimeä ei tallenneta.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: tarkempi GPS-matka ja korjauksia <span class="badge">0.6.9.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>GPS-matka pysähdellen:</b> esim. koiran kanssa kävellessä pysähdyksiä edeltävä ja niiden jälkeinen matka lasketaan nyt mukaan.</li>
-      <li><b>Kävely ja juoksu GPS:llä alkavat vasta, kun sijainti on löytynyt.</b> Jos tarkka sijainti puuttuu tai sijainti on pois päältä, sovellus kertoo sen ja vie lupiin, myös kesken lenkin.</li>
-      <li><b>Pikaohjelma</b> mahduttaa viikon suositellut sarjat valittuun aikaan (uudelle käyttäjälle aloittelijan taso).</li>
-      <li><b>Palautuminen-kortti</b> kysyy sykkeen lukuluvan, kun otat sen käyttöön; kielletyn luvan voi sallia viestin <i>Avaa Health Connect</i> -painikkeesta.</li>
-      <li><b>Vähemmän henkilötietoa:</b> nimeä ei enää kysytä eikä tallenneta.</li>
-      <li><b>Käännökset ja asettelu:</b> saamen pitkät sanat eivät katkea kesken, painikkeet mahtuvat suurella tekstillä, tietosuojanäkymä suomeksi.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: palautuminen, uni ja kehitys ajan mittaan <span class="badge">0.6.9.2</span></h2>
-  <div class="feature">
-    <img src="kuvat/palautuminen.png" alt="Palautuminen-kortti: yösyke 50, HRV 42 ms, hengitys, happi, lämpö, uni 6 h 10 min keltaisella ja kuormitus tavallinen; alla Uni-kortti renkain">
-    <div>
-  <ul>
-  <li><b>Palautuminen uudistettu</b> (valinnainen, <i>Asetukset → Etusivu</i>): ruudut yösykkeelle, HRV:lle, hengitykselle, happisaturaatiolle, ihon lämpötilalle, unelle ja kuormitukselle. Vihreä, keltainen tai punainen reuna kertoo, onko arvo omalla tasollasi; ⚠-ruudusta näet, mitä poikkeama voi tarkoittaa ja mitä tehdä. Ruudut ja järjestys valitset itse. Rajat tutkimuksista; vain vihjeitä, ei diagnoosia.</li>
-  <li><b>Uni-kortti</b> (valinnainen): viime yö, 7 yön keskiarvo, säännöllisyys ja yöt pylväinä omaan tavalliseen uneesi verrattuna.</li>
-  <li><b>Kehitys ajan mittaan:</b> <i>Tilastot → Kehitys → Palautuminen ja uni</i> näyttää yösykkeen, HRV:n ja unen 12 viikolta.</li>
-  <li><b>Lisäksi:</b> juoksun kehitystavoitteet (vauhti ja vauhti samalla sykkeellä), oma askeltavoite, hex barin paino ja liikekohtainen tanko levylaskuriin, aamupaino etusivun kysymyksenä, uusittu salitreenin yhteenveto ja selkeämpi aloitus, jossa terveys on oma valintansa. Health Connectin tietosuojalinkki avaa Gievran tietosuojanäkymän.</li>
-  </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: seuraava treeni, viikkoputki ja palautuminen <span class="badge">0.6.9.1</span></h2>
-  <div class="feature">
-    <img src="kuvat/kortit.png" alt="Etusivun kortit: Seuraava treeni Koko keho B, Viikkoputki 3 viikkoa ja Palautuminen: yösyke 51 ja kuormitus tavallinen">
-    <div>
-  <ul>
-  <li><b>Uusia etusivun kortteja:</b> <i>Seuraava treeni</i> ohjelmastasi Aloita-painikkeella, <i>Viikkoputki</i> (montako viikkoa peräkkäin WHO:n suositukset täyttyivät; sairaus- ja lomatauot eivät katkaise) ja <i>Palautuminen</i>: yön alin syke kellosta verrattuna tavalliseen tasoosi. Health Connectista luetaan vain syke, ei unitietoja.</li>
-  <li><b>Lihaskuntopäivät yhtenä renkaana:</b> salipäivät lasketaan lihaskuntopäiviin, tavoitteena ohjelmasi päivät viikossa (ilman ohjelmaa WHO:n 2).</li>
-  <li><b>Uusi liike:</b> Reiden koukistus istuen (laitteessa), ohjeineen ja animaatioineen.</li>
-  </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: uusi etusivu, omat tavoitteet ja lämmittelysarjat <span class="badge">0.6.9</span></h2>
-  <ul>
-  <li><b>Uusi etusivu:</b> <i>Sali | Liikunta</i> -painike avaa valinnan etusivun päälle: ohjelman päivät, viimeksi käytetyt lajit ja kellon harjoitukset Health Connectista. Viikko tai kuukausi WHO:n suositusten renkain (lihaskunto 2 päivää, reipas liikunta 150 min, askeleet) ja kalenterissa päivän askeleet.</li>
-  <li><b>Omat tavoitteet ja kortit:</b> Asetukset → Etusivu: enintään kolme omaa tavoitetta (salipäivät, matka, aika tai kerrat, koko liikunta tai yksi laji) ja kortit omassa järjestyksessä: Viimeksi, Voiman kehitys, Juoksun kehitys ja Kehonpaino.</li>
-  <li><b>Juoksun kehitys matkoittain:</b> vauhti ja syke viimeiset 4 viikkoa vs. 8 viikkoa ennen, omilla matkaryhmillä.</li>
-  <li><b>Lämmittelysarjat:</b> <i>Tallenna lämmittelysarjana</i> -painike painoliikkeissä; lämmittely ei vaikuta tavoitteeseen, ehdotuksiin eikä ennätyksiin. Salitreenin ilmoitus näkyy heti treenin alusta.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Uutta: uusi ulkoasu, treeni jatkuu taustalla ja kalorit renkaana <span class="badge">0.6.8</span></h2>
-  <div class="feature">
-    <img src="kuvat/kaynnissa.png" alt="Etusivulla kortti Kävely käynnissä, kello 1:09 ja Jatka treeniä -painike">
-    <div>
-      <ul>
-      <li><b>Uusi ulkoasu:</b> alapalkki (Tänään, Ohjelma, Tilastot, Lisää), etusivulla Sali- ja Liikunta-valinta, päivän ehdotus ja viikon renkaat. Tilastot välilehdillä: Viikko, Kehitys, Ennätykset, Kalenteri ja Askeleet.</li>
-      <li><b>Treeni jatkuu taustalla:</b> Takaisin kesken liikunnan ei enää kysy tallennusta, vaan ajanotto, GPS ja sykevyö jatkavat. Kalenteria, ohjelmaa ja vanhoja treenejä voi katsoa kesken lenkin; alapalkin yläpuolelta tai etusivun <i>Jatka treeniä</i> -painikkeesta palaat treeniin.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="feature" style="margin-top:14px">
-    <img src="kuvat/kalorit.png" alt="Juoksun yhteenveto: aika, matka, vauhti ja keskisyke, kalorirengas 442 kcal, joista 396 aktiivisia, ja rasitus sykkeestä">
-    <div>
-      <ul>
-      <li><b>Kalorit renkaana:</b> kokonaiskulutus ja aktiiviset kalorit erikseen. Kävelyn kalorit lasketaan vauhdista ja pituudesta (Ludlow &amp; Weyand 2016), myös ilman sykevyötä; hitaalla kävelyllä sykkeestä laskettu arvio oli moninkertainen.</li>
-      <li><b>Vammatila ja tauko:</b> vammatila keventää merkittyjen liikkeiden painoehdotusta ja tarjoaa korvaavan liikkeen; tauolle voi valita viimeisen päivän tai merkitä tulevan loman etukäteen.</li>
-      <li><b>Ohjaus ilmoituksesta:</b> palautukseen −15 s, +15 s ja Ohita, liikuntaan Tauko ja Jatka. Palautuksen voi mitata ajalla tai sykkeellä.</li>
-      <li><b>Haku asetuksissa</b>, Health Connectin tiedot tieto kerrallaan Kumoa-mahdollisuudella, paino ja pituus kuvaajalla, laskentakaavojen lähteet Lisenssit-sivulla. Etusivu päivittyy, kun sovellus on auki yön yli.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: tämä tai tuo -liikkeet, jako kuvana ja tarkempi viikon kuorma <span class="badge">0.6.7.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Tämä tai tuo -liikkeet:</b> ohjelman liikkeelle vaihtoehtoja (esim. penkki tai taukopenkki); treenissä valitset, minkä teet tänään, ja jokaisella on oma historia ja painoehdotus.</li>
-      <li><b>Ohjelman muokkaus:</b> liikkeiden järjestys vetämällä tai <i>Siirrä ylös / alas</i>, päivien lisäys ja poisto.</li>
-      <li><b>Jaa kuvana:</b> treeni ja ohjelma siistinä kuvana WhatsAppiin ja muualle; ohjelman voi jakaa myös pohjana (.gmd).</li>
-      <li><b>Tarkempi viikon kuorma:</b> olkapää (etu, sivu, taka) ja selkä (leveä selkälihas, yläselkä, alaselkä) osineen, käsivarret ja jalat ryhminä, pohkeet, kyynärvarret, lähentäjät ja keskivartalo.</li>
-      <li><b>Liikeohje liikettä valitessa</b> (▶), uudet liikkeet kapea taukopenkki ja vinopenkki tauolla. <b>Omat liikkeet:</b> lihasvalinta, ehdotus Gievraan ja poisto.</li>
-      <li><b>Saman päivän toinen treeni</b> käyttää aamun treeniä edellisenä kertana ja varoittaa jo kuormitetuista lihaksista. Kartat avautuvat ladattuihin karttoihin ilman verkkoyhteyttä. Korjauksia käännöksiin ja suureen tekstiin.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: uinnin vauhti ja korjauksia <span class="badge">0.6.7.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Uinnin vauhti 100 metrille:</b> <i>Asetukset → Harjoittelu → Uinnin vauhti</i> (min/km tai min/100 m).</li>
-      <li><b>Matkan ja ajan tarkistus:</b> mahdoton nopeus käsin syötetyssä liikunnassa (esim. 1 km ajassa 0:10) kysytään ennen tallennusta.</li>
-      <li><b>Korjauksia:</b> muistiinpanojen #-rivit säilyvät, lukukenttään kirjoitus korvaa vanhan arvon, palautusajastimen napautukset eivät enää osu alla olevaan painikkeeseen, GPS-liikunnan loppuaika tauon jälkeen ja yksiköt sarjateksteissä.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: käsipainot yhteispainona ja selkeämpi sarjan kirjaus <span class="badge">0.6.7</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Käsipainot yhteispainona:</b> kahden käsipainon liikkeissä syötetään molempien yhteispaino, ja alla näkyy kummankin käden paino. Vanhat painot tarkistetaan kerran liikkeittäin (yhteensä vai käsipainoa kohden).</li>
-      <li><b>Selkeämpi sarjan kirjaus:</b> paino, toistot ja tallennus omana korttinaan; <i>Merkitse liike valmiiksi</i> tehtyjen sarjojen alla, ettei sitä paina vahingossa.</li>
-      <li><b>Aiempi salitreeni yhteenvetona:</b> kalenterista avattuna liikkeet ja sarjat, fiilis ja syke; <i>Muokkaa</i> avaa liikelistan.</li>
-      <li><b>Farmer walk hex barilla</b> omana liikkeenään. Ajanotossa Tauko on pääpainike ja Lopeta reunapainike kuten GPS-tallennuksessa.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: sykevyö, uusi etusivu ja tekstin koko <span class="badge">0.6.6</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Sykevyö Bluetoothilla</b> (Polar H10, Verity Sense, Garmin HRM …): syke treenin ja palautuksen aikana, palautus voi odottaa sykkeen laskua, ja treeniin tallentuvat sykekäyrä, sykealueet ja kalorit. Treeni-ilmoitus pitää Gievran käynnissä, kun näyttö on pois päältä. Myös kellon syke Health Connectista tallentuu nyt käyränä ja sykealueina.</li>
-      <li><b>Uusi etusivu:</b> Tänään-kortissa Sali ja Liikunta rinnakkain; useammin tehty on leveämpi, ja Liikunta-puolella on viimeksi tehdyn lajin kuvake.</li>
-      <li><b>Uusi <i>Treeni valmis!</i> -ikkuna:</b> rasitus arvioidaan sykkeestä tai vauhdista, ja salitreenin ennätykset ja painojen nousut näkyvät heti. Tallennettu liikunta avautuu yhteenvetona.</li>
-      <li><b>Kyydin tunnistus:</b> jos GPS-kävelyssä tai -juoksussa on autolla tai bussilla ajettu pätkä, sen voi poistaa matkasta ja ajasta.</li>
-      <li><b>Tekstin koko:</b> Pieni, Normaali tai Suuri. FitNotes- ja Gievran varmuuskopion voi avata Gievralla suoraan tiedostoista tai sähköpostista. Sovellus on pienempi (24 Mt) ja käynnistyy nopeammin.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: viikon liikunta ja selkeämpi treenin kirjaus <span class="badge">0.6.5</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Viikon liikunta:</b> etusivun kortin Viikko-puoli näyttää reippaan liikunnan 150 minuutin tavoitetta vasten (kova minuutti lasketaan kahdesti) ja lihaskuntopäivät, kuten WHO suosittelee.</li>
-      <li><b>Treeni valmis ja fiilis:</b> yksi painike treenin lopussa, ja fiilis (liikunnassa myös rasitus) kysytään samassa ikkunassa. Uusi yhteenveto näyttää vain täytetyt tiedot.</li>
-      <li><b>Sarjan kirjaus tiiviimmin:</b> paino ja toistot vierekkäin, ohje ?-painikkeesta. Palautusajastin näyttää seuraavan sarjan. Liikkeen pitkä painallus: supersarjaan, pura tai poista tästä treenistä.</li>
-      <li><b>Liikunta:</b> uusi lajivalinta haulla, ilman GPS:ää <i>Ajanotto</i> tai <i>Syötä itse</i>. GPS-tallennus alkaa 5 sekunnin laskennan jälkeen, ja askelpituus näkyy liikunnan tiedoissa.</li>
-      <li>Kalenterin vihreä rengas päivämäärän ympärillä on päivän askeleet (täysi = 10 000). Tallennus on varmempi, ja keskeneräisestä liikunnasta poistuminen kysyy ennen kuin mitään katoaa.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: päivän askeleet ja päivän yhteenveto <span class="badge">0.6.4</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Päivän askeleet Health Connectista</b> (Android, asetus, oletus pois): puhelimen, Ouran ja muiden sovellusten askeleet ilman päällekkäisyyksiä. Kävelymaton askeleet lisätään, jos ne puuttuvat päivän luvusta. Vain luku: Gievra ei kirjoita Health Connectiin.</li>
-      <li>Askeleet <b>etusivun kortissa</b> (tänään, eilen, 7 päivän keskiarvo), <b>kalenterissa renkaana</b> päivän ympärillä (täysi = 10 000) ja <b>tilastojen Askeleet-välilehdellä</b>. Päivän erittely näyttää, mistä luku koostuu.</li>
-      <li>Ouran myöhempi synkronointi korjaa viimeisen viikon luvut. Vanhemmat askeleet voi hakea kahden vuoden ajalta (<i>Hae vanhemmat askeleet</i>). Askeleet ovat varmuuskopioissa ja CSV-viennissä.</li>
-      <li><b>Päivän yhteenveto:</b> kalenterin päivän napautus näyttää päivän treenit, ajan, matkan ja askeleet; pyyhkäisy vaihtaa päivää.</li>
-      <li>Etusivun kortissa <b>Edistyminen, Juoksu ja Askeleet</b>; vaihto pyyhkäisemällä tai otsikosta. Korjaus: CSV-vienti useammasta tiedostosta toimii.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: levylaskuri, supersarjat ja fiksummat painoehdotukset <span class="badge">0.6.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Levylaskuri:</b> tankoliikkeissä painon alla levyt puolta kohden. Napautus näyttää kuvan tangosta; omat levyt ja tangon paino voi valita.</li>
-      <li><b>Prosenttia maksimista:</b> %-painike näyttää painot 50–95 % arvioidusta maksimista. Ohjelmassa painon voi antaa prosentteina (esim. 3 × 5 @ 75 %).</li>
-      <li><b>Supersarjat ja kiertoharjoittelu:</b> liikkeet vuorotellen, tauko vasta kierroksen jälkeen. Ohjelmassa tai treenissä (⋮ → Supersarjat).</li>
-      <li><b>Pudotus- ja AMRAP-sarjat</b> omina tyyppeinään, tilastoissa erikseen. <b>Ajastin</b> lankulle ja muille aikaliikkeille.</li>
-      <li><b>Tarkemmat painoehdotukset:</b> tankoliikkeissä 5 tai 10 kg kerrallaan, toistoja ei lisätä loputtomiin, raskaalta tuntunut kerta pitää painon. Kahvakuulalla seuraava kuula vasta, kun sillä onnistuu tarpeeksi toistoja.</li>
-      <li>Kahvakuulaohjelmissa enemmän vetoa. Päivityksen jälkeen <i>Uutta tässä versiossa</i> kertoo uudet ominaisuudet.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Uutta: selkeämpi valikko, varmuuskopiot ja oma aikaväli <span class="badge">0.6.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>0.6.2:</b> Kartta kertoo, jos reitin alueelle ei ole ladattu karttaa, ja näyttää silloin yleiskartan. Tänään aloitetun tauon lopetus kysyy, jätetäänkö vai poistetaanko se, ja vahingossa lisätyn tauon voi poistaa. Mahdoton päiväys treenitiedostossa ei enää siirrä treeniä toiselle päivälle. Korjauksia oman aikavälin tilastoihin, poiston kysymykseen ja painojen pyöristykseen.</li>
-      <li><b>0.6.1:</b> GPS-reitin kartta ei enää jää välillä harmaaksi, kun sen avaa ensimmäisen kerran sovelluksen käynnistyksen jälkeen. Keskeneräisen salitreenin poisto ei enää palauta treeniä etusivulle. Pienet varmuuskopiot kilotavuina (ennen "0 Mt"). Uusi esittelyvideo ja kuvakaappaukset.</li>
-      <li><b>0.6:</b> <b>Selkeämpi valikko</b>: <i>Treeni ja terveys</i> sekä <i>Tiedot ja laitteet</i>; asetukset viiteen ryhmään; tietoa, palaute ja tuki yhdessä näkymässä. <b>Vammatila ja tauko näkyvät etusivun ylälaidassa</b>, ja tauon voi lopettaa sieltä.</li>
-      <li><b>Edistyminen ja tilastot</b>: 1 kk, 3 kk, 6 kk tai <b>oma aikaväli</b> – ensimmäisestä treenistä, tähän päivään tai mihin tahansa päivään. Pitkällä aikavälillä treenit vuosittain.</li>
-      <li><b>Automaattinen varmuuskopio</b>, kun uusi versio käynnistyy ensimmäisen kerran (treenikansion backup/-kansioon, enintään kolme). Lisää → Tuonti, vienti ja varmuuskopio: tallenna, jaa tai poista.</li>
-      <li><b>Varmuuskopion palautus</b> säilyttää sairas- ja lomatauot myös käytössä olevaan päiväkirjaan ja kysyy, otetaanko vammatila käyttöön.</li>
-      <li><b>Lukukelvottomat treenitiedostot</b> kerrotaan etusivulla syineen: väärän merkistön (esim. Windowsin Muistio) voi korjata, muut voi lähettää ongelmaraporttina. Ongelmaraportin tiedostot yhtenä zip-liitteenä ja versio otsikossa.</li>
-      <li><b>0.5.9.1:</b> sovelluksen lisenssitiedoissa myös Irlannin kartat, aluerajat ja korkeustiedot.</li>
-      <li><b>Kartat: Irlanti</b> – 26 kreivikuntaa korkeustietoineen tai koko saari yhtenä tiedostona. Näkyy Kartat-sivulla ilman sovelluksen päivitystä.</li>
-      <li><b>0.5.9:</b> <b>Kävelyn ja retkeilyn askeleet Health Connectista</b>: valitse harjoituksen sovelluksen (esim. Oura) omat askeleet tai kaikki lähteet yhteensä; ilman harjoitusta askeleet liikunnan ajalta. Liikunnalle aloitusaika.</li>
-      <li><b>0.5.8:</b> <b>Luettavampi tumma teema</b>: punaiset, vihreät ja siniset tekstit vaaleampina, varoitukset korostettuina. Salitreenin <b>kesto ja aloitusaika käsin</b> (⋮ → Muokkaa kestoa). Kalenteri, kellonaika ja kopioi/liitä käyttöliittymän kielellä, myös saameksi.</li>
-      <li><b>0.5.7:</b> <b>Tuonti yhdellä painikkeella</b>: sovellus tunnistaa tiedoston itse (FitNotes, Garmin Connect, Gievran varmuuskopio, .md-treenit, ohjelmapohja). Uusi <b>luettava CSV-vienti</b> taulukkolaskentaan tai valmentajalle: valitse aikaväli ja mitä jaetaan (salisarjat, liikunta, punnitukset, muistiinpanot).</li>
-      <li><b>0.5.6:</b> liikevinkit myös englanniksi (kaikki 148 liikettä); saameksi suomeksi tai englanniksi oman valinnan mukaan. Kartta- ja korkeustiedostojen virheilmoitukset käyttäjän kielellä.</li>
-      <li><b>0.5.5:</b> omat liikkeet eivät enää katoa asetuksista (jos käytössä oli myös vamma, tauko tai oma mittaustapa); kadonneet palautuvat treenihistoriasta. Varmuuskopio ja kansion vaihto ottavat mukaan myös tallennetut ohjelmat, ja palautus uuteen puhelimeen palauttaa asetukset ja ohjelman. Lisää liikenimiä käyttäjän kielellä ja pieniä muistikorjauksia.</li>
-      <li><b>0.5.4:</b> ohjelman päivien ja liikkeiden nimet käyttäjän kielellä myös uuden treenin valinnassa, vaikka ohjelma olisi luotu toisella kielellä.</li>
-      <li><b>Kaikki näkymät englanniksi ja saameksi</b>: myös ohjelman luonti valikosta, tauko (sairas tai loma), vammatila ja laitteet. Aloitus etenee nyt kaikilla kielillä.</li>
-      <li><b>Vammatila englanniksi.</b> Saameksi vammatilan ohjeet näkyvät suomeksi tai englanniksi oman valinnan mukaan; saamen kielivalinnassa kerrotaan selvästi, mitä ei ole käännetty.</li>
-      <li><b>Ilmoita ongelmasta</b>: vinkit siitä, mitä kannattaa liittää, uudet ongelmatyypit (GPS ja kartat, Health Connect, käännösvirhe), vanhemmat treenit ja tuontitiedostot liitteiksi sekä puhelimen malli ja asetukset mukaan (ei sijaintia).</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Korkeustiedot kaikkiin maihin <span class="badge">0.5.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Korkeustiedot myös Ruotsiin, Norjaan (myös Huippuvuoret), Tanskaan, Islantiin, Iso-Britanniaan, Espanjaan ja Irlantiin</b>: nousut, laskut ja korkeusprofiili alueittain kuten Suomessa (Copernicus DEM, noin 30 m).</li>
-      <li>Korkeustiedostot vievät nyt vähän muistia isoillakin alueilla (esim. Inari): sovellus lukee vain reitin kohdan. Jos latasit korkeustietoja 0.5:llä, sovellus ehdottaa päivitystä; uudet tiedostot tarkistetaan SHA-256:lla.</li>
-      <li>Ilman korkeustietoja reitin alla näkyvät silti <b>kilometrit</b>: jokaisen kilometrin vauhti (pyöräilyssä km/h).</li>
-      <li><b>0.5.2:</b> vähemmän muistia isoilla karttamäärillä ja pitkillä alueilla: karttojen ja korkeustietojen välimuistit on rajattu (koko maa tai satoja kuntia ladattuna ei kasvata muistin käyttöä).</li>
-      <li>Health Connect: askeleet oikein myös Ouran kaltaisista harjoituksista, joiden askeleet tallentaa puhelin; laji näkyy nimellä (esim. Kävely).</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Korkeustiedot, nousut ja kilometrit <span class="badge">0.5</span></h2>
-  <div class="grid">
-    <div class="card">
-      <h3>⛰️ Nousut ja korkeusprofiili</h3>
-      <ul>
-        <li>GPS-reitin alla <b>nousu, lasku ja korkeusprofiili</b>: juoksu, kävely, retkeily, pyöräily, hiihto ja muut ulkolajit.</li>
-        <li>Profiilissa jokainen kilometri katkoviivalla ja sen alla kilometrin vauhti (min/km, ilman taukoja); pyöräilyssä nopeus km/h. Viimeinen vajaa kilometri himmeämpänä.</li>
-        <li>Korkeus Maanmittauslaitoksen korkeusmallista (maanpinta, ei puita eikä rakennuksia), ei puhelimen GPS:stä. Nyt Suomi.</li>
-        <li>Korkeustiedot ladataan kunnittain karttojen tapaan: kartta-sivulla <i>Lataa korkeustiedot</i> tai asetus <i>Korkeustiedot karttojen mukana</i>. Pieniä: esim. Kerava 39 kt, Helsinki 0,3 Mt. Myös <a href="#maphaku">karttahaussa</a> ja tiedostosta tuotuna (SHA-256).</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>❤️ Health Connect ja ilmoitus</h3>
-      <ul>
-        <li><b>Lisää tehty liikunta Health Connectista</b> löytää nyt myös <b>salitreenit</b>: kellon tiedot (aika, syke, kalorit) lisätään päivän salitreeniin, tai syntyy uusi salitreeni.</li>
-        <li>Myös <b>askeleet ilman harjoitusta</b>, esim. kävelymatolta: yhtenäinen kävely (vähintään 10 min) näkyy listassa, esim. "4032 askelta 10.23–11.05". Valitse laji, niin liikunta täyttyy.</li>
-        <li><b>Yksi ilmoitus</b> käynnissä olevasta treenistä pudotusvalikossa: laji ja kulunut aika (salitreeni, ajanotto tai GPS-lenkki). Palautusajastin pysyy omanaan. Asetus: Lisää → Asetukset.</li>
-        <li>Karttahaku: hae kuntaa, kaupunkia tai maakuntaa.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Tehty liikunta Health Connectista <span class="badge">0.4.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Lisää tehty liikunta Health Connectista</b> (Lisää → Asetukset, oletus pois): etusivun painikkeesta näet päivän harjoitukset, joita ei vielä ole Gievrassa – esim. kävelymaton, kellon tai muun sovelluksen tallentamat. Napautus avaa valmiiksi täytetyn liikunnan: laji, aika, matka, syke, kalorit ja askeleet. Tarkista ja tallenna.</li>
-      <li>Askeleet, matka ja kalorit luetaan harjoituksen tallentaneesta sovelluksesta, joten puhelimen samaan aikaan laskemat askeleet eivät korvaa niitä.</li>
-      <li>Tallennetun liikunnan voi nyt jakaa ja poistaa (⋮-valikko).</li>
-      <li>Korjattu: kolmen painikkeen navigoinnissa sivujen loppu jäi Androidin painikepalkin alle.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Reitti poluille ja kartat tiedostosta varmemmin <span class="badge">0.4.1</span></h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🥾 Reitti korjautuu poluille</h3>
-      <ul>
-        <li>GPS heittää helposti muutaman metrin sivuun. Kun alueen kartta on ladattu, treenin kartan alla on <b>Korjaa reitti poluille</b> ja liukusäädin 3–10 m: heitto korjautuu polulle, ja reitti seuraa polun mutkia. Näet heti, miten reitti, matka ja vauhti muuttuvat; aika ei muutu.</li>
-        <li>Jalan kävely- ja pyörätiet, polut ja jalkakäytävät voittavat autotiet; pääteille ei korjata jalan koskaan.</li>
-        <li>Metsässä ja muualla, missä polkua ei ole lähellä, GPS-reittiin luotetaan sellaisenaan. Lyhyt osuma polkuun ei riitä.</li>
-        <li>Alkuperäinen GPS-reitti säilyy .gpx-tiedostossa, joten korjausta voi muuttaa tai sen voi poistaa myöhemmin; toimii myös vanhoille GPS-lenkeille. Juoksu, kävely, sauvakävely, retkeily ja pyöräily.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>🗺️ Kartat tiedostosta</h3>
-      <ul>
-        <li>Lataa kartat tältä sivulta (<a href="#maphaku">karttahaku</a>) tai mistä tahansa, ja tuo ne sovellukseen. Kartta tunnistetaan sisällöstä (SHA-256), joten tiedostonimellä ei ole väliä.</li>
-        <li>Tarkistus näyttää edistymisen; koko Suomen kartta tarkistuu muutamassa sekunnissa.</li>
-        <li>Vanhemmatkin karttaversiot tunnistetaan. Ilman verkkoa: tuo kartat yhdessä <a href="kartat-tarkisteet.json" download>tarkistetaulukon</a> kanssa.</li>
-        <li>Jos tarkistus ei onnistu: <i>Tarkista verkosta</i>, <i>Tuo tarkistamatta</i> (merkitään tarkistamattomaksi) tai <i>Ohita</i>. Vajaata tai rikkinäistä tiedostoa ei tuoda koskaan.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Syke, kalorit ja askeleet kellosta <span class="badge">0.3</span></h2>
-  <div class="feature">
-    <img src="kuvat/health.png" alt="Juoksun Kellon tiedot -kortti: kalorit, keski- ja maksimisyke ja askeleet haettu Health Connectista">
-    <div>
-      <ul>
-        <li><b>Health Connect</b> (Android): treenin jälkeen <i>Kellon tiedot</i> → <b>Health Connect</b>. Kellon sovellus siirtää harjoituksen Health Connectiin, ja Gievra hakee sen: keski- ja maksimisyke, kalorit ja askeleet.</li>
-        <li>Vain tämä treeni, ei koko historiaa: Gievra etsii treenin aikaa lähellä olevan harjoituksen ja kysyy <i>Onko tämä se?</i> – lisää tai ohita.</li>
-        <li>Toimii salitreenissä, käsin kirjatussa liikunnassa ja GPS-lenkissä. Arvot voi edelleen kirjoittaa myös käsin.</li>
-        <li>Vain luku: Gievra ei kirjoita Health Connectiin mitään, eikä tietoja lähetetä verkkoon.</li>
-        <li>Myös: <b>+ Sali</b> ja <b>+ Liikunta</b> vierekkäin etusivulla, ja askeleet nyt myös juoksuun.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>GPS ja offline-kartat kahdeksassa maassa <span class="badge">0.2.9</span></h2>
-  <div class="feature">
-    <img src="kuvat/gps.png" alt="Juoksun reitti kartalla Helsingin Töölönlahdella, nousu 48 m ja korkeusprofiili kilometrien vauhteineen">
-    <div>
-      <ul>
-        <li><b>📍 GPS-tila</b> juoksuun, kävelyyn ja pyöräilyyn, tai <b>Manuaalinen</b> esim. juoksumatolla. GPS on aina valinnainen.</li>
-        <li>Huonot paikannukset, mahdottomat nopeudet ja piikit suodatetaan jo treenin aikana. Paikallaanolo ei kasvata matkaa.</li>
-        <li>Tallennus jatkuu taustalla näytön ollessa pois, ilman Googlen palveluita.</li>
-        <li>Reitti näkyy kartalla ja tallentuu <code>.gpx</code>-tiedostona treenin viereen: avoin muoto, aukeaa muissakin sovelluksissa.</li>
-        <li><b>Offline-kartat kahdeksassa maassa:</b> Suomi, Ruotsi, Norja, Tanska ja Islanti kunnittain, Iso-Britannia paikallishallinnon alueittain, Espanja maakunnittain ja Irlanti kreivikunnittain. Lataa säteen mukaan (juoksu ja kävely 20 km, pyöräily 100 km, säädettävä, myös rajan yli) tai valitse alueet itse. Kartat toimivat ilman verkkoa, ja ne voi poistaa matkan jälkeen tai päivittää.</li>
-      </ul>
-      <p class="sub"><small>Kuvan reitti on keksitty esimerkki. Kartat © OpenStreetMap-tekijät (ODbL).</small></p>
-    </div>
-  </div>
-  <div class="feature" style="margin-top:14px">
-    <img src="kuvat/kartat.png" alt="Kartat-näkymä: maavalinta, jossa Suomi, Espanja, Irlanti, Islanti, Iso-Britannia, Norja, Ruotsi ja Tanska">
-    <div>
-      <h3 style="margin:0 0 6px">🗺️ Saatavilla olevat kartat</h3>
-      <ul>
-        <li><b>Suomi</b>: kaikki 308 kuntaa, kaupungit mukaan lukien (Tilastokeskus 2026), tai koko maa yhtenä tiedostona; kunnittain myös ⛰️ korkeustiedot (nousut ja korkeusprofiili)</li>
-        <li>⛰️ korkeustiedot myös muille maille alueittain (Copernicus, noin 30 m)</li>
-        <li>kunnittain (kaupungit mukaan lukien): <b>Ruotsi</b> 290 kommunia · <b>Norja</b> 357 kommunea ja Huippuvuoret · <b>Tanska</b> 98 kommunea · <b>Islanti</b> 61 kuntaa</li>
-        <li><b>Iso-Britannia</b>: 361 paikallishallinnon aluetta (council areas)</li>
-        <li><b>Espanja</b>: 50 maakuntaa (provincias), myös Kanariansaaret ja Baleaarit</li>
-        <li><b>Irlanti</b>: 26 kreivikuntaa (counties) tai koko saari yhtenä tiedostona; Pohjois-Irlanti kuuluu Iso-Britannian karttoihin</li>
-      </ul>
-      <p class="sub">Valitse maa ja alueet, tai lataa kartat sijaintisi ympäriltä (myös rajan yli naapurimaahan). Kunnan kartta on tyypillisesti 5–30 Mt.</p>
-      <p class="sub"><small>Kartat © OpenStreetMap-tekijät (ODbL). Iso-Britannian aluerajat: ONS, Open Government Licence v3.0. Korkeustiedot: Suomi Maanmittauslaitos, Korkeusmalli 10 m (2019), CC BY 4.0, 25 m:n ruudukkona; muut maat produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</small></p>
-    </div>
-  </div>
-  <div class="maphaku" id="maphaku" data-src="kartat.json">
-    <h3>⬇️ Lataa kartat tietokoneelle tai suoraan puhelimeen</h3>
-    <p class="sub" style="margin:0">Sovellus lataa kartat itse, mutta voit hakea ne myös täältä esim. wifissä tai tietokoneella ja siirtää puhelimeen.</p>
-    <div class="haku">
-      <input type="search" placeholder="Kunta, kaupunki tai alue" aria-label="Hae karttaa kunnan, kaupungin tai alueen nimellä" autocomplete="off">
-      <select aria-label="Maa"><option value="">Kaikki maat</option></select>
-    </div>
-    <p class="tila" aria-live="polite"></p>
-    <ul class="tulokset"></ul>
-    <ol class="sub">
-      <li>Lataa alueen kartta (<code>.pmtiles</code>) ja kerran maan yleiskartta.</li>
-      <li>Siirrä tiedostot puhelimeen, esim. synkronoituun kansioon (Seafile, Nextcloud…) tai USB:llä.</li>
-      <li>Ilman verkkoa puhelimessa: ota mukaan myös <a href="kartat-tarkisteet.json" download>tarkistetaulukko</a> (<code>kartat-tarkisteet.json</code>, kaikkien karttaversioiden SHA-256) ja valitse se tuonnissa karttojen kanssa, niin sovellus tarkistaa kartat.</li>
-      <li>Gievrassa: Lisää → <b>Kartat</b> → <b>Tiedostosta</b> ja valitse tiedostot.</li>
-    </ol>
-    <p class="sub"><small class="maara"></small><br><small>Tiedostot ladataan suoraan GitHubista. Kartat © OpenStreetMap-tekijät (ODbL).</small></p>
-  </div>
-  <div class="grid" style="margin-top:14px">
-    <div class="card">
-      <h3>💪 Salille</h3>
-      <ul>
-        <li>tiiviimpi etusivu: tämän päivän treenit riveinä ja viikkokalenteri, kuukausi yhdellä napautuksella</li>
-        <li>valmis treeni lukittuu 🔒: muokkaus kysyy ensin, eikä palautusajastin tai painoehdotukset enää näy</li>
-        <li><i>Merkitse liike valmiiksi</i>: vihreä painike pysäyttää palautusajastimen, tehdyt liikkeet saavat ✓:n</li>
-        <li>paino per käsipaino tai kahvakuula, kahdella painolla myös kokonaispaino</li>
-        <li>ennätysten muokkaus ilman uutta ohjelmaa</li>
-        <li>uusi liike: rintatuettu kulmasoutu käsipainoilla; itse lisätyt samat liikkeet yhdistetään valmiisiin</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>🛟 Varmempi</h3>
-      <ul>
-        <li>keskeneräinen treeni tallentuu muutaman sekunnin välein, vaikka Android sulkisi sovelluksen</li>
-        <li>korjatut animaatiot: penkki- ja pystypunnerrus suoralla tankolinjalla, face pull korkealta</li>
-        <li>GPS-reitin voi liittää vikailmoitukseen (oletuksena pois)</li>
-      </ul>
-      <p class="sub"><a href="https://github.com/sombyduodji/gievra/releases/latest">Kaikki muutokset →</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="video">
+<section class="video" id="video">
   <h2>Katso, miten Gievra toimii</h2>
   <video controls preload="none" playsinline poster="gievra-video.jpg">
     <source src="gievra-video.mp4" type="video/mp4">
     <a href="gievra-video.mp4">Lataa esittelyvideo (MP4, 2½ min)</a>
   </video>
   <p class="sub">2½ min · suomeksi · keksityt esimerkkitiedot · taustamusiikki tehty itse · <a href="en/">in English</a></p>
-  <p class="sub"><small>Video on tehty versiosta 0.6 (marraskuu 2026): etusivu ja valikko, salitreeni, GPS-lenkki korkeusprofiileineen, offline-kartat, tilastot omalla aikavälillä, vammatila ja automaattinen varmuuskopio. Gievra kehittyy jatkuvasti, joten uusimmassa versiossa on enemmän ominaisuuksia ja osa näkymistä voi näyttää erilaiselta.</small></p>
+  <p class="sub"><small>Video on tehty versiosta 0.7.5.8 (joulukuu 2026): etusivu, sarjan kirjaus, askeleet, palautuminen ja uni, kehitys ja ennätykset, tauot kalenterissa, GPS-reitti ja offline-kartat sekä tuonti, vienti ja varmuuskopio. Gievra kehittyy jatkuvasti, joten uusimmassa versiossa osa näkymistä voi näyttää erilaiselta. Kartta © OpenStreetMap-tekijät (ODbL), korkeusmalli © Maanmittauslaitos (CC BY 4.0).</small></p>
 </section>
 
 <div class="shots">
@@ -638,31 +46,47 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
   <img src="kuvat/tilastot.png" alt="Tilastot, Kehitys: viimeisten 30 päivän yhteenveto, sali ja liikunta">
 </div>
 
-<section>
-  <h2>Kokeile ja tee oma treeniohjelma</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🧪 Demo selaimessa</h3>
-      <p>Sovellus toimii suoraan selaimessa esimerkkitiedoilla (salitreenit neljältä viikolta, juoksut
-      kahdeksalta ja punnitukset kolmelta kuukaudelta): etusivu, kalenteri, treenin kirjaus ja tilastot. Mitään ei tallenneta, joten voit kokeilla vapaasti.</p>
-    </div>
-    <div class="card">
-      <h3>📋 Ohjelmatyökalu</h3>
-      <p>Tee ohjelma vastaamalla muutamaan kysymykseen: Ohjelma-välilehti → Tee ohjelma →
-      <b>Tallenna pohja</b>. Saat <code>.gmd</code>-ohjelmapohjan, jonka voit tuoda puhelimen sovellukseen tai
-      lähettää kaverille.</p>
-    </div>
-    <div class="card">
-      <h3>🔒 Yksityinen</h3>
-      <p>Verkkoversio ei ota yhteyttä Googleen tai muihin palveluihin: sovellus, fontit ja emojit tulevat
-      tältä sivulta. Puhelimessa treenit ovat tavallisina tiedostoina omassa kansiossasi.</p>
-    </div>
-  </div>
-  <p class="cta"><a class="btn primary" href="app/">Avaa demo ja ohjelmatyökalu</a></p>
+<section id="uusinta">
+  <p class="note"><b>Uusinta</b> <span class="badge">0.7.5.8</span> tilastojen kalenteri päivittyy heti, 30 päivän jaksossa näkyy tarvittaessa vuosi, ja laskumerkki näkyy kokonaan suurella tekstillä. <a href="muutokset.html"><b>Kaikki muutokset →</b></a></p>
 </section>
 
-<section>
+<section id="ominaisuudet">
   <h2>Mitä se osaa</h2>
+  <div class="feature">
+    <img src="kuvat/kortit.png" alt="Etusivun kortit: Seuraava treeni Koko keho B, Viikkoputki 3 viikkoa ja Palautuminen: yösyke 51 ja kuormitus tavallinen">
+    <div>
+      <h3>🏠 Etusivu sinun mukaasi</h3>
+      <ul>
+        <li>viikko tai kuukausi renkaina: lihaskunto, reipas liikunta ja halutessasi askeleet</li>
+        <li>omat tavoitteet ja kortit omassa järjestyksessä: seuraava treeni, viikkoputki, palautuminen, uni, voiman ja juoksun kehitys</li>
+        <li><b>Salilla ei tarvitse käydä:</b> Gievraa voi käyttää myös pelkkään askelten seurantaan, jos puhelin, kello tai sormus tallentaa askeleet Health Connectiin</li>
+      </ul>
+    </div>
+  </div>
+  <div class="feature" style="margin-top:14px">
+    <img src="kuvat/palautuminen.png" alt="Palautuminen-kortti: yösyke 50, HRV 42 ms, hengitys, happi, lämpö, uni 6 h 10 min keltaisella ja kuormitus tavallinen; alla Uni-kortti renkain">
+    <div>
+      <h3>😴 Palautuminen ja uni (valinnainen)</h3>
+      <ul>
+        <li>yösyke, HRV, hengitys, happisaturaatio, ihon lämpötila, uni ja kuormitus omaan tavalliseen tasoosi verrattuna</li>
+        <li>napauta ruutua: käyrä 30 päivältä tai 12 viikolta; ⚠-ruudusta näet, mitä poikkeama voi tarkoittaa</li>
+        <li>viime yö, 7 yön keskiarvo, säännöllisyys ja univaiheet; tilastoissa oma välilehti</li>
+        <li>rajat tutkimuksista; vain vihjeitä, ei diagnoosia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="feature" style="margin-top:14px">
+    <img src="kuvat/health.png" alt="Juoksun Kellon tiedot -kortti: kalorit, keski- ja maksimisyke ja askeleet haettu Health Connectista">
+    <div>
+      <h3>⌚ Kellon ja sormuksen tiedot</h3>
+      <ul>
+        <li>Health Connectista syke, kalorit, askeleet, harjoitukset ja uni; vain luku, eikä mitään lähetetä verkkoon</li>
+        <li>vanhat harjoitukset kerralla: <i>Tuo Health Connectista</i>; jo Gievrassa olevia ei tuoda toiste</li>
+        <li>sykevyö Bluetoothilla (esim. Polar H10): syke treenin ja palautuksen aikana</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin:26px 0 12px;font-size:20px">Kaikki ominaisuudet</h3>
   <div class="grid">
     <div class="card">
       <h3>💪 Salitreeni yhdellä kädellä</h3>
@@ -752,7 +176,80 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
   </div>
 </section>
 
+<section id="kartat">
+  <h2>GPS ja offline-kartat</h2>
+  <div class="feature">
+    <img src="kuvat/gps.png" alt="Juoksun reitti kartalla Helsingin Töölönlahdella, nousu 48 m ja korkeusprofiili kilometrien vauhteineen">
+    <div>
+      <ul>
+        <li><b>📍 GPS-tila</b> juoksuun, kävelyyn ja pyöräilyyn, tai <b>Manuaalinen</b> esim. juoksumatolla. GPS on aina valinnainen.</li>
+        <li>Huonot paikannukset, mahdottomat nopeudet ja piikit suodatetaan jo treenin aikana. Paikallaanolo ei kasvata matkaa.</li>
+        <li>Tallennus jatkuu taustalla näytön ollessa pois, ilman Googlen palveluita.</li>
+        <li>Reitti näkyy kartalla ja tallentuu <code>.gpx</code>-tiedostona treenin viereen: avoin muoto, aukeaa muissakin sovelluksissa.</li>
+        <li><b>Offline-kartat kahdeksassa maassa:</b> Suomi, Ruotsi, Norja, Tanska ja Islanti kunnittain, Iso-Britannia paikallishallinnon alueittain, Espanja maakunnittain ja Irlanti kreivikunnittain. Lataa säteen mukaan (juoksu ja kävely 20 km, pyöräily 100 km, säädettävä, myös rajan yli) tai valitse alueet itse. Kartat toimivat ilman verkkoa, ja ne voi poistaa matkan jälkeen tai päivittää.</li>
+      </ul>
+      <p class="sub"><small>Kuvan reitti on keksitty esimerkki. Kartat © OpenStreetMap-tekijät (ODbL).</small></p>
+    </div>
+  </div>
+  <div class="feature" style="margin-top:14px">
+    <img src="kuvat/kartat.png" alt="Kartat-näkymä: maavalinta, jossa Suomi, Espanja, Irlanti, Islanti, Iso-Britannia, Norja, Ruotsi ja Tanska">
+    <div>
+      <h3 style="margin:0 0 6px">🗺️ Saatavilla olevat kartat</h3>
+      <ul>
+        <li><b>Suomi</b>: kaikki 308 kuntaa, kaupungit mukaan lukien (Tilastokeskus 2026), tai koko maa yhtenä tiedostona; kunnittain myös ⛰️ korkeustiedot (nousut ja korkeusprofiili)</li>
+        <li>⛰️ korkeustiedot myös muille maille alueittain (Copernicus, noin 30 m)</li>
+        <li>kunnittain (kaupungit mukaan lukien): <b>Ruotsi</b> 290 kommunia · <b>Norja</b> 357 kommunea ja Huippuvuoret · <b>Tanska</b> 98 kommunea · <b>Islanti</b> 61 kuntaa</li>
+        <li><b>Iso-Britannia</b>: 361 paikallishallinnon aluetta (council areas)</li>
+        <li><b>Espanja</b>: 50 maakuntaa (provincias), myös Kanariansaaret ja Baleaarit</li>
+        <li><b>Irlanti</b>: 26 kreivikuntaa (counties) tai koko saari yhtenä tiedostona; Pohjois-Irlanti kuuluu Iso-Britannian karttoihin</li>
+      </ul>
+      <p class="sub">Valitse maa ja alueet, tai lataa kartat sijaintisi ympäriltä (myös rajan yli naapurimaahan). Kunnan kartta on tyypillisesti 5–30 Mt.</p>
+      <p class="sub"><small>Kartat © OpenStreetMap-tekijät (ODbL). Iso-Britannian aluerajat: ONS, Open Government Licence v3.0. Korkeustiedot: Suomi Maanmittauslaitos, Korkeusmalli 10 m (2019), CC BY 4.0, 25 m:n ruudukkona; muut maat produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</small></p>
+    </div>
+  </div>
+  <div class="maphaku" id="maphaku" data-src="kartat.json">
+    <h3>⬇️ Lataa kartat tietokoneelle tai suoraan puhelimeen</h3>
+    <p class="sub" style="margin:0">Sovellus lataa kartat itse, mutta voit hakea ne myös täältä esim. wifissä tai tietokoneella ja siirtää puhelimeen.</p>
+    <div class="haku">
+      <input type="search" placeholder="Kunta, kaupunki tai alue" aria-label="Hae karttaa kunnan, kaupungin tai alueen nimellä" autocomplete="off">
+      <select aria-label="Maa"><option value="">Kaikki maat</option></select>
+    </div>
+    <p class="tila" aria-live="polite"></p>
+    <ul class="tulokset"></ul>
+    <ol class="sub">
+      <li>Lataa alueen kartta (<code>.pmtiles</code>) ja kerran maan yleiskartta.</li>
+      <li>Siirrä tiedostot puhelimeen, esim. synkronoituun kansioon (Seafile, Nextcloud…) tai USB:llä.</li>
+      <li>Ilman verkkoa puhelimessa: ota mukaan myös <a href="kartat-tarkisteet.json" download>tarkistetaulukko</a> (<code>kartat-tarkisteet.json</code>, kaikkien karttaversioiden SHA-256) ja valitse se tuonnissa karttojen kanssa, niin sovellus tarkistaa kartat.</li>
+      <li>Gievrassa: Lisää → <b>Kartat</b> → <b>Tiedostosta</b> ja valitse tiedostot.</li>
+    </ol>
+    <p class="sub"><small class="maara"></small><br><small>Tiedostot ladataan suoraan GitHubista. Kartat © OpenStreetMap-tekijät (ODbL).</small></p>
+  </div>
+</section>
+
 <section>
+  <h2>Kokeile ja tee oma treeniohjelma</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🧪 Demo selaimessa</h3>
+      <p>Sovellus toimii suoraan selaimessa esimerkkitiedoilla (salitreenit neljältä viikolta, juoksut
+      kahdeksalta ja punnitukset kolmelta kuukaudelta): etusivu, kalenteri, treenin kirjaus ja tilastot. Mitään ei tallenneta, joten voit kokeilla vapaasti.</p>
+    </div>
+    <div class="card">
+      <h3>📋 Ohjelmatyökalu</h3>
+      <p>Tee ohjelma vastaamalla muutamaan kysymykseen: Ohjelma-välilehti → Tee ohjelma →
+      <b>Tallenna pohja</b>. Saat <code>.gmd</code>-ohjelmapohjan, jonka voit tuoda puhelimen sovellukseen tai
+      lähettää kaverille.</p>
+    </div>
+    <div class="card">
+      <h3>🔒 Yksityinen</h3>
+      <p>Verkkoversio ei ota yhteyttä Googleen tai muihin palveluihin: sovellus, fontit ja emojit tulevat
+      tältä sivulta. Puhelimessa treenit ovat tavallisina tiedostoina omassa kansiossasi.</p>
+    </div>
+  </div>
+  <p class="cta"><a class="btn primary" href="app/">Avaa demo ja ohjelmatyökalu</a></p>
+</section>
+
+<section id="yksityisyys">
   <h2>Mihin sovellus ottaa yhteyttä?</h2>
   <p>Tarkistimme sen: Gievran julkaisuversio 0.3 asennettiin Android-emulaattoriin, ja jokainen sovelluksen
   avaama verkkoyhteys kirjattiin, kun sovellusta käytettiin (marraskuu 2026).</p>
@@ -795,7 +292,7 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
   raskaita painoja.</p>
 </section>
 
-<section>
+<section id="palaute">
   <h2>Palaute on enemmän kuin tervetullutta</h2>
   <p>Virheet, puuttuvat liikkeet, oudon näköiset liikeohjeet, ideat ja käännöskorjaukset:</p>
   <ul>

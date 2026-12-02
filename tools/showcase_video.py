@@ -74,54 +74,64 @@ USER = [
      "Juoksulla on oma kehitysnäkymä: kilometrit ja vauhti viikoittain, kevyiden lenkkien vauhti ja "
      "syke sekä ennätykset. Salitreeneillä omat tilastonsa ja ennätykset."),
 ]
-# Kotisivun video (0.6.8): kohtaukset v1 … v6 (demossa ei karttoja: ne mainitaan lopussa) keksityillä esimerkkitiedoilla, tiedostot v1_fi.mp4 / v1_en.mp4.
+# Kotisivun video (0.7.5.8): kohtaukset v1 … v8 oikeasta sovelluksesta keksityillä tiedoilla, tiedostot v1_fi.mp4 / v1_en.mp4.
 HOME = {
     "fi": [
         ("v1", "Oma etusivu",
-         "Sali ja Liikunta yhdellä napautuksella, WHO:n suositukset renkaina ja kortit omassa järjestyksessä: "
-         "seuraava treeni, viikkoputki, palautuminen ja kehitys. Ei tiliä eikä mainoksia: treenit ovat "
-         "tavallisia tiedostoja omassa kansiossasi."),
-        ("v2", "Salitreeni ohjelmasta",
-         "Ohjelman päivä ehdotetaan palautumisen mukaan. Paino on valmiina, lämmittelysarjat omalla "
-         "painikkeella, palautusajastin kertoo, milloin jatketaan, ja sarja tallentuu vastaamalla »jäikö varaa?«."),
-        ("v3", "Treeni jatkuu taustalla",
-         "Takaisin kesken lenkin ei keskeytä mitään: ajanotto, GPS ja sykevyö jatkavat. Katso kalenteria tai "
-         "vanhoja treenejä, ja palaa alapalkin yläpuolelta tai Jatka treeniä -painikkeesta."),
-        ("v4", "Kalorit renkaana",
-         "Kokonaiskulutus ja aktiiviset kalorit erikseen. Kävelyn kalorit lasketaan vauhdista ja pituudesta "
-         "tutkimukseen perustuen, myös ilman sykevyötä."),
-        ("v5", "Tilastot välilehdillä",
-         "Viikko, Kehitys, Ennätykset ja Kalenteri: treenit, viikon kuorma lihasryhmittäin, vertailu "
-         "edelliseen jaksoon ja arvioitu maksimi liikkeittäin."),
-        ("v6", "Vammatila ja tauko",
-         "20 kehon aluetta: vältettävät ja korvaavat liikkeet, kevyempi painoehdotus ja punaiset liput. "
-         "Sairas- tai lomatauolle viimeinen päivä tai tuleva loma etukäteen. Ei tee diagnoosia."),
+         "Sali ja Liikunta yhdellä napautuksella. Viikko renkaina: lihaskunto, reipas liikunta ja askeleet. Valitse "
+         "kortit ja niiden järjestys: seuraava treeni, viikkoputki, palautuminen, uni ja kehitys."),
+        ("v2", "Sarja yhdellä napautuksella",
+         "Ohjelman päivä ehdotetaan valmiiksi. Tavoite, ehdotus ja edellinen paras näkyvät päällekkäin. Vastaa "
+         "»jäikö varaa?«, niin sarja tallentuu ja palautusajastin käynnistyy."),
+        ("v3", "Myös pelkät askeleet",
+         "Salilla ei tarvitse käydä. Askeleet tulevat Health Connectista, esim. puhelimesta, kellosta tai "
+         "sormuksesta: päivittäin, jaksoittain ja omaan tavoitteeseen verrattuna."),
+        ("v4", "Palautuminen ja uni",
+         "Valinnainen: yösyke, HRV, uni ja muut yöarvot omaan tavalliseen tasoosi verrattuna. Napauta ruutua, niin "
+         "näet käyrän. Vain vihjeitä, ei diagnoosia."),
+        ("v5", "Näe kehityksesi",
+         "Viimeiset 30 päivää, 3 tai 6 kuukautta tai oma aikaväli, verrattuna edelliseen jaksoon. Ennätyksissä "
+         "paras nosto ja arvioitu maksimi liikkeittäin."),
+        ("v6", "Tauot kalenterissa",
+         "Sairaus, loma ja vamma näkyvät omilla väreillään, eivätkä ne katkaise viikkoputkea. Tauon jälkeen "
+         "palataan kevyemmillä kuormilla."),
+        ("v7", "GPS-reitti ja offline-kartat",
+         "Reitti kartalla ilman verkkoa, nousut ja korkeusprofiili sekä vauhti kilometreittäin. Sijaintisi ei "
+         "lähde puhelimesta. Kartat kahdeksaan maahan."),
+        ("v8", "Tiedot ovat sinun",
+         "Tuo treenit Health Connectista, FitNotesista tai Garmin Connectista. Varmuuskopio ja taulukkovienti "
+         "yhdellä napautuksella, ja treenit ovat tavallisia tiedostoja omassa kansiossasi."),
     ],
     "en": [
         ("v1", "Your own home screen",
-         "Gym and Activity in one tap, the WHO recommendations as rings and cards in your own order: next "
-         "workout, week streak, recovery and progress. No account, no ads: workouts are plain files in your "
-         "own folder."),
-        ("v2", "Gym workout from your program",
-         "The program day is suggested based on your recovery. The weight is filled in, warm-up sets have their "
-         "own button, the rest timer tells you when to go again, and a set is saved by answering »Reps in reserve?«."),
-        ("v3", "Workouts continue in the background",
-         "Back during a walk stops nothing: the stopwatch, GPS and heart rate strap keep going. Check the "
-         "calendar or past workouts, and return from the bar or the Continue workout button."),
-        ("v4", "Calories as a ring",
-         "Total and active calories shown separately. Walking calories come from speed and height, based "
-         "on research, also without a heart rate strap."),
-        ("v5", "Stats in tabs",
-         "Week, Progress, Records and Calendar: workouts, weekly volume per muscle group, comparison with "
-         "the previous period and estimated max per exercise."),
-        ("v6", "Injury mode and breaks",
-         "20 body areas: exercises to avoid and alternatives, a lighter weight suggestion and red flags. A sick "
-         "or holiday break can have a last day or be marked in advance. It does not diagnose."),
+         "Gym and Activity in one tap. Your week as rings: strength, brisk activity and steps. Choose the cards and "
+         "their order: next workout, week streak, recovery, sleep and progress."),
+        ("v2", "A set in one tap",
+         "The program day is suggested for you. The target, today's suggestion and your previous best are shown "
+         "together. Answer »Reps in reserve?« to save the set and start the rest timer."),
+        ("v3", "Or just your steps",
+         "You don't have to go to the gym. Steps come from Health Connect, for example from your phone, watch or "
+         "ring: per day, per period and against your own goal."),
+        ("v4", "Recovery and sleep",
+         "Optional: night heart rate, HRV, sleep and other night metrics compared with your usual level. Tap a tile "
+         "to see the curve. Hints only, not a diagnosis."),
+        ("v5", "See your progress",
+         "The last 30 days, 3 or 6 months or your own period, compared with the one before. Records show your best "
+         "lift and estimated max for each exercise."),
+        ("v6", "Breaks in the calendar",
+         "Sick days, vacations and injuries have their own colours, and they don't end your week streak. After a "
+         "break you return with lighter loads."),
+        ("v7", "GPS route and offline maps",
+         "Your route on a map without a connection, climbs and an elevation profile, and pace per kilometre. Your "
+         "location never leaves the phone. Maps for eight countries."),
+        ("v8", "Your data is yours",
+         "Import workouts from Health Connect, FitNotes or Garmin Connect. Backup and spreadsheet export are one "
+         "tap away, and workouts are plain files in your own folder."),
     ],
 }
 SCENES = TRAINER
 LANG = "fi"
-FOOTER = {"fi": "Gievra – Treenipäiväkirja · demo-tiedot", "en": "Gievra – Training log · demo data"}
+FOOTER = {"fi": "Gievra – Treenipäiväkirja · keksityt esimerkkitiedot", "en": "Gievra – Training log · made-up example data"}
 
 
 def font(size, bold=False):
@@ -222,9 +232,10 @@ def main():
         scene_bg(bg, n, title, body)
         src = os.path.join(a.scenes, f"{name}_{a.lang}.mp4" if home else f"{name}.mp4")
         out = f"{tmp}/p{n:02d}.mp4"
-        # Selitys luettavaksi ennen liikettä: 2 s pysäytyskuva alussa, 1,5 s lopussa.
+        # Selitys luettavaksi ennen liikettä: 2 s pysäytyskuva alussa, 1,5 s lopussa (kotisivu 3,5 s: screenrecord
+        # jättää paikallaan olevan lopun pois).
         run(a.ffmpeg, "-loop", "1", "-i", bg, "-i", src, "-filter_complex",
-            f"[1:v]setpts=PTS/{a.speed},scale=-2:1000,tpad=start_mode=clone:start_duration=2:stop_mode=clone:stop_duration=1.5,"
+            f"[1:v]setpts=PTS/{a.speed},scale=-2:1000,tpad=start_mode=clone:start_duration=2:stop_mode=clone:stop_duration={3.5 if home else 1.5},"
             "setsar=1[ph];[0:v][ph]overlay=120:40:shortest=1,format=yuv420p",
             *enc, out)
         parts.append(out)

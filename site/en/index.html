@@ -8,77 +8,7 @@
 <link rel="icon" href="../logo.png">
 <link rel="alternate" hreflang="fi" href="https://sombyduodji.github.io/gievra/">
 <link rel="alternate" hreflang="en" href="https://sombyduodji.github.io/gievra/en/">
-<style>
-:root{--bg:#f6f4ef;--surface:#fff;--text:#17191d;--muted:#5d636d;--line:#e4e1da;
-  --red:#d52b1e;--green:#007229;--yellow:#ffce00;--blue:#0035ad;--dark:#262a30}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--surface:#1c1f24;--text:#eceae5;--muted:#a3a8b0;--line:#2c3037}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.band{height:8px;background:linear-gradient(90deg,var(--red) 0 25%,var(--green) 25% 50%,var(--yellow) 50% 75%,var(--blue) 75%)}
-header{padding:40px 0 24px;text-align:center}
-header img{width:96px;height:96px;border-radius:22px}
-h1{font-size:clamp(28px,5vw,44px);margin:14px 0 4px;letter-spacing:-.5px}
-.slogan{font-size:20px;font-weight:600;margin:0}
-.sub{color:var(--muted);margin:6px 0 0}
-.bures{color:#b07d00;font-weight:600}
-@media (prefers-color-scheme:dark){.bures{color:var(--yellow)}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 8px}
-.btn{display:inline-block;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:700}
-.btn.primary{background:var(--red);color:#fff}
-.btn.secondary{border:2px solid var(--red);color:var(--red)}
-@media (prefers-color-scheme:dark){.btn.secondary{color:#ff6b5f;border-color:#ff6b5f}}
-.shots{display:flex;gap:14px;overflow-x:auto;padding:18px 4px 8px;scroll-snap-type:x mandatory;justify-content:center}
-.shots img{width:210px;flex:none;border-radius:22px;border:6px solid var(--dark);scroll-snap-align:center;background:#fff}
-@media (max-width:900px){.shots{justify-content:flex-start}}
-section{padding:26px 0}
-h2{font-size:26px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card ul{margin:0;padding-left:18px}
-.card li{margin:3px 0}
-.note{border-left:5px solid var(--yellow);background:var(--surface);border-radius:12px;padding:14px 16px}
-table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:14px;overflow:hidden}
-td,th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-td{overflow-wrap:anywhere}
-th{width:34%}
-code{background:var(--line);padding:1px 6px;border-radius:6px}
-section.video{text-align:center;padding-top:8px}
-section.video video{width:100%;max-width:960px;border-radius:16px;border:1px solid var(--line);background:#000;display:block;margin:0 auto}
-nav.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 0 0}
-nav.langs a{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;
-  background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:6px 12px 6px 8px}
-nav.langs a[aria-current="page"]{border-color:var(--red)}
-nav.langs a:hover{border-color:var(--muted)}
-nav.langs svg{width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
-.feature{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.feature img{width:230px;border-radius:22px;border:6px solid var(--dark);background:#fff;display:block}
-.feature ul{margin:6px 0 0;padding-left:18px}.feature li{margin:4px 0}
-.badge{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;vertical-align:middle;margin-left:6px}
-@media (max-width:640px){.feature{grid-template-columns:1fr;justify-items:center}.feature img{width:220px}}
-footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
-.zigzag{height:10px;margin:8px 0;background:
-  linear-gradient(135deg,transparent 33%,var(--red) 33% 50%,transparent 50%) 0 0/14px 10px,
-  linear-gradient(225deg,transparent 33%,var(--red) 33% 50%,transparent 50%) 0 0/14px 10px}
-.maphaku{scroll-margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
-.maphaku h3{margin:0 0 6px}
-.maphaku .haku{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
-.maphaku input,.maphaku select{font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
-.maphaku input{flex:1 1 220px;min-width:0}
-.maphaku input:focus,.maphaku select:focus{outline:none;border-color:var(--red)}
-.maphaku .tila{color:var(--muted);margin:6px 0 0;min-height:1.5em}
-.maphaku ul.tulokset{list-style:none;margin:8px 0 0;padding:0}
-.maphaku ul.tulokset li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
-.maphaku ul.tulokset li > div:first-child{flex:1 1 200px;min-width:0}
-.maphaku .alt{color:var(--muted)}
-.maphaku .btn{padding:8px 14px;border-radius:12px;font-size:15px;white-space:nowrap}
-.maphaku .linkit{display:flex;flex-wrap:wrap;gap:8px}
-.maphaku li.yleis{display:block!important}
-.maphaku li.yleis .linkit{margin-top:8px}
-.maphaku ol{margin:6px 0 0;padding-left:20px}
-</style>
+<link rel="stylesheet" href="../tyyli.css">
 </head>
 <body>
 <div class="band"></div>
@@ -96,538 +26,17 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
     <a class="btn secondary" href="#maphaku">🗺️ Download offline maps</a>
     <a class="btn secondary" href="https://github.com/sombyduodji/gievra">Source code</a>
   </div>
+  <nav class="toc" aria-label="Sections"><a href="#video">Video</a> · <a href="#ominaisuudet">Features</a> · <a href="#kartat">Maps</a> · <a href="#yksityisyys">Privacy</a> · <a href="#palaute">Feedback</a> · <a href="changes.html">Changes</a></nav>
 </header>
 
-<section>
-  <h2>Fixes <span class="badge">0.7.5.8</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Stats calendar:</b> updates right away when a break is started or changed or a workout is saved.</li>
-      <li><b>30-day period:</b> the heading shows the year when the period isn't all in this year.</li>
-      <li><b>Layout:</b> the red drop marker ("↓ 2") in Stats is no longer cut off with large text, and singular forms are right ("1 record", "1 workout").</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Stats: the last 30 days <span class="badge">0.7.5.7</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>The last 30 days:</b> the Progress tab's shortest period is now the last 30 days ("30 days") instead of the calendar month, so it is no longer empty at the start of a month. The heading shows the period's dates, and it is compared with the previous 30 days.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Fixes <span class="badge">0.7.5.6</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Calendar legend:</b> the legend shows the break reasons in the same colours as the calendar bands (sick, holiday, injury) instead of one blue "Break" dot.</li>
-      <li><b>Dates:</b> the break sheet's start and end dates use the app language's format (in English e.g. 11/30/2026).</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Break days stand out, and fixes <span class="badge">0.7.5.5</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Break days in the calendar:</b> sick, holiday and injury days show in the week and month views as a highlighter band in their own colour (sick coral, holiday yellow, injury violet), with an icon under the first day. A break without an end date shows up to today.</li>
-      <li><b>Foldable phones:</b> on a half-folded phone the warm-up panel's buttons were hidden and a gym workout couldn't be started. The warm-up and other bottom panels now scroll.</li>
-      <li><b>Break reminder:</b> when editing an older workout, the break card shows only if the workout's day falls within the break.</li>
-      <li><b>Layout:</b> with large text, the watch data heading and tiles and the import summary no longer break mid-word. Friendlier sleep card texts.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Notes in the summary and fixes <span class="badge">0.7.5.4</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Notes in the summary:</b> a saved gym workout's summary shows its notes (long text shortened, tap to see it all).</li>
-      <li><b>Ending a workout:</b> a slow double tap on "End workout" no longer hits the summary's Skip button and saves the workout without a feeling.</li>
-      <li><b>Layout:</b> with large text, long one-word exercise names ("Penkkipunnerrus") and the watch data tiles shrink instead of breaking mid-word.</li>
-      <li><b>Libraries:</b> file picker and SQLite updated to their latest patch versions.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Notes right away and layout fixes <span class="badge">0.7.5.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Notes right away:</b> you can type in a saved gym workout's notes without the "Edit the saved workout?" question, as in activities. The rest of the workout stays locked.</li>
-      <li><b>Layout:</b> with large text, target ranges ("6–10") and reserve ("2–3 in reserve") no longer break after the dash in set logging, the exercise list, the program or the rest bar.</li>
-      <li><b>Notes length</b> is now limited to 20,000 characters; a counter appears only near the limit.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Fixes to set logging and night values <span class="badge">0.7.5.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Changed weight is kept</b> now also before the first set of an exercise, when you visit the exercise list in between.</li>
-      <li><b>Best of 6 wk mode</b> also shows the program target and the set counter.</li>
-      <li><b>After a break</b> (holiday, illness, injury mode) bodyweight exercises such as pull-ups no longer get extra weight suggested, and with an unchanged load the reason says "normal loads" (was "loads −0 %").</li>
-      <li><b>Old night in grey:</b> if last night's heart rate or HRV isn't in Health Connect yet, Recovery and Night values show the previous night in grey instead of colouring it as today's.</li>
-      <li><b>Layout:</b> with large text, sets, target ranges ("6–10"), the effort label and the weight suggestion choices no longer break mid-word.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: clearer set logging and a choice of weight suggestion <span class="badge">0.7.5</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Clearer set logging:</b> target, suggestion and last time on their own rows with the numbers aligned; last time shows your best set. Two-dumbbell exercises show the weight per hand, kettlebells per bell; bodyweight exercises "9 reps".</li>
-      <li><b>Weight suggestion is a choice:</b> <i>Settings → Training → Weight suggestion</i>: Suggestion (as before), Best of 6 wk (best set in the last six weeks) or Off.</li>
-      <li><b>Changed weight is kept</b> when you visit the exercise list in between. <b>Sleep:</b> if last night's sleep isn't in Health Connect yet, the previous night is shown in grey with a note on how to update it.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: record cards and fixes <span class="badge">0.7.4.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Record cards:</b> <i>Stats → Records</i> shows, for each exercise, your best lift (heaviest set with any number of reps) and your estimated 1-rep max now (best set in the last 8 weeks) side by side. Repeating the same result is no longer a new record.</li>
-      <li><b>Fixes:</b> night heart rate only from rest (an evening workout no longer shows up as night heart rate); an odd height or weight in setup and the heart rate card shows an error instead of being silently ignored; the same yellow limit for sleep everywhere (45 min below your usual); reading sleep stages copes with odd values.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: sleep stages and sleep and recovery stats <span class="badge">0.7.4</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Sleep stages:</b> tap your sleep (the Recovery tile, last night on the Sleep card, or a day in the calendar) to see light, deep and REM sleep with their shares, plus time awake and in bed, from Health Connect. Earlier nights too, from the calendar.</li>
-      <li><b>Stats → Sleep and recovery:</b> a new tab when the Sleep or Recovery card is on (training-only users don't see it). Pick a period (1, 3, 6 months or custom): average sleep against the previous period, bedtime and wake-up, regularity, nights below goal, nights as bars with hour lines and your sleep goal, average sleep stages, longest and shortest night, and night heart rate and HRV as graphs.</li>
-      <li><b>Fixes:</b> overlapping copies of the same night are counted once in the stages; with large text and in Sámi, labels no longer break mid-word; the screen reader reads the nights and opens their stages.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: all your workouts from Health Connect <span class="badge">0.7.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Import from Health Connect:</b> <i>More → Import, export and backup</i> brings in all workouts your watch or another app saved to Health Connect in one go, also from apps that have no export of their own. Pick the period (30 days, 12 months or all) and the workouts to import. Workouts already in Gievra aren't imported again – not when importing twice, nor as another app's copy – and you can fill in their missing data (heart rate, calories, distance, steps) without replacing anything. You can stop the import at any time.</li>
-      <li><b>Weekly volume in detail:</b> the shoulder, back and other sub-rows now also show this week's sets as a blue bar (done / planned). Warm-up sets don't count as done.</li>
-      <li><b>Fixes:</b> Open Health Connect works on Android 14 and newer; gym workouts no longer get the watch's distance; cycling shows km/h on the day card; workouts under a minute show seconds; choosing Good removes the <i>What weighed on you?</i> answers; notes on a locked activity are kept; sensible limits for watch data typed by hand; nothing runs off the screen with large text.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: effort from heart rate and fewer questions <span class="badge">0.7.2.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Effort from heart rate:</b> effort is no longer asked. When an activity has heart rate (strap, watch or ring), effort is calculated from the average heart rate and shown in the heart rate card, and the week's brisk minutes come from heart rate minute by minute. Without heart rate there's no effort row. Your birth year is enough for the max heart rate.</li>
-      <li><b>Fewer questions:</b> one tap on a face saves, in every sport and in the gym. Only Heavy or Sluggish asks <i>What weighed on you?</i> (e.g. poor sleep, pain), and the reasons show in the stats.</li>
-      <li><b>Fixes:</b> an activity added from Health Connect in the activity panel now asks how it felt; tapping a face on a saved activity is saved; the CSV export includes effort and what weighed on you.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: summary right after your workout <span class="badge">0.7.2.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Summary right away:</b> <i>Workout done!</i> and <i>Stop and save</i> for GPS activities save at once and open a compact summary (numbers, route, exercises, heart rate curve). A feeling or <i>Skip</i> takes you home, and the route can be fixed from the summary.</li>
-      <li><b>Watch data on the summary:</b> the summary waits for watch data from Health Connect and tells you when something new has arrived; tap to choose what to add.</li>
-      <li><b>Fixes:</b> cycling summary shows average speed in km/h; activities added from Health Connect or typed in save without extra steps; a workout started right after another no longer offers the previous workout's watch data.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: night values from your sleep source and better screen reader support <span class="badge">0.7.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Night values from your sleep source:</b> night heart rate and HRV now come only from your chosen sleep source, and the lowest heart rate uses 5-minute stretches, as in Oura's app for example (before, about one beat higher).</li>
-      <li><b>Notifications blocked:</b> if notifications are blocked, the Rest timer settings say so, and a button opens the app's settings.</li>
-      <li><b>Better screen reader support:</b> TalkBack reads the weight and reps of a set, announces a saved set and reads calendar days in full, and a done set can be deleted from the actions menu.</li>
-      <li><b>Fixes:</b> the training time ring no longer rounds short workouts to zero, the four ring labels no longer overlap, and the Sámi home page date no longer shows the Finnish weekday.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: home page for training only, recovery graphs and sleep source <span class="badge">0.7.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Home page for training only:</b> without the health and wellbeing features, the home page shows a training streak based on your program's training days (not the WHO activity target), weekly sets and training time as rings, and strength progress from your first workout.</li>
-      <li><b>Recovery graphs:</b> tap a Recovery tile to see the value over 30 days or 12 weeks, your usual range as a green band, and a scale.</li>
-      <li><b>Sleep source:</b> if two devices (e.g. a ring and a watch) record the same night, the Sleep card asks once which one to use. A single night's source can be changed from its day in the calendar, the default in settings.</li>
-      <li><b>Better program suggestions:</b> exercises use your chosen equipment in every combination (e.g. no cable exercises in a free-weight program). In injury mode, exercises the problem usually tolerates well come first, and variants get the same guidance as the base exercise.</li>
-      <li><b>Fixes:</b> the Recovery card asks for heart rate permission, the quick program fits its weekly sets, GPS activities start only once your location is found, your name is no longer saved.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: more accurate GPS distance and fixes <span class="badge">0.6.9.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>GPS distance with stops:</b> when you stop often, e.g. walking a dog, the distance before and after each stop now counts.</li>
-      <li><b>GPS walks and runs start only once your location is found.</b> If precise location is missing or location is off, the app says so and opens the permissions, also during a walk.</li>
-      <li><b>Quick program</b> fits the recommended weekly sets into the time you chose (beginner level for new users).</li>
-      <li><b>Recovery card</b> asks for heart rate permission when you turn it on; a denied permission can be allowed from the message's <i>Open Health Connect</i> button.</li>
-      <li><b>Less personal data:</b> your name is no longer asked or saved.</li>
-      <li><b>Translations and layout:</b> long Sámi words no longer break mid-word, buttons fit with large text.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: recovery, sleep and progress over time <span class="badge">0.6.9.2</span></h2>
-  <div class="feature">
-    <img src="../kuvat/en/palautuminen.png" alt="Recovery card: night heart rate 50, HRV 42 ms, breathing, oxygen, temperature, sleep 6 h 10 min in yellow and load normal; Sleep card with rings below">
-    <div>
-  <ul>
-  <li><b>Recovery redesigned</b> (optional, <i>Settings → Home page</i>): tiles for night heart rate, HRV, breathing, oxygen saturation, skin temperature, sleep and training load. A green, yellow or red edge shows whether a value is at your usual level; tap a ⚠ tile to see what it may mean and what to do. You choose the tiles and their order. Limits come from research; hints only, not a diagnosis.</li>
-  <li><b>Sleep card</b> (optional): last night, the 7-night average, regularity and nightly bars compared with your own usual sleep.</li>
-  <li><b>Progress over time:</b> <i>Stats → Progress → Recovery and sleep</i> shows night heart rate, HRV and sleep over 12 weeks.</li>
-  <li><b>Also:</b> running progress goals (pace, and pace at the same heart rate), your own steps goal, hex bar weight and a per-exercise bar for the plate calculator, morning weight as a question on the home page, a redesigned gym summary and simpler onboarding with health as a separate choice. Health Connect's privacy link opens Gievra's own privacy screen.</li>
-  </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>New: next workout, week streak and recovery <span class="badge">0.6.9.1</span></h2>
-  <div class="feature">
-    <img src="../kuvat/en/kortit.png" alt="Home page cards: Next workout Full body B, Week streak 3 weeks and Recovery: night heart rate 51 and load normal">
-    <div>
-  <ul>
-  <li><b>New home page cards:</b> <i>Next workout</i> from your program with a Start button, <i>Week streak</i> (how many weeks in a row you met the WHO recommendations; sick and vacation breaks don't end it) and <i>Recovery</i>: your lowest night heart rate from your watch compared with your usual level. Only heart rate is read from Health Connect, no sleep data.</li>
-  <li><b>Strength days as one ring:</b> gym days count as strength days, with your program's days a week as the goal (2 per WHO without a program).</li>
-  <li><b>New exercise:</b> Seated Leg Curl Machine, with instructions and animation.</li>
-  </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>New: new home page, your own goals and warm-up sets <span class="badge">0.6.9</span></h2>
-  <ul>
-  <li><b>New home page:</b> the <i>Gym | Activity</i> button opens a panel over the home page: your program days, recently used sports and workouts from your watch via Health Connect. Week or month with the WHO recommendations as rings (strength on 2 days, 150 min of brisk activity, steps) and each day's steps in the calendar.</li>
-  <li><b>Your own goals and cards:</b> Settings → Home page: up to three goals of your own (gym days, distance, time or sessions, all activity or one sport) and cards in your own order: Recent, Strength progress, Running progress and Body weight.</li>
-  <li><b>Running progress by distance:</b> pace and heart rate in the last 4 weeks vs. the 8 weeks before, in your own distance groups.</li>
-  <li><b>Warm-up sets:</b> a <i>Save as warm-up set</i> button for weighted exercises; warm-ups don't count towards the goal, suggestions or records. The gym workout notification shows from the start.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>New: fresh look, workouts continue in the background and calories as a ring <span class="badge">0.6.8</span></h2>
-  <div class="feature">
-    <img src="../kuvat/en/kaynnissa.png" alt="Home screen card Walking in progress, timer 1:09 and a Continue workout button">
-    <div>
-      <ul>
-      <li><b>Fresh look:</b> a bottom bar (Today, Program, Stats, More), a Gym and Activity choice on the home screen, today's suggestion and week rings. Stats as tabs: Week, Progress, Records, Calendar and Steps.</li>
-      <li><b>Workouts continue in the background:</b> Back during an activity no longer asks to save; the stopwatch, GPS and heart rate strap keep going. Browse the calendar, program and past workouts mid-walk, and return from the bar above the bottom bar or the home screen's <i>Continue workout</i> button.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="feature" style="margin-top:14px">
-    <img src="../kuvat/en/kalorit.png" alt="Run summary: time, distance, pace and average heart rate, calorie ring 442 kcal with 396 active, and effort from heart rate">
-    <div>
-      <ul>
-      <li><b>Calories as a ring:</b> total and active calories shown separately. Walking calories come from speed and height (Ludlow &amp; Weyand 2016), also without a strap; for slow walks the heart-rate estimate was several times too high.</li>
-      <li><b>Injury mode and breaks:</b> injury mode lowers the suggested weight for marked exercises and offers a substitute; a break can have a last day, and an upcoming holiday can be marked in advance.</li>
-      <li><b>Control from the notification:</b> −15 s, +15 s and Skip for rest, Pause and Continue for activities. Rest can be timed or measured by heart rate.</li>
-      <li><b>Search in settings</b>, Health Connect data updated one value at a time with undo, weight and height with a chart, calculation sources on the licences page. The home screen updates when the app stays open overnight.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>New: this-or-that exercises, share as image and more detailed weekly volume <span class="badge">0.6.7.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>This-or-that exercises:</b> alternatives for a program exercise (e.g. bench press or paused bench); in the workout you choose which one to do today, and each has its own history and weight suggestion.</li>
-      <li><b>Program editing:</b> reorder exercises by dragging or with <i>Move up / down</i>, add and delete days.</li>
-      <li><b>Share as image:</b> a workout or program as a neat picture for WhatsApp and elsewhere; a program can also be shared as a template (.gmd).</li>
-      <li><b>More detailed weekly volume:</b> shoulders (front, side, rear) and back (lats, upper back, lower back) with their parts, arms and legs as groups, calves, forearms, adductors and core.</li>
-      <li><b>Exercise guide while choosing</b> (▶), new exercises paused close grip bench press and paused incline bench press. <b>Your own exercises:</b> choose muscles, suggest to Gievra, delete.</li>
-      <li><b>A second workout the same day</b> uses the earlier one as last time and warns about muscles already worked. Maps open on downloaded maps without connecting. Translation and large-text fixes.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: swimming pace and fixes <span class="badge">0.6.7.1</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Swimming pace per 100 m:</b> <i>Settings → Training → Swimming pace</i> (min/km or min/100 m).</li>
-      <li><b>Distance and time check:</b> an impossible speed in a manually entered activity (e.g. 1 km in 0:10) is checked before saving.</li>
-      <li><b>Fixes:</b> lines starting with # in notes are kept, typing in a number field replaces the old value, taps no longer go through to the button under the rest timer, the end time of a paused GPS activity, and units in set texts.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: dumbbells as a total and clearer set logging <span class="badge">0.6.7</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Dumbbells as a total:</b> in two-dumbbell exercises you enter the total of both, and the weight in each hand shows below. Older weights are checked once per exercise (total or per dumbbell).</li>
-      <li><b>Clearer set logging:</b> weight, reps and saving in their own card; <i>Mark exercise done</i> is below the sets you have done, so it is not pressed by accident.</li>
-      <li><b>Past gym workouts as a summary:</b> opened from the calendar they show the exercises and sets, feeling and heart rate; <i>Edit</i> opens the exercise list.</li>
-      <li><b>Hex Bar Farmer Walk</b> as its own exercise. In the stopwatch, Pause is the main button and Stop is outlined, as in GPS recording.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: heart rate strap, new home screen and text size <span class="badge">0.6.6</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Bluetooth heart rate strap</b> (Polar H10, Verity Sense, Garmin HRM …): heart rate during the workout and rest, rest can wait for your heart rate to drop, and the workout saves the heart rate curve, zones and calories. The workout notification keeps Gievra running while the screen is off. Watch heart rate from Health Connect is now saved as a curve with zones too.</li>
-      <li><b>New home screen:</b> the Today card shows Gym and Activity side by side; the one you do more often is wider, and Activity shows the icon of your last sport.</li>
-      <li><b>New <i>Workout done!</i> window:</b> effort is estimated from heart rate or pace, and gym records and weight increases show right away. Saved activities open as a summary.</li>
-      <li><b>Ride detection:</b> if a GPS walk or run includes a stretch by car or bus, you can remove it from the distance and time.</li>
-      <li><b>Text size:</b> Small, Normal or Large. FitNotes and Gievra backups open in Gievra straight from your files or email. The app is smaller (24 MB) and starts faster.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: weekly activity and clearer workout logging <span class="badge">0.6.5</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Weekly activity:</b> the Week side of the home card shows moderate activity against the 150-minute goal (a hard minute counts twice) and strength days, as the WHO recommends.</li>
-      <li><b>Workout done and feeling:</b> one button at the end, and your feeling (plus effort for activities) is asked in the same window. The new summary shows only what you filled in.</li>
-      <li><b>More compact set logging:</b> weight and reps side by side, instructions behind the ? button. The rest timer shows the next set. Long-press a move to add it to a superset, split one or remove it from this workout.</li>
-      <li><b>Activities:</b> a new sport picker with search; without GPS, choose <i>Stopwatch</i> or <i>Enter yourself</i>. GPS recording starts after a 5-second countdown, and stride length shows in the activity details.</li>
-      <li>The green ring around a calendar date is that day's steps (full = 10,000). Saving is more robust, and leaving an unfinished activity asks before anything is lost.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: daily steps and day summary <span class="badge">0.6.4</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Daily steps from Health Connect</b> (Android, setting, off by default): steps from your phone, Oura and other apps without duplicates. Walking pad steps are added when they're missing from the day's total. Read only: Gievra writes nothing to Health Connect.</li>
-      <li>Steps in the <b>home screen card</b> (today, yesterday, 7-day average), <b>as rings in the calendar</b> around each day (full = 10,000) and in the <b>statistics Steps tab</b>. The day breakdown shows how the number is made up.</li>
-      <li>Oura's later sync corrects the last week. Older steps can be read for the last two years (<i>Read older steps</i>). Steps are included in backups and the CSV export.</li>
-      <li><b>Day summary:</b> tapping a day in the calendar shows its workouts, time, distance and steps; swipe to change the day.</li>
-      <li>The home screen card has <b>Progress, Running and Steps</b>; swipe or pick from the header. Fix: CSV export with several files works.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: plate calculator, supersets and smarter weight suggestions <span class="badge">0.6.3</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Plate calculator:</b> barbell exercises show the plates per side under the weight. Tap for a picture of the bar; choose your own plates and bar weight.</li>
-      <li><b>Percent of max:</b> the % button shows weights at 50–95 % of your estimated max. In a program, weights can be given as percentages (e.g. 3 × 5 @ 75 %).</li>
-      <li><b>Supersets and circuits:</b> exercises in turn, resting only after the round. In a program or a workout (⋮ → Supersets).</li>
-      <li><b>Drop and AMRAP sets</b> as their own set types, counted separately in statistics. A <b>timer</b> for plank and other timed exercises.</li>
-      <li><b>Better weight suggestions:</b> barbell lifts go up 5 or 10 kg at a time, reps aren't added forever, and a session that felt heavy keeps the weight. With kettlebells, the next bell comes only when you can do enough reps with it.</li>
-      <li>More pulling in the kettlebell programs. After an update, <i>New in this version</i> shows the new features.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>New: clearer menu, backups and custom periods <span class="badge">0.6.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>0.6.2:</b> The map tells you when no map is downloaded for the route's area and shows the overview map instead. Ending a break started today asks whether to keep or delete it, and a break added by mistake can be deleted. An impossible date in a workout file no longer moves the workout to another day. Fixes to custom-period statistics, the delete question and weight rounding.</li>
-      <li><b>0.6.1:</b> The GPS route map no longer sometimes stays grey when first opened after the app starts. Deleting an unfinished gym workout no longer brings it back to the home screen. Small backups are shown in kB (was "0 MB"). New demo video and screenshots.</li>
-      <li><b>0.6:</b> <b>Clearer menu</b>: <i>Training and health</i> and <i>Data and devices</i>; settings in five groups; about, feedback and support in one view. <b>Injury mode and breaks show at the top of the home screen</b>, where you can also end a break.</li>
-      <li><b>Progress and statistics</b>: 1, 3 or 6 months or a <b>custom period</b> – from your first workout, to today or to any date. Long periods show workouts per year.</li>
-      <li><b>Automatic backup</b> when a new version starts for the first time (in the workout folder's backup/ folder, at most three). More → Import, export and backup: save, share or delete.</li>
-      <li><b>Restoring a backup</b> keeps sick and holiday breaks even in a diary that already has workouts, and asks whether to turn on injury mode.</li>
-      <li><b>Unreadable workout files</b> are shown on the home screen with the reason: a wrong character encoding (e.g. Windows Notepad) can be fixed, others can be sent in a problem report. Problem reports send files as one zip attachment, with the version in the subject.</li>
-      <li><b>0.5.9.1:</b> the app's licence information now also covers Ireland's maps, boundaries and elevation data.</li>
-      <li><b>Maps: Ireland</b> – 26 counties with elevation data, or the whole island as one file. Shows up on the Maps page without an app update.</li>
-      <li><b>0.5.9:</b> <b>Walking and hiking steps from Health Connect</b>: choose the activity app's own steps (e.g. Oura) or all sources combined; without an activity, the steps for the activity's time. Start time for activities.</li>
-      <li><b>0.5.8:</b> <b>Easier-to-read dark theme</b>: lighter red, green and blue text, warnings highlighted. <b>Edit a gym workout's duration and start time</b> (⋮ → Edit duration). Calendar, time picker and copy/paste in your language, Sámi included.</li>
-      <li><b>0.5.7:</b> <b>One-button import</b>: the app recognises the file itself (FitNotes, Garmin Connect, Gievra backup, .md workouts, program template). New <b>readable CSV export</b> for spreadsheets or a coach: choose the period and what to share (gym sets, activities, weigh-ins, notes).</li>
-      <li><b>0.5.6:</b> exercise tips now also in English (all 148 exercises); in Sámi, Finnish or English as you choose. Map and elevation file error messages in your language.</li>
-      <li><b>0.5.5:</b> your own exercises no longer disappear from settings (when you also had an injury, a break or a custom measure); lost ones come back from your workout history. Backup and folder change now include saved programs, and restoring to a new phone restores your settings and program. More exercise names in your language and small memory fixes.</li>
-      <li><b>0.5.4:</b> program day and exercise names in your language also when choosing a new workout, even if the program was created in another language.</li>
-      <li><b>Every screen in English and Sámi</b>: also creating a program from the menu, breaks (sick or vacation), injury mode and equipment. First-run setup now works in every language.</li>
-      <li><b>Injury mode in English.</b> In Sámi, injury guidance is shown in Finnish or English, as you choose; choosing Sámi clearly says what isn't translated.</li>
-      <li><b>Report a problem</b>: hints on what to attach, new problem types (GPS and maps, Health Connect, translation error), older workouts and import files as attachments, and the phone model and settings included (no location).</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Elevation for all countries <span class="badge">0.5.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Elevation data also for Sweden, Norway (including Svalbard), Denmark, Iceland, the United Kingdom, Spain and Ireland</b>: climbs, descents and the elevation profile per area, as in Finland (Copernicus DEM, about 30 m).</li>
-      <li>Elevation files now use little memory even for large areas (e.g. Inari): the app reads only the part the route crosses. If you downloaded elevation data with 0.5, the app offers to update it; new files are SHA-256-verified.</li>
-      <li>Without elevation data the route still shows <b>kilometre splits</b>: each kilometre's pace (km/h for cycling).</li>
-      <li><b>0.5.2:</b> less memory with many maps and large areas: the map and elevation caches are now bounded (a whole country or hundreds of municipalities downloaded no longer raises memory use).</li>
-      <li>Health Connect: correct steps also for workouts like Oura's whose steps are counted by the phone; the sport is shown by name (e.g. Walking).</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Elevation, climbs and kilometre splits <span class="badge">0.5</span></h2>
-  <div class="grid">
-    <div class="card">
-      <h3>⛰️ Climbs and elevation profile</h3>
-      <ul>
-        <li>Under a GPS route: <b>climb, descent and elevation profile</b> for running, walking, hiking, cycling, skiing and other outdoor sports.</li>
-        <li>Every kilometre is marked with a dotted line, with its pace below (min/km, pauses excluded); cycling shows km/h. The last partial kilometre is shown lighter.</li>
-        <li>Heights come from the National Land Survey of Finland's elevation model (ground level, not trees or buildings), not from the phone's GPS. Finland for now.</li>
-        <li>Elevation data downloads per municipality like maps: <i>Download elevation data</i> on the maps page, or the setting <i>Elevation data with maps</i>. Small files, e.g. Kerava 39 kB, Helsinki 0.3 MB. Also in the <a href="#maphaku">map search</a> and importable from a file (SHA-256).</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>❤️ Health Connect and notification</h3>
-      <ul>
-        <li><b>Add completed exercise from Health Connect</b> now also finds <b>gym sessions</b>: the watch data (time, heart rate, calories) is added to the day's gym workout, or a new gym workout is created.</li>
-        <li>Also <b>steps without a workout</b>, e.g. from a walking pad: a continuous walk of at least 10 minutes shows in the list, e.g. "4032 steps 10.23–11.05". Pick the sport and the exercise is filled in.</li>
-        <li><b>One notification</b> for a workout in progress: the activity and elapsed time (gym, stopwatch or GPS run). The rest timer stays separate. Setting: More → Settings.</li>
-        <li>Map search: search by municipality, city or region.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Completed exercise from Health Connect <span class="badge">0.4.2</span></h2>
-  <div class="card">
-    <ul>
-      <li><b>Add completed exercise from Health Connect</b> (More → Settings, off by default): a home screen button lists the day's workouts not yet in Gievra, e.g. saved by a walking pad, a watch or another app. A tap opens the exercise pre-filled: sport, time, distance, heart rate, calories and steps. Check it and save.</li>
-      <li>Steps, distance and calories come from the app that saved the workout, so steps your phone counted at the same time don't replace them.</li>
-      <li>A saved exercise can now be shared and deleted (⋮ menu).</li>
-      <li>Fixed: with three-button navigation, the end of pages stayed under Android's button bar.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Routes snap to paths, safer map import <span class="badge">0.4.1</span></h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🥾 Routes snap to paths</h3>
-      <ul>
-        <li>GPS easily drifts a few metres sideways. When the area's map is downloaded, the workout's map has <b>Snap route to paths</b> and a 3–10 m slider: drift is corrected onto the path, and the route follows its bends. You see right away how route, distance and pace change; time doesn't.</li>
-        <li>On foot, footpaths, cycle paths and pavements win over car roads; it never snaps to a major road on foot.</li>
-        <li>In the forest and wherever no path is near, the GPS route is kept as it is. A brief brush with a path isn't enough.</li>
-        <li>The original GPS route stays in the .gpx file, so the correction can be changed or removed later; it also works for older GPS runs. Running, walking, Nordic walking, hiking and cycling.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>🗺️ Maps from a file</h3>
-      <ul>
-        <li>Download maps from this page (<a href="#maphaku">map search</a>) or anywhere, and import them into the app. A map is recognised by its content (SHA-256), so the file name doesn't matter.</li>
-        <li>Verification shows its progress; the whole of Finland is checked in a few seconds.</li>
-        <li>Older map versions are recognised too. Without a connection: import the maps together with the <a href="../kartat-tarkisteet.json" download>checksum table</a>.</li>
-        <li>If verification fails: <i>Check online</i>, <i>Import without verifying</i> (marked as unverified) or <i>Skip</i>. An incomplete or broken file is never imported.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Heart rate, calories and steps from your watch <span class="badge">0.3</span></h2>
-  <div class="feature">
-    <img src="../kuvat/en/health.png" alt="A run's Watch data card: calories, average and max heart rate and steps fetched from Health Connect">
-    <div>
-      <ul>
-        <li><b>Health Connect</b> (Android): after a workout, <i>Watch data</i> → <b>Health Connect</b>. Your watch app moves the session to Health Connect, and Gievra fetches average and max heart rate, calories and steps.</li>
-        <li>Only this workout, not your whole history: Gievra looks for the session close to the workout's time and asks <i>Is this the one?</i> – add or skip.</li>
-        <li>Works for gym workouts, manually logged activities and GPS runs. You can still type the values by hand.</li>
-        <li>Read only: Gievra writes nothing to Health Connect, and no data is sent online.</li>
-        <li>Also: <b>+ Gym</b> and <b>+ Activity</b> side by side on the home screen, and steps for running too.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>GPS and offline maps in eight countries <span class="badge">0.2.9</span></h2>
-  <div class="feature">
-    <img src="../kuvat/en/gps.png" alt="A run route on a map around Töölönlahti in Helsinki, a 48 m climb and the elevation profile with pace per kilometre">
-    <div>
-      <ul>
-        <li><b>📍 GPS mode</b> for running, walking and cycling, or <b>Manual</b> e.g. on a treadmill. GPS is always optional.</li>
-        <li>Bad fixes, impossible speeds and spikes are filtered out during the workout. Standing still doesn't add distance.</li>
-        <li>Recording continues in the background with the screen off, without Google services.</li>
-        <li>The route is shown on a map and saved as a <code>.gpx</code> file next to the workout: an open format that other apps can read.</li>
-        <li><b>Offline maps in eight countries:</b> Finland, Sweden, Norway, Denmark and Iceland by municipality, the United Kingdom by local authority, Spain by province and Ireland by county. Download by radius (running and walking 20 km, cycling 100 km, adjustable, also across borders) or pick areas yourself. Maps work without a connection and can be deleted after a trip or updated.</li>
-      </ul>
-      <p class="sub"><small>The route in the picture is a made-up example. Maps © OpenStreetMap contributors (ODbL).</small></p>
-    </div>
-  </div>
-  <div class="feature" style="margin-top:14px">
-    <img src="../kuvat/en/kartat.png" alt="The Maps screen: country choice with Finland, Denmark, Iceland, Ireland, Norway, Spain, Sweden and the United Kingdom">
-    <div>
-      <h3 style="margin:0 0 6px">🗺️ Available maps</h3>
-      <ul>
-        <li><b>Finland</b>: all 308 municipalities, towns and cities included (Statistics Finland 2026), or the whole country as one file; also ⛰️ elevation data per municipality (climbs and elevation profile)</li>
-        <li>⛰️ elevation data for the other countries too, per area (Copernicus, about 30 m)</li>
-        <li>by municipality (cities included): <b>Sweden</b> 290 · <b>Norway</b> 357 and Svalbard · <b>Denmark</b> 98 · <b>Iceland</b> 61</li>
-        <li><b>United Kingdom</b>: 361 local authority districts</li>
-        <li><b>Spain</b>: 50 provinces, including the Canary and Balearic Islands</li>
-        <li><b>Ireland</b>: 26 counties, or the whole island as one file; Northern Ireland is part of the United Kingdom maps</li>
-      </ul>
-      <p class="sub">Choose a country and areas, or download the maps around your location (also across a border). A municipality map is typically 5–30 MB.</p>
-      <p class="sub"><small>Maps © OpenStreetMap contributors (ODbL). UK boundaries: ONS, Open Government Licence v3.0. Elevation: Finland National Land Survey of Finland, Elevation model 10 m (2019), CC BY 4.0, as a 25 m grid; other countries produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</small></p>
-    </div>
-  </div>
-  <div class="maphaku" id="maphaku" data-src="../kartat.json">
-    <h3>⬇️ Download maps on a computer or straight to your phone</h3>
-    <p class="sub" style="margin:0">The app downloads maps by itself, but you can also get them here, e.g. over Wi-Fi or on a computer, and move them to your phone.</p>
-    <div class="haku">
-      <input type="search" placeholder="Municipality, city or region" aria-label="Search maps by municipality, city or region name" autocomplete="off">
-      <select aria-label="Country"><option value="">All countries</option></select>
-    </div>
-    <p class="tila" aria-live="polite"></p>
-    <ul class="tulokset"></ul>
-    <ol class="sub">
-      <li>Download the area map (<code>.pmtiles</code>) and, once, the country's overview map.</li>
-      <li>Move the files to your phone, e.g. via a synced folder (Seafile, Nextcloud…) or USB.</li>
-      <li>No connection on the phone: also take the <a href="../kartat-tarkisteet.json" download>checksum table</a> (<code>kartat-tarkisteet.json</code>, SHA-256 of every map version) and pick it together with the maps when importing, and the app verifies them.</li>
-      <li>In Gievra: More → <b>Maps</b> → <b>From file</b> and pick the files.</li>
-    </ol>
-    <p class="sub"><small class="maara"></small><br><small>Files download directly from GitHub. Maps © OpenStreetMap contributors (ODbL).</small></p>
-  </div>
-  <div class="grid" style="margin-top:14px">
-    <div class="card">
-      <h3>💪 In the gym</h3>
-      <ul>
-        <li>a more compact home screen: today's workouts as rows and a week calendar, the month one tap away</li>
-        <li>a finished workout is locked 🔒: editing asks first, and the rest timer and weight suggestions no longer show</li>
-        <li><i>Mark move done</i>: a green button that stops the rest timer; finished moves get a ✓</li>
-        <li>weight per dumbbell or kettlebell, with the total for two-weight moves</li>
-        <li>edit your records without making a new program</li>
-        <li>new move: chest-supported dumbbell row; your own identical moves are merged with built-in ones</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>🛟 More reliable</h3>
-      <ul>
-        <li>an unfinished workout is saved every few seconds, even if Android closes the app</li>
-        <li>fixed animations: bench and overhead press with a straight bar path, face pull from a high cable</li>
-        <li>GPS routes can be attached to bug reports (off by default)</li>
-      </ul>
-      <p class="sub"><a href="https://github.com/sombyduodji/gievra/releases/latest">All changes →</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="video">
+<section class="video" id="video">
   <h2>See how Gievra works</h2>
   <video controls preload="none" playsinline poster="../gievra-video-en.jpg">
     <source src="../gievra-video-en.mp4" type="video/mp4">
     <a href="../gievra-video-en.mp4">Download the video (MP4, 2½ min)</a>
   </video>
   <p class="sub">2½ min · in English · made-up example data · home-made background music</p>
-  <p class="sub"><small>The video shows version 0.6 (November 2026): home screen and menu, a gym workout, a GPS run with its elevation profile, offline maps, statistics for a custom period, injury mode and the automatic backup. Gievra keeps evolving, so the latest version may have more features and some screens may look different.</small></p>
+  <p class="sub"><small>The video shows version 0.7.5.8 (December 2026): home screen, logging a set, steps, recovery and sleep, progress and records, breaks in the calendar, a GPS route with offline maps, and import, export and backup. Gievra keeps evolving, so some screens may look different in the latest version. Map © OpenStreetMap contributors (ODbL), elevation model © National Land Survey of Finland (CC BY 4.0).</small></p>
 </section>
 
 <div class="shots">
@@ -637,31 +46,47 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
   <img src="../kuvat/en/tilastot.png" alt="Stats, Progress: an overview of the last 30 days, gym and activity">
 </div>
 
-<section>
-  <h2>Try it and build your own program</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🧪 Demo in your browser</h3>
-      <p>The app runs right in your browser with example data (four weeks of gym workouts, eight weeks of runs
-      and three months of weigh-ins): home screen, calendar, workout logging and statistics. Nothing is saved, so feel free to try everything.</p>
-    </div>
-    <div class="card">
-      <h3>📋 Program builder</h3>
-      <p>Answer a few questions to build a program: Program tab → Create program →
-      <b>Save template</b>. You get a <code>.gmd</code> program template you can import into the phone app or
-      send to a friend.</p>
-    </div>
-    <div class="card">
-      <h3>🔒 Private</h3>
-      <p>The web version doesn't contact Google or any other service: the app, fonts and emoji come from this
-      site. On your phone, workouts are plain files in a folder you choose.</p>
-    </div>
-  </div>
-  <p class="cta"><a class="btn primary" href="../app/?lang=en">Open the demo and program builder</a></p>
+<section id="uusinta">
+  <p class="note"><b>Latest</b> <span class="badge">0.7.5.8</span> the Stats calendar updates right away, the 30-day period shows the year when needed, and the drop marker is no longer cut off with large text. <a href="changes.html"><b>All changes →</b></a></p>
 </section>
 
-<section>
+<section id="ominaisuudet">
   <h2>What it does</h2>
+  <div class="feature">
+    <img src="../kuvat/en/kortit.png" alt="Home page cards: Next workout Full body B, Week streak 3 weeks and Recovery: night heart rate 51 and load normal">
+    <div>
+      <h3>🏠 A home page that fits you</h3>
+      <ul>
+        <li>your week or month as rings: strength, brisk activity and, if you like, steps</li>
+        <li>your own goals and cards in your own order: next workout, week streak, recovery, sleep, strength and running progress</li>
+        <li><b>You don't have to go to the gym:</b> Gievra also works as a plain step tracker if your phone, watch or ring saves steps to Health Connect</li>
+      </ul>
+    </div>
+  </div>
+  <div class="feature" style="margin-top:14px">
+    <img src="../kuvat/en/palautuminen.png" alt="Recovery card: night heart rate 50, HRV 42 ms, breathing, oxygen, temperature, sleep 6 h 10 min in yellow and load normal; Sleep card with rings below">
+    <div>
+      <h3>😴 Recovery and sleep (optional)</h3>
+      <ul>
+        <li>night heart rate, HRV, breathing, oxygen saturation, skin temperature, sleep and training load compared with your usual level</li>
+        <li>tap a tile for its curve over 30 days or 12 weeks; a ⚠ tile tells you what the change may mean</li>
+        <li>last night, the 7-night average, regularity and sleep stages, plus their own tab in Stats</li>
+        <li>limits come from research; hints only, not a diagnosis</li>
+      </ul>
+    </div>
+  </div>
+  <div class="feature" style="margin-top:14px">
+    <img src="../kuvat/en/health.png" alt="A run's Watch data card: calories, average and max heart rate and steps fetched from Health Connect">
+    <div>
+      <h3>⌚ Data from your watch or ring</h3>
+      <ul>
+        <li>heart rate, calories, steps, workouts and sleep from Health Connect; read only, and nothing is sent online</li>
+        <li>past workouts all at once: <i>Import from Health Connect</i>; ones already in Gievra are skipped</li>
+        <li>Bluetooth heart rate strap (e.g. Polar H10): heart rate during workouts and rest</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin:26px 0 12px;font-size:20px">All features</h3>
   <div class="grid">
     <div class="card">
       <h3>💪 Gym workouts with one hand</h3>
@@ -751,7 +176,80 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
   </div>
 </section>
 
+<section id="kartat">
+  <h2>GPS and offline maps</h2>
+  <div class="feature">
+    <img src="../kuvat/en/gps.png" alt="A run route on a map around Töölönlahti in Helsinki, a 48 m climb and the elevation profile with pace per kilometre">
+    <div>
+      <ul>
+        <li><b>📍 GPS mode</b> for running, walking and cycling, or <b>Manual</b> e.g. on a treadmill. GPS is always optional.</li>
+        <li>Bad fixes, impossible speeds and spikes are filtered out during the workout. Standing still doesn't add distance.</li>
+        <li>Recording continues in the background with the screen off, without Google services.</li>
+        <li>The route is shown on a map and saved as a <code>.gpx</code> file next to the workout: an open format that other apps can read.</li>
+        <li><b>Offline maps in eight countries:</b> Finland, Sweden, Norway, Denmark and Iceland by municipality, the United Kingdom by local authority, Spain by province and Ireland by county. Download by radius (running and walking 20 km, cycling 100 km, adjustable, also across borders) or pick areas yourself. Maps work without a connection and can be deleted after a trip or updated.</li>
+      </ul>
+      <p class="sub"><small>The route in the picture is a made-up example. Maps © OpenStreetMap contributors (ODbL).</small></p>
+    </div>
+  </div>
+  <div class="feature" style="margin-top:14px">
+    <img src="../kuvat/en/kartat.png" alt="The Maps screen: country choice with Finland, Denmark, Iceland, Ireland, Norway, Spain, Sweden and the United Kingdom">
+    <div>
+      <h3 style="margin:0 0 6px">🗺️ Available maps</h3>
+      <ul>
+        <li><b>Finland</b>: all 308 municipalities, towns and cities included (Statistics Finland 2026), or the whole country as one file; also ⛰️ elevation data per municipality (climbs and elevation profile)</li>
+        <li>⛰️ elevation data for the other countries too, per area (Copernicus, about 30 m)</li>
+        <li>by municipality (cities included): <b>Sweden</b> 290 · <b>Norway</b> 357 and Svalbard · <b>Denmark</b> 98 · <b>Iceland</b> 61</li>
+        <li><b>United Kingdom</b>: 361 local authority districts</li>
+        <li><b>Spain</b>: 50 provinces, including the Canary and Balearic Islands</li>
+        <li><b>Ireland</b>: 26 counties, or the whole island as one file; Northern Ireland is part of the United Kingdom maps</li>
+      </ul>
+      <p class="sub">Choose a country and areas, or download the maps around your location (also across a border). A municipality map is typically 5–30 MB.</p>
+      <p class="sub"><small>Maps © OpenStreetMap contributors (ODbL). UK boundaries: ONS, Open Government Licence v3.0. Elevation: Finland National Land Survey of Finland, Elevation model 10 m (2019), CC BY 4.0, as a 25 m grid; other countries produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</small></p>
+    </div>
+  </div>
+  <div class="maphaku" id="maphaku" data-src="../kartat.json">
+    <h3>⬇️ Download maps on a computer or straight to your phone</h3>
+    <p class="sub" style="margin:0">The app downloads maps by itself, but you can also get them here, e.g. over Wi-Fi or on a computer, and move them to your phone.</p>
+    <div class="haku">
+      <input type="search" placeholder="Municipality, city or region" aria-label="Search maps by municipality, city or region name" autocomplete="off">
+      <select aria-label="Country"><option value="">All countries</option></select>
+    </div>
+    <p class="tila" aria-live="polite"></p>
+    <ul class="tulokset"></ul>
+    <ol class="sub">
+      <li>Download the area map (<code>.pmtiles</code>) and, once, the country's overview map.</li>
+      <li>Move the files to your phone, e.g. via a synced folder (Seafile, Nextcloud…) or USB.</li>
+      <li>No connection on the phone: also take the <a href="../kartat-tarkisteet.json" download>checksum table</a> (<code>kartat-tarkisteet.json</code>, SHA-256 of every map version) and pick it together with the maps when importing, and the app verifies them.</li>
+      <li>In Gievra: More → <b>Maps</b> → <b>From file</b> and pick the files.</li>
+    </ol>
+    <p class="sub"><small class="maara"></small><br><small>Files download directly from GitHub. Maps © OpenStreetMap contributors (ODbL).</small></p>
+  </div>
+</section>
+
 <section>
+  <h2>Try it and build your own program</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🧪 Demo in your browser</h3>
+      <p>The app runs right in your browser with example data (four weeks of gym workouts, eight weeks of runs
+      and three months of weigh-ins): home screen, calendar, workout logging and statistics. Nothing is saved, so feel free to try everything.</p>
+    </div>
+    <div class="card">
+      <h3>📋 Program builder</h3>
+      <p>Answer a few questions to build a program: Program tab → Create program →
+      <b>Save template</b>. You get a <code>.gmd</code> program template you can import into the phone app or
+      send to a friend.</p>
+    </div>
+    <div class="card">
+      <h3>🔒 Private</h3>
+      <p>The web version doesn't contact Google or any other service: the app, fonts and emoji come from this
+      site. On your phone, workouts are plain files in a folder you choose.</p>
+    </div>
+  </div>
+  <p class="cta"><a class="btn primary" href="../app/?lang=en">Open the demo and program builder</a></p>
+</section>
+
+<section id="yksityisyys">
   <h2>What does the app connect to?</h2>
   <p>We checked: the Gievra 0.3 release was installed on an Android emulator, and every network connection the
   app opened was logged while it was being used (November 2026).</p>
@@ -794,7 +292,7 @@ footer{padding:30px 0 40px;color:var(--muted);text-align:center;font-size:14px}
   professional hasn't reviewed them yet. Check your technique with a coach or physiotherapist before lifting heavy.</p>
 </section>
 
-<section>
+<section id="palaute">
   <h2>Feedback is more than welcome</h2>
   <p>Bugs, missing exercises, odd-looking exercise guides, ideas and translation fixes:</p>
   <ul>
