@@ -50,6 +50,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  // Painike oli kiinni otsikossa (rivi kutistui sisältönsä levyiseksi; käyttäjä 2.12.).
+  for (final withDuration in [false, true]) {
+    testWidgets('Kellon tiedot: tavallisella tekstillä painike kortin oikeassa reunassa (kesto $withDuration)', (
+      tester,
+    ) async {
+      final w = Workout(date: DateTime(2026, 11, 20), title: 'Koko keho A');
+      tester.view.physicalSize = const Size(700, 800); // testifontti on leveä
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: WatchCard(w: w, onChanged: () {}, withDuration: withDuration),
+          ),
+        ),
+      );
+      final head = tester.getRect(find.text('KELLON TIEDOT'));
+      final button = tester.getRect(find.byWidgetPredicate((x) => x is FilledButton));
+      final card = tester.getRect(find.byType(WatchCard));
+      expect(button.left - head.right, greaterThanOrEqualTo(8));
+      expect(button.right, closeTo(card.right, 1));
+      expect(button.overlaps(head), isFalse);
+      expect(button.top, lessThan(head.bottom));
+    });
+  }
+
   testWidgets('Alapaneeli vierii matalassa ikkunassa (Flex-tila)', (tester) async {
     await pumpScaled(
       tester,

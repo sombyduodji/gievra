@@ -64,32 +64,37 @@ class WatchCard extends StatelessWidget {
       children: [
         // Wrap: kapealla rivillä (tekstikoko 2,0) Health Connect -painike siirtyy otsikon alle, eikä otsikko
         // katkea keskeltä sanaa ("WATC⏎H⏎DATA"; yötesti 30.11., käyttäjä 30.11.).
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.end,
-          children: [
-            SectionLabel(t('Kellon tiedot')),
-            // Syke ja kalorit kellosta Health Connectin kautta (Android) tai käsin napauttamalla ruutuja.
-            if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: FilledButton.tonalIcon(
-                  onPressed: () async {
-                    final messenger = ScaffoldMessenger.of(context);
-                    if (await showHealthSheet(context, w) != true) return;
-                    onChanged();
-                    messenger.showSnackBar(SnackBar(content: Text(t('Tiedot haettu Health Connectista'))));
-                    // Ensimmäinen sykekäyrä ilman omia tietoja: kysytään kerran syntymävuosi ym. (alueet, kalorit).
-                    if (shouldAskHrProfile(w) && context.mounted) {
-                      settings.markHrProfileAsked();
-                      await askHrProfile(context);
-                    }
-                  },
-                  icon: const Icon(Icons.favorite_outline, size: 18),
-                  label: Text(t('Health Connect')),
+        // Koko leveys: muuten rivi kutistuu ja painike jää kiinni otsikkoon (käyttäjä 2.12.).
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.end,
+            spacing: 8,
+            children: [
+              SectionLabel(t('Kellon tiedot')),
+              // Syke ja kalorit kellosta Health Connectin kautta (Android) tai käsin napauttamalla ruutuja.
+              if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: FilledButton.tonalIcon(
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      if (await showHealthSheet(context, w) != true) return;
+                      onChanged();
+                      messenger.showSnackBar(SnackBar(content: Text(t('Tiedot haettu Health Connectista'))));
+                      // Ensimmäinen sykekäyrä ilman omia tietoja: kysytään kerran syntymävuosi ym. (alueet, kalorit).
+                      if (shouldAskHrProfile(w) && context.mounted) {
+                        settings.markHrProfileAsked();
+                        await askHrProfile(context);
+                      }
+                    },
+                    icon: const Icon(Icons.favorite_outline, size: 18),
+                    label: Text(t('Health Connect')),
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
         Row(
           children: [
