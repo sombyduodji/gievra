@@ -1,13 +1,13 @@
 #!/bin/sh
 # Treenipäiväkirjan oma Android-emulaattori Dockerissa (vain /dev/kvm tarvitaan, ei Android Studiota).
 # Erillinen Sátni FST:stä: oma kuva (treenipaivakirja-android-emu), oma SDK-kopio ja oma virtuaalilaite
-# kansiossa ~/.cache/treenipaivakirja-build/android/emu.
+# välimuistikansiossa treenipaivakirja-build/android/emu.
 #
 # Käyttö:
 #   ./emulaattori.sh kaynnista              käynnistää laitteen (luo sen ensimmäisellä kerralla) ja odottaa
 #   ./emulaattori.sh asenna [APK]           asentaa APK:n (oletus build/app/outputs/flutter-apk/app-debug.apk)
 #                                           ja käynnistää sovelluksen
-#   ./emulaattori.sh kuva [PNG]             kuvakaappaus (oletus ~/.cache/treenipaivakirja-build/android/kuvat/)
+#   ./emulaattori.sh kuva [PNG]             kuvakaappaus (oletus välimuistikansion treenipaivakirja-build/android/kuvat/)
 #   ./emulaattori.sh napauta X Y            napautus näytön pikseleissä (1080 × 2400)
 #   ./emulaattori.sh kirjoita TEKSTI        kirjoittaa tekstiä (ei ääkkösiä: adb input -rajoitus)
 #   ./emulaattori.sh pyyhkaise X1 Y1 X2 Y2  pyyhkäisy (vieritys)

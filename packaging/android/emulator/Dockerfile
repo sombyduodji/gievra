@@ -1,6 +1,6 @@
 # Android-emulaattorin ajoympäristö (emulaattori.sh): käännösympäristö (packaging/android/Dockerfile) ja
 # emulaattorin tarvitsemat kirjastot. Emulaattori, järjestelmäkuva ja virtuaalilaitteet (AVD) ovat
-# välimuistikansiossa ~/.cache/treenipaivakirja-build/android/emu, eivät kuvassa.
+# välimuistikansiossa treenipaivakirja-build/android/emu, eivät kuvassa.
 FROM treenipaivakirja-android-build
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

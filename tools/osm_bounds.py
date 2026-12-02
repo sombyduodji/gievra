@@ -2,7 +2,7 @@
 """Hallinnolliset rajat (kunnat ja maakunnat tai vastaavat) OpenStreetMap-aineistosta GeoJSONiksi karttapakettien
 jakoa varten. Vain maan omat alueet: alueen sisäpiste on maan rajan (admin_level=2) sisällä.
 
-  ~/.cache/gievra-geo/bin/python tools/osm_bounds.py sweden.osm.pbf --level 7 --region-level 4 > se.geojson
+  python3 tools/osm_bounds.py sweden.osm.pbf --level 7 --region-level 4 > se.geojson
 
 Tarvitsee pyosmiumin ja shapelyn (pip install osmium shapely). Rajat: © OpenStreetMap contributors, ODbL.
 """
