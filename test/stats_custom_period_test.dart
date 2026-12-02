@@ -127,7 +127,9 @@ void main() {
     final seg = tester.widget<SegmentedButton<String>>(find.byType(SegmentedButton<String>).last);
     expect(seg.selected, {'month'});
     // Jakson nimi on päivämääräväli (29 päivää sitten – tänään), vertailu edellisiin 30 päivään (täysi jakso).
-    expect(find.text('${numDate(addDays(today, -29))} – ${numDate(today)}'), findsOneWidget);
+    // Tammikuun alussa jakso alkaa edellisenä vuonna, jolloin vuosi näkyy.
+    final y = addDays(today, -29).year != today.year;
+    expect(find.text('${numDate(addDays(today, -29), year: y)} – ${numDate(today, year: y)}'), findsOneWidget);
     expect(find.text('Vertailu edellisiin 30 päivään'), findsOneWidget);
   });
 
@@ -148,7 +150,26 @@ void main() {
     // Edellinen jakso: päivämäärät siirtyvät 30 päivää taaksepäin.
     await tester.tap(find.byTooltip('Edellinen jakso'));
     await tester.pumpAndSettle();
-    expect(find.text('${numDate(addDays(today, -59))} – ${numDate(addDays(today, -30))}'), findsOneWidget);
+    final y2 = addDays(today, -59).year != today.year || addDays(today, -30).year != today.year;
+    expect(
+      find.text('${numDate(addDays(today, -59), year: y2)} – ${numDate(addDays(today, -30), year: y2)}'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('30 pv: vuosi näkyy, kun jakso ei ole kokonaan tänä vuonna (yötesti 2.12.)', (tester) async {
+    await open(tester);
+    // Taaksepäin, kunnes jakso alkaa edellisenä vuonna (enintään 13 askelta).
+    var back = 0;
+    while (addDays(today, -29 - 30 * back).year == today.year) {
+      back++;
+    }
+    for (var i = 0; i < back; i++) {
+      await tester.tap(find.byTooltip('Edellinen jakso'));
+      await tester.pumpAndSettle();
+    }
+    final a = addDays(today, -29 - 30 * back), e = addDays(today, -30 * back);
+    expect(find.text('${numDate(a, year: true)} – ${numDate(e, year: true)}'), findsOneWidget);
   });
 
   testWidgets('Oma aikaväli: ensimmäisestä treenistä tähän päivään, vuosittaiset pylväät', (tester) async {

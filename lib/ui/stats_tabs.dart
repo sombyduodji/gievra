@@ -515,8 +515,10 @@ class _CalendarTabState extends State<CalendarTab> {
       Card(
         child: Padding(
           padding: const EdgeInsets.all(14),
+          // Myös treenit ja asetukset (tauot): ennen vain askeleet, jolloin juuri aloitettu tauko tai tallennettu
+          // treeni näkyi vasta sovelluksen uudelleenkäynnistyksen jälkeen (yötesti 2.12. OnePlus).
           child: ListenableBuilder(
-            listenable: dailySteps,
+            listenable: Listenable.merge([dailySteps, store, settings]),
             builder: (context, _) => MonthCalendar(
               month: _month,
               onShift: (n) => setState(() => _month = DateTime(_month.year, _month.month + n)),

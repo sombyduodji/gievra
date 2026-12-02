@@ -423,7 +423,7 @@ msgstr "Gieđat"
 msgid "Keskivartalo"
 msgstr "Gaskarumaš"
 
-#: lib/exercises.dart:803 lib/ui/home.dart:2650 lib/ui/home_settings.dart:35 lib/ui/stats_screen.dart:1016 …
+#: lib/exercises.dart:803 lib/ui/home.dart:2650 lib/ui/home_settings.dart:35 lib/ui/stats_screen.dart:1032 …
 msgid "Kehonpaino"
 msgstr "Rumašdeaddu"
 
@@ -2706,7 +2706,7 @@ msgstr "Deaddovihkkemat"
 msgid "Ei vielä punnituksia. Lisää paino etusivulta tai tästä."
 msgstr "Ii vel deaddovihkkemat. Lasit deattu ovdasiiddus dahje dás."
 
-#: lib/ui/body_screen.dart:136 lib/ui/stats_screen.dart:1063
+#: lib/ui/body_screen.dart:136 lib/ui/stats_screen.dart:1079
 msgid "painoindeksi"
 msgstr "deaddoindeaksa"
 
@@ -4296,15 +4296,15 @@ msgstr "Mo dovddai?"
 msgid "kesto"
 msgstr "áigi"
 
-#: lib/ui/finish_sheet.dart:180 lib/ui/stats_screen.dart:445 lib/ui/stats_tabs.dart:113 lib/ui/workout.dart:1306 …
+#: lib/ui/finish_sheet.dart:180 lib/ui/stats_screen.dart:461 lib/ui/stats_tabs.dart:113 lib/ui/workout.dart:1306 …
 msgid "sarja"
 msgstr "ráidu"
 
-#: lib/ui/finish_sheet.dart:180 lib/ui/start_panels.dart:306 lib/ui/stats_screen.dart:445 lib/ui/stats_tabs.dart:113 …
+#: lib/ui/finish_sheet.dart:180 lib/ui/start_panels.dart:306 lib/ui/stats_screen.dart:461 lib/ui/stats_tabs.dart:113 …
 msgid "sarjaa"
 msgstr "ráiddu"
 
-#: lib/ui/finish_sheet.dart:182 lib/ui/share_card.dart:159 lib/ui/stats_screen.dart:449 lib/ui/workout.dart:1307 …
+#: lib/ui/finish_sheet.dart:182 lib/ui/share_card.dart:159 lib/ui/stats_screen.dart:465 lib/ui/workout.dart:1307 …
 msgid "volyymi"
 msgstr "voluma"
 
@@ -4312,11 +4312,11 @@ msgstr "voluma"
 msgid "syke ka."
 msgstr "gaskapulsa"
 
-#: lib/ui/finish_sheet.dart:189 lib/ui/workout.dart:1319 lib/ui/workout.dart:1630
+#: lib/ui/finish_sheet.dart:189 lib/ui/stats_screen.dart:471 lib/ui/workout.dart:1319 lib/ui/workout.dart:1630
 msgid "ennätys"
 msgstr "rekorda"
 
-#: lib/ui/finish_sheet.dart:189 lib/ui/stats_screen.dart:455 lib/ui/workout.dart:1319 lib/ui/workout.dart:1630
+#: lib/ui/finish_sheet.dart:189 lib/ui/stats_screen.dart:471 lib/ui/workout.dart:1319 lib/ui/workout.dart:1630
 msgid "ennätystä"
 msgstr "rekorda"
 
@@ -4426,7 +4426,7 @@ msgstr "30 beaivvi"
 msgid "12 kuukautta"
 msgstr "12 mánu"
 
-#: lib/ui/health_bulk_ui.dart:307 lib/ui/import_export.dart:284 lib/ui/move_select.dart:67 lib/ui/stats_screen.dart:382
+#: lib/ui/health_bulk_ui.dart:307 lib/ui/import_export.dart:284 lib/ui/move_select.dart:67 lib/ui/stats_screen.dart:391
 msgid "Kaikki"
 msgstr "Buot"
 
@@ -4872,7 +4872,7 @@ msgstr "Luopmu"
 msgid "alkoi {0}, jatkuu"
 msgstr "álggii {0}, joatkašuvvá"
 
-#: lib/ui/home.dart:303 lib/ui/stats_screen.dart:428
+#: lib/ui/home.dart:303 lib/ui/stats_screen.dart:441
 msgid "treeniä"
 msgstr "hárjehallama"
 
@@ -5173,11 +5173,11 @@ msgstr ""
 "eanemus deattu geahččalemiid. Fápmovaláštallit ja fysihkkavaláštallit "
 "geahpedit dábálaččat 5–6 vahku gaskkaid sullii vahkku áigge."
 
-#: lib/ui/home.dart:2132 lib/ui/running_screen.dart:82 lib/ui/stats_screen.dart:662
+#: lib/ui/home.dart:2132 lib/ui/running_screen.dart:82 lib/ui/stats_screen.dart:678
 msgid "Kehitys"
 msgstr "Ovdáneapmi"
 
-#: lib/ui/home.dart:2132 lib/ui/home_settings.dart:34 lib/ui/running_screen.dart:17 lib/ui/stats_screen.dart:368 …
+#: lib/ui/home.dart:2132 lib/ui/home_settings.dart:34 lib/ui/running_screen.dart:17 lib/ui/stats_screen.dart:377 …
 msgid "Juoksun kehitys"
 msgstr "Viehkama ovdáneapmi"
 
@@ -5527,7 +5527,7 @@ msgstr "vahkku maŋŋálagaid WHO ávžžuhusaid mielde"
 msgid "Paras {0}"
 msgstr "Buoremus {0}"
 
-#: lib/ui/home_extras_ui.dart:77 lib/ui/start_panels.dart:365 lib/ui/stats_screen.dart:661 lib/ui/steps_ui.dart:118
+#: lib/ui/home_extras_ui.dart:77 lib/ui/start_panels.dart:365 lib/ui/stats_screen.dart:677 lib/ui/steps_ui.dart:118
 msgid "Viikko"
 msgstr "Vahkku"
 
@@ -6036,7 +6036,7 @@ msgstr ""
 msgid "päivää"
 msgstr "beaivvi"
 
-#: lib/ui/home_settings.dart:486 lib/ui/stats_screen.dart:481
+#: lib/ui/home_settings.dart:486 lib/ui/stats_screen.dart:497
 msgid "kertaa"
 msgstr "geardde"
 
@@ -8252,7 +8252,7 @@ msgstr "Lasit rekorda"
 msgid "Älä tallenna"
 msgstr "Ale vurke"
 
-#: lib/ui/maxes_editor.dart:183 lib/ui/running_screen.dart:114 lib/ui/stats_screen.dart:663
+#: lib/ui/maxes_editor.dart:183 lib/ui/running_screen.dart:114 lib/ui/stats_screen.dart:679
 msgid "Ennätykset"
 msgstr "Rekordat"
 
@@ -10257,7 +10257,7 @@ msgstr "Olles hárjehallan fiilan (rahpasa notáhtaprográmmain)"
 msgid "treenipäiväkirja"
 msgstr "hárjehallanbeaivegirji"
 
-#: lib/ui/share_card.dart:136 lib/ui/start_panels.dart:1131 lib/ui/stats_screen.dart:496 lib/ui/watch.dart:133 …
+#: lib/ui/share_card.dart:136 lib/ui/start_panels.dart:1131 lib/ui/stats_screen.dart:512 lib/ui/watch.dart:133 …
 msgid "keskisyke"
 msgstr "gaskapulsa"
 
@@ -10702,191 +10702,199 @@ msgstr "Čájet"
 #. {1} = a.month
 #. {2} = e.day
 #. {3} = e.month
-#: lib/ui/stats_screen.dart:188
+#: lib/ui/stats_screen.dart:194
 msgid "viikko {0}.{1}.–{2}.{3}."
 msgstr "vahkku {0}.{1}.–{2}.{3}."
 
-#: lib/ui/stats_screen.dart:222
+#: lib/ui/stats_screen.dart:228
 msgid "1 päivä"
 msgstr "1 beaivi"
 
 #. {0} = span
-#: lib/ui/stats_screen.dart:222
+#: lib/ui/stats_screen.dart:228
 msgid "{0} pv"
 msgstr "{0} b."
 
-#: lib/ui/stats_screen.dart:291
+#: lib/ui/stats_screen.dart:300
 msgid "30 pv"
 msgstr "30 b."
 
-#: lib/ui/stats_screen.dart:291
+#: lib/ui/stats_screen.dart:300
 msgid "3 kk"
 msgstr "3 mán."
 
-#: lib/ui/stats_screen.dart:291
+#: lib/ui/stats_screen.dart:300
 msgid "6 kk"
 msgstr "6 mán."
 
-#: lib/ui/stats_screen.dart:299
+#: lib/ui/stats_screen.dart:308
 msgid "Oma"
 msgstr "Iežas"
 
-#: lib/ui/stats_screen.dart:319
+#: lib/ui/stats_screen.dart:328
 msgid "Muuta aikaväliä"
 msgstr "Rievdat áigodaga"
 
-#: lib/ui/stats_screen.dart:326
+#: lib/ui/stats_screen.dart:335
 msgid "Edellinen jakso"
 msgstr "Ovddit áigodat"
 
-#: lib/ui/stats_screen.dart:331
+#: lib/ui/stats_screen.dart:340
 msgid "Seuraava jakso"
 msgstr "Boahtte áigodat"
 
 #. {0} = days
-#: lib/ui/stats_screen.dart:341
+#: lib/ui/stats_screen.dart:350
 msgid "Ensimmäisestä treenistä tähän päivään · {0}"
 msgstr "Vuosttaš hárjehallamis otnážii · {0}"
 
-#: lib/ui/stats_screen.dart:347
+#: lib/ui/stats_screen.dart:356
 msgid "Vertailu yhtä pitkään jaksoon ennen"
 msgstr "Buohtastahttin seamma guhkes áigodahkii ovdal"
 
-#: lib/ui/stats_screen.dart:347
+#: lib/ui/stats_screen.dart:356
 msgid "Ei vertailua: ennen jaksoa ei ole treenejä"
 msgstr "Ii buohtastahttin: ovdal áigodaga eai leat hárjehallamat"
 
 #. {0} = MaterialLocalizations.of(context).formatShortMonthDay(pa)
 #. {1} = MaterialLocalizations.of(context).formatShortMonthDay(addDays(pb, -1))
-#: lib/ui/stats_screen.dart:348
+#: lib/ui/stats_screen.dart:357
 msgid "Vertailu edellisen jakson samoihin päiviin ({0}–{1})"
 msgstr "Buohtastahttin ovddit áigodaga seamma beivviide ({0}–{1})"
 
-#: lib/ui/stats_screen.dart:352
+#: lib/ui/stats_screen.dart:361
 msgid "Vertailu edelliseen 3 kuukauteen"
 msgstr "Buohtastahttin ovddit 3 mánnui"
 
-#: lib/ui/stats_screen.dart:353
+#: lib/ui/stats_screen.dart:362
 msgid "Vertailu edelliseen 6 kuukauteen"
 msgstr "Buohtastahttin ovddit 6 mánnui"
 
-#: lib/ui/stats_screen.dart:354
+#: lib/ui/stats_screen.dart:363
 msgid "Vertailu edellisiin 30 päivään"
 msgstr "Buohtastahttin ovddit 30 beaivvi áigodahkii"
 
-#: lib/ui/stats_screen.dart:369
+#: lib/ui/stats_screen.dart:378
 msgid "Kilometrit, vauhti, ennätykset ja lenkkityypit"
 msgstr "Kilomehterat, leaktu, rekordat ja viehkanšlájat"
 
-#: lib/ui/stats_screen.dart:411
+#: lib/ui/stats_screen.dart:420
 msgid "1 liikuntakerta"
 msgstr "1 lihkadangeardi"
 
 #. {0} = n
-#: lib/ui/stats_screen.dart:411
+#: lib/ui/stats_screen.dart:420
 msgid "{0} liikuntakertaa"
 msgstr "{0} lihkadangeardde"
 
-#: lib/ui/stats_screen.dart:412
+#: lib/ui/stats_screen.dart:421
 msgid "1 treeni"
 msgstr "1 hárjehallan"
 
 #. {0} = n
-#: lib/ui/stats_screen.dart:412
+#: lib/ui/stats_screen.dart:421
 msgid "{0} treeniä"
 msgstr "{0} hárjehallama"
 
-#: lib/ui/stats_screen.dart:416
+#: lib/ui/stats_screen.dart:425
 msgid "yhtä monta kuin edellisellä jaksolla"
 msgstr "seamma ollu go ovddit áigodagas"
 
 #. {0} = d
-#: lib/ui/stats_screen.dart:418
+#: lib/ui/stats_screen.dart:427
 msgid "{0} enemmän kuin edellisellä jaksolla"
 msgstr "{0} eanet go ovddit áigodagas"
 
 #. {0} = -d
-#: lib/ui/stats_screen.dart:419
+#: lib/ui/stats_screen.dart:428
 msgid "{0} vähemmän kuin edellisellä jaksolla"
 msgstr "{0} unnit go ovddit áigodagas"
 
-#: lib/ui/stats_screen.dart:428 lib/ui/stats_tabs.dart:111
+#: lib/ui/stats_screen.dart:441
+msgid "treeni"
+msgstr "hárjehallan"
+
+#: lib/ui/stats_screen.dart:442 lib/ui/stats_tabs.dart:111
+msgid "salitreeni"
+msgstr "sálehárjehallan"
+
+#: lib/ui/stats_screen.dart:442 lib/ui/stats_tabs.dart:111
 msgid "salitreeniä"
 msgstr "sálehárjehallama"
 
-#: lib/ui/stats_screen.dart:436
+#: lib/ui/stats_screen.dart:452
 msgid "fiilis keskimäärin"
 msgstr "dovdu gaskamearálaččat"
 
 #. {0} = r.dropSets
-#: lib/ui/stats_screen.dart:465
+#: lib/ui/stats_screen.dart:481
 msgid "pudotussarjoja {0}"
 msgstr "njiedjanráiddut {0}"
 
 #. {0} = r.amrapSets
-#: lib/ui/stats_screen.dart:466
+#: lib/ui/stats_screen.dart:482
 msgid "AMRAP-sarjoja {0}"
 msgstr "AMRAP-ráiddut {0}"
 
 #. {0} = r.kcal
-#: lib/ui/stats_screen.dart:506
+#: lib/ui/stats_screen.dart:522
 msgid "Kalorit {0} kcal"
 msgstr "Kaloriijat {0} kcal"
 
 #. {0} = p.kcal
-#: lib/ui/stats_screen.dart:506
+#: lib/ui/stats_screen.dart:522
 msgid "(edellinen {0})"
 msgstr "(ovddit {0})"
 
-#: lib/ui/stats_screen.dart:516
+#: lib/ui/stats_screen.dart:532
 msgid "Lajeittain"
 msgstr "Valáštallamiid mielde"
 
 #. {0} = e.value.count
-#: lib/ui/stats_screen.dart:529 lib/ui/stats_screen.dart:718 lib/ui/stats_screen.dart:841
+#: lib/ui/stats_screen.dart:545 lib/ui/stats_screen.dart:734 lib/ui/stats_screen.dart:857
 msgid "{0} krt"
 msgstr "{0} g."
 
 #. {0} = bars.length
-#: lib/ui/stats_screen.dart:545
+#: lib/ui/stats_screen.dart:561
 msgid "Treenit vuosittain ({0} v)"
 msgstr "Hárjehallamat jagiid mielde ({0} j.)"
 
 #. {0} = monthsN
-#: lib/ui/stats_screen.dart:546
+#: lib/ui/stats_screen.dart:562
 msgid "Treenit kuukausittain ({0} kk)"
 msgstr "Hárjehallamat mánuid mielde ({0} mán.)"
 
-#: lib/ui/stats_screen.dart:547
+#: lib/ui/stats_screen.dart:563
 msgid "Treenit viikoittain (1 viikko)"
 msgstr "Hárjehallamat vahkuid mielde (1 vahkku)"
 
 #. {0} = weeksN
-#: lib/ui/stats_screen.dart:548
+#: lib/ui/stats_screen.dart:564
 msgid "Treenit viikoittain ({0} viikkoa)"
 msgstr "Hárjehallamat vahkuid mielde ({0} vahku)"
 
-#: lib/ui/stats_screen.dart:549
+#: lib/ui/stats_screen.dart:565
 msgid "Treenit viikoittain (13 viikkoa)"
 msgstr "Hárjehallamat vahkuid mielde (13 vahku)"
 
-#: lib/ui/stats_screen.dart:549
+#: lib/ui/stats_screen.dart:565
 msgid "Treenit viikoittain (12 viikkoa)"
 msgstr "Hárjehallamat vahkuid mielde (12 vahku)"
 
-#: lib/ui/stats_screen.dart:568
+#: lib/ui/stats_screen.dart:584
 msgid "toteutunut, keskimäärin viikossa"
 msgstr "dahkkon, gaskamearálaččat vahkus"
 
-#: lib/ui/stats_screen.dart:574
+#: lib/ui/stats_screen.dart:590
 msgid "Huomiot ja ehdotukset"
 msgstr "Fuomášumit ja evttohusat"
 
-#: lib/ui/stats_screen.dart:587
+#: lib/ui/stats_screen.dart:603
 msgid "Fiilis viikoittain (12 viikkoa)"
 msgstr "Dovdu vahkuid mielde (12 vahku)"
 
-#: lib/ui/stats_screen.dart:589
+#: lib/ui/stats_screen.dart:605
 msgid ""
 "Merkitse treenin lopuksi \"Miltä tuntui?\", niin näet täällä, miten "
 "treenit tuntuvat."
@@ -10895,43 +10903,43 @@ msgstr ""
 "hárjehallamat dovdojit."
 
 #. {0} = fmtDec(fs.overall!, 1)
-#: lib/ui/stats_screen.dart:597
+#: lib/ui/stats_screen.dart:613
 msgid "Asteikko 1 = 😫 raskas … 5 = 🤩 loistava. Keskiarvo {0}."
 msgstr "Skála 1 = 😫 lossat … 5 = 🤩 hui buorre. Gaskamearri {0}."
 
-#: lib/ui/stats_screen.dart:598
+#: lib/ui/stats_screen.dart:614
 msgid "Viikonpäivittäin"
 msgstr "Vahkkobeaivvi mielde"
 
-#: lib/ui/stats_screen.dart:605
+#: lib/ui/stats_screen.dart:621
 msgid "Treeneittäin"
 msgstr "Hárjehallama mielde"
 
-#: lib/ui/stats_screen.dart:611
+#: lib/ui/stats_screen.dart:627
 msgid "Raskaimmilta tuntuvat liikkeet"
 msgstr "Hárjehusat mat dovdojit eanemusat lossadin"
 
-#: lib/ui/stats_screen.dart:616
+#: lib/ui/stats_screen.dart:632
 msgid "Voimakehitys (arvioitu maksimi, 6 kk)"
 msgstr "Fápmoovdáneapmi (árvvoštallon eanemus deaddu, 6 mánu)"
 
-#: lib/ui/stats_screen.dart:634
+#: lib/ui/stats_screen.dart:650
 msgid "kevyt jakso"
 msgstr "geahpas áigodat"
 
-#: lib/ui/stats_screen.dart:664
+#: lib/ui/stats_screen.dart:680
 msgid "Kalenteri"
 msgstr "Kaleandar"
 
-#: lib/ui/stats_screen.dart:669
+#: lib/ui/stats_screen.dart:685
 msgid "Uni ja palautuminen"
 msgstr "Oađđin ja vuoiŋŋasteapmi"
 
-#: lib/ui/stats_screen.dart:692
+#: lib/ui/stats_screen.dart:708
 msgid "Tilastot"
 msgstr "Statistihkka"
 
-#: lib/ui/stats_screen.dart:1017
+#: lib/ui/stats_screen.dart:1033
 msgid ""
 "Ei vielä punnituksia. Lisää paino etusivulta tai Lisää → Asetukset → "
 "Paino ja pituus."
@@ -10939,21 +10947,21 @@ msgstr ""
 "Ii vel deaddovihkkemat. Lasit deattu ovdasiiddus dahje Eanet → "
 "Ásahusat → Deaddu ja guhkkodat."
 
-#: lib/ui/stats_screen.dart:1060
+#: lib/ui/stats_screen.dart:1076
 msgid "muutos jaksolla"
 msgstr "rievdan áigodagas"
 
-#: lib/ui/stats_screen.dart:1078
+#: lib/ui/stats_screen.dart:1094
 msgid "Pituus puuttuu: lisää se asetuksista, niin näet painoindeksin."
 msgstr "Guhkkodat váilu: lasit dan ásahusain, de oainnát deaddoindeavssa."
 
 #. {0} = fmtDec(18.5 * h * h / 10000, 1)
 #. {1} = fmtDec(25 * h * h / 10000, 1)
-#: lib/ui/stats_screen.dart:1079
+#: lib/ui/stats_screen.dart:1095
 msgid "Vihreä alue: painoindeksi 18,5–25 ({0}–{1} kg)."
 msgstr "Ruoná guovlu: deaddoindeaksa 18,5–25 ({0}–{1} kg)."
 
-#: lib/ui/stats_screen.dart:1088
+#: lib/ui/stats_screen.dart:1104
 msgid "Punnitusten korjaus ja pituus: Lisää → Asetukset → Paino ja pituus."
 msgstr ""
 "Deaddovihkkemiid divvun ja guhkkodat: Eanet → Ásahusat → Deaddu ja "
@@ -10961,11 +10969,11 @@ msgstr ""
 
 #. {0} = r.timed
 #. {1} = r.parts
-#: lib/ui/stats_screen.dart:1155
+#: lib/ui/stats_screen.dart:1171
 msgid "aikaa, {0}/{1} treenistä"
 msgstr "áigi, {0}/{1} hárjehallamis"
 
-#: lib/ui/stats_screen.dart:1155
+#: lib/ui/stats_screen.dart:1171
 msgid "aikaa"
 msgstr "áigi"
 
@@ -10980,10 +10988,6 @@ msgstr "Dát vahkku"
 #: lib/ui/stats_tabs.dart:100
 msgid "Seuraava viikko"
 msgstr "Boahtte vahkku"
-
-#: lib/ui/stats_tabs.dart:111
-msgid "salitreeni"
-msgstr "sálehárjehallan"
 
 #: lib/ui/stats_tabs.dart:117
 msgid "liikuntaa"

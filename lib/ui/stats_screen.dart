@@ -182,7 +182,13 @@ class _StatsScreenState extends State<StatsScreen> {
   String _label(DateTime a, DateTime b) {
     if (_custom) return '${numDate(a, year: true)} – ${numDate(addDays(b, -1), year: true)}';
     // 30 pv: päivämäärät näkyvät, jotta jakson pituus on selvä (esim. "2.11. – 1.12.").
-    if (_span == 'month') return '${numDate(a)} – ${numDate(addDays(b, -1))}';
+    // Vuosi mukaan, kun jakso ei ole kokonaan tänä vuonna ("12.12.2025 – 10.1.2026"); kalenterikuukauden nimessä
+    // vuosi oli aina (yötesti 2.12.).
+    if (_span == 'month') {
+      final e = addDays(b, -1), y = DateTime.now().year;
+      final year = a.year != y || e.year != y;
+      return '${numDate(a, year: year)} – ${numDate(e, year: year)}';
+    }
     if (_months > 1) return '${_monthName(a)} – ${_monthName(DateTime(b.year, b.month - 1))}';
     final e = addDays(b, -1);
     return t('viikko {0}.{1}.–{2}.{3}.', [a.day, a.month, e.day, e.month]);
@@ -269,9 +275,12 @@ class _StatsScreenState extends State<StatsScreen> {
             // katkaistuna; rivin ruudut venyvät samankorkuisiksi (IntrinsicHeight).
             FitLabel(label, style: sub),
             // Muutosrivi aina paikallaan ja yhtä korkea (myös korostettu lasku), jotta rivin ruudut ovat yhtä korkeita.
+            // Korkeus tekstikoon mukaan: kiinteä 19 leikkasi punaisen pillerin alareunan jo tekstikoolla Normaali
+            // (1,15; yötesti 2.12. Nothing). FittedBox pienentää varmuudeksi, jos rivi ei silti mahdu.
             SizedBox(
-              height: 19,
-              child: Center(
+              height: MediaQuery.textScalerOf(context).scale(14) + 8,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
                 child: d.startsWith('↓')
                     ? RedNote(d, pill: true)
                     : Text(d.isEmpty ? ' ' : d, style: TextStyle(fontSize: 11, color: greenText(context))),
@@ -425,7 +434,14 @@ class _StatsScreenState extends State<StatsScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                tile('${r.sessions}', kind == 'all' ? t('treeniä') : t('salitreeniä'), delta(r.sessions, p.sessions)),
+                tile(
+                  '${r.sessions}',
+                  // Yksikkö: "1 treeni", ei "1 treeniä" (yötesti 2.12.).
+                  kind == 'all'
+                      ? (r.sessions == 1 ? t('treeni') : t('treeniä'))
+                      : (r.sessions == 1 ? t('salitreeni') : t('salitreeniä')),
+                  delta(r.sessions, p.sessions),
+                ),
                 const SizedBox(width: 6),
                 tile(
                   r.minutes == 0 ? '–' : _hours(r.minutes),
@@ -452,7 +468,7 @@ class _StatsScreenState extends State<StatsScreen> {
                       : '${r.volume > p.volume ? '↑' : '↓'} ${_vol((r.volume - p.volume).abs())}',
                 ),
                 const SizedBox(width: 6),
-                tile('${r.prs}', t('ennätystä'), ''),
+                tile('${r.prs}', r.prs == 1 ? t('ennätys') : t('ennätystä'), ''),
               ],
             ),
           ),
