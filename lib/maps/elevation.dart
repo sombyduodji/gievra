@@ -14,6 +14,12 @@ const elevMagic = 'GVELEV1\u0000';
 const elevMagic2 = 'GVELEV2\u0000';
 const elevAttribution = 'Korkeusmalli 10 m © Maanmittauslaitos 2019, CC BY 4.0';
 
+/// Lähdeilmoitus näkymän kielellä (reitillä voi olla kaksi lähdettä, " · "). Copernicuksen lause pysyy sellaisenaan.
+String elevSourceText(String source) => source
+    .split(' · ')
+    .map((s) => s == elevAttribution ? l10n.t('Korkeusmalli 10 m © Maanmittauslaitos 2019, CC BY 4.0') : s)
+    .join(' · ');
+
 /// Copernicus DEM GLO-30:n lisenssin vaatima ilmoitus muokatusta aineistosta (ei käännetä).
 const copernicusAttribution =
     'produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 '

@@ -1643,25 +1643,38 @@ class _DayCell extends StatelessWidget {
                       : null,
                   child: ring,
                 ),
+                // Enintään renkaan levyinen: kuvake ja kolme pistettä pienenevät yhdessä, nauha pysyy paikallaan.
                 SizedBox(
+                  width: 34,
                   height: 9,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Tauon ensimmäinen päivä (rivillä): syyn kuvake, ettei väriä tarvitse muistaa.
-                      if (pause != null && !joinLeft)
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(0, 1, 1, 0),
-                          child: Text(pauseEmoji(pause!), style: const TextStyle(fontSize: 7, height: 1)),
-                        ),
-                      for (final c in dots)
-                        Container(
-                          width: 6,
-                          height: 6,
-                          margin: const EdgeInsets.fromLTRB(1, 3, 1, 0),
-                          decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-                        ),
-                    ],
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Tauon ensimmäinen päivä (rivillä): syyn kuvake, ettei väriä tarvitse muistaa. Kuvake on
+                        // riviä korkeampi ja ulottuu renkaan alareunaan (yötesti 1.12.: 7 px oli liian pieni).
+                        if (pause != null && !joinLeft)
+                          SizedBox(
+                            width: 14,
+                            height: 9,
+                            child: OverflowBox(
+                              alignment: Alignment.bottomCenter,
+                              maxHeight: 11,
+                              child: FittedBox(
+                                child: Text(pauseEmoji(pause!), style: const TextStyle(fontSize: 11, height: 1)),
+                              ),
+                            ),
+                          ),
+                        for (final c in dots)
+                          Container(
+                            width: 6,
+                            height: 6,
+                            margin: const EdgeInsets.fromLTRB(1, 3, 1, 0),
+                            decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ],

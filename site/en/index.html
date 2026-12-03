@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gievra – Training log</title>
 <meta name="description" content="Gievra: a free, open-source training log for the gym, running and other sports. Your training, your files. Try it in your browser and build your own program.">
@@ -47,7 +49,7 @@
 </div>
 
 <section id="uusinta">
-  <p class="note"><b>Latest</b> <span class="badge">0.7.6</span> an overlapping break asks before removing the old one, workouts remember their time zone when you travel, and program weeks are counted correctly across clock changes. <a href="changes.html"><b>All changes →</b></a></p>
+  <p class="note"><b>Latest</b> <span class="badge">0.7.6.1</span> bigger break icons in the calendar, an overlapping break asks before removing the old one, workouts remember their time zone when you travel, and program weeks are counted correctly across clock changes. <a href="changes.html"><b>All changes →</b></a></p>
 </section>
 
 <section id="ominaisuudet">
@@ -63,7 +65,7 @@
       </ul>
     </div>
   </div>
-  <div class="feature" style="margin-top:14px">
+  <div class="feature vali">
     <img src="../kuvat/en/palautuminen.png" alt="Recovery card: night heart rate 50, HRV 42 ms, breathing, oxygen, temperature, sleep 6 h 10 min in yellow and load normal; Sleep card with rings below">
     <div>
       <h3>😴 Recovery and sleep (optional)</h3>
@@ -75,7 +77,7 @@
       </ul>
     </div>
   </div>
-  <div class="feature" style="margin-top:14px">
+  <div class="feature vali">
     <img src="../kuvat/en/health.png" alt="A run's Watch data card: calories, average and max heart rate and steps fetched from Health Connect">
     <div>
       <h3>⌚ Data from your watch or ring</h3>
@@ -86,7 +88,7 @@
       </ul>
     </div>
   </div>
-  <h3 style="margin:26px 0 12px;font-size:20px">All features</h3>
+  <h3 class="valiotsikko">All features</h3>
   <div class="grid">
     <div class="card">
       <h3>💪 Gym workouts with one hand</h3>
@@ -191,10 +193,10 @@
       <p class="sub"><small>The route in the picture is a made-up example. Maps © OpenStreetMap contributors (ODbL).</small></p>
     </div>
   </div>
-  <div class="feature" style="margin-top:14px">
+  <div class="feature vali">
     <img src="../kuvat/en/kartat.png" alt="The Maps screen: country choice with Finland, Denmark, Iceland, Ireland, Norway, Spain, Sweden and the United Kingdom">
     <div>
-      <h3 style="margin:0 0 6px">🗺️ Available maps</h3>
+      <h3>🗺️ Available maps</h3>
       <ul>
         <li><b>Finland</b>: all 308 municipalities, towns and cities included (Statistics Finland 2026), or the whole country as one file; also ⛰️ elevation data per municipality (climbs and elevation profile)</li>
         <li>⛰️ elevation data for the other countries too, per area (Copernicus, about 30 m)</li>
@@ -209,7 +211,7 @@
   </div>
   <div class="maphaku" id="maphaku" data-src="../kartat.json">
     <h3>⬇️ Download maps on a computer or straight to your phone</h3>
-    <p class="sub" style="margin:0">The app downloads maps by itself, but you can also get them here, e.g. over Wi-Fi or on a computer, and move them to your phone.</p>
+    <p class="sub tiivis">The app downloads maps by itself, but you can also get them here, e.g. over Wi-Fi or on a computer, and move them to your phone.</p>
     <div class="haku">
       <input type="search" placeholder="Municipality, city or region" aria-label="Search maps by municipality, city or region name" autocomplete="off">
       <select aria-label="Country"><option value="">All countries</option></select>
@@ -261,7 +263,7 @@
     <tr><th>Bug report and backup</th><td>no connections: Android's share menu, the app you choose does the sending</td></tr>
     <tr><th>In the background and at startup</th><td>no connections</td></tr>
   </table>
-  <p class="note" style="margin-top:14px">When you download maps, GitHub sees your IP address and which
+  <p class="note vali">When you download maps, GitHub sees your IP address and which
   municipality packs you download, but not your location, device identifiers or any account. The app has no
   analytics, ads, crash reporting or Google Play services. Links (source code, support, OpenStreetMap) open in
   your browser only when you tap them.</p>
@@ -305,7 +307,7 @@
 </section>
 </div>
 <footer>
-  <div class="band" style="margin-bottom:16px"></div>
+  <div class="band ala"></div>
   Gievra – Training log · Juha Somby · <a href="https://github.com/sombyduodji/gievra/blob/main/LICENSE">GPL-3.0</a> ·
   <a href="mailto:treeni@somby.fi">treeni@somby.fi</a><br>
   <span lang="fi">Sovellus ja sivu myös suomeksi: <a href="../">suomenkielinen sivu</a>.</span>

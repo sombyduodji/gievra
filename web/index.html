@@ -17,6 +17,10 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <!-- Vain oma palvelin. wasm-unsafe-eval: CanvasKit; blob: ja data: Flutterin kuvat, fontit ja työsäikeet;
+       unsafe-inline tyyleissä: Flutter lisää omat tyylinsä. GitHub Pages ei anna asettaa HTTP-otsakkeita. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Gievra – Treenipäiväkirja: maksuton, avoin treenipäiväkirja. Demo ja ohjelmatyökalu: tee ohjelmapohja (.gmd) ja tuo se sovellukseen.">
 

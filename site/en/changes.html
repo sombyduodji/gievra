@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gievra – Changes</title>
 <meta name="description" content="Gievra – Training log: the changes in every version, newest first.">
@@ -20,6 +22,17 @@
   <p class="sub">New features and fixes in every version, newest first.</p>
   <p class="sub"><a href="./">← Gievra home page</a></p>
 </header>
+
+<section>
+  <h2>Fixes <span class="badge">0.7.6.1</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>Breaks:</b> the icon for the reason of a break (🤒 🏖 🩹) is clearly bigger in the calendar.</li>
+      <li><b>Elevation data:</b> the source of the Finnish elevation data is shown in English and North Sámi in those app languages.</li>
+      <li><b>Home page and browser version:</b> the pages only load content from their own server (Content-Security-Policy) and don't tell other sites which page you came from.</li>
+    </ul>
+  </div>
+</section>
 
 <section>
   <h2>Fixes <span class="badge">0.7.6</span></h2>
@@ -277,7 +290,7 @@
       </ul>
     </div>
   </div>
-  <div class="feature" style="margin-top:14px">
+  <div class="feature vali">
     <img src="../kuvat/en/kalorit.png" alt="Run summary: time, distance, pace and average heart rate, calorie ring 442 kcal with 396 active, and effort from heart rate">
     <div>
       <ul>
@@ -498,7 +511,7 @@
 <section>
   <h2>GPS and offline maps in eight countries <span class="badge">0.2.9</span></h2>
   <p>GPS mode, the available maps and the map search are on the <a href="./#kartat">home page</a>.</p>
-  <div class="grid" style="margin-top:14px">
+  <div class="grid vali">
     <div class="card">
       <h3>💪 In the gym</h3>
       <ul>
@@ -523,7 +536,7 @@
 </section>
 </div>
 <footer>
-  <div class="band" style="margin-bottom:16px"></div>
+  <div class="band ala"></div>
   Gievra – Training log · Juha Somby · <a href="https://github.com/sombyduodji/gievra/blob/main/LICENSE">GPL-3.0</a> ·
   <a href="mailto:treeni@somby.fi">treeni@somby.fi</a><br>
   <span lang="fi">Sovellus ja sivu myös suomeksi: <a href="../">suomenkielinen sivu</a>.</span>

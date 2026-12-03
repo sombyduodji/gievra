@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_info.dart';
 import '../app_state.dart';
-import '../maps/elevation.dart' show elevAttribution, copernicusAttribution;
+import '../maps/elevation.dart' show elevAttribution, elevSourceText, copernicusAttribution;
 import '../theme.dart';
 import 'widgets.dart';
 import '../l10n.dart';
@@ -102,7 +102,7 @@ class LicensesScreen extends StatelessWidget {
           for (final (name, what, lic) in [
             ('© OpenStreetMap contributors', t('Karttapakettien tiedot (tiet, polut, paikat)'), 'ODbL 1.0'),
             ('Protomaps basemap', t('Kartan tyyli (vaalea ja tumma)'), 'CC0'),
-            (elevAttribution, t('Nousut ja korkeusprofiili Suomessa'), 'CC BY 4.0'),
+            (elevSourceText(elevAttribution), t('Nousut ja korkeusprofiili Suomessa'), 'CC BY 4.0'),
             ('Copernicus DEM GLO-30', '$copernicusAttribution.', t('muualla')),
           ])
             Padding(

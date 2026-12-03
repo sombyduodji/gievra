@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:treenipaivakirja/gps_filter.dart';
+import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/maps/elevation.dart';
 import 'package:treenipaivakirja/maps/map_store.dart';
 
@@ -300,6 +301,18 @@ void main() {
       expect(MapCatalog.fromJson({...se, 'elevAttribution': 'X'}).elevSource, 'X');
       expect(copernicusAttribution, contains('produced using Copernicus WorldDEM-30'));
     });
+  });
+
+  test('Korkeustietojen lähde näkymän kielellä; Copernicuksen lause sellaisenaan', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    expect(elevSourceText(elevAttribution), elevAttribution);
+    await setUiLang('en');
+    addTearDown(() => setUiLang('fi'));
+    const en = 'Elevation model 10 m © National Land Survey of Finland 2019, CC BY 4.0';
+    expect(elevSourceText(elevAttribution), en);
+    expect(elevSourceText('$elevAttribution · $copernicusAttribution'), '$en · $copernicusAttribution');
+    await setUiLang('se');
+    expect(elevSourceText(elevAttribution), contains('Eanandiehtovirgi'));
   });
 
   test('Lohkomuoto (v2): samat korkeudet; reitti lataa vain tarvitsemansa lohkot', () async {

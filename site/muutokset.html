@@ -2,6 +2,8 @@
 <html lang="fi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gievra – Muutokset</title>
 <meta name="description" content="Gievra – Treenipäiväkirja: kaikkien versioiden muutokset uusimmasta vanhimpaan.">
@@ -20,6 +22,17 @@
   <p class="sub">Kaikkien versioiden uudet ominaisuudet ja korjaukset, uusin ensin.</p>
   <p class="sub"><a href="./">← Gievran kotisivulle</a></p>
 </header>
+
+<section>
+  <h2>Korjauksia <span class="badge">0.7.6.1</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>Tauot:</b> tauon syyn kuvake (🤒 🏖 🩹) on kalenterissa selvästi isompi.</li>
+      <li><b>Korkeustiedot:</b> Suomen korkeustietojen lähde näkyy englannin- ja saamenkielisessä sovelluksessa omalla kielellä.</li>
+      <li><b>Kotisivu ja selainversio:</b> sivut lataavat sisältöä vain omalta palvelimeltaan (Content-Security-Policy) eivätkä kerro muille sivustoille, miltä sivulta tulet.</li>
+    </ul>
+  </div>
+</section>
 
 <section>
   <h2>Korjauksia <span class="badge">0.7.6</span></h2>
@@ -277,7 +290,7 @@
       </ul>
     </div>
   </div>
-  <div class="feature" style="margin-top:14px">
+  <div class="feature vali">
     <img src="kuvat/kalorit.png" alt="Juoksun yhteenveto: aika, matka, vauhti ja keskisyke, kalorirengas 442 kcal, joista 396 aktiivisia, ja rasitus sykkeestä">
     <div>
       <ul>
@@ -498,7 +511,7 @@
 <section>
   <h2>GPS ja offline-kartat kahdeksassa maassa <span class="badge">0.2.9</span></h2>
   <p>GPS-tila, saatavilla olevat kartat ja karttahaku ovat <a href="./#kartat">kotisivulla</a>.</p>
-  <div class="grid" style="margin-top:14px">
+  <div class="grid vali">
     <div class="card">
       <h3>💪 Salille</h3>
       <ul>
@@ -523,7 +536,7 @@
 </section>
 </div>
 <footer>
-  <div class="band" style="margin-bottom:16px"></div>
+  <div class="band ala"></div>
   Gievra – Treenipäiväkirja · Juha Somby · <a href="https://github.com/sombyduodji/gievra/blob/main/LICENSE">GPL-3.0</a> ·
   <a href="mailto:treeni@somby.fi">treeni@somby.fi</a><br>
   <span lang="en">Free, open-source training log in Finnish, English and North Sámi: <a href="en/changes.html">English page</a>.</span>

@@ -9,7 +9,7 @@ import '../app_info.dart';
 import '../gps_recorder.dart';
 import '../app_state.dart';
 import '../l10n.dart';
-import '../maps/elevation.dart' show copernicusAttribution;
+import '../maps/elevation.dart' show copernicusAttribution, elevSourceText;
 import '../maps/map_store.dart';
 import '../models.dart';
 import '../theme.dart';
@@ -661,7 +661,7 @@ class _MapsScreenState extends State<MapsScreen> {
                       // Korkeustiedot: maan lähde ja lisenssin vaatima ilmoitus (Copernicus: myös vastuuvapaus).
                       if (c.packs.any((x) => x.elev != null)) ...[
                         const SizedBox(height: 4),
-                        Text(t('Korkeustiedot: {0}.', [c.elevSource]), style: sub),
+                        Text(t('Korkeustiedot: {0}.', [elevSourceText(c.elevSource)]), style: sub),
                         if (c.elevSource == copernicusAttribution)
                           Text(
                             'The organisations in charge of the Copernicus programme by law or by delegation do not '

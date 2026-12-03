@@ -60,7 +60,7 @@ class ElevationCard extends StatelessWidget {
               Text('${fmtNum((km * 10).round() / 10)} km', style: sub),
             ],
           ),
-          Text(profile.attribution, style: sub.copyWith(fontSize: 10)),
+          Text(elevSourceText(profile.attribution), style: sub.copyWith(fontSize: 10)),
         ],
       ),
     );
