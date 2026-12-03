@@ -248,7 +248,7 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
   String _dayLabel() {
     final today = dateOnly(DateTime.now());
     if (_day == today) return t('Tänään · {0}', [shortDate(_day)]);
-    if (_day == today.subtract(const Duration(days: 1))) return t('Eilen · {0}', [shortDate(_day)]);
+    if (_day == addDays(today, -1)) return t('Eilen · {0}', [shortDate(_day)]);
     return shortDate(_day);
   }
 
@@ -351,7 +351,7 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
             children: [
               IconButton(
                 tooltip: t('Edellinen päivä'),
-                onPressed: () => _setDay(_day.subtract(const Duration(days: 1))),
+                onPressed: () => _setDay(addDays(_day, -1)),
                 icon: const Icon(Icons.chevron_left),
               ),
               Expanded(
@@ -363,7 +363,7 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
               ),
               IconButton(
                 tooltip: t('Seuraava päivä'),
-                onPressed: _day == today ? null : () => _setDay(_day.add(const Duration(days: 1))),
+                onPressed: _day == today ? null : () => _setDay(addDays(_day, 1)),
                 icon: const Icon(Icons.chevron_right),
               ),
             ],

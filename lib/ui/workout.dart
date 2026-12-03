@@ -63,7 +63,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     if (_isToday) return true;
     final s = w.started;
     if (s == null || w.minutes != null || w.fixedTime || dateOnly(s) != w.date) return false;
-    final age = DateTime.now().difference(s);
+    final age = DateTime.now().difference(w.startedAt!);
     return !age.isNegative && age < const Duration(hours: 5);
   }
 
@@ -107,7 +107,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     _hadContent = !w.isEmpty;
     // Ajastin käynnistyy, kun tämän päivän uusi treeni avataan (ei jo kirjattuun treeniin).
     if (_isToday && w.started == null && w.minutes == null && w.exercises.every((e) => e.sets.isEmpty)) {
-      w.started = DateTime.now();
+      w.setStart(DateTime.now());
     }
     if (_live && w.started != null) {
       _tick = Timer.periodic(const Duration(seconds: 30), (_) => mounted ? setState(() {}) : null);
@@ -140,7 +140,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
 
   int? get _elapsed {
     if (w.started == null) return null;
-    final m = DateTime.now().difference(w.started!).inMinutes;
+    final m = DateTime.now().difference(w.startedAt!).inMinutes;
     return m < 0 || m > 300 ? null : m; // yli 5 h: kello on unohtunut päälle
   }
 
@@ -312,7 +312,9 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       // Treeni valmis (käyttäjä 20.11.): kello pysähtyy ja treeni tallentuu heti; fiilis kysytään yhteenvedon
       // alareunassa (ennen erillinen ikkuna, sitten yhteenveto ja Sulje).
       // Kesto lopetusnapautuksen hetkellä.
-      final endSec = _live && _elapsed != null && !w.fixedTime ? DateTime.now().difference(w.started!).inSeconds : null;
+      final endSec = _live && _elapsed != null && !w.fixedTime
+          ? DateTime.now().difference(w.startedAt!).inSeconds
+          : null;
       rest.stop(); // treeni valmis: ei palautusmuistutusta
       // Kellon tai käsin asetettu kesto voittaa ajastimen.
       // Tarkka kesto sekunteina (käyttäjä 16.11.: tallennetaan ja lasketaan tarkasta, vain yhteenvedot pyöristetään);
@@ -354,7 +356,10 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       w.seconds = null; // käsin asetettu kesto korvaa ajanoton tarkan ajan
       w.manualTime = true;
       w.watchTime = false;
-      if (start != null) w.started = DateTime(w.date.year, w.date.month, w.date.day, start.hour, start.minute);
+      if (start != null) {
+        final s = DateTime(w.date.year, w.date.month, w.date.day, start.hour, start.minute);
+        w.started == null ? w.setStart(s) : w.started = s; // muokattu kellonaika: treenin vyöhyke ennallaan
+      }
     });
     await _save();
   }

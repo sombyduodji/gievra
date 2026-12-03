@@ -212,10 +212,10 @@ class GpsRecorder extends ChangeNotifier {
       await f.writeAsString(
         jsonEncode({
           'sport': sport,
-          'started': startedAt?.toIso8601String(),
+          'started': startedAt?.toUtc().toIso8601String(),
           'paused': state == RecState.paused,
           'pauses': [
-            for (final (a, b) in pauses) [a.toIso8601String(), b?.toIso8601String()],
+            for (final (a, b) in pauses) [a.toUtc().toIso8601String(), b?.toUtc().toIso8601String()],
           ],
         }),
       );
@@ -287,12 +287,15 @@ class GpsRecorder extends ChangeNotifier {
       sport = m['sport'] as String? ?? '';
       _filter = GpsFilter(GpsLimits.forSport(sport));
       _lastFedTime = null;
-      startedAt = DateTime.tryParse(m['started'] as String? ?? '');
+      startedAt = DateTime.tryParse(m['started'] as String? ?? '')?.toLocal();
       pauses
         ..clear()
         ..addAll([
           for (final e in (m['pauses'] as List? ?? const []))
-            (DateTime.parse((e as List)[0] as String), e[1] == null ? null : DateTime.parse(e[1] as String)),
+            (
+              DateTime.parse((e as List)[0] as String).toLocal(),
+              e[1] == null ? null : DateTime.parse(e[1] as String).toLocal(),
+            ),
         ]);
       for (final fix in await source.savedFixes()) {
         _feed(fix, live: false);

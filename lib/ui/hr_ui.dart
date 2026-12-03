@@ -1392,7 +1392,7 @@ class _PadMatchState extends State<PadMatch> {
     final w = widget.w;
     setState(() => _busy = true);
     try {
-      final start = w.started!, end = start.add(Duration(seconds: w.durationSec ?? 3600));
+      final start = w.startedAt!, end = start.add(Duration(seconds: w.durationSec ?? 3600));
       final all = await (widget.fetch ?? HealthConnect.candidates)(
         start.subtract(const Duration(minutes: 30)),
         end.add(const Duration(minutes: 30)),

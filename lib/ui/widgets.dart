@@ -1010,7 +1010,7 @@ class PauseReminder extends StatelessWidget {
   Widget _build(BuildContext context) {
     final p = settings.activePause;
     if (p == null || (day != null && !p.covers(day!))) return const SizedBox.shrink();
-    final n = day == null ? p.days : dateOnly(day!).difference(p.start).inDays + 1;
+    final n = day == null ? p.days : daysBetween(p.start, day!) + 1;
     final cs = Theme.of(context).colorScheme;
     final title = p.injury
         ? t('🩹 Vammatauko päällä · {0}. päivä', [n])

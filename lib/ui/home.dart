@@ -1295,8 +1295,8 @@ class MonthCalendar extends StatelessWidget {
                   steps: stepsTabAvailable ? dailySteps.at(d) : null,
                   // Taukopäivät korostusnauhana myös viikkonäkymässä (käyttäjä 29.11., nauha + kuvake 30.11.).
                   pause: _calPause(d),
-                  joinLeft: d != days7.first && _samePause(d, d.subtract(const Duration(days: 1))),
-                  joinRight: d != days7.last && _samePause(d, d.add(const Duration(days: 1))),
+                  joinLeft: d != days7.first && _samePause(d, addDays(d, -1)),
+                  joinRight: d != days7.last && _samePause(d, addDays(d, 1)),
                   onTap: d.isAfter(today) ? null : () => showDay(context, d),
                 ),
             ],
@@ -1928,6 +1928,10 @@ class WorkoutRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final date = Text(shortDateY(w.date), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant));
+    // Vuodenvaihteessa päivässä on vuosi ("Wed 12/30/2026"): hyvin isolla tekstillä se vei nimen tilan, joten päivä
+    // siirtyy tekstien alle (yötesti 3.12. siirretyllä kellolla).
+    final dateBelow = textScale(context) > 1.5 && w.date.year != DateTime.now().year;
     return InkWell(
       onTap: () => _open(context, w.date, w),
       child: Padding(
@@ -1971,10 +1975,11 @@ class WorkoutRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                   ),
+                  if (dateBelow) date,
                 ],
               ),
             ),
-            Text(shortDateY(w.date), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+            if (!dateBelow) date,
           ],
         ),
       ),

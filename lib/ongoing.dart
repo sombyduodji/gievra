@@ -98,7 +98,7 @@ class Ongoing {
       if (w.minutes != null || w.feeling != null) continue; // Treeni valmis!
       // Lämmittely riittää (käyttäjä 17.11.: ilmoitusta ei näkynyt lämmittelyn aikana, vaikka syke kulki).
       if (w.exercises.every((e) => e.sets.isEmpty) && w.warmup == null) continue;
-      final age = now.difference(w.started!);
+      final age = now.difference(w.startedAt!);
       if (age.isNegative || age > const Duration(hours: 5)) continue;
       return w;
     }
@@ -120,7 +120,7 @@ class Ongoing {
     if (saved != null) return saved;
     final o = openGym;
     if (o == null || o.started == null || o.minutes != null || o.feeling != null) return null;
-    final age = now.difference(o.started!);
+    final age = now.difference(o.startedAt!);
     return age.isNegative || age > const Duration(hours: 5) ? null : o;
   }
 
@@ -134,7 +134,7 @@ class Ongoing {
       return (title, a.since!, false, '');
     }
     final gym = gymNow(workouts, now);
-    if (gym != null) return (t('Salitreeni käynnissä'), gym.started!, false, '');
+    if (gym != null) return (t('Salitreeni käynnissä'), gym.startedAt!, false, '');
     return null;
   }
 
@@ -328,7 +328,7 @@ class AwayActivity {
     if (d == null) return;
     final (w, extra) = d;
     final now = Ongoing.now();
-    final start = DateTime.tryParse(extra['swStart'] as String? ?? '');
+    final start = DateTime.tryParse(extra['swStart'] as String? ?? '')?.toLocal();
     var acc = Duration(milliseconds: (extra['swAccMs'] as int?) ?? 0);
     final e = Map<String, Object?>.from(extra);
     if (start != null) {
@@ -336,7 +336,7 @@ class AwayActivity {
       e.remove('swStart');
       e['swAccMs'] = acc.inMilliseconds;
     } else {
-      e['swStart'] = now.toIso8601String();
+      e['swStart'] = now.toUtc().toIso8601String();
     }
     await ActivityDraft.save(w, extra: e);
     final sport = w.activity;

@@ -138,7 +138,7 @@ class Pause {
   int get days {
     final today = dateOnly(DateTime.now());
     final last = end != null && end!.isBefore(today) ? end! : today;
-    return last.difference(start).inDays + 1;
+    return daysBetween(start, last) + 1;
   }
 }
 
@@ -1105,24 +1105,44 @@ class Settings extends ChangeNotifier {
     save ? _persist() : notifyListeners();
   }
 
+  /// Tauot, jotka uusi ([edit] null) tai muokattu tauko korvaa, koska päivät osuvat päällekkäin. Kysytään käyttäjältä
+  /// ennen tallennusta (3.12.): aiempi tauko katosi ennen huomaamatta.
+  List<Pause> replacedPauses(Pause? edit, DateTime start, DateTime? end) {
+    final s = dateOnly(start), e = end == null ? null : dateOnly(end);
+    if (edit != null) {
+      // Vain syy vaihtui: avoimen tauon rinnalla oleva tuleva loma säilyy (ennen sen muokkaus poisti avoimen).
+      if (edit.start == s && edit.end == e) return const [];
+      return [
+        for (final p in pauses)
+          if (!identical(p, edit) && (p.end == null || !p.end!.isBefore(s)) && (e == null || !p.start.isAfter(e))) p,
+      ];
+    }
+    // Avoin uusi tauko korvaa vain avoimen tai alkupäivän kattavan tauon (tuleva loma säilyy); päättyvä korvaa
+    // kaikki, joiden päivät osuvat sen päiville.
+    return [
+      for (final p in pauses)
+        if (p.end == null || (e == null ? p.covers(s) : (!p.end!.isBefore(s) && !p.start.isAfter(e)))) p,
+    ];
+  }
+
   /// Uusi tauko. [end] = viimeinen taukopäivä, jos tiedossa (tauko päättyy itsestään). Päällekkäiset tauot ja
   /// avoin tauko korvautuvat uudella.
   void startPause(String reason, DateTime start, [DateTime? end]) {
     final s = dateOnly(start), e = end == null ? null : dateOnly(end);
-    // Avoin uusi tauko korvaa vain avoimen tai alkupäivän kattavan tauon (tuleva loma säilyy); päättyvä korvaa
-    // kaikki, joiden päivät osuvat sen päiville.
-    bool overlaps(Pause p) => p.end == null || (e == null ? p.covers(s) : (!p.end!.isBefore(s) && !p.start.isAfter(e)));
-    pauses = [...pauses.where((p) => !overlaps(p)), Pause(s, reason, e)]..sort((a, b) => a.start.compareTo(b.start));
+    final replaced = replacedPauses(null, s, e);
+    pauses = [...pauses.where((p) => !replaced.contains(p)), Pause(s, reason, e)]
+      ..sort((a, b) => a.start.compareTo(b.start));
     _persist();
   }
 
   /// Tauon muokkaus jälkikäteen (syy, alku- ja päättymispäivä; null = jatkuu, kunnes lopetetaan).
   void updatePause(Pause old, String reason, DateTime start, DateTime? end) {
     final s = dateOnly(start), e = end == null ? null : dateOnly(end);
-    final others = pauses.where((p) => !identical(p, old));
-    bool overlaps(Pause p) => (p.end == null || !p.end!.isBefore(s)) && (e == null || !p.start.isAfter(e));
-    pauses = [...others.where((p) => !overlaps(p)), Pause(s, reason, e != null && e.isBefore(s) ? s : e)]
-      ..sort((a, b) => a.start.compareTo(b.start));
+    final replaced = replacedPauses(old, s, e);
+    pauses = [
+      ...pauses.where((p) => !identical(p, old) && !replaced.contains(p)),
+      Pause(s, reason, e != null && e.isBefore(s) ? s : e),
+    ]..sort((a, b) => a.start.compareTo(b.start));
     _persist();
   }
 

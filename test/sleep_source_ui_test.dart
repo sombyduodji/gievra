@@ -15,15 +15,16 @@ import 'package:treenipaivakirja/ui/home_extras_ui.dart';
 void main() {
   final t0 = dateOnly(DateTime.now());
   late Directory dir;
+  // Kesto tunteina eikä kellonaikana: kesäaikasiirtymän yö on tunnin lyhyempi tai pidempi (yötesti 3.12.).
   SleepSession s(String app, int h) => SleepSession(
     DateTime(t0.year, t0.month, t0.day - 1, 23),
-    DateTime(t0.year, t0.month, t0.day - 1, 23 + h),
+    DateTime(t0.year, t0.month, t0.day - 1, 23).add(Duration(hours: h)),
     app: app,
   );
   SleepNight n(String app, int h) => SleepNight(
     t0,
     DateTime(t0.year, t0.month, t0.day - 1, 23),
-    DateTime(t0.year, t0.month, t0.day - 1, 23 + h),
+    DateTime(t0.year, t0.month, t0.day - 1, 23).add(Duration(hours: h)),
     Duration(hours: h),
     app: app,
   );

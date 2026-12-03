@@ -22,6 +22,20 @@
 </header>
 
 <section>
+  <h2>Fixes <span class="badge">0.7.6</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>Breaks:</b> an overlapping break asks before the earlier one is removed, and changing only a break's reason no longer removes another break.</li>
+      <li><b>Travelling:</b> workout files now include the time zone. A workout's date and time stay the same when the phone changes zone or a backup is restored in another country, Health Connect data is fetched from the right hours, and the same workout isn't offered again. Old files are not changed.</li>
+      <li><b>Daylight saving time:</b> program weeks, deload weeks, weekly running totals and break days are counted correctly across clock changes (from 28 March 2027). Activities logged over a clock-change night get the right duration.</li>
+      <li><b>Health Connect:</b> the day arrows in the workout list work on clock-change days too, and the Watch data button no longer touches the tiles below it.</li>
+      <li><b>Large text:</b> last year's date no longer squeezes out the workout name on the home page, and the exercise buttons in the first setup are no longer cut off.</li>
+      <li><b>English:</b> dates in the Stats comparison use the same format as elsewhere.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
   <h2>Fixes <span class="badge">0.7.5.9</span></h2>
   <div class="card">
     <ul>
@@ -115,6 +129,7 @@
       <li><b>Clearer set logging:</b> target, suggestion and last time on their own rows with the numbers aligned; last time shows your best set. Two-dumbbell exercises show the weight per hand, kettlebells per bell; bodyweight exercises "9 reps".</li>
       <li><b>Weight suggestion is a choice:</b> <i>Settings → Training → Weight suggestion</i>: Suggestion (as before), Best of 6 wk (best set in the last six weeks) or Off.</li>
       <li><b>Changed weight is kept</b> when you visit the exercise list in between. <b>Sleep:</b> if last night's sleep isn't in Health Connect yet, the previous night is shown in grey with a note on how to update it.</li>
+      <li><b>Fixes:</b> on phones the app stays in portrait; a long exercise name wraps on the Done button; in the heart rate zones sheet an invalid height or weight can't be saved.</li>
     </ul>
   </div>
 </section>

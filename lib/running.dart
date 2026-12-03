@@ -26,7 +26,7 @@ List<RunWeek> runWeeks(List<Workout> runs, DateTime today, {int n = 12}) {
   final first = addDays(weekStart(dateOnly(today)), -7 * (n - 1));
   final weeks = [for (var i = 0; i < n; i++) RunWeek(addDays(first, 7 * i))];
   for (final r in runs) {
-    final i = r.date.difference(first).inDays ~/ 7;
+    final i = daysBetween(first, r.date) ~/ 7;
     if (r.date.isBefore(first) || i >= n) continue;
     weeks[i]
       ..km += r.distanceKm!

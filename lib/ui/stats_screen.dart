@@ -355,8 +355,9 @@ class _StatsScreenState extends State<StatsScreen> {
         _ when _custom =>
           hasEarlier ? t('Vertailu yhtä pitkään jaksoon ennen') : t('Ei vertailua: ennen jaksoa ei ole treenejä'),
         _ when partial => t('Vertailu edellisen jakson samoihin päiviin ({0}–{1})', [
-          MaterialLocalizations.of(context).formatShortMonthDay(pa),
-          MaterialLocalizations.of(context).formatShortMonthDay(addDays(pb, -1)),
+          // Sama muoto kuin jakson otsikossa (englanniksi oli "1 Jul–1 Sept", muualla "7/1"; yötesti 3.12.).
+          numDate(pa),
+          numDate(addDays(pb, -1)),
         ]),
         'quarter' => t('Vertailu edelliseen 3 kuukauteen'),
         'half' => t('Vertailu edelliseen 6 kuukauteen'),
@@ -578,7 +579,7 @@ class _StatsScreenState extends State<StatsScreen> {
               final ps = dateOnly(settings.program!.start);
               final from = ps.isAfter(a) && ps.isBefore(end) ? ps : a;
               final sets = loggedSets(ws, from, end);
-              final weeks = (end.difference(from).inDays / 7).clamp(1.0, 100000.0);
+              final weeks = (daysBetween(from, end) / 7).clamp(1.0, 100000.0);
               return {for (final e in sets.entries) e.key: (e.value / weeks * 10).round() / 10};
             }(),
             doneLabel: t('toteutunut, keskimäärin viikossa'),

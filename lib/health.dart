@@ -161,10 +161,11 @@ List<(String?, int)> stepOptions(HealthCandidate c) {
 (DateTime, DateTime, bool) workoutWindow(Workout w) {
   final secs = w.seconds ?? (w.minutes == null ? null : w.minutes! * 60);
   if (w.started != null) {
-    return (w.started!, w.started!.add(Duration(seconds: secs ?? 3600)), true);
+    final s = w.startedAt!;
+    return (s, s.add(Duration(seconds: secs ?? 3600)), true);
   }
   final day = DateTime(w.date.year, w.date.month, w.date.day);
-  return (day, day.add(const Duration(days: 1)), false);
+  return (day, addDays(day, 1), false); // kesäaikasiirtymän päivä on 23 tai 25 h
 }
 
 /// Ehdokkaat parhaasta huonoimpaan: päällekkäisyys treenin kanssa (osuus pidemmästä), muuten alkuaikojen ero.
@@ -218,7 +219,7 @@ void applyCandidate(Workout w, HealthCandidate c, {bool steps = false, int? chos
   if (!keepHr && (c.hrAvg != null || c.hrMax != null)) {
     // Kellon syke korvaa vyön tai aiemman kellon käyrän: käyrä kellon lukemista (käyttäjä 15.11.: Oura näyttää
     // käyrän, Gievra vain keskisykkeen), muuten pois, ettei käyrä ja alueet näytä eri lukuja kuin keskisyke ja maksimi.
-    final series = hrSeriesFromHealth(c.hrSamples);
+    final series = hrSeriesFor(w, c.hrSamples);
     if (series != null) {
       w.hrSeries = series;
     } else if (w.hrSource == 'sykevyö' || w.hrSource == 'kello') {
@@ -240,6 +241,12 @@ void applyCandidate(Workout w, HealthCandidate c, {bool steps = false, int? chos
     w.distanceKm = (c.meters! / 10).round() / 100;
   }
   w.healthSource = c.app;
+}
+
+/// Sykekäyrä treeniin [w]: alku treenin omana kellonaikana (käyrä tallennetaan kellonaikana kuten treenin alku).
+HrSeries? hrSeriesFor(Workout w, List<(DateTime, int)> samples) {
+  final s = hrSeriesFromHealth(samples);
+  return s == null ? null : HrSeries(w.wallTime(s.start), s.interval, s.values);
 }
 
 /// Health Connectin sykelukemista käyrä. Väli lähteen tiheyden mukaan (lukemien välien mediaani: Oura / Health Sync
@@ -537,7 +544,7 @@ bool isStrengthType(int? type) => type == 70 || type == 81 || type == 13;
     if (w.activity == null || w.started == null) return false;
     final secs = w.seconds ?? (w.minutes ?? 0) * 60;
     if (secs <= 0) return false;
-    final ws = w.started!, we = ws.add(Duration(seconds: secs));
+    final ws = w.startedAt!, we = ws.add(Duration(seconds: secs));
     final o = (c.end.isBefore(we) ? c.end : we).difference(c.start.isAfter(ws) ? c.start : ws).inSeconds;
     final shorter = c.duration.inSeconds < secs ? c.duration.inSeconds : secs;
     return o > 0 && shorter > 0 && o * 2 > shorter;
@@ -546,8 +553,8 @@ bool isStrengthType(int? type) => type == 70 || type == 81 || type == 13;
   // Salitreeni on jo lisätty, jos samaan aikaan olevaan salitreeniin on jo haettu kellon tiedot.
   bool gymHasIt(HealthCandidate c, Workout w) {
     if (w.activity != null || w.healthSource == null || w.started == null) return false;
-    final we = w.started!.add(Duration(seconds: w.durationSec ?? 0));
-    return w.started!.isBefore(c.end) && we.isAfter(c.start);
+    final we = w.startedAt!.add(Duration(seconds: w.durationSec ?? 0));
+    return w.startedAt!.isBefore(c.end) && we.isAfter(c.start);
   }
 
   final fresh = <HealthCandidate>[];
@@ -573,7 +580,6 @@ Workout workoutFromHealth(HealthCandidate c, String sport, {required int session
     title: sport,
     activity: sport,
     session: session,
-    started: c.start,
     seconds: secs,
     minutes: minutesFromSeconds(secs),
     distanceKm: km,
@@ -582,6 +588,7 @@ Workout workoutFromHealth(HealthCandidate c, String sport, {required int session
     hrMax: c.hrMax,
     watchTime: true,
   );
+  w.setStart(c.start);
   if ((sp?.steps ?? false) && (c.steps ?? 0) > 0) w.steps = c.steps;
   w.healthSource = c.app;
   w.hcId = c.id;
@@ -596,7 +603,7 @@ Workout workoutFromHealth(HealthCandidate c, String sport, {required int session
     for (final w in sameDay)
       if (w.activity == null && w.hcId == null) w,
   ];
-  int dist(Workout w) => w.started == null ? 1 << 30 : w.started!.difference(c.start).inMinutes.abs();
+  int dist(Workout w) => w.started == null ? 1 << 30 : w.startedAt!.difference(c.start).inMinutes.abs();
   gyms.sort((a, b) => dist(a).compareTo(dist(b)));
   final found = gyms.isEmpty ? null : gyms.first.copy();
   final w =
@@ -606,7 +613,7 @@ Workout workoutFromHealth(HealthCandidate c, String sport, {required int session
         title: 'Treeni', // tiedostoon suomeksi kuten muutkin
         session: nextSession,
       );
-  w.started = c.start;
+  w.setStart(c.start);
   w.minutes = (c.duration.inSeconds / 60).round().clamp(1, 600);
   // Kellon tarkka kesto sekunteina (yhteenvedot pyöristävät minuuteiksi).
   w.seconds = c.duration.inSeconds.clamp(1, 600 * 60);

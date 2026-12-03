@@ -76,6 +76,38 @@ void main() {
     });
   }
 
+  // Salitreenissä painike oli kiinni ruuduissa, ja ruudut olivat isolla tekstillä eri korkuiset (yötesti 3.12.).
+  for (final scale in [1.0, 1.3, 2.0]) {
+    testWidgets('Kellon tiedot: väli painikkeen ja ruutujen välissä, samankorkuiset ruudut ($scale)', (tester) async {
+      final w = Workout(date: DateTime(2026, 11, 20), title: 'Koko keho A');
+      tester.view.physicalSize = const Size(700, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, c) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+            child: c!,
+          ),
+          home: Scaffold(
+            body: WatchCard(w: w, onChanged: () {}, withDuration: true),
+          ),
+        ),
+      );
+      final boxes = [
+        for (final l in ['kesto', 'kalorit', 'keskisyke', 'maksimisyke'])
+          tester.getRect(find.ancestor(of: find.text(l), matching: find.byType(InkWell)).first),
+      ];
+      final button = tester.getRect(find.byWidgetPredicate((x) => x is FilledButton));
+      expect(boxes.first.top - button.bottom, greaterThanOrEqualTo(6));
+      for (final b in boxes) {
+        expect(b.height, closeTo(boxes.first.height, .5));
+        expect(b.top, closeTo(boxes.first.top, .5));
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('Alapaneeli vierii matalassa ikkunassa (Flex-tila)', (tester) async {
     await pumpScaled(
       tester,

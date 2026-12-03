@@ -1646,6 +1646,41 @@ void removePauseUndo(BuildContext context, Pause pause) {
     );
 }
 
+/// Päivät osuvat aiemmalle tauolle: kysytään ennen korvaamista (3.12.). Ohinapautus ei sulje (kaksoisnapautus).
+Future<bool> _askReplacePauses(BuildContext context, List<Pause> replaced) async =>
+    await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('Korvataanko aiempi tauko?')),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(t('Tauko osuu samoille päiville. Nämä tauot poistuvat:')),
+              const SizedBox(height: 8),
+              for (final p in replaced)
+                Text(
+                  '${p.injury ? '🩹' : (p.sick ? '🤒' : '🏖')} ${numDate(p.start, year: true)} – '
+                  '${p.end == null ? t('lopetan itse') : numDate(p.end!, year: true)}',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('Peruuta'))),
+          FilledButton(
+            key: const ValueKey('pauseReplace'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(t('Korvaa')),
+          ),
+        ],
+      ),
+    ) ==
+    true;
+
 /// Tauon aloitus tai muokkaus ([edit]). Päättymispäivä on valinnainen: lomalla viimeinen päivä etukäteen, jolloin
 /// tauko päättyy itsestään; sairastaessa usein auki ja lopetetaan käsin (käyttäjä 16.11.). Alkupäivä voi olla
 /// tulevaisuudessa (loma ensi viikolla).
@@ -1709,6 +1744,7 @@ Future<void> showPauseDialog(BuildContext context, {Pause? edit}) async {
     },
   );
 
+  var asking = false;
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => StatefulBuilder(
@@ -1887,7 +1923,18 @@ Future<void> showPauseDialog(BuildContext context, {Pause? edit}) async {
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('Peruuta'))),
           FilledButton(
             key: const ValueKey('pauseSave'),
-            onPressed: () => Navigator.pop(ctx, true),
+            onPressed: () async {
+              if (asking) return;
+              final replaced = settings.replacedPauses(edit, start, end);
+              if (replaced.isNotEmpty) {
+                asking = true;
+                final yes = await _askReplacePauses(ctx, replaced);
+                asking = false;
+                // Peruuta: takaisin taukoikkunaan, valinnat tallella.
+                if (!yes || !ctx.mounted) return;
+              }
+              Navigator.pop(ctx, true);
+            },
             child: Text(edit == null ? t('Aloita tauko') : t('Tallenna')),
           ),
         ],

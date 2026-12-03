@@ -67,6 +67,10 @@ DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 /// Kalenteripäivien lisäys (Duration ei kelpaa: kesäaikasiirtymä siirtää kellonaikaa).
 DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
 
+/// Sama kellonaika [n] päivää myöhemmin (yön yli): 24 tuntia ei riitä kesäaikasiirtymän päivänä (23.30–00.10 oli
+/// 100 min; yötesti 3.12.).
+DateTime sameClock(DateTime d, int n) => DateTime(d.year, d.month, d.day + n, d.hour, d.minute, d.second);
+
 /// Kalenteripäiviä [from]-päivästä [to]-päivään. UTC-päivinä: paikallisella ajalla kesäaikaan siirtymän viikolla
 /// erotus on 71 h ja `inDays` yhtä liian pieni (3 päivää vanha yö näkyi "viime yönä").
 int daysBetween(DateTime from, DateTime to) =>
@@ -134,7 +138,44 @@ class Workout {
   final List<ExerciseEntry> exercises;
   String notes;
   double? bodyweight;
-  DateTime? started; // aloitusaika (kello)
+  DateTime? started; // aloitusaika (kello siellä, missä treeni tehtiin)
+
+  /// Aikavyöhyke aloitushetkellä minuutteina UTC:stä, tiedostossa "zone: +02:00" (käyttäjä 3.12.: matkustus).
+  /// Päivä ja kellonaika näkyvät aina sellaisina kuin ne olivat treenatessa; vyöhykkeestä tiedetään oikea hetki, kun
+  /// verrataan Health Connectiin, GPS-reittiin tai nykyhetkeen. null = vanha tiedosto: puhelimen vyöhyke.
+  int? zone;
+
+  /// Aloitus hetkenä [t] puhelimen nykyisellä vyöhykkeellä (ajanotto, GPS, Health Connect, käsin kirjattu uusi).
+  void setStart(DateTime t) {
+    started = t;
+    zone = t.timeZoneOffset.inMinutes;
+    // DateTime laskee kenttänsä vasta luettaessa: lukitaan kellonaika nyt, vaikka vyöhyke vaihtuisi kesken treenin.
+    final _ = t.hour;
+  }
+
+  /// Aloituksen oikea hetki puhelimen nykyisellä vyöhykkeellä ([started] on treenin oma kellonaika).
+  DateTime? get startedAt {
+    final s = started, z = zone;
+    if (s == null || z == null) return s;
+    return DateTime.utc(
+      s.year,
+      s.month,
+      s.day,
+      s.hour,
+      s.minute,
+      s.second,
+      s.millisecond,
+    ).subtract(Duration(minutes: z)).toLocal();
+  }
+
+  /// Hetki [t] treenin omana kellonaikana.
+  DateTime wallTime(DateTime t) {
+    final z = zone;
+    if (z == null) return t.toLocal();
+    final u = t.toUtc().add(Duration(minutes: z));
+    return DateTime(u.year, u.month, u.day, u.hour, u.minute, u.second, u.millisecond);
+  }
+
   int? minutes; // kesto, kun treeni merkittiin valmiiksi
   int? feeling; // 1–5, ks. feelings
 
@@ -288,6 +329,7 @@ class Workout {
 // warmup: Crosstrainer, 10 min
 // bodyweight: 86,5
 // start: 17:30
+// zone: +02:00
 // duration: 62 min
 // feeling: 4 🙂 Hyvä
 // tags: [treeni]
@@ -352,6 +394,18 @@ String fmtDec(num v, int digits) {
 
 double? parseNum(String s) => double.tryParse(s.trim().replaceAll(',', '.'));
 
+/// Aikavyöhyke tiedostoon: 120 -> "+02:00", -210 -> "-03:30".
+String zoneText(int minutes) => '${minutes < 0 ? '-' : '+'}${_two(minutes.abs() ~/ 60)}:${_two(minutes.abs() % 60)}';
+
+/// "+02:00" -> 120; mahdoton arvo (käsin muokattu) = null.
+int? parseZone(String? s) {
+  final m = RegExp(r'^([+-])(\d{2}):(\d{2})$').firstMatch(s?.trim() ?? '');
+  if (m == null) return null;
+  final h = int.parse(m[2]!), min = int.parse(m[3]!);
+  if (min > 59 || h * 60 + min > 14 * 60) return null;
+  return (m[1] == '-' ? -1 : 1) * (h * 60 + min);
+}
+
 String workoutToMarkdown(Workout w) {
   // Lämmittely ja supersarjat kuuluvat salitreeniin: pelkkään liikuntaan niitä ei kirjoiteta (käyttäjän vienti 18.11.:
   // vanha versio jatkoi salipäivää aamun kävelyyn, ja kävelytiedostoon tuli salin lämmittely ja supersarja). Korjaa
@@ -370,7 +424,10 @@ String workoutToMarkdown(Workout w) {
   if (w.intensity != null) b.writeln('intensity: ${w.intensity}');
   if (gymOnly && w.warmup != null) b.writeln('warmup: ${w.warmup!.equipment}, ${w.warmup!.minutes} min');
   if (w.bodyweight != null) b.writeln('bodyweight: ${fileNum(w.bodyweight!)}');
-  if (w.started != null) b.writeln('start: ${_two(w.started!.hour)}:${_two(w.started!.minute)}');
+  if (w.started != null) {
+    b.writeln('start: ${_two(w.started!.hour)}:${_two(w.started!.minute)}');
+    if (w.zone case final z?) b.writeln('zone: ${zoneText(z)}');
+  }
   if (w.minutes != null) {
     final src = w.watchTime ? ' (kello)' : (w.manualTime ? ' (käsin)' : '');
     b.writeln('duration: ${w.minutes} min$src');
@@ -526,6 +583,7 @@ Workout parseWorkout(String text, {DateTime? fallbackDate, int fallbackSession =
   final st = RegExp(r'^(\d{1,2})[:.](\d{2})').firstMatch(meta['start'] ?? '');
   if (st != null && int.parse(st[1]!) < 24 && int.parse(st[2]!) < 60) {
     w.started = DateTime(date.year, date.month, date.day, int.parse(st[1]!), int.parse(st[2]!));
+    w.zone = parseZone(meta['zone']);
   }
   w.session = int.tryParse(meta['session'] ?? '') ?? fallbackSession;
   final act = meta['activity']?.trim();

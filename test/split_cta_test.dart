@@ -46,6 +46,8 @@ void main() {
     'sali käytetympi': () => [gym(2), gym(3), walk(4)],
     'liikunta käytetympi': () => [gym(2), walk(3), walk(4)],
     'salitreeni kesken': () => [gym(3), Workout(date: today, title: 'Koko keho B')],
+    // Päivässä näkyy vuosi (kuten tammikuun alussa): ei saa viedä nimen tilaa (yötesti 3.12.).
+    'viime vuoden treenit': () => [gym(370), walk(372)],
   };
 
   for (final lang in ['fi', 'en', 'se']) {

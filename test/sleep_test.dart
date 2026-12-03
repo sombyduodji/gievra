@@ -172,16 +172,13 @@ void main() {
     test('oletuksena pois: ei hakua; päällä haku tallentaa uni.md:hen, varmuuskopio yhdistää', () async {
       final now = DateTime.now();
       final t0 = dateOnly(now);
+      // 8 h kestona, ei kellonaikana: kesäaikasiirtymän yönä 23–07 on 7 tai 9 h (yötesti 3.12.).
+      final bed = DateTime(t0.year, t0.month, t0.day - 1, 23), wake = bed.add(const Duration(hours: 8));
+      final wakeText = '${'${wake.hour}'.padLeft(2, '0')}:00';
       var calls = 0;
       sleepData.debugSource = (a, b) async {
         calls++;
-        return [
-          SleepSession(
-            DateTime(t0.year, t0.month, t0.day - 1, 23),
-            DateTime(t0.year, t0.month, t0.day, 7),
-            app: 'Oura',
-          ),
-        ];
+        return [SleepSession(bed, wake, app: 'Oura')];
       };
       settings.homeHidden = {...homeCardsOffByDefault};
       await sleepData.refresh(force: true);
@@ -191,7 +188,7 @@ void main() {
       expect(calls, greaterThan(0));
       expect(sleepData.nights[t0]!.asleep, const Duration(hours: 8));
       final md = File('${dir.path}/$sleepFileName').readAsStringSync();
-      expect(md, contains('${isoDate(t0)}: 23:00–07:00, 8 h 00 min (Oura)'));
+      expect(md, contains('${isoDate(t0)}: 23:00–$wakeText, 8 h 00 min (Oura)'));
       // Varmuuskopiosta: puuttuva yö lisätään, tämän laitteen yö pysyy.
       await sleepData.mergeFrom('- ${isoDate(t0)}: 22:00–05:00, 7 h 00 min\n- 2026-01-02: 23:00–06:00, 7 h 00 min\n');
       expect(sleepData.nights[t0]!.asleep, const Duration(hours: 8));
@@ -220,7 +217,7 @@ void main() {
         final d = addDays(t0, -i);
         return SleepSession(
           DateTime(d.year, d.month, d.day - 1, 23),
-          DateTime(d.year, d.month, d.day - 1, 23 + h),
+          DateTime(d.year, d.month, d.day - 1, 23).add(Duration(hours: h)),
           app: app,
         );
       }

@@ -224,7 +224,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     DateTime from() => switch (period) {
       0 => DateTime(1900),
       -1 => custom?.start ?? today,
-      _ => today.subtract(Duration(days: period - 1)),
+      _ => addDays(today, 1 - period),
     };
     DateTime to() => period == -1 ? custom?.end ?? today : today;
     CsvExportOptions opts() => CsvExportOptions(

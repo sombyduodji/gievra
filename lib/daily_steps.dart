@@ -128,7 +128,7 @@ class DailySteps extends ChangeNotifier {
       if (w.healthSource?.isEmpty ?? true) continue; // Gievran oma kävely: askeleet jo päivän luvussa
       final steps = w.steps ?? 0;
       final sec = w.durationSec ?? 0;
-      final start = w.started;
+      final start = w.startedAt;
       if (steps <= 0 || sec <= 0 || start == null) continue;
       final end = start.add(Duration(seconds: sec));
       // Päivän koonnin jo sisältämät maton askeleet + muiden sovellusten askeleet liikunnan ajalta. Testeissä ja,

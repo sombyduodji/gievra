@@ -713,7 +713,7 @@ class _StepsStatsViewState extends State<StepsStatsView> {
             ),
           ),
         );
-        final span = widget.to.difference(widget.from).inDays;
+        final span = daysBetween(widget.from, widget.to);
         return ListView(
           padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
           children: [

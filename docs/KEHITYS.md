@@ -27,6 +27,7 @@ title: Jalkapäivä
 warmup: Crosstrainer, 10 min
 bodyweight: 86,5
 start: 17:30
+zone: +02:00
 duration: 62 min
 feeling: 4 🙂 Hyvä
 day: Koko keho A
@@ -48,6 +49,10 @@ tags: [treeni]
 ## Muistiinpanot
 vapaata tekstiä
 ```
+
+`start` on kellonaika treenipaikalla ja `zone` sen aikavyöhyke (UTC:stä). Näytöllä kellonaika pysyy samana, vaikka
+puhelin vaihtaa vyöhykettä; vyöhykettä käytetään vain vertailuun muihin lähteisiin (Health Connect, GPS). Ilman
+`zone`-riviä (ennen 0.7.6) oletetaan puhelimen vyöhyke.
 
 Lukija sietää käsin kirjoitettua: `- 100kg x 5` käy myös, tuntemattomat rivit ohitetaan.
 

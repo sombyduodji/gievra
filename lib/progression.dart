@@ -55,7 +55,7 @@ double returnLoadFactor(int days, {required bool sick}) {
   final day = dateOnly(date);
   for (final p in settings.pauses.reversed) {
     if (p.end == null || !day.isAfter(p.end!)) continue;
-    final since = day.difference(p.end!).inDays; // 1 = ensimmäinen päivä tauon jälkeen
+    final since = daysBetween(p.end!, day); // 1 = ensimmäinen päivä tauon jälkeen
     if (since > 14) continue;
     final f = returnLoadFactor(p.days, sick: p.sick);
     if (f >= 1 && !p.sick) return null;

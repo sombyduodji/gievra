@@ -55,7 +55,8 @@ class _MoveSelectScreenState extends State<MoveSelectScreen> {
           const SizedBox(height: 10),
           // Kategoriat: napauta suodattaaksesi, haku etsii aina kaikista.
           SizedBox(
-            height: 40,
+            // Korkeus tekstikoon mukaan: kiinteä 40 leikkasi tekstin alareunan isolla tekstillä (yötesti 3.12.).
+            height: MediaQuery.textScalerOf(context).scale(20) + 20,
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: [

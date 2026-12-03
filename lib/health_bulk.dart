@@ -33,7 +33,7 @@ class BulkItem {
     if (isStrengthType(c.type) != (w.activity == null) || w.started == null) return false;
     final secs = _secs(w);
     if (secs <= 0) return false;
-    final ws = w.started!, we = ws.add(Duration(seconds: secs));
+    final ws = w.startedAt!, we = ws.add(Duration(seconds: secs));
     final o = (c.end.isBefore(we) ? c.end : we).difference(c.start.isAfter(ws) ? c.start : ws).inSeconds;
     final shorter = c.duration.inSeconds < secs ? c.duration.inSeconds : secs;
     return o > 0 && shorter > 0 && o * 2 > shorter;
@@ -53,13 +53,14 @@ int _secs(Workout w) => w.seconds ?? (w.minutes ?? 0) * 60;
 /// samaan aikaan; tai liikunta ilman aloitusaikaa samana päivänä samalla lajilla ja suunnilleen saman kestoinen.
 bool sameWorkout(HealthCandidate c, Workout w) {
   if (c.id != null && w.hcId == c.id) return true;
-  final day = DateTime(c.start.year, c.start.month, c.start.day);
+  // Päivä treenin omalla vyöhykkeellä: matkalla kirjattu treeni voi olla kotona eri päivää.
+  final day = dateOnly(w.wallTime(c.start));
   if (isStrengthType(c.type)) {
     if (w.activity != null || w.date != day) return false;
     // Salitreeni, johon on jo liitetty kellon tiedot: sama vain, jos aika osuu; muuten päivän salitreeni.
     if (w.healthSource != null && w.started != null) {
-      final we = w.started!.add(Duration(seconds: _secs(w)));
-      return w.started!.isBefore(c.end) && we.isAfter(c.start);
+      final we = w.startedAt!.add(Duration(seconds: _secs(w)));
+      return w.startedAt!.isBefore(c.end) && we.isAfter(c.start);
     }
     return w.hcId == null;
   }
@@ -67,7 +68,7 @@ bool sameWorkout(HealthCandidate c, Workout w) {
   final secs = _secs(w);
   if (w.started != null) {
     if (secs <= 0) return w.date == day && w.activity == bulkSport(c);
-    final ws = w.started!, we = ws.add(Duration(seconds: secs));
+    final ws = w.startedAt!, we = ws.add(Duration(seconds: secs));
     final o = (c.end.isBefore(we) ? c.end : we).difference(c.start.isAfter(ws) ? c.start : ws).inSeconds;
     final shorter = c.duration.inSeconds < secs ? c.duration.inSeconds : secs;
     return o > 0 && shorter > 0 && o * 2 > shorter;
@@ -85,7 +86,7 @@ bool overlapsInTime(HealthCandidate c, Workout w) {
   if (isStrengthType(c.type) != (w.activity == null) || w.started == null) return false;
   final secs = _secs(w);
   if (secs <= 0) return false;
-  final ws = w.started!, we = ws.add(Duration(seconds: secs));
+  final ws = w.startedAt!, we = ws.add(Duration(seconds: secs));
   final o = (c.end.isBefore(we) ? c.end : we).difference(c.start.isAfter(ws) ? c.start : ws).inSeconds;
   final shorter = c.duration.inSeconds < secs ? c.duration.inSeconds : secs;
   return o > 0 && shorter > 0 && o * 2 > shorter;
@@ -99,7 +100,7 @@ Workout? findSame(HealthCandidate c, Iterable<Workout> existing, {Set<Workout> u
   for (final w in existing) {
     if (used.contains(w) || !sameWorkout(c, w)) continue;
     if (c.id != null && w.hcId == c.id) return w;
-    final d = w.started == null ? 1 << 30 : w.started!.difference(c.start).inSeconds.abs();
+    final d = w.started == null ? 1 << 30 : w.startedAt!.difference(c.start).inSeconds.abs();
     if (d < bestD) {
       best = w;
       bestD = d;
@@ -175,13 +176,13 @@ List<BulkGain> fillMissing(Workout w, HealthCandidate c) {
     w.hrMax = c.hrMax;
     w.hrSource = 'kello';
     out.add(BulkGain.hr);
-    final s = hrSeriesFromHealth(c.hrSamples);
+    final s = hrSeriesFor(w, c.hrSamples);
     if (s != null && w.hrSeries == null) {
       w.hrSeries = s;
       out.add(BulkGain.curve);
     }
   } else if (w.hrSeries == null && w.hrSource == 'kello') {
-    final s = hrSeriesFromHealth(c.hrSamples);
+    final s = hrSeriesFor(w, c.hrSamples);
     if (s != null) {
       w.hrSeries = s;
       out.add(BulkGain.curve);
@@ -201,7 +202,7 @@ List<BulkGain> fillMissing(Workout w, HealthCandidate c) {
     out.add(BulkGain.steps);
   }
   if (w.started == null) {
-    w.started = c.start;
+    w.setStart(c.start);
     out.add(BulkGain.start);
   }
   if (_secs(w) <= 0 && c.duration.inSeconds > 0) {

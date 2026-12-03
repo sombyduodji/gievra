@@ -29,7 +29,7 @@ class HcUpdateRow extends StatefulWidget {
   static bool wanted(Workout w) =>
       (HealthImportButton.available || debugFetch != null) &&
       w.started != null &&
-      !w.started!.isBefore(DateTime.now().subtract(const Duration(days: 30)));
+      !w.startedAt!.isBefore(DateTime.now().subtract(const Duration(days: 30)));
 
   /// Kelloa on käytetty viime aikoina (jokin 30 päivän treeneistä sai tietoja Health Connectista).
   static bool get watchInUse {

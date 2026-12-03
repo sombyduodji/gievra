@@ -869,9 +869,10 @@ class Program {
   );
 
   /// Ohjelmaviikko (0 = aloitusviikko).
+  /// Kalenteripäivinä: talvella alkaneen ohjelman kesän maanantait laskettiin edelliseen viikkoon (yötesti 3.12.).
   int weekOf(DateTime d) {
     final s = addDays(start, 1 - start.weekday);
-    return math.max(0, dateOnly(d).difference(s).inDays ~/ 7);
+    return math.max(0, daysBetween(s, d) ~/ 7);
   }
 
   bool isDeloadWeek(DateTime d) {

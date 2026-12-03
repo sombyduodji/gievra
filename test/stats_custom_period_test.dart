@@ -172,6 +172,16 @@ void main() {
     expect(find.text('${numDate(a, year: true)} – ${numDate(e, year: true)}'), findsOneWidget);
   });
 
+  testWidgets('3 kk englanniksi: vertailun päivät samassa muodossa kuin muualla (yötesti 3.12.)', (tester) async {
+    debugSetCatalog('en', po['en']!);
+    await open(tester);
+    await tester.tap(find.text('3 mo'));
+    await tester.pumpAndSettle();
+    // Kuun viimeisenä päivänä jakso on täysi, eikä päiviä näytetä.
+    final partial = addDays(today, 1).day != 1;
+    expect(find.textContaining(RegExp(r'\(\d+/\d+–\d+/\d+\)')), partial ? findsOneWidget : findsNothing);
+  });
+
   testWidgets('Oma aikaväli: ensimmäisestä treenistä tähän päivään, vuosittaiset pylväät', (tester) async {
     await open(tester);
     await tester.tap(find.text('Oma'));

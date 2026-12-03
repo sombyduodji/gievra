@@ -34,7 +34,7 @@ class ActivityDraft {
     debugSaves++;
     if (kIsWeb) return;
     final text = jsonEncode({
-      'saved': DateTime.now().toIso8601String(),
+      'saved': DateTime.now().toUtc().toIso8601String(),
       'md': workoutToMarkdown(w),
       'session': w.session,
       'extra': extra,

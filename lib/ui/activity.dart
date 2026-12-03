@@ -100,6 +100,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
   /// Ajanotto pysäytetty (Lopeta): alku ja loppu näkyvät muokattavina, Jatka ajanottoa jatkaa.
   bool _swDone = false;
+
+  /// Ajanoton loppu treenin omana kellonaikana (kuten alku; emulaattori 3.12.: 07.40–21.42, kun vyöhyke vaihtui).
   DateTime? _swEnd;
 
   /// Ajan kirjaus: true = ajanotto, false = Syötä aika (kesto ja aloitusaika käsin).
@@ -142,7 +144,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
         _swStart = DateTime.now();
         AwayActivity.owner = this;
         hr.begin(_hrKey); // sykevyö (jos valittu) mukaan ajanotosta
-        if (!_swUsed) w.started = _swStart;
+        if (!_swUsed) w.setStart(_swStart!);
         _swUsed = true;
         _swTick = Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
       } else {
@@ -173,7 +175,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
       _setSec(_swAcc.inSeconds);
       _swAcc = Duration.zero;
       _swDone = true;
-      _swEnd = at ?? DateTime.now();
+      _swEnd = w.wallTime(at ?? DateTime.now());
     });
     _syncOngoing();
   }
@@ -220,9 +222,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
     if (_swDone && _swEnd != null) return _swEnd;
     final s = w.started;
     if (s == null) return null;
-    final last = _route?.lastWhere((g) => g.isNotEmpty, orElse: () => const []).lastOrNull?.time.toLocal();
+    final last = _route?.lastWhere((g) => g.isNotEmpty, orElse: () => const []).lastOrNull?.time;
     final byDuration = s.add(Duration(seconds: _durSec));
-    return last != null && last.isAfter(byDuration) ? last : byDuration;
+    final lastWall = last == null ? null : w.wallTime(last);
+    return lastWall != null && lastWall.isAfter(byDuration) ? lastWall : byDuration;
   }
 
   Future<void> _pickStart() async {
@@ -235,10 +238,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
       var start = _onDay(v);
       // Ajanoton jälkeen loppu pysyy: kesto = loppu − alku. Alku loppua myöhemmin = edellinen päivä (yön yli).
       if (_swDone && _swEnd != null) {
-        if (!start.isBefore(_swEnd!)) start = start.subtract(const Duration(days: 1));
+        if (!start.isBefore(_swEnd!)) start = sameClock(start, -1);
         _setDurSec(_swEnd!.difference(start).inSeconds);
       }
-      w.started = start;
+      w.started == null ? w.setStart(start) : w.started = start; // muokattu: treenin vyöhyke ennallaan
     });
     Future.microtask(_saveDraft);
   }
@@ -249,10 +252,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
     setState(() {
       var end = _onDay(v);
       // Loppu ennen alkua = seuraava päivä (yön yli).
-      if (w.started != null && !end.isAfter(w.started!)) end = end.add(const Duration(days: 1));
+      if (w.started != null && !end.isAfter(w.started!)) end = sameClock(end, 1);
       if (w.started == null) {
         // Ei alkua: alku lasketaan kestosta.
-        w.started = end.subtract(Duration(seconds: _durSec));
+        w.setStart(end.subtract(Duration(seconds: _durSec)));
       } else if (end.isAfter(w.started!)) {
         _setDurSec(end.difference(w.started!).inSeconds);
       }
@@ -300,7 +303,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
   /// Näkymän oma tila luonnokseen: valinta (GPS / manuaalinen), ajanotto ja tallentamaton GPS-reitti.
   Map<String, Object?> _draftExtra() => {
     'manual': _manual,
-    if (_swStart != null) 'swStart': _swStart!.toIso8601String(),
+    if (_swStart != null) 'swStart': _swStart!.toUtc().toIso8601String(),
     'swAccMs': _swAcc.inMilliseconds,
     'swUsed': _swUsed,
     'useWatch': _useWatch,
@@ -314,7 +317,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     _manual = d['manual'] == true;
     _swUsed = d['swUsed'] == true;
     _swAcc = Duration(milliseconds: (d['swAccMs'] as int?) ?? 0);
-    _swStart = DateTime.tryParse(d['swStart'] as String? ?? '');
+    _swStart = DateTime.tryParse(d['swStart'] as String? ?? '')?.toLocal();
     _useWatch = (d['useWatch'] as bool?) ?? _useWatch;
     _swDone = d['swDone'] == true;
     _swEnd = DateTime.tryParse(d['swEnd'] as String? ?? '');
@@ -575,7 +578,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     return _ridesCache;
   }
 
-  String _clock(DateTime t) => fmtClock(TimeOfDay.fromDateTime(t.toLocal()));
+  String _clock(DateTime t) => fmtClock(TimeOfDay.fromDateTime(w.wallTime(t)));
 
   Future<void> _removeRide(VehicleRide r) async {
     if (_locked) {
@@ -766,7 +769,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     _swReset();
     setState(() {
       w.activity = sport;
-      w.started = r.started;
+      w.setStart(r.started);
       _setSec(r.seconds);
       w.distanceKm = r.distanceKm > 0 ? r.distanceKm : null;
       w.routeGpx = r.segments.isEmpty ? null : r.gpx;

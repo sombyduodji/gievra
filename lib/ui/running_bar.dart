@@ -90,7 +90,7 @@ class _RunningBarState extends State<RunningBar> {
         } else {
           icon = '💪';
           title = t('Salitreeni');
-          time = fmtDurationSec(now.difference(gym!.started!).inSeconds);
+          time = fmtDurationSec(now.difference(gym!.startedAt!).inSeconds);
         }
         final bpm = hr.recording ? hr.bpm : null;
         final parts = [time, if (bpm != null) '♥ $bpm'];

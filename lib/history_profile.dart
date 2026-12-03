@@ -83,7 +83,7 @@ HistoryProfile? analyzeHistory(List<Workout> all, {DateTime? now}) {
   why['days'] = l10n.t('keskimäärin {0} treeniä viikossa', [fmtDec(avg, 1)]);
 
   // Kokemus
-  final months = (last.difference(ws.first.date).inDays / 30.4).floor();
+  final months = (daysBetween(ws.first.date, last) / 30.4).floor();
   final experience = months < 12 ? 'aloittelija' : (months < 36 ? 'keski' : 'kokenut');
   why['experience'] = months < 1
       ? l10n.t('treenihistoriaa alle kuukausi')
@@ -179,7 +179,7 @@ HistoryProfile? analyzeHistory(List<Workout> all, {DateTime? now}) {
   }
   if (favorites.isNotEmpty) why['favorites'] = favorites.values.take(6).map(exerciseLabel).join(', ');
 
-  final idle = today.difference(last).inDays;
+  final idle = daysBetween(last, today);
   if (idle > 28) why['idle'] = l10n.t('edellinen treeni {0} päivää sitten: aloita kevyemmin', [idle]);
 
   return HistoryProfile(

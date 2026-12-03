@@ -76,7 +76,8 @@ class WatchCard extends StatelessWidget {
               // Syke ja kalorit kellosta Health Connectin kautta (Android) tai käsin napauttamalla ruutuja.
               if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
                 Padding(
-                  padding: const EdgeInsets.only(top: 10),
+                  // Alaväli sama kuin otsikolla: salitreenissä painike oli kiinni ruuduissa (yötesti 3.12.).
+                  padding: const EdgeInsets.only(top: 10, bottom: 8),
                   child: FilledButton.tonalIcon(
                     onPressed: () async {
                       final messenger = ScaffoldMessenger.of(context);
@@ -96,88 +97,92 @@ class WatchCard extends StatelessWidget {
             ],
           ),
         ),
-        Row(
-          children: [
-            if (withDuration) ...[
-              // Treenin kesto (ajastimesta, kellosta tai käsin): sama arvo kuin muualla. Muutos kiinnittää sen.
-              box('⌚', t('kesto'), w.minutes, 'min', () async {
-                await ask(
-                  t('Kesto kellosta (min)'),
-                  w.minutes,
-                  (v) {
-                    w.watchTime = v != null;
-                    w.manualTime = false;
-                    w.minutes = v;
-                    w.seconds = null; // käsin kirjattu kesto korvaa ajanoton tarkan ajan
-                  },
-                  def: 60,
-                  max: 1440,
-                );
-              }),
-              const SizedBox(width: 6),
-            ],
-            box(
-              '🔥',
-              t('kalorit'),
-              w.kcal,
-              'kcal',
-              () => ask(
-                t('Kalorit (kcal)'),
+        // Samankorkuiset ruudut myös, kun pitkä sana pienenee yhdessä ("maksimisyke" isolla tekstillä; yötesti 3.12.).
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (withDuration) ...[
+                // Treenin kesto (ajastimesta, kellosta tai käsin): sama arvo kuin muualla. Muutos kiinnittää sen.
+                box('⌚', t('kesto'), w.minutes, 'min', () async {
+                  await ask(
+                    t('Kesto kellosta (min)'),
+                    w.minutes,
+                    (v) {
+                      w.watchTime = v != null;
+                      w.manualTime = false;
+                      w.minutes = v;
+                      w.seconds = null; // käsin kirjattu kesto korvaa ajanoton tarkan ajan
+                    },
+                    def: 60,
+                    max: 1440,
+                  );
+                }),
+                const SizedBox(width: 6),
+              ],
+              box(
+                '🔥',
+                t('kalorit'),
                 w.kcal,
-                (v) {
-                  w.kcal = v;
-                  w.kcalSource = v == null ? null : 'käsin';
-                },
-                def: 400,
-                max: 10000,
+                'kcal',
+                () => ask(
+                  t('Kalorit (kcal)'),
+                  w.kcal,
+                  (v) {
+                    w.kcal = v;
+                    w.kcalSource = v == null ? null : 'käsin';
+                  },
+                  def: 400,
+                  max: 10000,
+                ),
               ),
-            ),
-            const SizedBox(width: 6),
-            box(
-              '❤️',
-              t('keskisyke'),
-              w.hrAvg,
-              '',
-              () => ask(
-                t('Keskisyke (lyöntiä/min)'),
-                w.hrAvg,
-                (v) {
-                  w.hrAvg = v;
-                  w.hrSource = 'käsin';
-                },
-                def: 130,
-                max: 250,
-              ),
-            ),
-            const SizedBox(width: 6),
-            box(
-              '💓',
-              t('maksimisyke'),
-              w.hrMax,
-              '',
-              () => ask(
-                t('Maksimisyke (lyöntiä/min)'),
-                w.hrMax,
-                (v) {
-                  w.hrMax = v;
-                  w.hrSource = 'käsin';
-                },
-                def: 170,
-                max: 250,
-              ),
-            ),
-            // Askeleet: kävelylajeissa aina (myös käsin); juoksussa vain, kun ne tulivat Health Connectista.
-            if ((sportOf(w.activity)?.steps ?? false) && (!isRun(w.activity) || w.steps != null)) ...[
               const SizedBox(width: 6),
               box(
-                '👣',
-                t('askeleet'),
-                w.steps,
+                '❤️',
+                t('keskisyke'),
+                w.hrAvg,
                 '',
-                () => ask(t('Askeleet'), w.steps, (v) => w.steps = v, def: 5000, max: 200000),
+                () => ask(
+                  t('Keskisyke (lyöntiä/min)'),
+                  w.hrAvg,
+                  (v) {
+                    w.hrAvg = v;
+                    w.hrSource = 'käsin';
+                  },
+                  def: 130,
+                  max: 250,
+                ),
               ),
+              const SizedBox(width: 6),
+              box(
+                '💓',
+                t('maksimisyke'),
+                w.hrMax,
+                '',
+                () => ask(
+                  t('Maksimisyke (lyöntiä/min)'),
+                  w.hrMax,
+                  (v) {
+                    w.hrMax = v;
+                    w.hrSource = 'käsin';
+                  },
+                  def: 170,
+                  max: 250,
+                ),
+              ),
+              // Askeleet: kävelylajeissa aina (myös käsin); juoksussa vain, kun ne tulivat Health Connectista.
+              if ((sportOf(w.activity)?.steps ?? false) && (!isRun(w.activity) || w.steps != null)) ...[
+                const SizedBox(width: 6),
+                box(
+                  '👣',
+                  t('askeleet'),
+                  w.steps,
+                  '',
+                  () => ask(t('Askeleet'), w.steps, (v) => w.steps = v, def: 5000, max: 200000),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
         // Tällä kerralla Health Connectista haetut tiedot: näkyvä merkintä kortin alla.
         if (w.healthSource != null)

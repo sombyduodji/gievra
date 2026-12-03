@@ -112,7 +112,7 @@ List<HcChange> hcChanges(Workout w, HealthCandidate c) {
 void applyHcChanges(Workout w, HealthCandidate c, Set<HcField> pick) {
   if (pick.isEmpty) return;
   if (pick.contains(HcField.hr)) {
-    final series = hrSeriesFromHealth(c.hrSamples);
+    final series = hrSeriesFor(w, c.hrSamples);
     w.hrSeries = series;
     w.hrAvg = c.hrAvg ?? w.hrAvg;
     w.hrMax = c.hrMax ?? w.hrMax;

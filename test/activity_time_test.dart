@@ -8,7 +8,7 @@ import 'package:treenipaivakirja/drafts.dart';
 import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/ui/activity.dart';
 import 'package:treenipaivakirja/ui/sport_picker.dart';
-import 'package:treenipaivakirja/ui/widgets.dart' show pickSport;
+import 'package:treenipaivakirja/ui/widgets.dart' show fmtClock, pickSport;
 import 'package:treenipaivakirja/ui/workout.dart' show SavedScreen;
 
 // Liikunnan lajivalinta (haku, viimeksi, ruudukko) ja ajan kirjaus (Ajanotto / Syötä aika). Keksityt treenit.
@@ -61,6 +61,33 @@ void main() {
     await tester.pump();
     expect(find.descendant(of: find.byKey(const ValueKey('swPause')), matching: find.text('Tauko')), findsOneWidget);
     expect(find.text('Jatka'), findsNothing);
+  });
+
+  testWidgets('vyöhyke vaihtui kesken ajanoton: loppu näkyy treenin omana kellonaikana (3.12.)', (tester) async {
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    final now = DateTime.now(), began = now.subtract(const Duration(minutes: 5));
+    final w = Workout(date: now, title: 'Koripallo', activity: 'Koripallo', session: 9)
+      ..zone = now.timeZoneOffset.inMinutes > 0 ? -420 : 420;
+    w
+      ..started = w.wallTime(began)
+      ..date = dateOnly(w.started!);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ActivityScreen(
+          workout: w,
+          draft: {'manual': true, 'swStart': began.toUtc().toIso8601String(), 'swUsed': true},
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.tap(find.text('Lopeta'));
+    await tester.pump();
+    final end = w.wallTime(DateTime.now());
+    String clock(DateTime d) => fmtClock(TimeOfDay.fromDateTime(d));
+    expect(find.text(clock(w.started!)), findsOneWidget);
+    expect(find.text(clock(end)), findsOneWidget);
   });
 
   testWidgets('Ajanotto: aloita, lopeta, alku ja loppu näkyvät; Syötä aika näyttää keston', (tester) async {
