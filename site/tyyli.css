@@ -75,3 +75,7 @@ section[id]{scroll-margin-top:8px}
 .band.ala{margin-bottom:16px}
 h3.valiotsikko{margin:26px 0 12px;font-size:20px}
 .sub.tiivis{margin:0}
+
+/* Toisen sivuston kehyksessä (kehys.js): vain linkki omaan ikkunaan. */
+html.kehyksessa body > * { display: none !important; }
+html.kehyksessa body > a.kehyslinkki { display: block !important; margin: 2em auto; text-align: center; font-size: 1.2em; }

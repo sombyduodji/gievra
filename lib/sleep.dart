@@ -460,7 +460,7 @@ LateWorkout? lateHardWorkout(SleepStats s, Map<DateTime, SleepNight> nights, Lis
   final usualBed = DateTime(last.day.year, last.day.month, last.day.day - 1, 12).add(Duration(minutes: bedMin));
   LateWorkout? out;
   for (final w in ws) {
-    final st = w.started, dur = w.durationSec;
+    final st = w.startedAt, dur = w.durationSec; // oikea hetki (treeni toisella vyöhykkeellä)
     if (st == null || dur == null || !hardWorkout(w, maxHr: maxHr)) continue;
     final end = st.add(Duration(seconds: dur));
     // Päättyi alle tunti ennen tavallista nukkumaanmenoa (tai myöhemmin), mutta ennen kuin meni nukkumaan.

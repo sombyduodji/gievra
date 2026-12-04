@@ -390,7 +390,7 @@ class _DayScreen extends StatelessWidget {
                                   ),
                                   if (w.started != null)
                                     Text(
-                                      '${w.started!.hour}:${w.started!.minute.toString().padLeft(2, '0')}',
+                                      '${workoutClock(w, w.started!).hour}:${workoutClock(w, w.started!).minute.toString().padLeft(2, '0')}',
                                       style: sub,
                                     ),
                                 ],
@@ -1806,7 +1806,10 @@ class _StepsRing extends CustomPainter {
 /// Uusimmat treenit: päivä, sitten aloitusaika (ilman aikaa tallennusjärjestys). Saman päivän aamukävely ei
 /// ole uusin, vaikka se olisi lisätty viimeisenä.
 List<Workout> latestWorkouts(List<Workout> ws, int n) {
-  int own(Workout w) => w.started == null ? -1 : w.started!.hour * 60 + w.started!.minute;
+  int own(Workout w) => switch (w.startClock) {
+    (final h, final m) => h * 60 + m,
+    null => -1,
+  };
   // Ilman alkuaikaa (itse syötetty liikunta): tallennusjärjestyksen mukaan heti ennen tallennettujen jälkeen, eli
   // saman päivän aiempien (pienempi session) myöhäisimmän alkuajan kohdalle; tasatilanteessa session ratkaisee.
   // Ennen se järjestyi päivän viimeiseksi, eikä juuri tallennettu kävely näkynyt kolmen viimeisimmän joukossa.

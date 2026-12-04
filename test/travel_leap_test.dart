@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,9 +11,14 @@ import 'package:treenipaivakirja/import_export.dart';
 import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/sleep.dart';
 import 'package:treenipaivakirja/stats.dart';
+import 'package:treenipaivakirja/ui/widgets.dart' show workoutClock;
 
 // Matkustus ja karkauspäivä, myös varmuuskopion palautus toisella vyöhykkeellä (käyttäjä 3.12.). Hetket UTC:nä, joten
 // testi on sama joka vyöhykkeellä: aja myös TZ=America/Los_Angeles, Asia/Kolkata … (tools/test_at.sh).
+
+/// Alku ja 40 min myöhempi loppu kellonaikoina.
+(TimeOfDay, TimeOfDay) _clocks(int h, int m, int eh, int em) =>
+    (TimeOfDay(hour: h, minute: m), TimeOfDay(hour: eh, minute: em));
 
 /// Juoksu Suomessa 3.12.2026 klo 00.30–01.00 (= 2.12. 22.30–23.00 UTC). Keksitty.
 const _run =
@@ -106,6 +112,26 @@ void main() {
       );
       final c = _hc(DateTime.utc(2026, 12, 2, 22, 30), 60, type: 70);
       expect(sameWorkout(c, gym), isTrue);
+    });
+
+    test('kellonaika, jota puhelimen vyöhykkeellä ei ole (kesäaikaan siirtyminen), säilyy tiedostossa ja hetkessä', () {
+      // Keksittyjä. Berliini 28.3.2027 klo 3.30 (+02:00): Helsingissä 3.00–4.00 puuttuu sinä yönä. Helsinki 14.3.2027
+      // klo 2.30: New Yorkissa 2.00–3.00 puuttuu. Kumpikin osuu aukkoon vain yhdellä vyöhykkeellä (TZ=America/New_York).
+      for (final (day, clock, utc, clocks) in [
+        ('2027-03-28', '03:30', DateTime.utc(2027, 3, 28, 1, 30), _clocks(3, 30, 4, 10)),
+        ('2027-03-14', '02:30', DateTime.utc(2027, 3, 14, 0, 30), _clocks(2, 30, 3, 10)),
+      ]) {
+        final f =
+            '---\ndate: $day\ntitle: Kävely\nactivity: Kävely\nstart: $clock\nzone: +02:00\n'
+            'duration: 30 min\ntags: [treeni]\n---\n\n# Kävely $day\n';
+        final w = parseWorkout(f);
+        expect(w.startedAt!.toUtc(), utc, reason: day);
+        expect(workoutToMarkdown(w), contains('start: $clock\nzone: +02:00\n'), reason: day);
+        expect(workoutToMarkdown(w.copy()), contains('start: $clock\n'), reason: day);
+        // Näkymät: alku ja siitä laskettu loppu tiedoston kellonaikana (yötesti 4.12.: näkyi tunnin pielessä).
+        expect(workoutClock(w, w.started!), clocks.$1, reason: day);
+        expect(workoutClock(w, w.started!.add(const Duration(minutes: 40))), clocks.$2, reason: day);
+      }
     });
 
     test('kellon sykekäyrä alkaa treenin omana kellonaikana', () {

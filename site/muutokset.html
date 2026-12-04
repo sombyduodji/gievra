@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<script src="kehys.js"></script>
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gievra – Muutokset</title>
@@ -22,6 +23,17 @@
   <p class="sub">Kaikkien versioiden uudet ominaisuudet ja korjaukset, uusin ensin.</p>
   <p class="sub"><a href="./">← Gievran kotisivulle</a></p>
 </header>
+
+<section>
+  <h2>Korjauksia <span class="badge">0.7.6.2</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>Matkustus:</b> toisella aikavyöhykkeellä tehdyn treenin aloitusaika säilyy oikeana myös silloin, kun se osuu yöhön, jolloin puhelimen oma kello siirtyy kesäaikaan (esim. Berliinissä klo 3.30, kun puhelin on Suomen ajassa). Ennen aika näkyi tunnin myöhäisempänä, ja tallennus muutti sen tiedostoon.</li>
+      <li><b>Uni:</b> myöhään illalla tehdyn kovan treenin vihje vertaa treenin oikeaa hetkeä unen aikoihin, myös matkalla tehdyissä treeneissä.</li>
+      <li><b>Kotisivu ja selainversio:</b> toisen sivuston kehyksessä sivu ei näy, vaan tilalla on linkki, joka avaa sen omaan ikkunaansa.</li>
+    </ul>
+  </div>
+</section>
 
 <section>
   <h2>Korjauksia <span class="badge">0.7.6.1</span></h2>
@@ -441,7 +453,7 @@
         <li>GPS-reitin alla <b>nousu, lasku ja korkeusprofiili</b>: juoksu, kävely, retkeily, pyöräily, hiihto ja muut ulkolajit.</li>
         <li>Profiilissa jokainen kilometri katkoviivalla ja sen alla kilometrin vauhti (min/km, ilman taukoja); pyöräilyssä nopeus km/h. Viimeinen vajaa kilometri himmeämpänä.</li>
         <li>Korkeus Maanmittauslaitoksen korkeusmallista (maanpinta, ei puita eikä rakennuksia), ei puhelimen GPS:stä. Nyt Suomi.</li>
-        <li>Korkeustiedot ladataan kunnittain karttojen tapaan: kartta-sivulla <i>Lataa korkeustiedot</i> tai asetus <i>Korkeustiedot karttojen mukana</i>. Pieniä: esim. Kerava 39 kt, Helsinki 0,3 Mt. Myös <a href="./#maphaku">karttahaussa</a> ja tiedostosta tuotuna (SHA-256).</li>
+        <li>Korkeustiedot ladataan kunnittain karttojen tapaan: kartta-sivulla <i>Lataa korkeustiedot</i> tai asetus <i>Korkeustiedot karttojen mukana</i>. Pieniä: esim. Kauniainen 13 kt, Helsinki 0,3 Mt. Myös <a href="./#maphaku">karttahaussa</a> ja tiedostosta tuotuna (SHA-256).</li>
       </ul>
     </div>
     <div class="card">

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<script src="../kehys.js"></script>
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gievra – Changes</title>
@@ -22,6 +23,17 @@
   <p class="sub">New features and fixes in every version, newest first.</p>
   <p class="sub"><a href="./">← Gievra home page</a></p>
 </header>
+
+<section>
+  <h2>Fixes <span class="badge">0.7.6.2</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>Travelling:</b> the start time of a workout from another time zone stays right even when it falls in the night the phone's own clock springs forward (e.g. 3:30 in Berlin on a phone set to Finnish time). Before, it showed an hour later, and saving wrote that to the file.</li>
+      <li><b>Sleep:</b> the hint about a hard workout late in the evening compares the workout's real moment with your sleep times, also for workouts done while travelling.</li>
+      <li><b>Home page and browser version:</b> inside another site's frame the page isn't shown; instead there's a link that opens it in its own window.</li>
+    </ul>
+  </div>
+</section>
 
 <section>
   <h2>Fixes <span class="badge">0.7.6.1</span></h2>
@@ -441,7 +453,7 @@
         <li>Under a GPS route: <b>climb, descent and elevation profile</b> for running, walking, hiking, cycling, skiing and other outdoor sports.</li>
         <li>Every kilometre is marked with a dotted line, with its pace below (min/km, pauses excluded); cycling shows km/h. The last partial kilometre is shown lighter.</li>
         <li>Heights come from the National Land Survey of Finland's elevation model (ground level, not trees or buildings), not from the phone's GPS. Finland for now.</li>
-        <li>Elevation data downloads per municipality like maps: <i>Download elevation data</i> on the maps page, or the setting <i>Elevation data with maps</i>. Small files, e.g. Kerava 39 kB, Helsinki 0.3 MB. Also in the <a href="./#maphaku">map search</a> and importable from a file (SHA-256).</li>
+        <li>Elevation data downloads per municipality like maps: <i>Download elevation data</i> on the maps page, or the setting <i>Elevation data with maps</i>. Small files, e.g. Kauniainen 13 kB, Helsinki 0.3 MB. Also in the <a href="./#maphaku">map search</a> and importable from a file (SHA-256).</li>
       </ul>
     </div>
     <div class="card">

@@ -229,10 +229,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 
   Future<void> _pickStart() async {
-    final v = await _askClock(
-      w.started == null ? TimeOfDay.now() : TimeOfDay.fromDateTime(w.started!),
-      t('Aloitusaika'),
-    );
+    final v = await _askClock(w.started == null ? TimeOfDay.now() : workoutClock(w, w.started!), t('Aloitusaika'));
     if (v == null || !mounted) return;
     setState(() {
       var start = _onDay(v);
@@ -247,7 +244,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 
   Future<void> _pickEnd() async {
-    final v = await _askClock(TimeOfDay.fromDateTime(_end ?? DateTime.now()), t('Loppui'));
+    final e = _end;
+    final v = await _askClock(e == null ? TimeOfDay.now() : _endClock(e), t('Loppui'));
     if (v == null || !mounted) return;
     setState(() {
       var end = _onDay(v);
@@ -1084,7 +1082,16 @@ class _ActivityScreenState extends State<ActivityScreen> {
     );
   }
 
-  Widget _clockPill(String label, DateTime? v, VoidCallback onTap, {bool end = false}) => Column(
+  /// Lopun kellonaika: alusta ja kestosta laskettu loppu siirtyy alun kanssa ([workoutClock]); ajanoton ja reitin
+  /// loppu ovat oikeita hetkiä.
+  TimeOfDay _endClock(DateTime e) =>
+      (_swDone && _swEnd != null) ||
+          w.started == null ||
+          !e.isAtSameMomentAs(w.started!.add(Duration(seconds: _durSec)))
+      ? TimeOfDay.fromDateTime(e)
+      : workoutClock(w, e);
+
+  Widget _clockPill(String label, TimeOfDay? v, VoidCallback onTap, {bool end = false}) => Column(
     crossAxisAlignment: end ? CrossAxisAlignment.end : CrossAxisAlignment.start,
     children: [
       Text(
@@ -1095,10 +1102,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
       OutlinedButton.icon(
         onPressed: onTap,
         icon: const Icon(Icons.schedule, size: 18),
-        label: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(v == null ? t('ei tiedossa') : fmtClock(TimeOfDay.fromDateTime(v))),
-        ),
+        label: FittedBox(fit: BoxFit.scaleDown, child: Text(v == null ? t('ei tiedossa') : fmtClock(v))),
       ),
     ],
   );
@@ -1106,12 +1110,12 @@ class _ActivityScreenState extends State<ActivityScreen> {
   Widget _startEndRow() => Row(
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [
-      Expanded(child: _clockPill(t('Alkoi'), w.started, _pickStart)),
+      Expanded(child: _clockPill(t('Alkoi'), w.started == null ? null : workoutClock(w, w.started!), _pickStart)),
       Padding(
         padding: const EdgeInsets.fromLTRB(6, 0, 6, 12),
         child: Icon(Icons.arrow_forward, size: 18, color: Theme.of(context).colorScheme.outline),
       ),
-      Expanded(child: _clockPill(t('Loppui'), _end, _pickEnd, end: true)),
+      Expanded(child: _clockPill(t('Loppui'), _end == null ? null : _endClock(_end!), _pickEnd, end: true)),
     ],
   );
 
@@ -1157,7 +1161,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                 _bigTime(fmtDurationSec(_swElapsed.inSeconds), color: running ? yellowText(context) : null),
                 if (w.started != null)
                   Text(
-                    t('alkoi {0}', [fmtClock(TimeOfDay.fromDateTime(w.started!))]),
+                    t('alkoi {0}', [fmtClock(workoutClock(w, w.started!))]),
                     textAlign: TextAlign.center,
                     style: sub,
                   ),
@@ -1371,9 +1375,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
       shortDate(w.date),
       if (w.started != null)
         end == null
-            ? fmtClock(TimeOfDay.fromDateTime(w.started!))
+            ? fmtClock(workoutClock(w, w.started!))
             // Sananliittäjät: aikaväli rivittyy kokonaisena (ei "12:00–" ja "12:45" eri riveille).
-            : '${fmtClock(TimeOfDay.fromDateTime(w.started!))}\u2060–\u2060${fmtClock(TimeOfDay.fromDateTime(end))}',
+            : '${fmtClock(workoutClock(w, w.started!))}\u2060–\u2060${fmtClock(_endClock(end))}',
     ].join(' · ');
     final sources = [
       if (w.healthSource != null) w.healthSource!.isEmpty ? 'Health Connect' : 'Health Connect · ${w.healthSource}',

@@ -1678,7 +1678,7 @@ class _SavedScreenState extends State<SavedScreen> {
       shortDate(workout.date),
       if (workout.started != null)
         [
-          fmtClock(TimeOfDay.fromDateTime(workout.started!)),
+          fmtClock(workoutClock(workout, workout.started!)),
           if (workout.minutes != null)
             // Seinäkellon laskuna (ei DateTime.add): vyöhykkeen vaihto kesken treenin ei sekoita alkua ja loppua
             // ("22:42–07:43" ajanotolla 1 min; Android 11 -emulaattori 15.11.).
@@ -1688,8 +1688,8 @@ class _SavedScreenState extends State<SavedScreen> {
                   2000,
                   1,
                   1,
-                  workout.started!.hour,
-                  workout.started!.minute,
+                  workoutClock(workout, workout.started!).hour,
+                  workoutClock(workout, workout.started!).minute,
                 ).add(Duration(minutes: workout.minutes!)),
               ),
             ),

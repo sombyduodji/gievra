@@ -279,6 +279,13 @@ Future<TimeOfDay?> pickTime(BuildContext context, TimeOfDay initial, {required S
 String fmtClock(TimeOfDay c) =>
     '${c.hour.toString().padLeft(2, '0')}${isEnglish ? ':' : '.'}${c.minute.toString().padLeft(2, '0')}';
 
+/// Kellonaika [t] näytettäväksi treenin [w] omana kellonaikana: [t] on [Workout.started] tai siitä laskettu (loppu).
+/// Korjaa tapauksen, jossa tiedoston kellonaikaa ei ole puhelimen vyöhykkeellä (DateTime siirsi sen tunnilla).
+TimeOfDay workoutClock(Workout w, DateTime t) {
+  final m = (t.hour * 60 + t.minute + w.startClockShift) % 1440;
+  return TimeOfDay(hour: m ~/ 60, minute: m % 60);
+}
+
 /// Numeron syöttö. [min] ja [max]: sallittu väli; muu arvo (tai tyhjä) näyttää välin, ja ikkuna pysyy auki
 /// (ennen arvo hylättiin hiljaa, ja vanha arvo jäi näkyviin ilman selitystä).
 /// Lukukentän ohjain, jonka arvo on valittuna: kirjoitus korvaa sen eikä jatka sitä (ennen "5" + "30" = 530 km,
