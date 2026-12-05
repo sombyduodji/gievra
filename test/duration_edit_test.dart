@@ -93,6 +93,33 @@ void main() {
     });
   }
 
+  testWidgets('Muokkaa kestoa: aloitusaika, jota puhelimen vyöhykkeellä ei ole, näkyy ja säilyy (yötesti 5.12.)', (
+    tester,
+  ) async {
+    // Keksittyjä salitreenejä toisella vyöhykkeellä kesäaikaan siirtymisen yönä (Helsingissä 28.3.2027 3.00–4.00 ja
+    // New Yorkissa 14.3.2027 2.00–3.00 puuttuu). Kesto muutetaan, alkua ei: tiedostoon ei saa tulla tuntia myöhemmin.
+    for (final (day, clock, shown) in [('2027-03-28', '03:30', '03.30'), ('2027-03-14', '02:30', '02.30')]) {
+      final w = parseWorkout(
+        '---\ndate: $day\ntitle: A\nstart: $clock\nzone: +02:00\nduration: 60 min\n---\n\n## Takakyykky\n1. 100 kg × 5\n',
+      );
+      await tester.pumpWidget(_app(WorkoutScreen(workout: w, key: UniqueKey()), 'fi'));
+      await tester.pump();
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Muokkaa kestoa'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Muokkaa'));
+      await tester.pumpAndSettle();
+      expect(find.text(shown), findsOneWidget, reason: day);
+      await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), '75');
+      await tester.pump();
+      await tester.tap(find.text('Tallenna'));
+      await tester.pumpAndSettle();
+      expect(w.minutes, 75, reason: day);
+      expect(workoutToMarkdown(w), contains('start: $clock\nzone: +02:00\n'), reason: day);
+    }
+  });
+
   testWidgets('Kellon tiedot päällä: ei valikossa, kesto muutetaan kellon ruudusta (sama arvo)', (tester) async {
     settings.watch = true;
     final w = _done(); // kesto ajastimesta (ei kellosta)

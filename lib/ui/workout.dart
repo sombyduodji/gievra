@@ -346,19 +346,22 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       context: context,
       builder: (_) => _DurationDialog(
         minutes: w.minutes ?? _elapsed ?? 60,
-        start: w.started == null ? null : TimeOfDay.fromDateTime(w.started!),
+        start: w.started == null ? null : workoutClock(w, w.started!),
       ),
     );
     if (r == null || !mounted) return;
     final (m, start) = r;
+    final was = w.started == null ? null : workoutClock(w, w.started!);
     setState(() {
       w.minutes = m;
       w.seconds = null; // käsin asetettu kesto korvaa ajanoton tarkan ajan
       w.manualTime = true;
       w.watchTime = false;
-      if (start != null) {
-        final s = DateTime(w.date.year, w.date.month, w.date.day, start.hour, start.minute);
-        w.started == null ? w.setStart(s) : w.started = s; // muokattu kellonaika: treenin vyöhyke ennallaan
+      if (start != null && start != was) {
+        // Muokattu kellonaika: treenin vyöhyke ennallaan. Muuttamaton alku pysyy (myös aukkoon osuva, yötesti 5.12.).
+        w.started == null
+            ? w.setStart(DateTime(w.date.year, w.date.month, w.date.day, start.hour, start.minute))
+            : w.setStartClock(start.hour, start.minute);
       }
     });
     await _save();

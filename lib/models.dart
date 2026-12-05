@@ -166,6 +166,17 @@ class Workout {
     return identical(s, _gapOf) ? (_gapHour, _gapMinute) : (s.hour, s.minute);
   }
 
+  /// Aloituksen kellonaika muokattuna ([date]-päivänä, treenin vyöhyke ennallaan). Kellonaika säilyy, vaikka sitä ei
+  /// olisi puhelimen vyöhykkeellä (yötesti 5.12.: Muokkaa kestoa kirjoitti tiedostoon 04:30, kun siinä oli 03:30).
+  void setStartClock(int h, int m) {
+    final s = started = DateTime(date.year, date.month, date.day, h, m);
+    if (s.hour != h || s.minute != m || s.day != date.day) {
+      _gapOf = s;
+      _gapHour = h;
+      _gapMinute = m;
+    }
+  }
+
   /// Minuutit, jotka [started]-kentän kellonaikaan (ja siitä lasketun lopun kellonaikaan) lisätään näytettäessä: muu
   /// kuin 0 vain, kun tiedoston kellonaikaa ei ole puhelimen vyöhykkeellä (yötesti 4.12.: näkymä näytti 4.30, kun
   /// tiedostossa oli 3.30).

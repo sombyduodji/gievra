@@ -2,7 +2,9 @@
 // sivuston kehyksessä sivu piilotetaan ja tilalle tulee linkki, joka avaa sen omaan ikkunaan (clickjacking).
 (function () {
   if (window.top === window.self) return;
-  var kieli = document.documentElement.lang === 'en' ? 'en' : (navigator.language || 'fi').slice(0, 2);
+  // Selainversion ?lang=en voittaa (yötesti 5.12.: kehyksessä linkki oli suomeksi suomenkielisessä selaimessa).
+  var q = /[?&]lang=([a-z]+)/.exec(window.location.search);
+  var kieli = q ? q[1] : document.documentElement.lang === 'en' ? 'en' : (navigator.language || 'fi').slice(0, 2);
   var en = kieli !== 'fi' && kieli !== 'se';
   document.documentElement.classList.add('kehyksessa');
   function nayta() {

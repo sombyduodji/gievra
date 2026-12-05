@@ -230,7 +230,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
   Future<void> _pickStart() async {
     final v = await _askClock(w.started == null ? TimeOfDay.now() : workoutClock(w, w.started!), t('Aloitusaika'));
-    if (v == null || !mounted) return;
+    // Sama kellonaika uudelleen: ei muutosta (aukkoon osuva alku siirtyisi muuten tunnilla, yötesti 5.12.).
+    if (v == null || !mounted || (w.started != null && v == workoutClock(w, w.started!))) return;
     setState(() {
       var start = _onDay(v);
       // Ajanoton jälkeen loppu pysyy: kesto = loppu − alku. Alku loppua myöhemmin = edellinen päivä (yön yli).
