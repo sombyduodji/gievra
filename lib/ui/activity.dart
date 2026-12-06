@@ -233,13 +233,17 @@ class _ActivityScreenState extends State<ActivityScreen> {
     // Sama kellonaika uudelleen: ei muutosta (aukkoon osuva alku siirtyisi muuten tunnilla, yötesti 5.12.).
     if (v == null || !mounted || (w.started != null && v == workoutClock(w, w.started!))) return;
     setState(() {
-      var start = _onDay(v);
+      var start = _onDay(v), back = 0;
       // Ajanoton jälkeen loppu pysyy: kesto = loppu − alku. Alku loppua myöhemmin = edellinen päivä (yön yli).
       if (_swDone && _swEnd != null) {
-        if (!start.isBefore(_swEnd!)) start = sameClock(start, -1);
+        if (!start.isBefore(_swEnd!)) {
+          start = sameClock(start, -1);
+          back = -1;
+        }
         _setDurSec(_swEnd!.difference(start).inSeconds);
       }
-      w.started == null ? w.setStart(start) : w.started = start; // muokattu: treenin vyöhyke ennallaan
+      // Muokattu: treenin vyöhyke ennallaan, kellonaika sellaisenaan (myös aukkoon osuva, yötesti 5.12.).
+      w.started == null ? w.setStart(start) : w.setStartClock(v.hour, v.minute, dayOffset: back);
     });
     Future.microtask(_saveDraft);
   }
@@ -250,8 +254,11 @@ class _ActivityScreenState extends State<ActivityScreen> {
     if (v == null || !mounted) return;
     setState(() {
       var end = _onDay(v);
-      // Loppu ennen alkua = seuraava päivä (yön yli).
-      if (w.started != null && !end.isAfter(w.started!)) end = sameClock(end, 1);
+      // Loppu ennen alkua = seuraava päivä (yön yli). Kellonaika valinnasta, ei siirretystä [end]:stä: päivänä, jonka
+      // keskiyö puuttuu (Chile), 00.10 oli jo siirtynyt 01.10:ksi ja kesto kasvoi tunnilla (yötesti 6.12.).
+      if (w.started != null && !end.isAfter(w.started!)) {
+        end = DateTime(w.date.year, w.date.month, w.date.day + 1, v.hour, v.minute);
+      }
       if (w.started == null) {
         // Ei alkua: alku lasketaan kestosta.
         w.setStart(end.subtract(Duration(seconds: _durSec)));

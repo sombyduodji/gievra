@@ -6,8 +6,10 @@ import 'package:treenipaivakirja/home_extras.dart';
 import 'package:treenipaivakirja/insights.dart' show weekStart;
 import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/program.dart';
+import 'package:treenipaivakirja/program_edit.dart' show suggestDay;
 import 'package:treenipaivakirja/ui/home_extras_ui.dart';
-import 'package:treenipaivakirja/ui/start_panels.dart' show PeriodCard;
+import 'package:treenipaivakirja/ui/start_panels.dart' show PeriodCard, showGymPanel;
+import 'package:treenipaivakirja/ui/workout.dart' show WorkoutScreen;
 
 // Etusivun lisäkortit (17.11.): viikkoputki, seuraava ohjelman päivä ja yön alin syke. Keksityt tiedot.
 void main() {
@@ -147,6 +149,174 @@ void main() {
     );
     expect(find.byKey(const ValueKey('nextDayCard')), findsNothing);
     expect(find.byKey(const ValueKey('nightHrCard')), findsNothing);
+  });
+
+  testWidgets('Seuraava treeni: Aloita aloittaa ehdotetun päivän suoraan; tupla-napautus avaa yhden (5.12.)', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    store.workouts = [];
+    settings.program = generateProgram(goal: 'kunto', experience: 'keski', days: 3, minutes: 60, injuries: const []);
+    addTearDown(() => settings.program = null);
+    final eq = [...settings.equipment];
+    settings.equipment.clear(); // ei lämmittelykysymystä: treeni avautuu heti
+    addTearDown(() => settings.equipment.addAll(eq));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: NextDayCard())),
+      ),
+    );
+    final day = settings.program!.plan.first;
+    await tester.tap(find.byKey(const ValueKey('nextDayStart')));
+    await tester.tap(find.byKey(const ValueKey('nextDayStart')), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(WorkoutScreen), findsOneWidget);
+    expect(tester.widget<WorkoutScreen>(find.byType(WorkoutScreen)).workout.programDay, day.name);
+    // Ei salipaneelia välissä.
+    expect(find.byKey(const ValueKey('panelStartSuggested')), findsNothing);
+  });
+
+  testWidgets('Seuraava treeni: treenin ollessa käynnissä ei Aloita-painiketta (yötesti 6.12.)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final now = DateTime.now();
+    settings.program = generateProgram(goal: 'kunto', experience: 'keski', days: 3, minutes: 60, injuries: const []);
+    addTearDown(() => settings.program = null);
+    // Keksitty käynnissä oleva salitreeni: yksi sarja, aloitettu minuutti sitten.
+    final started = now.subtract(const Duration(minutes: 1));
+    store.workouts = [
+      Workout(date: DateTime(started.year, started.month, started.day), title: 'Koko keho A')
+        ..started = started
+        ..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(60, 5)])),
+    ];
+    addTearDown(() => store.workouts = []);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: NextDayCard())),
+      ),
+    );
+    expect(find.byKey(const ValueKey('nextDayCard')), findsOneWidget);
+    expect(find.byKey(const ValueKey('nextDayStart')), findsNothing);
+    // Valmis treeni: Aloita palaa.
+    store.workouts.first.minutes = 30;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(child: NextDayCard(key: UniqueKey())),
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('nextDayStart')), findsOneWidget);
+  });
+
+  testWidgets('Salipaneelin ALOITA UUSI aloittaa uuden treenin, ei avaa valittua päivää keskeneräisen päälle (6.12.)', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    settings.program = generateProgram(goal: 'kunto', experience: 'keski', days: 3, minutes: 60, injuries: const []);
+    addTearDown(() => settings.program = null);
+    final eq = [...settings.equipment];
+    settings.equipment.clear();
+    addTearDown(() => settings.equipment.addAll(eq));
+    final now = DateTime.now();
+    final started = now.subtract(const Duration(minutes: 1));
+    final first = settings.program!.plan.first;
+    Widget app() => MaterialApp(
+      home: Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(onPressed: () => showGymPanel(context), child: const Text('paneeli')),
+        ),
+      ),
+    );
+    // Käynnissä oleva (aloitettu minuutti sitten): vain Jatka, ei uuden aloitusta, kuten etusivulla (käyttäjä 6.12.).
+    final running = Workout(date: DateTime(now.year, now.month, now.day), title: first.display, programDay: first.name)
+      ..started = started
+      ..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(60, 5)]));
+    store.workouts = [running];
+    addTearDown(() => store.workouts = []);
+    await tester.pumpWidget(app());
+    await tester.tap(find.text('paneeli'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Jatka'), findsOneWidget);
+    expect(find.text('ALOITA UUSI'), findsNothing);
+    expect(find.byKey(const ValueKey('panelStartSuggested')), findsNothing);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    // Hylätty keskeneräinen (ei käynnissä, tässä ilman aloitusaikaa): ALOITA UUSI aloittaa uuden treenin.
+    final open = Workout(date: DateTime(now.year, now.month, now.day), title: first.display, programDay: first.name)
+      ..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(60, 5)]));
+    store.workouts = [open];
+    await tester.pumpWidget(app());
+    await tester.tap(find.text('paneeli'));
+    await tester.pumpAndSettle();
+    expect(find.text('ALOITA UUSI'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('panelStartSuggested')));
+    await tester.pumpAndSettle();
+    final w = tester.widget<WorkoutScreen>(find.byType(WorkoutScreen)).workout;
+    expect(identical(w, open), isFalse);
+    expect(w.session, 2);
+    expect(w.title, isNot(open.title));
+    expect(w.exercises, isEmpty);
+    expect(open.exercises.single.sets, hasLength(1));
+    // Ilmoituksen ajastin pysähtyy, kun keskeneräistä treeniä ei enää ole.
+    store.workouts = [];
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 6));
+  });
+
+  testWidgets('Seuraava treeni: käynnissä olevaa päivää (myös pelkkä lämmittely) ei ehdoteta (6.12.)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final now = DateTime.now();
+    settings.program = generateProgram(goal: 'kunto', experience: 'keski', days: 3, minutes: 60, injuries: const []);
+    addTearDown(() => settings.program = null);
+    store.workouts = [];
+    addTearDown(() => store.workouts = []);
+    final first = suggestDay(settings.program!, store.workouts, now).$1;
+    final plan = settings.program!.plan;
+    final next = plan[(plan.indexOf(first) + 1) % plan.length];
+    // Keksitty käynnissä oleva lämmittely ehdotetulle päivälle (ei sarjoja).
+    final started = now.subtract(const Duration(minutes: 1));
+    store.workouts = [
+      Workout(date: DateTime(started.year, started.month, started.day), title: first.display, programDay: first.name)
+        ..started = started
+        ..warmup = Warmup('Crosstrainer', 10),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: NextDayCard())),
+      ),
+    );
+    expect(find.text(next.uiName), findsOneWidget);
+    expect(find.text(first.uiName), findsNothing);
+  });
+
+  testWidgets('Lämmittelypaneeli ei ota napautuksia avautumisen aikana (tupla-napautus, yötesti 6.12.)', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    settings.program = generateProgram(goal: 'kunto', experience: 'keski', days: 3, minutes: 60, injuries: const []);
+    addTearDown(() => settings.program = null);
+    store.workouts = [];
+    expect(settings.equipment.length, greaterThan(1));
+    NextDayCard.debugResetTapGuard();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: NextDayCard())),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('nextDayStart')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    // Avautumassa: toinen napautus ei valitse laitetta.
+    await tester.tap(find.byKey(const ValueKey('warmupEq1')), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('warmupEq1'))).selected, isFalse);
+    // Avattuna napautus toimii.
+    await tester.tap(find.byKey(const ValueKey('warmupEq1')));
+    await tester.pump();
+    expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('warmupEq1'))).selected, isTrue);
   });
 
   test('treeniputki (19.11.): ohjelman päivät viikossa, vajaa viikko katkaisee, kuluva kesken ei', () {

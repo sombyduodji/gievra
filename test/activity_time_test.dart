@@ -451,6 +451,42 @@ void main() {
     expect(find.text('00.10'), findsOneWidget);
   });
 
+  testWidgets(
+    'Alkoi: valittu aloitusaika, jota puhelimen vyöhykkeellä ei ole, tallentuu sellaisenaan (yötesti 5.12.)',
+    (tester) async {
+      // Keksittyjä liikuntoja toisella vyöhykkeellä kesäaikaan siirtymisen yönä (Helsingissä 28.3.2027 3.00–4.00 ja
+      // New Yorkissa 14.3.2027 2.00–3.00 puuttuu). Alku vaihdetaan aukkoon: tiedostoon ei saa tulla tuntia myöhemmin.
+      tester.view.physicalSize = const Size(1080, 4000);
+      tester.view.devicePixelRatio = 2.7;
+      addTearDown(tester.view.reset);
+      addTearDown(() => ActivityScreen.debugPickTime = null);
+      for (final (day, pick, clock) in [
+        ('2027-03-28', const TimeOfDay(hour: 3, minute: 30), '03:30'),
+        ('2027-03-14', const TimeOfDay(hour: 2, minute: 30), '02:30'),
+      ]) {
+        final w = parseWorkout(
+          '---\ndate: $day\ntitle: Liikunta\nactivity: Jooga\nstart: 06:00\nzone: +02:00\nduration: 40 min\n---\n',
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            home: ActivityScreen(workout: w, key: UniqueKey()),
+          ),
+        );
+        await tester.pump();
+        // Siirretyn kellon ajossa päivä voi olla tänään: uusi liikunta avautuu silloin ajanottoon (yötesti 6.12.).
+        if (find.text('Syötä aika').evaluate().isNotEmpty) {
+          await tester.tap(find.text('Syötä aika'));
+          await tester.pump();
+        }
+        ActivityScreen.debugPickTime = () => pick;
+        await tester.tap(find.text('06.00').first);
+        await tester.pump();
+        expect(workoutToMarkdown(w), contains('start: $clock\nzone: +02:00\n'), reason: day);
+        expect(find.text(clock.replaceAll(':', '.')), findsWidgets, reason: day);
+      }
+    },
+  );
+
   testWidgets('Käynnissä olevaa ajanottoa ei vaihdeta Syötä aika -tilaan; valinta näkyy', (tester) async {
     await open(tester, sport: 'Jooga');
     await tester.tap(find.text('Aloita'));

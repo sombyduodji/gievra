@@ -10,12 +10,16 @@ import '../exercises.dart' show exerciseDisplay;
 import '../home_extras.dart';
 import '../l10n.dart';
 import '../models.dart';
+import '../ongoing.dart' show Ongoing;
+import '../program.dart' show PlanDay;
 import '../program_edit.dart' show suggestDay;
 import '../sleep.dart';
 import '../theme.dart';
 import '../session_compare.dart' show fmtDuration;
 import 'recovery_card.dart' show RecoveryCard;
 import 'sleep_stages_ui.dart' show showSleepStagesSheet;
+import 'new_workout.dart' show askWarmupAndStart;
+import 'running_bar.dart' show RunningBar;
 import 'start_panels.dart' show RingTile, showGymPanel;
 import 'widgets.dart' show ScrollSafeArea, fmtClock, shortDate, uiWeekdaysShort;
 
@@ -137,16 +141,46 @@ class _Dot extends StatelessWidget {
 }
 
 /// Seuraava ohjelman päivä (käyttäjä 17.11.): sama ehdotus kuin salipaneelissa (kierto, viikon tehdyt ja
-/// palautuminen) ja Aloita, joka avaa salipaneelin. Ei näy ilman ohjelmaa.
+/// palautuminen). Aloita aloittaa juuri tämän päivän (lämmittelykysymys kuten paneelissa; käyttäjä 5.12.: suoraan, ei
+/// paneelin kautta). Tauon aikana paneeli, jossa ei ehdotusta. Ei näy ilman ohjelmaa.
 class NextDayCard extends StatelessWidget {
   const NextDayCard({super.key});
+
+  // Tupla-napautus ei aloita kahta treeniä: ilman lämmittelylaitteita treeni avautuu odottamatta, joten aikaraja.
+  static bool _busy = false;
+  static DateTime? _last;
+
+  @visibleForTesting
+  static void debugResetTapGuard() => _last = null;
+
+  static Future<void> _start(BuildContext context, PlanDay day) async {
+    final now = DateTime.now();
+    if (_busy || (_last != null && now.difference(_last!).inMilliseconds.abs() < 1000)) return;
+    // Treeni käynnissä: uusi alkaa vasta, kun se on valmis (etusivun Jatka-kortti; yötesti 6.12.).
+    if (RunningBar.active(now)) return;
+    _busy = true;
+    _last = now;
+    try {
+      if (settings.activePause != null) return await showGymPanel(context);
+      await askWarmupAndStart(context, date: DateTime(now.year, now.month, now.day), day: day);
+    } finally {
+      _busy = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final p = settings.program;
     if (p == null || p.plan.isEmpty) return const SizedBox.shrink();
     final cs = Theme.of(context).colorScheme;
-    final (day, why) = suggestDay(p, store.workouts, DateTime.now());
+    final now = DateTime.now();
+    var (day, why) = suggestDay(p, store.workouts, now);
+    // Käynnissä olevaa päivää (myös pelkkä lämmittely) ei ehdoteta seuraavaksi (yötesti 6.12.).
+    final run = Ongoing.gymInProgress(store.workouts, now);
+    if (run != null && p.plan.length > 1 && day.matches(run.dayKey)) {
+      day = p.plan[(p.plan.indexOf(day) + 1) % p.plan.length];
+      why = null;
+    }
     final names = [for (final i in day.items) exerciseDisplay(i.exercise)];
     final shown = names.take(4).join(' · ');
     return Card(
@@ -159,11 +193,16 @@ class NextDayCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: Text(t('Seuraava treeni'), style: _title)),
-                TextButton(
-                  key: const ValueKey('nextDayStart'),
-                  onPressed: () => showGymPanel(context),
-                  child: Text(t('Aloita ›')),
-                ),
+                // Treeni käynnissä: ei Aloita-painiketta (yötesti 6.12.: kortti aloitti toisen päivän käynnissä olevan
+                // treenin päälle, otsikko A ja liikkeet B). Etusivun Jatka-kortti kertoo, milloin uuden voi aloittaa.
+                if (!RunningBar.active(DateTime.now()))
+                  TextButton(
+                    key: const ValueKey('nextDayStart'),
+                    onPressed: () => _start(context, day),
+                    child: Text(t('Aloita ›')),
+                  )
+                else
+                  const SizedBox(height: 48),
               ],
             ),
             Text(day.uiName, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),

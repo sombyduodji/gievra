@@ -544,69 +544,71 @@ Future<void> askWarmupAndStart(
     // Vieritettävä: puoliksi taitetussa Flip-puhelimessa (Flex-tila) Flutter näyttää paneelin vain saranan yläpuolella,
     // jolloin Ohita/Aloita lämmittely jäivät näkymättömiin eikä treeniä voinut aloittaa (yötesti 30.11. Samsung).
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, set) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(day?.uiName ?? t('Vapaa treeni'), style: Theme.of(ctx).textTheme.titleLarge),
-              const SizedBox(height: 12),
-              Text(t('Lämmittely'), style: const TextStyle(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (var i = 0; i < eq.length; i++)
-                    ChoiceChip(
-                      key: ValueKey('warmupEq$i'),
-                      label: Text('${eq[i].icon} ${t(eq[i].name)}'),
-                      selected: i == selected,
-                      onSelected: (_) => set(() => selected = i),
+      builder: (ctx, set) => _IgnoreWhileOpening(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(day?.uiName ?? t('Vapaa treeni'), style: Theme.of(ctx).textTheme.titleLarge),
+                const SizedBox(height: 12),
+                Text(t('Lämmittely'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (var i = 0; i < eq.length; i++)
+                      ChoiceChip(
+                        key: ValueKey('warmupEq$i'),
+                        label: Text('${eq[i].icon} ${t(eq[i].name)}'),
+                        selected: i == selected,
+                        onSelected: (_) => set(() => selected = i),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                // ValueStepperissa on Expanded: rivissä sille annetaan leveys (ennen rajaton leveys, asettelu
+                // kaatui; debug-koonnissa ruutu jäi himmeäksi ilman paneelia, yötesti 18.11.).
+                Row(
+                  children: [
+                    Expanded(flex: 2, child: Text(t('Kesto'))),
+                    Expanded(
+                      flex: 5,
+                      child: ValueStepper(
+                        label: t('Kesto'),
+                        value: '$minutes',
+                        unit: 'min',
+                        onMinus: () => set(() => minutes = (minutes - 1).clamp(1, 600)),
+                        onPlus: () => set(() => minutes = (minutes + 1).clamp(1, 600)),
+                      ),
                     ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              // ValueStepperissa on Expanded: rivissä sille annetaan leveys (ennen rajaton leveys, asettelu
-              // kaatui; debug-koonnissa ruutu jäi himmeäksi ilman paneelia, yötesti 18.11.).
-              Row(
-                children: [
-                  Expanded(flex: 2, child: Text(t('Kesto'))),
-                  Expanded(
-                    flex: 5,
-                    child: ValueStepper(
-                      label: t('Kesto'),
-                      value: '$minutes',
-                      unit: 'min',
-                      onMinus: () => set(() => minutes = (minutes - 1).clamp(1, 600)),
-                      onPlus: () => set(() => minutes = (minutes + 1).clamp(1, 600)),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        key: const ValueKey('skipWarmup'),
+                        onPressed: () => Navigator.pop(ctx, false),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Ohita lämmittely'), maxLines: 1)),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      key: const ValueKey('skipWarmup'),
-                      onPressed: () => Navigator.pop(ctx, false),
-                      child: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Ohita lämmittely'), maxLines: 1)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FilledButton(
+                        key: const ValueKey('startWarmup'),
+                        onPressed: () => Navigator.pop(ctx, true),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Aloita lämmittely'), maxLines: 1)),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: FilledButton(
-                      key: const ValueKey('startWarmup'),
-                      onPressed: () => Navigator.pop(ctx, true),
-                      child: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Aloita lämmittely'), maxLines: 1)),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -622,4 +624,22 @@ Future<void> askWarmupAndStart(
     minutes: minutes,
     replace: replace,
   );
+}
+
+/// Paneelin sisältö ei ota napautuksia ennen kuin avautumisanimaatio on valmis: kortin tupla-napautuksen toinen
+/// napautus valitsi muuten lämmittelylaitteen (yötesti 6.12. OnePlus).
+class _IgnoreWhileOpening extends StatelessWidget {
+  final Widget child;
+  const _IgnoreWhileOpening({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final a = ModalRoute.of(context)?.animation;
+    if (a == null) return child;
+    return AnimatedBuilder(
+      animation: a,
+      builder: (_, c) => IgnorePointer(ignoring: a.status == AnimationStatus.forward, child: c),
+      child: child,
+    );
+  }
 }

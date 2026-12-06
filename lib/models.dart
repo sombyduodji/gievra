@@ -166,11 +166,14 @@ class Workout {
     return identical(s, _gapOf) ? (_gapHour, _gapMinute) : (s.hour, s.minute);
   }
 
-  /// Aloituksen kellonaika muokattuna ([date]-päivänä, treenin vyöhyke ennallaan). Kellonaika säilyy, vaikka sitä ei
-  /// olisi puhelimen vyöhykkeellä (yötesti 5.12.: Muokkaa kestoa kirjoitti tiedostoon 04:30, kun siinä oli 03:30).
-  void setStartClock(int h, int m) {
-    final s = started = DateTime(date.year, date.month, date.day, h, m);
-    if (s.hour != h || s.minute != m || s.day != date.day) {
+  /// Aloituksen kellonaika muokattuna ([date]-päivänä tai [dayOffset] päivää siitä, treenin vyöhyke ennallaan).
+  /// Kellonaika säilyy, vaikka sitä ei olisi puhelimen vyöhykkeellä (yötesti 5.12.: Muokkaa kestoa kirjoitti
+  /// tiedostoon 04:30, kun siinä oli 03:30). Kaikki aloitusajan muokkaukset ja tiedoston luku kulkevat tätä kautta.
+  void setStartClock(int h, int m, {int dayOffset = 0}) {
+    final s = started = DateTime(date.year, date.month, date.day + dayOffset, h, m);
+    // Päivä UTC:nä: keskiyön siirto (esim. Chile) tekisi paikallisesta keskiyöstä väärän päivän.
+    final day = DateTime.utc(date.year, date.month, date.day + dayOffset).day;
+    if (s.hour != h || s.minute != m || s.day != day) {
       _gapOf = s;
       _gapHour = h;
       _gapMinute = m;
@@ -610,14 +613,9 @@ Workout parseWorkout(String text, {DateTime? fallbackDate, int fallbackSession =
   final st = RegExp(r'^(\d{1,2})[:.](\d{2})').firstMatch(meta['start'] ?? '');
   if (st != null && int.parse(st[1]!) < 24 && int.parse(st[2]!) < 60) {
     final h = int.parse(st[1]!), m = int.parse(st[2]!);
-    final s = w.started = DateTime(date.year, date.month, date.day, h, m);
-    w.zone = parseZone(meta['zone']);
-    if (s.hour != h || s.minute != m || s.day != date.day) {
-      w
-        .._gapOf = s
-        .._gapHour = h
-        .._gapMinute = m;
-    }
+    w
+      ..setStartClock(h, m)
+      ..zone = parseZone(meta['zone']);
   }
   w.session = int.tryParse(meta['session'] ?? '') ?? fallbackSession;
   final act = meta['activity']?.trim();

@@ -13,6 +13,12 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.7.7',
+    Icons.play_circle_outline,
+    'Seuraava treeni alkaa suoraan',
+    'Etusivun Seuraava treeni -kortin Aloita aloittaa ehdotetun päivän heti ilman salipaneelia. Kun treeni on käynnissä, uuden voi aloittaa vasta, kun se on valmis.',
+  ),
+  NewFeature(
     '0.7.5.7',
     Icons.date_range,
     'Tilastot: viimeiset 30 päivää',

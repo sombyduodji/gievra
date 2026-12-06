@@ -844,7 +844,12 @@ Future<void> showGymPanel(BuildContext context) async {
       if (c != null) {
         _logHealthGym(context, c, d);
       } else {
-        askWarmupAndStart(context, date: today, day: d);
+        // ALOITA UUSI (päivällä keskeneräinen salitreeni): uusi treeni omaksi tiedostokseen. Ennen valittu päivä
+        // avautui keskeneräisen treenin päälle: otsikko C, liikelistassa A (yötesti 6.12., myös 0.7.6.3).
+        final open = store
+            .onDay(today)
+            .any((w) => w.activity == null && w.hcId == null && w.minutes == null && w.feeling == null);
+        askWarmupAndStart(context, date: today, day: d, newSession: open);
       }
     }
 
@@ -901,6 +906,9 @@ Future<void> showGymPanel(BuildContext context) async {
     ];
     final gymToday = store.onDay(today).where((w) => w.activity == null && w.hcId == null).toList();
     final open = gymToday.where((w) => w.minutes == null && w.feeling == null).toList();
+    // Treeni käynnissä (alle 5 h): uusi alkaa vasta, kun se on valmis, kuten etusivulla (käyttäjä 6.12.). Hylätty,
+    // yli 5 h vanha keskeneräinen ei estä aloittamasta uutta (ALOITA UUSI).
+    final running = Ongoing.gymInProgress(store.workouts, DateTime.now()) != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -977,8 +985,8 @@ Future<void> showGymPanel(BuildContext context) async {
             padding: const EdgeInsets.only(top: 8),
             child: Text(t('Tauolla ei ehdotuksia; voit silti treenata.'), style: sub),
           ),
-        if (logFor == null) _label(ctx, open.isEmpty ? t('ALOITA') : t('ALOITA UUSI')),
-        ...dayRows,
+        if (logFor == null && !running) _label(ctx, open.isEmpty ? t('ALOITA') : t('ALOITA UUSI')),
+        if (!running) ...dayRows,
         // Oma ontto punainen painike (käyttäjä 17.11.: ennen pelkkä tekstilinkki, joka hukkui listan alle).
         Padding(
           padding: const EdgeInsets.only(top: 12),
