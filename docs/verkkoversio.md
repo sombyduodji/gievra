@@ -14,14 +14,14 @@ FitNotes-tietokanta vain natiivisti (lib/fitnotes_db.dart, verkossa lib/fitnotes
 ## Kääntäminen
 
 ```bash
-flutter build web --release --no-web-resources-cdn --base-href /gievra/ $(python3 tools/version.py --flutter)
+flutter build web --release --no-web-resources-cdn --base-href /app/ $(python3 tools/version.py --flutter)
 ```
 
 `--no-web-resources-cdn` ja `web/fonts/` (ks. web/fonts/README.md): sovellus, fontit ja emojit tulevat
 omalta palvelimelta, ei Googlen CDN:stä; sivu ei ota yhteyttä Googleen. Fontit: Noto (SIL OFL 1.1) ja
 Roboto (Apache 2.0), lisenssit web/fonts/-kansiossa.
 
-`--base-href` on GitHub Pagesin polku (`https://<käyttäjä>.github.io/gievra/`). Paikallinen testi:
+`--base-href` on polku verkkotunnuksen alla (`https://gievra.somby.fi/app/`, oma verkkotunnus GitHub Pagesissa 13.12. alkaen). Paikallinen testi:
 
 ```bash
 python3 -m http.server 8090 --directory build/web

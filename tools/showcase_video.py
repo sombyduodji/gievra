@@ -246,21 +246,21 @@ def main():
          "source (GPL-3.0), with no account, ads or tracking. GPS with offline maps of the Nordic countries, the UK, "
          "Spain and Ireland. Also in Finnish and North Sámi.", 34, False, TEXT),
         ("In development: feedback and ideas are very welcome.", 30, False, MUTED),
-        ("sombyduodji.github.io/gievra/en · treeni@somby.fi", 36, True, (181, 36, 26)),
+        ("gievra.somby.fi/en · treeni@somby.fi", 36, True, (181, 36, 26)),
     ] if en else [
         ("Kokeile selaimessa tai lataa Androidille", 52, True, TEXT),
         ("Verkkodemossa voit kokeilla kaikkea ja tehdä oman treeniohjelman. Sovellus on maksuton ja avoin "
          "(GPL-3.0), eikä siinä ole tiliä, mainoksia tai seurantaa. GPS ja offline-kartat Pohjoismaihin, "
          "Iso-Britanniaan, Espanjaan ja Irlantiin.", 34, False, TEXT),
         ("Kehitysvaiheessa: palaute ja ideat ovat erittäin tervetulleita.", 30, False, MUTED),
-        ("sombyduodji.github.io/gievra · treeni@somby.fi", 36, True, (181, 36, 26)),
+        ("gievra.somby.fi · treeni@somby.fi", 36, True, (181, 36, 26)),
     ] if user else [
         ("Ohjelmapohjat valmentajalta asiakkaalle", 52, True, TEXT),
         ("Tee ohjelma selaimessa ja lähetä se .gmd-tiedostona: Androidilla se aukeaa suoraan Gievralla, "
          "eikä asiakkaan treenihistoria katoa.", 34, False, TEXT),
         ("Liikeohjeet, animaatiot ja ohjelmat perustuvat tutkimuksiin ja avoimiin oppikirjoihin. "
          "Ammattilaisen tarkistus ja palaute ovat erittäin tervetulleita.", 30, False, MUTED),
-        ("sombyduodji.github.io/gievra · treeni@somby.fi", 36, True, (181, 36, 26)),
+        ("gievra.somby.fi · treeni@somby.fi", 36, True, (181, 36, 26)),
     ])
     run(a.ffmpeg, "-loop", "1", "-t", "7", "-i", f"{tmp}/end.png", *enc, f"{tmp}/p99.mp4")
     parts.append(f"{tmp}/p99.mp4")

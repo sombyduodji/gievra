@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <a href="https://sombyduodji.github.io/gievra/"><b>Kotisivu</b></a> ·
-  <a href="https://sombyduodji.github.io/gievra/app/"><b>Kokeile selaimessa</b></a> ·
+  <a href="https://gievra.somby.fi/"><b>Kotisivu</b></a> ·
+  <a href="https://gievra.somby.fi/app/"><b>Kokeile selaimessa</b></a> ·
   <a href="https://github.com/sombyduodji/gievra/releases/latest/download/Gievra-android-arm64.apk"><b>Lataa Androidille</b></a> ·
   <a href="#palaute">Palaute</a>
 </p>
 
-<p align="center"><a href="https://sombyduodji.github.io/gievra/">▶ Katso esittelyvideo (2½ min)</a></p>
+<p align="center"><a href="https://gievra.somby.fi/">▶ Katso esittelyvideo (2½ min)</a></p>
 
 <p align="center">
   <img src="docs/screenshots/koti.png" width="200" alt="Etusivu">
@@ -44,7 +44,7 @@ tervehdys on aina saameksi (*Buorre iđit!*, *Buorre eahket!*).
 
 ## Kokeile selaimessa
 
-**[sombyduodji.github.io/gievra/app](https://sombyduodji.github.io/gievra/app/)** on sovelluksen demo:
+**[gievra.somby.fi/app](https://gievra.somby.fi/app/)** on sovelluksen demo:
 
 - valmiina neljän viikon esimerkkitreenit: näet etusivun, kalenterin, tilastot ja treenin kirjauksen
 - mitään ei tallenneta: kokeile vapaasti, sivun päivitys palauttaa demon alkuun
@@ -308,6 +308,6 @@ fully in Finnish and English, with an experimental North Sámi interface (injury
 Markdown files in a folder you choose; no account, no ads, no tracking. It builds evidence-based programs
 (including kettlebell programs), separates warm-up sets, adapts suggestions to your feedback, and shares programs
 as `.gmd` templates. Try the demo and program builder in your browser:
-[sombyduodji.github.io/gievra/app](https://sombyduodji.github.io/gievra/app/?lang=en). English home page: [sombyduodji.github.io/gievra/en](https://sombyduodji.github.io/gievra/en/). Feedback is very welcome.
+[gievra.somby.fi/app](https://gievra.somby.fi/app/?lang=en). English home page: [gievra.somby.fi/en](https://gievra.somby.fi/en/). Feedback is very welcome.
 
 Tekijä: Juha Somby · [treeni@somby.fi](mailto:treeni@somby.fi)

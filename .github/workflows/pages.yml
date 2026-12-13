@@ -1,4 +1,4 @@
-# Kotisivu (site/) ja verkkoversio (Flutter web, /app/) GitHub Pagesiin.
+# Kotisivu (site/) ja verkkoversio (Flutter web, /app/) GitHub Pagesiin, osoite gievra.somby.fi (13.12.).
 # Käyttöönotto: Settings → Pages → Source: GitHub Actions.
 # Toiminnot lukittu tarkkoihin versioihin (commit-tunniste); päivitys: vaihda tunniste ja versiokommentti.
 name: Kotisivu ja verkkoversio
@@ -31,7 +31,7 @@ jobs:
       - run: flutter pub get
       - run: flutter test
       - name: Verkkoversio
-        run: flutter build web --release --no-web-resources-cdn --base-href /gievra/app/ $(python3 tools/version.py --flutter)
+        run: flutter build web --release --no-web-resources-cdn --base-href /app/ $(python3 tools/version.py --flutter)
       - name: Kotisivu
         run: |
           mkdir -p public/kuvat/en public/en
