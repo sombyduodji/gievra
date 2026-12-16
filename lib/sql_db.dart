@@ -26,6 +26,11 @@ Future<SqlDb> openSqlDb(String path, {bool readOnly = false}) async {
   return _ChannelDb(id!);
 }
 
+/// Tuotu tiedosto voi olla kenen tahansa tekemä: sen skeeman näkymät ja triggerit eivät saa kutsua
+/// sivuvaikutuksellisia SQL-funktioita tai virtuaalitauluja (esim. FTS5, CVE-2026-152923). Lisäturva; sama
+/// asetus on SqliteBridge.kt:ssä. Vanha SQLite (< 3.31, Android 11) ohittaa tuntemattoman pragman hiljaa.
+const untrustedSchemaPragma = 'PRAGMA trusted_schema = OFF';
+
 const _ch = MethodChannel('fi.somby.gievra/sqlite');
 
 class _ChannelDb implements SqlDb {
@@ -58,7 +63,9 @@ class _ChannelDb implements SqlDb {
 
 class _FfiDb implements SqlDb {
   _FfiDb(String path, bool readOnly)
-    : db = ffi.sqlite3.open(path, mode: readOnly ? ffi.OpenMode.readOnly : ffi.OpenMode.readWriteCreate);
+    : db = ffi.sqlite3.open(path, mode: readOnly ? ffi.OpenMode.readOnly : ffi.OpenMode.readWriteCreate) {
+    db.execute(untrustedSchemaPragma);
+  }
   final ffi.Database db;
 
   @override

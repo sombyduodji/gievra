@@ -40,6 +40,9 @@ class SqliteBridge : MethodChannel.MethodCallHandler {
             val flags = SQLiteDatabase.NO_LOCALIZED_COLLATORS or
                 if (readOnly) SQLiteDatabase.OPEN_READONLY else SQLiteDatabase.CREATE_IF_NECESSARY
             val d = SQLiteDatabase.openDatabase(call.argument<String>("path")!!, null, flags)
+            // Tuodun tiedoston skeemaan ei luoteta (lisäturva, sama kuin lib/sql_db.dart untrustedSchemaPragma).
+            // Vanha SQLite ohittaa tuntemattoman pragman; virhe ei saa estää tuontia.
+            try { d.execSQL("PRAGMA trusted_schema = OFF") } catch (e: Exception) {}
             val id = nextId++
             open[id] = d
             id
