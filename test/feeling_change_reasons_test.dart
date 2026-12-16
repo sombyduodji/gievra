@@ -68,11 +68,17 @@ void main() {
     expect(stored(w).dayReasons, isEmpty);
     expect(find.textContaining('väsynyt'), findsNothing);
     expect(find.textContaining('Liian raskas'), findsNothing);
-    final text = dir
+    // Tiedosto kirjoitetaan taustalla: odotetaan enintään ~5 s (kuormitettu kone, yötesti 16.12.).
+    String read() => dir
         .listSync(recursive: true)
         .whereType<File>()
         .firstWhere((f) => f.path.endsWith('2026-11-20.md'))
         .readAsStringSync();
+    var text = read();
+    for (var k = 0; k < 100 && !text.contains('feeling: 4'); k++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      text = read();
+    }
     expect(text, contains('feeling: 4'));
     expect(text, isNot(contains('day_feeling')));
     expect(text, isNot(contains('liian raskas')));

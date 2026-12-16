@@ -401,6 +401,9 @@ void main() {
   });
 
   testWidgets('Tuplanapautus tallentaa sarjan kerran (vahinkotoisto)', (tester) async {
+    // Suoja mittaa oikeaa aikaa: kuormitetulla koneella kolme napautusta veivät yli 600 ms (yötesti 16.12.).
+    SetLoggerScreen.repeatGuard = const Duration(seconds: 30);
+    addTearDown(() => SetLoggerScreen.repeatGuard = const Duration(milliseconds: 600));
     await tall(tester);
     final e = await logger(tester, 'Penkkipunnerrus', sets: [SetEntry(100, 5, rir: 1)]);
     for (var i = 0; i < 3; i++) {

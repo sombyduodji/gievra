@@ -218,6 +218,11 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 200));
     });
     await tester.pumpAndSettle();
+    // Poisto ja listan päivitys jatkuvat taustalla: odotetaan enintään ~5 s (kuormitettu kone, yötesti 16.12.).
+    for (var k = 0; k < 100 && find.textContaining(' klo ').evaluate().length > 1; k++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(backups(), ['gievra-automaattinen-2026-11-12-0705-ennen-0.6.zip']);
     expect(find.textContaining(' klo '), findsOneWidget);
   });

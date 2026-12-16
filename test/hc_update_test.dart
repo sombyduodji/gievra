@@ -88,7 +88,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Päivitä 2 tietoa'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('hcApply')));
-    for (var k = 0; k < 30 && find.textContaining('Päivitetty').evaluate().isEmpty; k++) {
+    for (var k = 0; k < 100 && find.textContaining('Päivitetty').evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

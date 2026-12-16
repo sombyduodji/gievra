@@ -50,7 +50,7 @@ void main() {
   Workout stored(Workout w) => store.workouts.firstWhere((x) => x.date == w.date && x.session == w.session);
 
   Future<void> settle(WidgetTester tester, bool Function() done) async {
-    for (var k = 0; k < 30 && !done(); k++) {
+    for (var k = 0; k < 100 && !done(); k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

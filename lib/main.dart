@@ -2,7 +2,7 @@ import 'sleep.dart' show sleepData;
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
 import 'package:flutter/material.dart';
 
 import 'battery.dart';
@@ -97,10 +97,15 @@ Future<void> main() async {
   weeklyMaxHr = (d) => hrProfile()?.maxHr(d) ?? maxHrFor(d);
   runApp(const TreeniApp());
   listenOpenedFiles();
-  // Uuden version ensimmäinen käynnistys: treenikansio backup/-kansioon (etusivulla edistymisrivi).
-  unawaited(
-    PackageInfo.fromPlatform().then((i) => autoBackup.runIfUpdated(i.version, '${i.version}+${i.buildNumber}')),
-  );
+  // Uuden version ensimmäinen käynnistys: treenikansio backup/-kansioon (etusivulla edistymisrivi). Ei verkkodemossa:
+  // välimuistista ilman verkkoa avattuna PackageInfo kaatui käsittelemättömään ClientExceptioniin (yötesti 14.12.).
+  if (!kIsWeb) {
+    unawaited(
+      PackageInfo.fromPlatform()
+          .then((i) => autoBackup.runIfUpdated(i.version, '${i.version}+${i.buildNumber}'))
+          .catchError((Object e) => debugPrint('Automaattinen varmuuskopio: $e')),
+    );
+  }
 }
 
 // Teemat rakennetaan kerran (ColorScheme.fromSeed on raskas).

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../program_edit.dart';
@@ -544,7 +546,7 @@ Future<void> askWarmupAndStart(
     // Vieritettävä: puoliksi taitetussa Flip-puhelimessa (Flex-tila) Flutter näyttää paneelin vain saranan yläpuolella,
     // jolloin Ohita/Aloita lämmittely jäivät näkymättömiin eikä treeniä voinut aloittaa (yötesti 30.11. Samsung).
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, set) => _IgnoreWhileOpening(
+      builder: (ctx, set) => IgnoreWhileOpening(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -626,20 +628,55 @@ Future<void> askWarmupAndStart(
   );
 }
 
-/// Paneelin sisältö ei ota napautuksia ennen kuin avautumisanimaatio on valmis: kortin tupla-napautuksen toinen
-/// napautus valitsi muuten lämmittelylaitteen (yötesti 6.12. OnePlus).
-class _IgnoreWhileOpening extends StatelessWidget {
+/// Paneelin sisältö ei ota napautuksia avautumisanimaation aikana eikä hetkeen sen jälkeen: kortin Aloita on samassa
+/// kohdassa kuin paneelin laitesiru (OnePlus: Crosstrainer), ja tupla-napautuksen toinen napautus osui siruun heti
+/// animaation (250 ms) jälkeen (yötestit 6.12. ja 7.12.).
+class IgnoreWhileOpening extends StatefulWidget {
   final Widget child;
-  const _IgnoreWhileOpening({required this.child});
+  const IgnoreWhileOpening({super.key, required this.child});
+
+  /// Kauanko napautuksia ohitetaan vielä avautumisen jälkeen.
+  static const settle = Duration(milliseconds: 350);
 
   @override
-  Widget build(BuildContext context) {
+  State<IgnoreWhileOpening> createState() => _IgnoreWhileOpeningState();
+}
+
+class _IgnoreWhileOpeningState extends State<IgnoreWhileOpening> {
+  Animation<double>? _a;
+  Timer? _timer;
+  bool _ignoring = true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
     final a = ModalRoute.of(context)?.animation;
-    if (a == null) return child;
-    return AnimatedBuilder(
-      animation: a,
-      builder: (_, c) => IgnorePointer(ignoring: a.status == AnimationStatus.forward, child: c),
-      child: child,
-    );
+    if (identical(a, _a)) return;
+    _a?.removeStatusListener(_onStatus);
+    _a = a;
+    if (a == null || a.status == AnimationStatus.completed) {
+      // Paneeli on jo auki rakennettaessa (esim. animaatiot pois päältä): sama odotus, ettei tupla-napautuksen toinen
+      // napautus valitse laitetta (yötesti 8.12.).
+      _onStatus(AnimationStatus.completed);
+    } else {
+      a.addStatusListener(_onStatus);
+    }
   }
+
+  void _onStatus(AnimationStatus s) {
+    if (s != AnimationStatus.completed || _timer != null) return;
+    _timer = Timer(IgnoreWhileOpening.settle, () {
+      if (mounted) setState(() => _ignoring = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _a?.removeStatusListener(_onStatus);
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(ignoring: _ignoring, child: widget.child);
 }

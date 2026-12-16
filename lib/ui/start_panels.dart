@@ -816,9 +816,10 @@ bool get _hcOn => settings.hcImport && !kIsWeb && !isDemo && Platform.isAndroid;
 
 /// Salipaneeli: Health Connectin voimaharjoittelut, kesken oleva treeni, ohjelman päivät (ehdotus ylimpänä),
 /// vapaa treeni ja linkki päivän valintaan (toinen päivä, lisäasetukset).
-Future<void> showGymPanel(BuildContext context) async {
+/// [now] vain testeille (puolenyön jälkeinen tilanne).
+Future<void> showGymPanel(BuildContext context, {@visibleForTesting DateTime? now}) async {
   if (_hcOn) HealthImportButton.refresh();
-  final today = dateOnly(DateTime.now());
+  final today = dateOnly(now ?? DateTime.now());
   HealthCandidate? logFor; // Kirjaa sarjat: kellon harjoitukselle valitaan päivä
   await _panel<void>(context, (ctx, set) {
     final cs = Theme.of(ctx).colorScheme;
@@ -905,10 +906,15 @@ Future<void> showGymPanel(BuildContext context) async {
         if (isStrengthType(c.type)) c,
     ];
     final gymToday = store.onDay(today).where((w) => w.activity == null && w.hcId == null).toList();
-    final open = gymToday.where((w) => w.minutes == null && w.feeling == null).toList();
     // Treeni käynnissä (alle 5 h): uusi alkaa vasta, kun se on valmis, kuten etusivulla (käyttäjä 6.12.). Hylätty,
     // yli 5 h vanha keskeneräinen ei estä aloittamasta uutta (ALOITA UUSI).
-    final running = Ongoing.gymInProgress(store.workouts, DateTime.now()) != null;
+    final runningW = Ongoing.gymInProgress(store.workouts, now ?? DateTime.now());
+    final running = runningW != null;
+    final open = [
+      // Eilen alkanut ja yli puolenyön jatkuva treeni: Jatka sille, muuten paneeli jäisi tyhjäksi (yötesti 7.12.).
+      if (runningW != null && !gymToday.any((w) => identical(w, runningW))) runningW,
+      ...gymToday.where((w) => w.minutes == null && w.feeling == null),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

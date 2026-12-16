@@ -55,7 +55,8 @@ void main() {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 300)));
       await tester.pumpAndSettle();
       await tester.pageBack();
-      for (var k = 0; k < 10; k++) {
+      // Odotetaan tallennusta (enintään ~5 s; kuormitetulla koneella 0,5 s ei riittänyt, yötesti 14.12.).
+      for (var k = 0; k < 100 && store.workouts.single.notes != 'abc'; k++) {
         await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
         await tester.pump(const Duration(milliseconds: 50));
       }

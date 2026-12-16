@@ -51,7 +51,15 @@ void main() {
       ..folder = null
       ..sleepApp = null
       ..sleepSourceAsked = false;
-    dir.deleteSync(recursive: true);
+    // Taustatallennus voi vielä kirjoittaa kansioon (kuormitettu kone, yötesti 16.12.): yritetään uudelleen.
+    for (var k = 0; dir.existsSync(); k++) {
+      try {
+        dir.deleteSync(recursive: true);
+      } on FileSystemException {
+        if (k >= 20) rethrow;
+        sleep(const Duration(milliseconds: 100));
+      }
+    }
   });
 
   testWidgets('Uni-kortti: kysymys molemmin arvoin, valinta on oletus eikä kysytä uudelleen', (tester) async {

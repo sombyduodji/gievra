@@ -324,8 +324,13 @@ void main() {
       settings.pauses = [Pause(holiday.start, 'loma', holiday.end)];
       await applyImport(r);
       expect(got(), ['2026-10-25..2026-10-27 loma', '2026-11-03.. sairas']);
-      // Tallentui asetuksiin.
-      final saved = Settings()..applyMarkdown(await files.read(settingsFileName) ?? '');
+      // Tallentui asetuksiin. Tallennus jatkuu taustalla (ei odoteta): kuormitetulla koneella odotetaan enintään ~5 s
+      // (yötesti 16.12.: tiedosto luettiin ennen kirjoitusta).
+      var saved = Settings();
+      for (var k = 0; k < 100 && saved.activePause == null; k++) {
+        if (k > 0) await Future<void>.delayed(const Duration(milliseconds: 50));
+        saved = Settings()..applyMarkdown(await files.read(settingsFileName) ?? '');
+      }
       expect(saved.activePause?.start, DateTime(2026, 11, 3));
     });
 

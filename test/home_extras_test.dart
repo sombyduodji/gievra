@@ -8,6 +8,7 @@ import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/program.dart';
 import 'package:treenipaivakirja/program_edit.dart' show suggestDay;
 import 'package:treenipaivakirja/ui/home_extras_ui.dart';
+import 'package:treenipaivakirja/ui/new_workout.dart' show IgnoreWhileOpening;
 import 'package:treenipaivakirja/ui/start_panels.dart' show PeriodCard, showGymPanel;
 import 'package:treenipaivakirja/ui/workout.dart' show WorkoutScreen;
 
@@ -266,6 +267,47 @@ void main() {
     await tester.pump(const Duration(seconds: 6));
   });
 
+  testWidgets('Salipaneeli puolenyön jälkeen: eilen alkanut käynnissä oleva treeni saa Jatka-rivin (yötesti 7.12.)', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    settings.program = generateProgram(goal: 'kunto', experience: 'keski', days: 3, minutes: 60, injuries: const []);
+    addTearDown(() => settings.program = null);
+    final first = settings.program!.plan.first;
+    final now = DateTime(2026, 12, 8, 0, 30);
+    final late = Workout(date: DateTime(2026, 12, 7), title: first.display, programDay: first.name)
+      ..started = DateTime(2026, 12, 7, 23, 10)
+      ..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(60, 5)]));
+    store.workouts = [late];
+    addTearDown(() => store.workouts = []);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showGymPanel(context, now: now),
+              child: const Text('paneeli'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('paneeli'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Jatka'), findsOneWidget);
+    expect(find.text('ALOITA'), findsNothing);
+    expect(find.byKey(const ValueKey('panelStartSuggested')), findsNothing);
+    await tester.tap(find.textContaining('Jatka'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<WorkoutScreen>(find.byType(WorkoutScreen)).workout.started, late.started);
+    store.workouts = [];
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 6));
+  });
+
   testWidgets('Seuraava treeni: käynnissä olevaa päivää (myös pelkkä lämmittely) ei ehdoteta (6.12.)', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final now = DateTime.now();
@@ -311,12 +353,39 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     // Avautumassa: toinen napautus ei valitse laitetta.
     await tester.tap(find.byKey(const ValueKey('warmupEq1')), warnIfMissed: false);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 250)); // avautumisanimaatio valmis
     expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('warmupEq1'))).selected, isFalse);
+    // Heti avautumisen jälkeen (tupla-napautuksen toinen napautus, yötesti 7.12. OnePlus): ei vielä valintaa.
+    await tester.tap(find.byKey(const ValueKey('warmupEq1')), warnIfMissed: false);
+    await tester.pump();
+    expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('warmupEq1'))).selected, isFalse);
+    await tester.pump(const Duration(milliseconds: 400));
     // Avattuna napautus toimii.
     await tester.tap(find.byKey(const ValueKey('warmupEq1')));
     await tester.pump();
     expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('warmupEq1'))).selected, isTrue);
+  });
+
+  testWidgets('Napautussuoja odottaa myös, kun paneeli on jo auki rakennettaessa (animaatiot pois, yötesti 8.12.)', (
+    tester,
+  ) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: IgnoreWhileOpening(
+          child: Center(
+            child: TextButton(onPressed: () => taps++, child: const Text('siru')),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('siru'), warnIfMissed: false);
+    await tester.pump();
+    expect(taps, 0);
+    await tester.pump(IgnoreWhileOpening.settle);
+    await tester.tap(find.text('siru'));
+    await tester.pump();
+    expect(taps, 1);
   });
 
   test('treeniputki (19.11.): ohjelman päivät viikossa, vajaa viikko katkaisee, kuluva kesken ei', () {

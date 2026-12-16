@@ -221,8 +221,9 @@ void main() {
     await tapText(tester, 'Pikaohjelma');
     await next(tester);
     await tapText(tester, 'Aloita ohjelma');
-    // Ohjelman tallennus kirjoittaa tiedoston (oikea levy-IO ei etene testin keinokellolla): annetaan aikaa.
-    for (var i = 0; i < 20 && find.byType(IntroScreen).evaluate().isNotEmpty; i++) {
+    // Ohjelman tallennus kirjoittaa tiedoston (oikea levy-IO ei etene testin keinokellolla): annetaan aikaa, enintään
+    // ~8 s (kuormitetulla koneella 2 s ei riittänyt, yötesti 16.12.).
+    for (var i = 0; i < 80 && find.byType(IntroScreen).evaluate().isNotEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
       await tester.pump(const Duration(milliseconds: 300));
     }

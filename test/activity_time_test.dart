@@ -203,13 +203,13 @@ void main() {
     // Käyttäjä miettii vastausta 2 s: kello ei saa kasvaa sen aikana.
     await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 2000)));
     await tester.tap(find.widgetWithText(FilledButton, 'Tallenna'));
-    for (var k = 0; k < 20 && find.text('Ohita').evaluate().isEmpty; k++) {
+    for (var k = 0; k < 100 && find.text('Ohita').evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ohita'));
-    for (var k = 0; k < 20 && find.byType(SavedScreen).evaluate().isEmpty; k++) {
+    for (var k = 0; k < 100 && find.byType(SavedScreen).evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -238,7 +238,7 @@ void main() {
       await tester.tap(find.text('Treeni valmis!'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Tallenna'));
-      for (var k = 0; k < 20 && find.byType(SavedScreen).evaluate().isEmpty; k++) {
+      for (var k = 0; k < 100 && find.byType(SavedScreen).evaluate().isEmpty; k++) {
         await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
         await tester.pump(const Duration(milliseconds: 100));
       }
@@ -270,14 +270,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('KESTO'), findsOneWidget);
     await tester.tap(find.text('Treeni valmis!'));
-    for (var k = 0; k < 20 && find.byKey(const ValueKey('face_5')).evaluate().isEmpty; k++) {
+    for (var k = 0; k < 100 && find.byKey(const ValueKey('face_5')).evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tester.pumpAndSettle();
     // Hymiön napautus tallentaa heti (käyttäjä 20.11.).
     await tester.tap(find.byKey(const ValueKey('face_5')));
-    for (var k = 0; k < 20 && store.workouts.isEmpty; k++) {
+    for (var k = 0; k < 100 && store.workouts.isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -384,7 +384,7 @@ void main() {
     await tester.tap(find.text('Treeni valmis!'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ohita'));
-    for (var k = 0; k < 20 && store.workouts.isEmpty; k++) {
+    for (var k = 0; k < 100 && store.workouts.isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -523,7 +523,7 @@ void main() {
     await tester.pump();
     await tester.ensureVisible(find.byKey(const ValueKey('heavyDone')));
     await tester.tap(find.byKey(const ValueKey('heavyDone')));
-    for (var k = 0; k < 20 && store.workouts.isEmpty; k++) {
+    for (var k = 0; k < 100 && store.workouts.isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -612,13 +612,13 @@ void savedScreenGuardTest() {
     await tester.tap(find.text('koti'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Treeni valmis!'));
-    for (var k = 0; k < 20 && find.text('Ohita').evaluate().isEmpty; k++) {
+    for (var k = 0; k < 100 && find.text('Ohita').evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ohita'));
-    for (var k = 0; k < 20 && find.text('koti').evaluate().isEmpty; k++) {
+    for (var k = 0; k < 100 && find.text('koti').evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

@@ -76,8 +76,14 @@ void main() {
     expect(find.byType(ActivityScreen), findsNothing);
     expect(AwayActivity.away, isTrue);
     expect(Ongoing.activity?.paused, isFalse, reason: 'ilmoitus ja kello jatkavat');
-    final d = await tester.runAsync(ActivityDraft.load);
-    expect(d?.$2['swStart'], isNotNull, reason: 'ajanotto luonnoksessa');
+    // Luonnos tallentuu taustalla: odotetaan enintään ~5 s (kuormitettu kone, yötesti 16.12.).
+    Future<Map<String, Object?>?> draft() async => (await tester.runAsync(ActivityDraft.load))?.$2;
+    var d = await draft();
+    for (var k = 0; k < 100 && d?['swStart'] == null; k++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      d = await draft();
+    }
+    expect(d?['swStart'], isNotNull, reason: 'ajanotto luonnoksessa');
     expect(find.byKey(const ValueKey('runningBar')), findsOneWidget);
     expect(find.text('Koripallo'), findsOneWidget, reason: 'palkissa lajin nimi');
 
