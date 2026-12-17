@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqlite3/sqlite3.dart' as ffi;
 import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/import_export.dart';
 import 'package:treenipaivakirja/models.dart';
@@ -50,6 +51,28 @@ void main() {
     await open(tester, OpenedFile('FitNotes_Backup.fitnotes', bytes!));
     expect(find.text('Tuo: FitNotes'), findsOneWidget);
     expect(find.text('Ei ole Gievran ohjelmapohja.'), findsNothing);
+  });
+
+  testWidgets('Vioittunut FitNotes-tiedosto: selkeä ilmoitus, ei SQLiten virhettä SQL-lauseineen (yötesti 17.12.)', (
+    tester,
+  ) async {
+    // Tunnistetaan SQLiteksi otsakkeesta, mutta sisältö on roskaa / taulut puuttuvat. Keksityt tiedot.
+    final broken = Uint8List.fromList([...utf8.encode('SQLite format 3\u0000'), ...List.filled(4000, 0xff)]);
+    // Kelvollinen SQLite-tiedosto, mutta ei FitNotesin: training_log-taulu puuttuu.
+    final noTables = await tester.runAsync(() async {
+      final path = '${tmp.path}/muu.db';
+      ffi.sqlite3.open(path)
+        ..execute('CREATE TABLE foo(x INTEGER); INSERT INTO foo VALUES (1);')
+        ..close();
+      return File(path).readAsBytes();
+    });
+    for (final bytes in [broken, noTables!]) {
+      await open(tester, OpenedFile('x.fitnotes', bytes));
+      expect(find.textContaining('FitNotes-tiedostoa ei voitu lukea'), findsOneWidget);
+      expect(find.textContaining('SQLITE'), findsNothing);
+      expect(find.textContaining('SELECT'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('Ohjelmapohja nimettömänä (jaettu teksti): pohjan dialogi', (tester) async {

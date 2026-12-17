@@ -146,7 +146,20 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     final tmp = File(p.join((await getTemporaryDirectory()).path, 'fitnotes-import.db'));
     await tmp.writeAsBytes(bytes);
     try {
-      await _preview(await readFitnotes(tmp.path, translate: true));
+      final ImportResult r;
+      try {
+        r = await readFitnotes(tmp.path, translate: true);
+      } on UnsupportedError catch (e) {
+        throw FormatException(e.message ?? '');
+      } catch (e) {
+        // Vioittunut tai muu SQLite-tiedosto: SQLiten oma englanninkielinen virhe koko SQL-lauseineen ei kerro
+        // käyttäjälle mitään (yötesti 17.12.). Alkuperäinen virhe vain lokiin.
+        debugPrint('FitNotes-tuonti: $e');
+        throw FormatException(
+          fi('FitNotes-tiedostoa ei voitu lukea. Tiedosto voi olla vioittunut, tai se ei ole FitNotesin varmuuskopio.'),
+        );
+      }
+      await _preview(r);
     } finally {
       if (await tmp.exists()) await tmp.delete();
     }
