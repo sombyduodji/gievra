@@ -13,6 +13,12 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.7.9.2',
+    Icons.translate,
+    'Liikkeet ja ohjeet saameksi',
+    'Kun sovelluksen kieli on pohjoissaame, liikkeiden nimet näkyvät saameksi ja suomenkielinen nimi niiden alla. Liikevinkit ja vammatilan ohjeet saat saameksi asetuksista kohdasta Yleiset. Tekstejä ei ole vielä tarkistanut saamen puhuja.',
+  ),
+  NewFeature(
     '0.7.9',
     Icons.place_outlined,
     'Liikuntapaikat',

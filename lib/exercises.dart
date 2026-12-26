@@ -1,4 +1,5 @@
 import 'exercise_names_en.dart';
+import 'exercise_names_se.dart';
 import 'l10n.dart';
 
 import 'package:flutter/material.dart';
@@ -767,9 +768,21 @@ const _aliases = {
   'Kaapeliristikkäis': ['cable fly', 'crossover'],
 };
 
+/// Saamen erikoiskirjaimet perusmuotoon, jotta haku löytää myös ilman niitä kirjoitetun ("cibbe" -> "Čibbe…").
+String _plainSami(String s) => s
+    .toLowerCase()
+    .replaceAll('á', 'a')
+    .replaceAll('č', 'c')
+    .replaceAll('đ', 'd')
+    .replaceAll('ŋ', 'n')
+    .replaceAll('š', 's')
+    .replaceAll('ŧ', 't')
+    .replaceAll('ž', 'z');
+
 bool matchesSearch(String exercise, String q) {
   final s = q.toLowerCase();
   return exercise.toLowerCase().contains(s) ||
+      (isSami && _plainSami(exerciseSami[exercise] ?? '').contains(_plainSami(s))) ||
       (exerciseEnglish[exercise]?.toLowerCase().contains(s) ?? false) ||
       (_aliases[exercise]?.any((a) => a.contains(s)) ?? false);
 }
@@ -777,16 +790,24 @@ bool matchesSearch(String exercise, String q) {
 /// Englanninkielinen nimi, jos asetus on päällä (näytetään suomenkielisen rinnalla).
 String? englishOf(String exercise) => effectiveNameMode == 'fi' ? null : exerciseEnglish[exercise];
 
+/// Liikkeen nimi käyttöliittymän kielellä: saamenkielisessä saameksi, muuten suomeksi. Omat liikkeet sellaisenaan.
+String _localName(String exercise) => isSami ? exerciseSami[exercise] ?? exercise : exercise;
+
+/// Suomenkielinen nimi saamenkielisen rinnalle (saamenkieliset ovat osin uudissanoja), jos ne eroavat.
+String? finnishBesideSami(String exercise) =>
+    isSami && effectiveNameMode == 'fi' && _localName(exercise) != exercise ? exercise : null;
+
 /// Liikkeen pääasiallinen näyttönimi asetuksen mukaan (englanniksi, jos valittu ja käännös on olemassa).
-String exerciseDisplay(String exercise) => effectiveNameMode == 'en' ? exerciseEnglish[exercise] ?? exercise : exercise;
+String exerciseDisplay(String exercise) =>
+    effectiveNameMode == 'en' ? exerciseEnglish[exercise] ?? exercise : _localName(exercise);
 
 /// Liikkeen nimi näytettäväksi yhdellä rivillä: "Takakyykky · Back Squat" tai pelkkä nimi.
 String exerciseLabel(String exercise) {
   final en = englishOf(exercise);
   return switch (effectiveNameMode) {
     'en' => en ?? exercise,
-    'both' when en != null => '$exercise ($en)',
-    _ => exercise,
+    'both' when en != null => '${_localName(exercise)} ($en)',
+    _ => _localName(exercise),
   };
 }
 

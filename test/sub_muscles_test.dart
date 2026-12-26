@@ -90,8 +90,8 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text('čoarbbeali\novdabealli'), findsOneWidget);
-    expect(find.text('čoarbbeali\nmaŋŋebealli'), findsOneWidget);
+    expect(find.text('ovdabeale\nbadjeváhkká'), findsOneWidget);
+    expect(find.text('maŋábeale\nbadjeváhkká'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

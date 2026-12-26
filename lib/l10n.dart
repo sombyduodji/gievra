@@ -22,7 +22,7 @@ class UiLang {
 
 const uiLanguages = [
   UiLang('fi', 'Suomi', ''),
-  UiLang('se', 'Davvisámegiella', 'Geahččaleapmi: hárjehusaid namat leat suomagillii dahje eaŋgalsgillii.'),
+  UiLang('se', 'Davvisámegiella', 'Geahččaleapmi: sámegielat olmmoš ii leat vel dárkkistan teavsttaid.'),
   UiLang('en', 'English', ''),
 ];
 
@@ -35,18 +35,18 @@ Map<String, String> _en = const {}; // englanninkieliset nimet suomen- ja saamen
 String nameMode = 'fi';
 String get effectiveNameMode => _lang == 'en' ? 'en' : nameMode;
 
-/// Saamenkielisessä käyttöliittymässä vammatilan tekstit (ei käännetty saameksi): 'fi' suomeksi tai 'en'
+/// Saamenkielisessä käyttöliittymässä vammatilan tekstit ja liikevinkit: 'se' saameksi, 'fi' suomeksi tai 'en'
 /// englanniksi. Asetus (app_state) päivittää.
 String healthTextLang = 'fi';
 
-/// Vammatilan tekstit, jotka näytetään saamenkielisessä käyttöliittymässä suomeksi tai englanniksi.
+/// Vammatilan tekstit, joiden kieli valitaan saamenkielisessä käyttöliittymässä erikseen.
 final Set<String> _health = {
   for (final r in injuryRegions) ...[r.name, r.explanation, r.tendon, ...r.modify.values],
 };
 String? _healthText(String key) {
-  if (_lang != 'se' || healthTextLang != 'en' || !_health.contains(key)) return null;
-  final e = _en[key];
-  return e == null || e.isEmpty ? null : e;
+  if (_lang != 'se' || healthTextLang == 'se' || !_health.contains(key)) return null;
+  final e = healthTextLang == 'en' ? _en[key] : null;
+  return e == null || e.isEmpty ? key : e;
 }
 
 String get uiLang => _lang;

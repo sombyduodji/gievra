@@ -240,7 +240,7 @@ verkkoyhteys kirjattiin käytön aikana.
 | Kieli | Tila |
 |---|---|
 | **Suomi** | oletus, koko sovellus; liikkeiden ja lajien nimet suomeksi, englanniksi tai molemmilla (asetus) |
-| **Davvisámegiella** (pohjoissaame) | kokeellinen käyttöliittymä, kaikki tekstit ja lajien nimet. Käännökset ovat toistaiseksi konekäännöksiä, jotka on tarkistettu saamen oikolukijalla, mutta niissä voi olla virheitä. Liikkeiden nimet suomeksi, englanniksi tai molemmilla (asetus); vammatilan ohjeet ja liikevinkit suomeksi tai englanniksi (asetus). |
+| **Davvisámegiella** (pohjoissaame) | kokeellinen käyttöliittymä, kaikki tekstit ja lajien nimet. Käännökset on tarkistettu vain kielityökaluilla, ei natiivipuhujalla, joten niissä voi olla virheitä. Liikkeiden nimet saameksi (suomi rinnalla) tai englanniksi; vammatilan ohjeet ja liikevinkit saameksi, suomeksi tai englanniksi (asetus). |
 | **English** | koko käyttöliittymä (oikoluettu Hunspellilla); liikkeiden ja lajien nimet aina englanniksi; haku löytää molemmilla kielillä. Tiedostot tallentuvat aina samassa muodossa, joten kieltä voi vaihtaa milloin vain. |
 
 Korjaukset käännöksiin ovat erityisen tervetulleita, ks. [docs/kaannokset.md](docs/kaannokset.md).
@@ -315,7 +315,7 @@ Gievra on ja pysyy maksuttomana. Jos se on sinulle hyödyllinen, voit tarjota ka
 ---
 
 **In English:** Gievra (North Sámi for *strong*) is a free, open-source training log for the gym and sports,
-fully in Finnish and English, with an experimental North Sámi interface (injury guidance in Finnish or English). Workouts are plain
+fully in Finnish and English, with an experimental North Sámi interface. Workouts are plain
 Markdown files in a folder you choose; no account, no ads, no tracking. It builds evidence-based programs
 (including kettlebell programs), separates warm-up sets, adapts suggestions to your feedback, and shares programs
 as `.gmd` templates. Try the demo and program builder in your browser:

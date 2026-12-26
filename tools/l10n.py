@@ -21,7 +21,7 @@ LANGS = ['se', 'en']
 HEADER = {
     'se': 'Gievra – Treenipäiväkirja: pohjoissaame (davvisámegiella)\n'
           'msgid = suomenkielinen alkuteksti. {0}, {1}… ovat muuttujia (kommentissa #. mitä ne ovat).\n'
-          'Hárjehusaid (liikkeiden) namat ja .md-fiillaid sisdoallu leat ain suomagillii.',
+          'Hárjehusaid (liikkeiden) namat: lib/exercise_names_se.dart; .md-fiillaid sisdoallu lea ain suomagillii.',
     'en': 'Gievra – Treenipäiväkirja: English\n'
           'msgid = Finnish source text. {0}, {1}… are variables (the #. comment says what they are).\n'
           'Exercise names come from lib/exercise_names_en.dart; .md file contents stay in Finnish.',

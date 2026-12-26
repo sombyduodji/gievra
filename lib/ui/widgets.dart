@@ -379,8 +379,8 @@ class LanguagePicker extends StatelessWidget {
     if (code == 'se') {
       // Ilmoitus käyttöliittymän nykyisellä kielellä (suomi tai englanti) ja saameksi.
       final en = isEnglish;
-      // Vammatilan ohjeita ei ole saameksi: valinta suomi/englanti heti tässä (myös aloituksessa).
-      var health = en ? 'en' : settings.healthLang;
+      // Vammatilan ohjeiden ja liikevinkkien kieli valitaan heti tässä (myös aloituksessa); oletus saame.
+      var health = 'se';
       final scroll = ScrollController();
       final ok = await showDialog<bool>(
         context: context,
@@ -419,32 +419,29 @@ class LanguagePicker extends StatelessWidget {
                             ),
                             child: Text(
                               en
-                                  ? 'WARNING: Not everything is translated. Injury mode guidance and exercise tips are not available '
-                                        'in Sámi: choose below whether they are shown in Finnish or English. The rest are '
-                                        'machine translations checked only with a spell checker, not yet by a native '
-                                        'speaker: they may contain errors.'
-                                  : 'VAROITUS: Kaikkea ei ole käännetty. Vammatilan ohjeita ja liikevinkkejä ei ole saameksi: '
-                                        'valitse alta, näytetäänkö ne suomeksi vai englanniksi. Muut käännökset ovat '
-                                        'konekäännöksiä, jotka on tarkistettu vain oikolukijalla, ei vielä natiivipuhujalla: '
-                                        'niissä voi olla virheitä.',
+                                  ? 'WARNING: The Sámi texts, including injury guidance and exercise tips, have been checked only '
+                                        'with language tools, not by a native speaker: they may contain errors. You can keep '
+                                        'the guidance and tips in Finnish or English: choose below.'
+                                  : 'VAROITUS: Saamenkieliset tekstit, myös vammatilan ohjeet ja liikevinkit, on tarkistettu vain '
+                                        'kielityökaluilla, ei natiivipuhujalla: niissä voi olla virheitä. Ohjeet ja vinkit voi '
+                                        'pitää suomeksi tai englanniksi: valitse alta.',
                               style: const TextStyle(fontWeight: FontWeight.w700),
                             ),
                           ),
                           const SizedBox(height: 12),
                           const Text(
-                            'VÁRUHUS: Sámegiel geavahanlávdi lea geahččaleapmi. Buot ii leat jorgaluvvon: vahátrávvagat ja '
-                            'hárjehusaid rávvagat eai leat sámegillii, vállje vuolábealde, čájehuvvojitgo dat suomagillii '
-                            'vai eaŋgalsgillii. Eará jorgalusat leat '
-                            'mašiidnajorgalusat, maid ii leat vel dárkkistan sámegielat olmmoš, dušše čállinmeattáhusdárkkistus. '
-                            'Sáhttet leat boasttuvuođat.',
+                            'VÁRUHUS: Sámegiel geavahanlávdi lea geahččaleapmi. Sámegielat olmmoš ii leat vel dárkkistan '
+                            'teavsttaid, iige vahátrávvagiid dahje hárjehusaid rávvagiid: daid leat dárkkistan dušše '
+                            'giellaprográmmat. Sáhttet leat boasttuvuođat. Vállje vuolábealde, čájehuvvojitgo rávvagat '
+                            'sámegillii, suomagillii vai eaŋgalsgillii.',
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 12),
                           Text(
                             en
-                                ? 'Exercise names are in Finnish or English (choose in Settings). Workout files stay in Finnish.'
-                                : 'Liikkeiden nimet ovat suomeksi tai englanniksi (valinta asetuksissa). Treenitiedostot pysyvät '
-                                      'suomeksi.',
+                                ? 'Exercise names are in Sámi, with the Finnish name beside them (English: Settings). Workout files stay in Finnish.'
+                                : 'Liikkeiden nimet ovat saameksi ja rinnalla suomeksi (englanniksi: asetukset). Treenitiedostot '
+                                      'pysyvät suomeksi.',
                           ),
                         ],
                       ),
@@ -460,6 +457,10 @@ class LanguagePicker extends StatelessWidget {
                 SegmentedButton<String>(
                   showSelectedIcon: false,
                   segments: const [
+                    ButtonSegment(
+                      value: 'se',
+                      label: FittedBox(fit: BoxFit.scaleDown, child: Text('Sámegiella', maxLines: 1)),
+                    ),
                     ButtonSegment(value: 'fi', label: Text('Suomi')),
                     ButtonSegment(value: 'en', label: Text('English')),
                   ],
@@ -666,12 +667,13 @@ bool bigText(BuildContext context) => textScale(context) > 1.05;
 int linesFor(BuildContext context, int lines) => bigText(context) ? lines + 1 : lines;
 
 /// Yläpalkin otsikko: suurella tekstillä pienennetään mahtumaan, ei katkaista ("Kahvakuula-askelky…").
+/// Saameksi aina: liikkeiden nimet ovat pitkiä ("Čibbesojahallan sták…").
 class BarTitle extends StatelessWidget {
   final Widget child;
   const BarTitle(this.child, {super.key});
 
   @override
-  Widget build(BuildContext context) => bigText(context)
+  Widget build(BuildContext context) => bigText(context) || isSami
       // Pieni väli oikeaan reunaan: pitkä otsikko ei osu näytön reunaan (testikierros 16.11., saame).
       ? Padding(
           padding: const EdgeInsetsDirectional.only(end: 8),
@@ -710,14 +712,15 @@ class ExName extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final en = englishOf(name);
-    if (en == null || effectiveNameMode == 'en') return WordFit(en ?? name, style: style);
+    // Toinen rivi: englanti (nimiasetus "molemmat") tai saamenkielisen nimen rinnalla suomi.
+    final second = effectiveNameMode == 'both' ? englishOf(name) : finnishBesideSami(name);
+    if (second == null) return WordFit(exerciseDisplay(name), style: style);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        WordFit(name, style: style),
-        Text('($en)', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        WordFit(exerciseDisplay(name), style: style),
+        Text('($second)', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
       ],
     );
   }

@@ -386,10 +386,8 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
                   ),
                 if (cues.isNotEmpty)
                   LangNotice(
-                    healthTextLang == 'en'
-                        ? t('Ei saatavilla saameksi: liikevinkit näkyvät englanniksi.')
-                        : t('Ei saatavilla saameksi: liikevinkit näkyvät suomeksi.'),
-                    show: isSami,
+                    t('Saamenkieliset vinkit on tarkistettu vain kielityökaluilla, ei natiivipuhujalla.'),
+                    show: isSami && healthTextLang == 'se',
                   ),
                 for (final c in cues)
                   Padding(

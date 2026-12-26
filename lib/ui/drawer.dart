@@ -879,7 +879,7 @@ class _SettingsSection extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: TextSizePicker(value: settings.textSize, onChanged: settings.setTextSize),
             ),
-            // Saamenkielisessä käyttöliittymässä vammatilan ohjeet suomeksi tai englanniksi (ei käännetty saameksi).
+            // Saamenkielisessä käyttöliittymässä vammatilan ohjeet ja liikevinkit saameksi, suomeksi tai englanniksi.
             if (isSami) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
@@ -890,8 +890,18 @@ class _SettingsSection extends StatelessWidget {
                 child: SegmentedButton<String>(
                   showSelectedIcon: false,
                   segments: [
-                    ButtonSegment(value: 'fi', label: Text(t('Suomi'))),
-                    const ButtonSegment(value: 'en', label: Text('English')),
+                    const ButtonSegment(
+                      value: 'se',
+                      label: FittedBox(fit: BoxFit.scaleDown, child: Text('Sámegiella', maxLines: 1)),
+                    ),
+                    ButtonSegment(
+                      value: 'fi',
+                      label: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Suomi'), maxLines: 1)),
+                    ),
+                    const ButtonSegment(
+                      value: 'en',
+                      label: FittedBox(fit: BoxFit.scaleDown, child: Text('English', maxLines: 1)),
+                    ),
                   ],
                   selected: {settings.healthLang},
                   onSelectionChanged: (s) => settings.setHealthLang(s.first),
@@ -901,7 +911,7 @@ class _SettingsSection extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                 child: Text(
                   t(
-                    'Vammatilan ohjeita ja liikevinkkejä ei ole käännetty saameksi: valitse, näytetäänkö ne suomeksi vai englanniksi.',
+                    'Saamenkieliset ohjeet ja vinkit on tarkistettu vain kielityökaluilla, ei natiivipuhujalla. Voit pitää ne myös suomeksi tai englanniksi.',
                   ),
                   style: sub,
                 ),
@@ -920,7 +930,10 @@ class _SettingsSection extends StatelessWidget {
                   segments: [
                     ButtonSegment(
                       value: 'fi',
-                      label: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Suomi'), maxLines: 1)),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(isSami ? 'Sámegiella' : t('Suomi'), maxLines: 1),
+                      ),
                     ),
                     const ButtonSegment(
                       value: 'en',

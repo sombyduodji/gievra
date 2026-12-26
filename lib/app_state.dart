@@ -324,7 +324,7 @@ class Settings extends ChangeNotifier {
   String get homeShows => trainMode == 'both' ? homeView : trainMode;
 
   /// Liikkeiden nimet näytössä: 'fi' suomeksi, 'en' englanniksi, 'both' molemmat. Tiedostoihin aina suomeksi.
-  /// Saamenkielisessä käyttöliittymässä vammatilan ohjeet: 'fi' suomeksi tai 'en' englanniksi.
+  /// Saamenkielisessä käyttöliittymässä vammatilan ohjeet ja liikevinkit: 'se', 'fi' tai 'en'.
   String healthLang = 'fi';
   String moveNames = 'fi'; // suomen- ja saamenkielinen käyttöliittymä; englanniksi aina 'en'
   bool watch = false; // sykemittarin / älykellon tiedot näkyvissä
@@ -942,7 +942,7 @@ class Settings extends ChangeNotifier {
             swimPer100m = v == '100m';
             if (identical(this, settings)) swimPer100 = swimPer100m;
           case 'health_lang':
-            healthLang = v == 'en' ? 'en' : 'fi';
+            healthLang = const {'se', 'en'}.contains(v) ? v : 'fi';
             if (identical(this, settings)) healthTextLang = healthLang;
           case 'watch':
             watch = v == 'true';

@@ -11,6 +11,7 @@ import 'package:treenipaivakirja/anim/cue_lang.dart';
 import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/custom_merge.dart';
 import 'package:treenipaivakirja/exercise_names_en.dart';
+import 'package:treenipaivakirja/exercise_names_se.dart';
 import 'package:treenipaivakirja/injuries.dart';
 import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/program.dart';
@@ -66,10 +67,10 @@ import 'test_fonts.dart';
 // Käännöstarkistus näkymittäin: englanniksi ja saameksi näkyvissä ei saa olla suomenkielistä tekstiä.
 // Tunnistus: (1) teksti on .po-tiedoston suomenkielinen alkuteksti, jolla on eri käännös, (2) siinä on ä tai ö
 // (eivät kuulu englantiin eivätkä pohjoissaameen). Sallittu: sovelluksen nimi, kielivalitsimen kielet, saamessa
-// liikkeiden nimet (suomeksi tai englanniksi valinnan mukaan).
+// liikkeen suomenkielinen nimi saamenkielisen rinnalla.
 late Set<String> _fiKeys;
 
-/// Tarkoituksella suomeksi jätetyt (käännös = alkuteksti), esim. vammatilan ohjeet saameksi.
+/// Tarkoituksella suomeksi jätetyt (käännös = alkuteksti), esim. tuotenimet.
 late Set<String> _keep;
 final _exercises = builtinExercises().toSet();
 const _allowed = ['Treenipäiväkirja', 'Kieli · Giella', 'Suomi', 'Käypä hoito'];
@@ -89,11 +90,13 @@ List<String> _finnish(WidgetTester tester, String lang) {
     if (_allowed.any(s.contains)) continue;
     if (s.startsWith('Kehitysversio:')) continue; // vain kDebugMode-painikkeet, ei julkaisussa
     if (_keep.any((k) => k.length > 3 && s.contains(k))) continue;
-    if (lang == 'se' && _exercises.any((x) => s.contains(x))) continue;
+    // Suomenkielinen nimi saa näkyä vain saamenkielisen rinnalla: "(Takakyykky)" tai "Takakyykky · Back Squat".
+    if (lang == 'se' && _exercises.any((x) => s == '($x)' || s == '$x · ${exerciseEnglish[x]}')) continue;
     final parts = [s, ...s.split(RegExp(r',\s*|:\s*|\s·\s|\n'))].map((x) => x.trim()).where((x) => x.length > 2);
     // Englanniksi liikkeiden nimet aina englanniksi: suomenkielinen liikenimi (jolla on eri englanninkielinen nimi).
     final fiExercise = lang == 'en' && parts.any((x) => (exerciseEnglish[x] ?? x) != x);
-    if (fiExercise || parts.any(_fiKeys.contains) || RegExp('[äöÄÖ]').hasMatch(s)) bad.add(s);
+    final fiInSami = lang == 'se' && parts.any((x) => (exerciseSami[x] ?? x) != x);
+    if (fiExercise || fiInSami || parts.any(_fiKeys.contains) || RegExp('[äöÄÖ]').hasMatch(s)) bad.add(s);
   }
   return bad.toList();
 }
@@ -233,7 +236,11 @@ void main() {
       }
 
       // Toisen testin vammatila ei saa jäädä päälle (satunnaisjärjestys, siemenet 77 ja 90210).
-      setUp(() => settings.injuries = []);
+      setUp(() {
+        settings.injuries = [];
+        healthTextLang = settings.healthLang = lang == 'se' ? 'se' : 'fi';
+      });
+      tearDown(() => healthTextLang = settings.healthLang = 'fi');
 
       setUpAll(() async {
         TestWidgetsFlutterBinding.ensureInitialized();

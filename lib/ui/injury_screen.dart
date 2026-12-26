@@ -81,9 +81,11 @@ class _InjuryScreenState extends State<InjuryScreen> {
             const SamiBand(height: 4, pattern: false),
             const SizedBox(height: 12),
             LangNotice(
-              settings.healthLang == 'en'
-                  ? t('Ei saatavilla saameksi: vammatilan ohjeet näkyvät englanniksi.')
-                  : t('Ei saatavilla saameksi: vammatilan ohjeet näkyvät suomeksi.'),
+              settings.healthLang == 'se'
+                  ? t(
+                      'Saamenkieliset ohjeet on tarkistettu vain kielityökaluilla, ei natiivipuhujalla. Jos jokin on epäselvää, vaihda ne asetuksista suomeksi tai englanniksi.',
+                    )
+                  : t('Vammatilan ohjeet saa nyt myös saameksi: Asetukset → Vammatilan ohjeet ja liikevinkit.'),
               show: uiLang == 'se',
             ),
             Container(

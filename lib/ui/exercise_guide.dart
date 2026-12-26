@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../anim/cue_lang.dart';
 import '../anim/figure.dart';
 import '../anim/motions.dart';
+import '../exercise_names_en.dart';
 import '../exercises.dart';
 import '../l10n.dart';
 import '../theme.dart';
@@ -33,6 +34,7 @@ Future<bool> showExerciseGuide(BuildContext context, String name, {bool pickButt
           padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
           children: [
             Text(exerciseLabel(name), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            if (finnishBesideSami(name) != null) Text([name, ?exerciseEnglish[name]].join(' · '), style: sub),
             Text(t('Näin teet'), style: sub),
             if (motion != null)
               Padding(
@@ -41,10 +43,8 @@ Future<bool> showExerciseGuide(BuildContext context, String name, {bool pickButt
               ),
             if (cues.isNotEmpty)
               LangNotice(
-                healthTextLang == 'en'
-                    ? t('Ei saatavilla saameksi: liikevinkit näkyvät englanniksi.')
-                    : t('Ei saatavilla saameksi: liikevinkit näkyvät suomeksi.'),
-                show: isSami,
+                t('Saamenkieliset vinkit on tarkistettu vain kielityökaluilla, ei natiivipuhujalla.'),
+                show: isSami && healthTextLang == 'se',
               ),
             for (final c in cues)
               Padding(
