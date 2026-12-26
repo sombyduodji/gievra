@@ -370,6 +370,11 @@ class WeeklyLoadCard extends StatelessWidget {
     ),
   );
 
+  /// Pitkä kaksisanainen lihaksen nimi kahdelle riville, ettei se kutistu lukukelvottomaksi (saame "govda
+  /// čielgedeahkki" ja "čoarbbeali maŋŋebealli", suomi "leveä selkälihas").
+  static String _twoLines(String label) =>
+      label.length > 12 && label.contains(' ') ? label.replaceFirst(' ', '\n') : label;
+
   /// Alarivi (olkapään tai selän osa): ohut palkki pääpalkin mittakaavassa, luku ja tehdyt sarjat.
   Widget _subRow(BuildContext context, String label, double v, double? doneV, int hi, TextStyle small) => Padding(
     padding: const EdgeInsets.only(bottom: 3),
@@ -382,14 +387,7 @@ class WeeklyLoadCard extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
-              // Pitkä kaksisanainen nimi kahdelle riville, ettei se kutistu lukukelvottomaksi
-              // (testi 16.11.: saame "govda čielgedeahkki", suomi "leveä selkälihas").
-              child: Text(
-                label.length > 12 && label.contains(' ') ? label.replaceFirst(' ', '\n') : label,
-                maxLines: 2,
-                softWrap: false,
-                style: small.copyWith(height: 1.1),
-              ),
+              child: Text(_twoLines(label), maxLines: 2, softWrap: false, style: small.copyWith(height: 1.1)),
             ),
           ),
         ),
@@ -537,17 +535,22 @@ class WeeklyLoadCard extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: done == null ? 4 : 5),
               child: Row(
                 children: [
-                  // Lihasryhmän nimi yhdellä rivillä, tarvittaessa pienempänä (saameksi "maŋŋeruoida" katkesi
-                  // sanan keskeltä; suurella fontilla vielä useampi).
+                  // Lihasryhmän nimi ei katkea sanan keskeltä: pitkä kaksisanainen nimi (saameksi "čoarbbeali
+                  // maŋŋebealli") kahdelle riville, muut tarvittaessa pienempänä (suuri fontti).
                   SizedBox(
                     width: 90,
                     child: Padding(
-                      // Väli palkkiin: pisin nimi (saameksi "maŋŋeruoida") ei kosketa palkkia. Ryhmän jäsenet sisennettyinä.
+                      // Väli palkkiin: pisin nimi ei kosketa palkkia. Ryhmän jäsenet sisennettyinä.
                       padding: EdgeInsetsDirectional.only(start: _grouped.contains(m.muscle) ? 10 : 0, end: 6),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: AlignmentDirectional.centerStart,
-                        child: Text(t(m.muscle), maxLines: 1, softWrap: false, style: const TextStyle(fontSize: 13)),
+                        child: Text(
+                          _twoLines(t(m.muscle)),
+                          maxLines: 2,
+                          softWrap: false,
+                          style: const TextStyle(fontSize: 13, height: 1.1),
+                        ),
                       ),
                     ),
                   ),

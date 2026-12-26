@@ -405,7 +405,7 @@ msgstr "Juolggit"
 
 #: lib/exercises.dart:798
 msgid "Rinta"
-msgstr "Ratti"
+msgstr "Raddi"
 
 #: lib/exercises.dart:799
 msgid "Selkä"
@@ -736,7 +736,7 @@ msgstr "Olgohárjehallanbáiki"
 
 #: lib/maps/places_layer.dart:119
 msgid "Kuntosali"
-msgstr "Hárjehallansálla"
+msgstr "Álšasále"
 
 #: lib/maps/places_layer.dart:120
 msgid "Frisbeegolfrata"
@@ -1190,7 +1190,7 @@ msgid ""
 "tai muuta kevyttä liikuntaa."
 msgstr ""
 "Kettlebell-prográmmas 3 hárjehallanbeaivvi doarvái. Eará beivviid "
-"vázzin dahje eará geahpas lihkadeapmi."
+"vázzin dahje eará geahppa lihkadeapmi."
 
 #: lib/program.dart:995
 msgid ""
@@ -1240,7 +1240,7 @@ msgid ""
 "Vaihda isompaan kuulaan, kun kaikki toistot sujuvat hyvällä "
 "tekniikalla."
 msgstr ""
-"Vuođđu: oahpa šlivgema ja čuožžileami geahpas kettlebellain ovdal "
+"Vuođđu: oahpa šlivgema ja čuožžileami geahppa kettlebellain ovdal "
 "lossadit hárjehusaid. Čuožžileamit molsumiin goappáge bealde. Molsso "
 "stuorát kettlebellii, go buot geardduheamit mannet bures buori "
 "teknihkain."
@@ -1257,7 +1257,7 @@ msgstr ""
 #: lib/program.dart:1027
 msgid "Aloittelijalle 3 salipäivää riittää. Muina päivinä kevyttä liikuntaa."
 msgstr ""
-"Álggaheaddjái 3 sállabeaivvi doarvái. Eará beivviid geahpas "
+"Álggaheaddjái 3 sállabeaivvi doarvái. Eará beivviid geahppa "
 "lihkadeapmi."
 
 #: lib/program.dart:1032
@@ -1266,7 +1266,7 @@ msgid ""
 "tekniikka tai kardio."
 msgstr ""
 "Fápmoloktemis 4 beaivvi doarvái dán prográmmii. Lassebeaivvit: "
-"geahpas teknihkka dahje sávrivuođahárjehallan."
+"geahppa teknihkka dahje sávrivuođahárjehallan."
 
 #: lib/program.dart:1038
 msgid ""
@@ -1292,7 +1292,7 @@ msgid ""
 "kevyttä liikuntaa."
 msgstr ""
 "Álggaheaddjái 2–3 sállabeaivvi lea rávvagat (ACSM). Eará beivviid "
-"geahpas lihkadeapmi."
+"geahppa lihkadeapmi."
 
 #. {0} = d - 3
 #: lib/program.dart:1056
@@ -1304,7 +1304,7 @@ msgstr ""
 #. {0} = d - 4
 #: lib/program.dart:1060
 msgid "Rasvanpoltossa 4 salipäivää + {0} kevyttä kardiopäivää."
-msgstr "Buoiddi boaldimis 4 sállabeaivvi + {0} geahpas sávrivuođabeaivvi."
+msgstr "Buoiddi boaldimis 4 sállabeaivvi + {0} geahppa sávrivuođabeaivvi."
 
 #: lib/program.dart:1068
 msgid ""
@@ -1314,7 +1314,7 @@ msgid ""
 msgstr ""
 "Doala deattuid, ráidduid sáhttá leat unnit. Ulbmil −0,5–1 % "
 "rumašdeattus vahkus, proteiinna 1,6–2,2 g/kg. Dasa lassin 2–3 × 20–40 "
-"min geahpas sávrivuođahárjehallan sála maŋŋá dahje eará áigge."
+"min geahppa sávrivuođahárjehallan sála maŋŋá dahje eará áigge."
 
 #: lib/program.dart:1074
 msgid "Kestävyysliikuntaa 150–300 min viikossa (WHO)."
@@ -1638,7 +1638,7 @@ msgstr "{0}: {1} geardde vahkus (unnimusat 2)"
 
 #: lib/program_check.dart:55
 msgid "etureisi"
-msgstr "ovdaruoida"
+msgstr "čoarbbeali ovdabealli"
 
 #: lib/program_check.dart:56
 msgid "hauis"
@@ -1658,11 +1658,11 @@ msgstr "bađat"
 
 #: lib/program_check.dart:60
 msgid "pohje"
-msgstr "ruoppas"
+msgstr "váhkká"
 
 #: lib/program_check.dart:61
 msgid "rinta"
-msgstr "ratti"
+msgstr "raddi"
 
 #: lib/program_check.dart:62
 msgid "selkä"
@@ -1674,7 +1674,7 @@ msgstr "maŋit oalgi"
 
 #: lib/program_check.dart:64
 msgid "takareisi"
-msgstr "maŋŋeruoida"
+msgstr "čoarbbeali maŋŋebealli"
 
 #: lib/program_check.dart:65
 msgid "vatsa"
@@ -1706,11 +1706,11 @@ msgstr "vuollečielgi"
 
 #: lib/program_check.dart:72 lib/ui/program_view.dart:605
 msgid "kyynärvarret"
-msgstr "giehtaváimmut"
+msgstr "vuolit gieđat"
 
 #: lib/program_check.dart:73 lib/ui/program_view.dart:609
 msgid "lähentäjät"
-msgstr "reaŋgga siskkit deahkit"
+msgstr "čoarbbeali siskkit deahkit"
 
 #: lib/program_check.dart:74 lib/ui/program_view.dart:534
 msgid "käsivarret"
@@ -2962,7 +2962,7 @@ msgstr "Deaddovihkkemat"
 
 #: lib/ui/body_screen.dart:117
 msgid "Ei vielä punnituksia. Lisää paino etusivulta tai tästä."
-msgstr "Ii vel deaddovihkkemat. Lasit deattu ovdasiiddus dahje dás."
+msgstr "Eai vel deaddovihkkemat. Lasit deattu ovdasiiddus dahje dás."
 
 #: lib/ui/body_screen.dart:136 lib/ui/stats_screen.dart:1080
 msgid "painoindeksi"
@@ -4384,7 +4384,7 @@ msgstr "{0}Gávdnui {1} hárjehallama."
 
 #: lib/ui/drawer.dart:2092
 msgid "Kevyt kuorma (yli 12 toistoa)"
-msgstr "Geahpas noađđi (badjel 12 geardduheami)"
+msgstr "Geahppa noađđi (badjel 12 geardduheami)"
 
 #: lib/ui/drawer.dart:2093
 msgid "Keskiraskas (6–12 toistoa)"
@@ -5151,7 +5151,7 @@ msgstr "Hárjehallamat ({0})"
 
 #: lib/ui/home.dart:347
 msgid "Ei treenejä tälle päivälle."
-msgstr "Ii hárjehallamat dán beaivái."
+msgstr "Eai hárjehallamat dán beaivái."
 
 #: lib/ui/home.dart:437 lib/ui/new_workout.dart:433 lib/ui/program_view.dart:1098 lib/ui/workout.dart:531
 msgid "kesken"
@@ -5391,7 +5391,7 @@ msgid ""
 "Odotetaan lisää treenejä. Vertailu näkyy, kun samaa liikettä on tehty "
 "viimeisten 4 viikon aikana ja 2 kuukautta ennen sitä."
 msgstr ""
-"Vurdojuvvo eanet hárjehallamat. Buohtastahttin oidno, go seamma "
+"Vurdojuvvojit eanet hárjehallamat. Buohtastahttin oidno, go seamma "
 "hárjehus lea dahkkon maŋimuš 4 vahkus ja 2 mánu ovdal dan."
 
 #: lib/ui/home.dart:2083
@@ -5460,7 +5460,7 @@ msgstr "🩹  Vahátbottu – dearvvašmuva fargga!"
 
 #: lib/ui/home.dart:2323
 msgid "🤒  Sairastat – parane pian!"
-msgstr "🤒  Don buohcat – dearvvašmuva fargga!"
+msgstr "🤒  Don leat buohccin – dearvvašmuva fargga!"
 
 #: lib/ui/home.dart:2324
 msgid "🏖  Lomalla – nauti!"
@@ -5568,7 +5568,7 @@ msgstr "Čále ›"
 
 #: lib/ui/home.dart:2690
 msgid "Ei vielä punnituksia."
-msgstr "Ii vel deaddomihtideamit."
+msgstr "Eai vel deaddomihtideamit."
 
 #. {0} = '${change > 0
                                   ? '+'
@@ -5682,8 +5682,8 @@ msgid ""
 "lasketaan, kun se täyttyy."
 msgstr ""
 "Galle vahku maŋŋálagaid goappašat WHO ávžžuhusat devde (deahkkefápmu "
-"2 beaivvi ja 150 min johtil lihkadeapmi). Ruoná = goappašat, fiskes = "
-"nubbi, guorus = ii goabbáge. Boddu (buohcci, luopmu dahje "
+"2 beaivvi ja 150 min johtilis lihkadeapmi). Ruoná = goappašat, fiskes "
+"= nubbi, guorus = ii goabbáge. Boddu (buohcci, luopmu dahje "
 "roasmmohuvvan unnimusat 4 beaivvi) ii botke ráiddu. Dát vahkku "
 "rehkenastojuvvo, go dat devdo."
 
@@ -5809,14 +5809,14 @@ msgid ""
 "liikuntaa täyttyvät. Tauot eivät katkaise putkea."
 msgstr ""
 "Dát vahkku rehkenastojuvvo, go deahkkefápmu 2 beaivvi ja 150 min "
-"johtil lihkadeapmi leat dahkkojuvvon. Bottut eai botke ráiddu."
+"johtilis lihkadeapmi leat dahkkojuvvon. Bottut eai botke ráiddu."
 
 #: lib/ui/home_extras_ui.dart:103
 msgid ""
 "Lihaskunto 2 päivänä ja 150 min reipasta liikuntaa viikossa. Tauot "
 "eivät katkaise putkea."
 msgstr ""
-"Deahkkefápmu 2 beaivvi ja 150 min johtil lihkadeapmi vahkus. Bottut "
+"Deahkkefápmu 2 beaivvi ja 150 min johtilis lihkadeapmi vahkus. Bottut "
 "eai botke ráiddu."
 
 #: lib/ui/home_extras_ui.dart:195 lib/ui/home_settings.dart:26
@@ -6016,7 +6016,7 @@ msgid ""
 "kova kuormitus. Kevyt päivä tai lepo."
 msgstr ""
 "Máŋga ijaárvvu earránit dábálaččas: vejolaš buohccán dahje garra "
-"noađđi. Geahpas beaivi dahje vuoiŋŋasteapmi."
+"noađđi. Geahppa beaivi dahje vuoiŋŋasteapmi."
 
 #: lib/ui/home_extras_ui.dart:864
 msgid ""
@@ -6165,8 +6165,8 @@ msgid ""
 msgstr ""
 "Álo oidnosis: Sálla | Lihkadeapmi -álggaheapmi, WHO ávžžuhusat "
 "gierdun (deahkkefápmobeaivvit du prográmma mielde, unnimusat 2, 150 "
-"min johtil lihkadeapmi vahkus ja lávkkit) ja kaleandar. Daid vuollái "
-"válljet iežat ulbmiliid ja kárttaid."
+"min johtilis lihkadeapmi vahkus ja lávkkit) ja kaleandar. Daid "
+"vuollái válljet iežat ulbmiliid ja kárttaid."
 
 #: lib/ui/home_settings.dart:93 lib/ui/home_settings.dart:601
 msgid "Askeltavoite"
@@ -6483,7 +6483,7 @@ msgstr "Kaloriijaid divvun"
 
 #: lib/ui/hr_ui.dart:241
 msgid "ei korjausta (tutkimuksen arvo)"
-msgstr "ii divvun (dutkamuša árvu)"
+msgstr "ii divvojuvvon (dutkamuša árvu)"
 
 #. {0} = v > 0 ? '+$v' : '$v'
 #: lib/ui/hr_ui.dart:241
@@ -6830,12 +6830,14 @@ msgid ""
 "Kevyt peruskestävyys: pystyt puhumaan kokonaisin lausein. Suurin osa "
 "kestävyysharjoittelusta kannattaa tehdä tällä."
 msgstr ""
-"Geahpas vuođđosávrivuohta: sáhtát hupmat ollislaš cealkagiiguin. "
+"Geahppa vuođđosávrivuohta: sáhtát hupmat ollislaš cealkagiiguin. "
 "Eanaš sávrivuođahárjehallama galgá dahkat dáinna."
 
 #: lib/ui/hr_ui.dart:1487
 msgid "Reipas tasainen kestävyys: puhuminen onnistuu lyhyin lausein."
-msgstr "Johtil dássedis sávrivuohta: hupmat lihkostuvvá oanehis cealkagiiguin."
+msgstr ""
+"Johtilis dássedis sávrivuohta: hupmat lihkostuvvá oanehis "
+"cealkagiiguin."
 
 #: lib/ui/hr_ui.dart:1488
 msgid ""
@@ -6964,7 +6966,7 @@ msgstr "90 beaivvi"
 
 #: lib/ui/import_export.dart:309
 msgid "Valitse päivät"
-msgstr "Vállje beaivvit"
+msgstr "Vállje beivviid"
 
 #: lib/ui/import_export.dart:325
 msgid "Mitä viedään"
@@ -7473,7 +7475,7 @@ msgstr "Leatgo dus roasmmohuvvamat dahje bákčasat?"
 
 #: lib/ui/intro.dart:433
 msgid "Ei vammoja"
-msgstr "Ii roasmmohuvvamat"
+msgstr "Eai roasmmohuvvamat"
 
 #: lib/ui/intro.dart:435 lib/ui/maps_screen.dart:171
 msgid "Valitse alueet"
@@ -7518,7 +7520,7 @@ msgstr "Dearvvašvuohta, fápmu ja sávrivuohta"
 
 #: lib/ui/intro.dart:483
 msgid "Kevyt runko-ohjelma, ei stressiä"
-msgstr "Geahpas vuođđoprográmma, ii streassa"
+msgstr "Geahppa vuođđoprográmma, ii streassa"
 
 #: lib/ui/intro.dart:489
 msgid ""
@@ -8053,15 +8055,15 @@ msgstr "Čájet ollislaš liseansateavsttaid"
 msgid "Sijainti on pois päältä puhelimen asetuksista."
 msgstr "Sajádat lea jáddaduvvon telefovnna ásahusain."
 
-#: lib/ui/locate.dart:74 lib/ui/record_screen.dart:398
+#: lib/ui/locate.dart:75 lib/ui/record_screen.dart:398
 msgid "Avaa sijaintiasetukset"
 msgstr "Raba sajádatásahusaid"
 
-#: lib/ui/locate.dart:125
+#: lib/ui/locate.dart:128
 msgid "Haetaan sijaintia"
 msgstr "Sajádat ohccojuvvo"
 
-#: lib/ui/locate.dart:125
+#: lib/ui/locate.dart:128
 msgid "Reitin tallennus"
 msgstr "Ruvtto vurken"
 
@@ -8481,15 +8483,15 @@ msgstr "{0} · ođđasut veršuvdna lea fidnemis"
 
 #: lib/ui/maps_screen.dart:816 lib/whats_new.dart:36
 msgid "Kuntosalit kartalla"
-msgstr "Hárjehallansálat kárttas"
+msgstr "Álšasálet kárttas"
 
 #: lib/ui/maps_screen.dart:818
 msgid ""
 "Kuntosalit ja ulkokuntosalit reittikartalla, kun lähennät. Napauta "
 "merkkiä, niin näet nimen."
 msgstr ""
-"Hárjehallansálat ja olgohárjehallanbáikkit oidnojit kárttas, go "
-"stuoridat dan. Deaddil mearkka, de oainnát nama."
+"Álšasálet ja olgohárjehallanbáikkit oidnojit kárttas, go stuoridat "
+"dan. Deaddil mearkka, de oainnát nama."
 
 #: lib/ui/maps_screen.dart:826
 msgid "Poista kaikki kartat"
@@ -9119,7 +9121,7 @@ msgstr ""
 
 #: lib/ui/places_screen.dart:689
 msgid "Kuntosalit"
-msgstr "Hárjehallansálat"
+msgstr "Álšasálet"
 
 #: lib/ui/places_screen.dart:690
 msgid "Ulkokuntosalit"
@@ -9151,9 +9153,9 @@ msgid ""
 "liikuntapaikat. Kartta toimii ladattuna ilman verkkoa, eikä "
 "sijaintiasi lähetetä minnekään."
 msgstr ""
-"Kárttas oidnojit hárjehallansálat, šiljut, vuojadanbáikkit, lávut ja "
-"eará lihkadanbáikkit. Vižžojuvvon kárta doaibmá fierpmádaga haga, "
-"eaige du sajádatdieđut sáddejuvvo gosage."
+"Kárttas oidnojit álšasálet, šiljut, vuojadanbáikkit, lávut ja eará "
+"lihkadanbáikkit. Vižžojuvvon kárta doaibmá fierpmádaga haga, eaige du "
+"sajádatdieđut sáddejuvvo gosage."
 
 #: lib/ui/places_screen.dart:757
 msgid "Etsi oma alueeni"
@@ -10365,7 +10367,7 @@ msgid ""
 "Ei vielä juoksuja. Lisää juoksu tai hölkkä matkan ja ajan kanssa, "
 "niin näet täällä kilometrit, vauhdin kehityksen ja ennätykset."
 msgstr ""
-"Ii vel viehkamat. Lasit viehkama gaskkain ja áiggiin, de oainnát "
+"Eai vel viehkamat. Lasit viehkama gaskkain ja áiggiin, de oainnát "
 "dáppe kilomehteriid, leavttu ovdáneami ja rekordaid."
 
 #: lib/ui/running_screen.dart:70 lib/ui/steps_ui.dart:371
@@ -10430,7 +10432,7 @@ msgstr "Maŋimuččat"
 
 #: lib/ui/running_screen.dart:151
 msgid "Puolimaraton"
-msgstr "Bealle maraton"
+msgstr "Beallemaraton"
 
 #: lib/ui/running_screen.dart:152
 msgid "Maraton"
@@ -10631,7 +10633,7 @@ msgstr "Lasit ráiddu ({0}.)"
 #. {0} = e.sets.where((s) => !s.warmup).length + 1
 #: lib/ui/set_logger.dart:1050
 msgid "Sarja {0} · lisäsarja"
-msgstr "Ráidu {0} · lassiráidu"
+msgstr "Ráidu {0} · lasseráidu"
 
 #. {0} = e.sets.where((s) => !s.warmup).length + 1
 #: lib/ui/set_logger.dart:1051 lib/ui/set_logger.dart:1263
@@ -10742,7 +10744,7 @@ msgstr "Deaddu juohke kettlebell"
 
 #: lib/ui/set_logger.dart:1488
 msgid "Paino (yksi käsipaino tai kuula)"
-msgstr "Deaddu (okta giehtadeattu dahje kettlebell)"
+msgstr "Deaddu (okta giehtadeaddu dahje kettlebell)"
 
 #: lib/ui/set_logger.dart:1488
 msgid "Paino per käsipaino"
@@ -11459,7 +11461,7 @@ msgstr "Fápmoovdáneapmi (árvvoštallon eanemus deaddu, 6 mánu)"
 
 #: lib/ui/stats_screen.dart:651
 msgid "kevyt jakso"
-msgstr "geahpas áigodat"
+msgstr "geahppa áigodat"
 
 #: lib/ui/stats_screen.dart:681
 msgid "Kalenteri"
@@ -11478,7 +11480,7 @@ msgid ""
 "Ei vielä punnituksia. Lisää paino etusivulta tai Lisää → Asetukset → "
 "Paino ja pituus."
 msgstr ""
-"Ii vel deaddovihkkemat. Lasit deattu ovdasiiddus dahje Eanet → "
+"Eai vel deaddovihkkemat. Lasit deattu ovdasiiddus dahje Eanet → "
 "Ásahusat → Deaddu ja guhkkodat."
 
 #: lib/ui/stats_screen.dart:1077
@@ -11529,7 +11531,7 @@ msgstr "lihkadeapmi"
 
 #: lib/ui/stats_tabs.dart:128
 msgid "Ei treenejä tällä viikolla."
-msgstr "Ii hárjehallamat dán vahkus."
+msgstr "Eai hárjehallamat dán vahkus."
 
 #: lib/ui/stats_tabs.dart:202
 msgid "uusi"
@@ -11776,7 +11778,7 @@ msgid ""
 "animaatio ja painoehdotukset, ja treenisi siirtyisivät sille."
 msgstr ""
 "Lasihit iežat hárjehusa: {0}. Jus dat váilu Gievras, sáhtát evttohit "
-"dan ráhkadeaddjái. Gárvves hárjehussan dasa boađášii "
+"dan ráhkadeaddjái. Gárvves hárjehussan dasa boađášedje "
 "hárjehusrávvagat, animašuvdna ja deaddoevttohusat, ja du "
 "hárjehallamat sirdojuvvošedje dasa."
 
@@ -11813,7 +11815,7 @@ msgid ""
 "Sähköpostisovellus avautuu valmiilla viestillä. Mukana vain liikkeen "
 "tiedot, ei treenejäsi."
 msgstr ""
-"E-poasta rahpasa gárvvis dieđuin. Mielde leat dušše hárjehusa dieđut, "
+"E-poasta rahpasa gárvves dieđuin. Mielde leat dušše hárjehusa dieđut, "
 "eai du hárjehallamat."
 
 #: lib/ui/suggest_exercise.dart:111
@@ -12124,7 +12126,7 @@ msgstr "vuorru {0}"
 
 #: lib/ui/workout.dart:736
 msgid "ei vielä sarjoja"
-msgstr "ii vel ráiddut"
+msgstr "eai vel ráiddut"
 
 #: lib/ui/workout.dart:745
 msgid "seuraava ›"
@@ -12219,7 +12221,7 @@ msgstr "Liegganeapmi · {0} {1} min"
 
 #: lib/ui/workout.dart:1113
 msgid "Ei vielä liikkeitä."
-msgstr "Ii vel hárjehusat."
+msgstr "Eai vel hárjehusat."
 
 #: lib/ui/workout.dart:1167
 msgid "Kivut, unet, tavoitteet… (vapaaehtoinen)"
@@ -12390,10 +12392,10 @@ msgid ""
 "reittiohjeet, tiedot ja kotisivun. Suomessa lähimmät näkyvät listana, "
 "vaikka karttaa ei ole ladattu."
 msgstr ""
-"Ođđa kárta Eanet-fálus: lagamus hárjehallansálat, šiljut, "
-"vuojadanbáikkit ja lávut, maiddái almmá hárjehallama haga. Deaddil "
-"báikki, de oaččut geaidnorávvagiid, dieđuid ja ruovttusiiddu. Suomas "
-"lagamusat oidnojit listun, vaikko kárta ii leat vižžon."
+"Ođđa kárta Eanet-fálus: lagamus álšasálet, šiljut, vuojadanbáikkit ja "
+"lávut, maiddái almmá hárjehallama haga. Deaddil báikki, de oaččut "
+"geaidnorávvagiid, dieđuid ja ruovttusiiddu. Suomas lagamusat oidnojit "
+"listun, vaikko kárta ii leat vižžon."
 
 #: lib/whats_new.dart:24
 msgid "Ladut ja reitit"
@@ -12429,9 +12431,8 @@ msgid ""
 "Kuntosalit ja ulkokuntosalit näkyvät reittikartalla, kun lähennät. "
 "Napauta merkkiä, niin näet nimen. Pois päältä: Kartat, Ladatut."
 msgstr ""
-"Hárjehallansálat ja olgohárjehallanbáikkit oidnojit kárttas, go "
-"stuoridat dan. Deaddil mearkka, de oainnát nama. Jáddat: Kárttat, "
-"Vižžojuvvon."
+"Álšasálet ja olgohárjehallanbáikkit oidnojit kárttas, go stuoridat "
+"dan. Deaddil mearkka, de oainnát nama. Jáddat: Kárttat, Vižžojuvvon."
 
 #: lib/whats_new.dart:42
 msgid "Seuraava treeni alkaa suoraan"
@@ -12444,7 +12445,7 @@ msgid ""
 "vasta, kun se on valmis."
 msgstr ""
 "Ruovttusiiddu Boahtte hárjehallan -kortta Álgge álggaha evttohuvvon "
-"beaivvi dalán. Go hárjehallan lea jođus, ođđa sáhttá álggahit dušše "
+"beaivvi dalán. Go hárjehallan lea jođus, ođđasa sáhttá álggahit dušše "
 "go dat lea gearggus."
 
 #: lib/whats_new.dart:48
@@ -13072,8 +13073,8 @@ msgid ""
 "Olkapää ja selkä osineen, käsivarret ja jalat ryhminä, pohkeet, "
 "kyynärvarret, lähentäjät ja keskivartalo omina riveinään."
 msgstr ""
-"Oalgi ja čielgi osiiguin, gieđat ja juolggit joavkun, ruoppas, "
-"giehtaváimmut, reaŋgga siskkit deahkit ja gaskarumaš iežaset rájuin."
+"Oalgi ja čielgi osiiguin, gieđat ja juolggit joavkun, váhkát, vuolit "
+"gieđat, čoarbbeali siskkit deahkit ja gaskarumaš iežaset rájuin."
 
 #: lib/whats_new.dart:330
 msgid "Liikeohje liikettä valitessa"
@@ -14327,11 +14328,11 @@ msgstr "Okta juolgi"
 
 #: lib/program.dart:45
 msgid "Polven ojennus"
-msgstr "Ovdaruoida"
+msgstr "Čoarbbeali ovdabealli"
 
 #: lib/program.dart:46
 msgid "Polven koukistus"
-msgstr "Maŋŋeruoida"
+msgstr "Čoarbbeali maŋŋebealli"
 
 #: lib/program.dart:47
 msgid "Pakara"
@@ -14339,7 +14340,7 @@ msgstr "Bađat"
 
 #: lib/program.dart:48
 msgid "Pohje"
-msgstr "Ruoppas"
+msgstr "Váhkká"
 
 #: lib/program.dart:49
 msgid "Vaakatyöntö"
@@ -14363,7 +14364,7 @@ msgstr "Ceaggageassin"
 
 #: lib/program.dart:59
 msgid "Rinta-eristys"
-msgstr "Ratti, okta lađas"
+msgstr "Raddi, okta lađas"
 
 #: lib/program.dart:60
 msgid "Olkapää sivu"

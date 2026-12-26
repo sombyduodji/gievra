@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/exercises.dart';
+import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/program.dart';
 import 'package:treenipaivakirja/program_check.dart';
 import 'package:treenipaivakirja/ui/exercise_guide.dart';
@@ -70,6 +71,27 @@ void main() {
     ]) {
       expect(find.text(x), findsOneWidget, reason: x);
     }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('viikon kuorma: saamen pitkät reisien nimet kahdella rivillä (26.12.: kutistuivat lukukelvottomiksi)', (
+    tester,
+  ) async {
+    await tester.runAsync(() => setUiLang('se'));
+    addTearDown(() => setUiLang('fi'));
+    tester.view.physicalSize = const Size(1080, 5000);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(child: WeeklyLoadCard(program: program())),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('čoarbbeali\novdabealli'), findsOneWidget);
+    expect(find.text('čoarbbeali\nmaŋŋebealli'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -7974,15 +7974,15 @@ msgstr "Show full license texts"
 msgid "Sijainti on pois päältä puhelimen asetuksista."
 msgstr "Location is turned off in the phone settings."
 
-#: lib/ui/locate.dart:74 lib/ui/record_screen.dart:398
+#: lib/ui/locate.dart:75 lib/ui/record_screen.dart:398
 msgid "Avaa sijaintiasetukset"
 msgstr "Open location settings"
 
-#: lib/ui/locate.dart:125
+#: lib/ui/locate.dart:128
 msgid "Haetaan sijaintia"
 msgstr "Finding location"
 
-#: lib/ui/locate.dart:125
+#: lib/ui/locate.dart:128
 msgid "Reitin tallennus"
 msgstr "Route recording"
 
