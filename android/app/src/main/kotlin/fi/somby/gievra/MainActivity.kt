@@ -374,6 +374,13 @@ class MainActivity : FlutterActivity() {
                 }
                 "running" -> result.success(GpsService.running)
                 "enabled" -> result.success(GpsService.gpsEnabled(this))
+                "lastKnown" -> result.success(
+                    GpsService.lastKnown(
+                        this,
+                        (call.argument<Number>("maxAgeMs") ?: 0).toLong(),
+                        (call.argument<Number>("maxAcc") ?: 0).toDouble(),
+                    ),
+                )
                 "rawPath" -> result.success(GpsService.rawFile(this).path)
                 "settings" -> {
                     startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))

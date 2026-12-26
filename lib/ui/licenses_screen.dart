@@ -102,6 +102,11 @@ class LicensesScreen extends StatelessWidget {
           for (final (name, what, lic) in [
             ('© OpenStreetMap contributors', t('Karttapakettien tiedot (tiet, polut, paikat)'), 'ODbL 1.0'),
             ('Protomaps basemap', t('Kartan tyyli (vaalea ja tumma)'), 'CC0'),
+            (
+              'Lipas, Jyväskylän yliopisto (lipas.fi)',
+              t('Suomen liikuntapaikat ja reitit: osa tiedoista, reitit yksinkertaistettu'),
+              'CC BY 4.0',
+            ),
             (elevSourceText(elevAttribution), t('Nousut ja korkeusprofiili Suomessa'), 'CC BY 4.0'),
             ('Copernicus DEM GLO-30', '$copernicusAttribution.', t('muualla')),
           ])

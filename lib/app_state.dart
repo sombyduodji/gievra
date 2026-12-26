@@ -358,6 +358,13 @@ class Settings extends ChangeNotifier {
     _persist();
   }
 
+  /// Liikuntapaikat-kartalta piilotetut ryhmät (maps/places.dart PlaceGroup.name; oletus: kaikki näkyvät).
+  Set<String> placesHidden = {};
+  void togglePlaces(String group) {
+    placesHidden = placesHidden.contains(group) ? ({...placesHidden}..remove(group)) : {...placesHidden, group};
+    _persist();
+  }
+
   /// Päivän askeleet Health Connectista (Android; oletus pois): etusivun kortti ja tilastot (daily_steps.dart).
   bool dailySteps = false;
   bool swimPer100m = false; // uinnin vauhti 100 metrille (näyttö)
@@ -746,6 +753,7 @@ class Settings extends ChangeNotifier {
       ..writeln('ongoing_note: $ongoingNote')
       ..writeln('elev_with_maps: $elevWithMaps')
       ..writeln('map_gyms: $mapGyms')
+      ..write(placesHidden.isEmpty ? '' : 'place_hidden: ${placesHidden.join(', ')}\n')
       ..writeln('rest_timer: $restTimer')
       ..write(restByHr ? 'rest_hr: true\n' : '')
       ..writeln('rest_sound: $restSound')
@@ -946,6 +954,11 @@ class Settings extends ChangeNotifier {
             ongoingNote = v != 'false';
           case 'elev_with_maps':
             elevWithMaps = v != 'false';
+          case 'place_hidden':
+            placesHidden = {
+              for (final g in v.split(','))
+                if (g.trim().isNotEmpty) g.trim(),
+            };
           case 'map_gyms':
             mapGyms = v != 'false';
           case 'rest_timer':

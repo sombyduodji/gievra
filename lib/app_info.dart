@@ -22,5 +22,6 @@ class AppInfo {
 class MapCredits {
   static const osm = '© OpenStreetMap contributors';
   static const osmUrl = 'https://www.openstreetmap.org/copyright';
+  static const lipasUrl = 'https://www.lipas.fi/';
   static const odblUrl = 'https://opendatacommons.org/licenses/odbl/1-0/';
 }

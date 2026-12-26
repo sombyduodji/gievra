@@ -51,7 +51,7 @@
 </div>
 
 <section id="uusinta">
-  <p class="note"><b>Uusinta</b> <span class="badge">0.7.8</span> lihaskartta näyttää viikon treenatut ja puuttuvat lihakset kehon kuvassa, ja kuntosalit ja ulkokuntosalit näkyvät reittikartalla. <a href="muutokset.html"><b>Kaikki muutokset →</b></a></p>
+  <p class="note"><b>Uusinta</b> <span class="badge">0.7.9</span> Liikuntapaikat-kartta näyttää lähimmät kuntosalit, kentät, uimapaikat ja laavut sekä Suomen ladut ja reitit, Suomessa myös ilman ladattua karttaa. <a href="muutokset.html"><b>Kaikki muutokset →</b></a></p>
 </section>
 
 <section id="ominaisuudet">
@@ -128,6 +128,7 @@
         <li>yli 30 lajia (myös <i>Muu liikunta</i>, GPS:llä tai ilman); kävelyssä, sauvakävelyssä, juoksussa ja retkeilyssä myös askeleet</li>
         <li>juoksulle oma kehitysnäkymä: vauhti ja keskinopeus, kilometrit, kevyiden lenkkien vauhti ja syke, ennätykset</li>
         <li>valinnainen GPS: reitti kartalla ja <code>.gpx</code>-tiedostona, offline-kartat Suomeen, Pohjoismaihin, Iso-Britanniaan, Espanjaan ja Irlantiin, kuntosalit kartalla</li>
+        <li>Liikuntapaikat-kartta: lähimmät kuntosalit, kentät, uimapaikat ja laavut sekä Suomen ladut ja reitit, reittiohjeet ja kotisivut</li>
         <li>GPS-reitin alla nousu, lasku ja korkeusprofiili sekä vauhti kilometreittäin (pyöräilyssä km/h)</li>
         <li>GPS-reitin voi korjata poluille kartan mukaan; alkuperäiset pisteet säilyvät</li>
         <li><i>Lisää tehty liikunta Health Connectista</i>: kellon tai muun sovelluksen harjoitukset ja salitreenit (laji, aika, matka, syke, kalorit, askeleet), myös kävelymaton askeleet</li>
@@ -172,7 +173,7 @@
         <li>synkronoi Nextcloudilla, Seafilella, Syncthingillä tai muulla</li>
         <li>tuonti FitNotesista, Garmin Connectista ja <code>.md</code>-tiedostoista; varmuuskopio zip-tiedostona</li>
         <li>uusi tuonti ei tee kaksoiskappaleita: olemassa olevat treenit ja punnitukset säilyvät</li>
-        <li>automaattinen varmuuskopio, kun uusi versio käynnistyy ensimmäisen kerran (enintään kolme); Lisää → Tuonti, vienti ja varmuuskopio: tallenna, jaa tai poista</li>
+        <li>automaattinen varmuuskopio, kun uusi versio käynnistyy ensimmäisen kerran (enintään kolme); Lisää → Varmuuskopio: tallenna, jaa tai poista</li>
         <li>vienti luettavaksi tai taulukkoon (CSV): aikaväli ja sisältö valittavissa</li>
         <li>lukukelvottomat treenitiedostot näkyvät etusivulla syineen; väärän merkistön voi korjata (alkuperäinen jää <code>.bak</code>-tiedostoksi)</li>
       </ul>
@@ -191,8 +192,9 @@
         <li>Tallennus jatkuu taustalla näytön ollessa pois, ilman Googlen palveluita.</li>
         <li>Reitti näkyy kartalla ja tallentuu <code>.gpx</code>-tiedostona treenin viereen: avoin muoto, aukeaa muissakin sovelluksissa.</li>
         <li><b>Offline-kartat kahdeksassa maassa:</b> Suomi, Ruotsi, Norja, Tanska ja Islanti kunnittain, Iso-Britannia paikallishallinnon alueittain, Espanja maakunnittain ja Irlanti kreivikunnittain. Lataa säteen mukaan (juoksu ja kävely 20 km, pyöräily 100 km, säädettävä, myös rajan yli) tai valitse alueet itse. Kartat toimivat ilman verkkoa, ja ne voi poistaa matkan jälkeen tai päivittää.</li>
+        <li><b>Liikuntapaikat:</b> Lisää-valikon kartta näyttää lähimmät liikuntapaikat ilman treeniäkin. Suomen paikat, ladut ja reitit tulevat sovelluksen mukana ja näkyvät listana myös ilman ladattua karttaa.</li>
       </ul>
-      <p class="sub"><small>Kuvan reitti on keksitty esimerkki. Kartat © OpenStreetMap-tekijät (ODbL).</small></p>
+      <p class="sub"><small>Kuvan reitti on keksitty esimerkki. Kartat © OpenStreetMap-tekijät (ODbL). Suomen paikat ja reitit: <a href="https://www.lipas.fi/">Lipas</a>, Jyväskylän yliopisto, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, osa tiedoista, reitit yksinkertaistettu.</small></p>
     </div>
   </div>
   <div class="feature vali">
@@ -267,8 +269,9 @@
   </table>
   <p class="note vali">Karttoja ladatessa GitHub näkee IP-osoitteesi ja ladatut kuntapaketit,
   mutta ei sijaintiasi, laitteen tunnisteita eikä tiliä. Sovelluksessa ei ole analytiikkaa, mainoksia,
-  kaatumisraportointia eikä Googlen Play-palveluita. Linkit (lähdekoodi, tuki, OpenStreetMap) avautuvat
-  selaimeen vasta, kun napautat niitä.</p>
+  kaatumisraportointia eikä Googlen Play-palveluita. Liikuntapaikat luetaan
+  puhelimesta; jos alueen karttaa ei ole ladattu, karttaluettelo haetaan GitHubista. Linkit (lähdekoodi, tuki,
+  OpenStreetMap, paikkojen kotisivut) avautuvat selaimeen ja reittiohjeet karttasovellukseen vasta, kun napautat niitä.</p>
 </section>
 
 <section>

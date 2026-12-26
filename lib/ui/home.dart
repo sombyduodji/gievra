@@ -831,7 +831,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     emoji: '⚠️',
                     title: autoBackup.error!,
                     detail: t(
-                      'Yritetään uudelleen seuraavalla käynnistyksellä. Tee varmuuskopio itse: Lisää → Tuonti, vienti ja varmuuskopio.',
+                      'Yritetään uudelleen seuraavalla käynnistyksellä. Tee varmuuskopio itse: Lisää → Varmuuskopio.',
                     ),
                     onTap: () => autoBackup.dismissError(),
                   ),

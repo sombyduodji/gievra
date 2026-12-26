@@ -128,6 +128,15 @@ void main() {
       expect(File('${tmp.path}/rikki.pmtiles').existsSync(), isFalse);
       expect(store.covers(60.1, 25.2), isTrue);
       expect(store.covers(60.1, 26.2), isFalse);
+      // Liikuntapaikat: pelkkä alue, yleiskartta vain pyydettäessä.
+      for (final f in ['hyva.pmtiles', 'yleiskartta.pmtiles']) {
+        File('${tmp.path}/$f').deleteSync();
+      }
+      await store.load(network: false);
+      expect(await store.download([store.catalog!.packs.first], overview: false), isEmpty);
+      expect(store.installed, {'hyva.pmtiles'});
+      expect(await store.download([store.catalog!.overview], overview: false), isEmpty);
+      expect(store.installed, {'hyva.pmtiles', 'yleiskartta.pmtiles'});
       // Luettelo jää talteen: toimii ilman verkkoa.
       store.catalog = null;
       store.clientOverride = MockClient((_) async => http.Response('', 500));

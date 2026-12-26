@@ -2,11 +2,8 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app_info.dart';
-import '../gps_recorder.dart';
 import '../app_state.dart';
 import '../l10n.dart';
 import '../maps/elevation.dart' show copernicusAttribution, elevSourceText;
@@ -16,18 +13,42 @@ import '../theme.dart';
 import 'widgets.dart';
 import '../picker_guard.dart';
 import '../temp_cleanup.dart';
+import 'locate.dart';
 
-/// Viimeisin tunnettu sijainti (tallennuksesta tai sijainnin hausta) karttojen ehdotusta varten. Vain puhelimeen.
-Future<(double, double)?> lastLocation() async {
-  final sp = await SharedPreferences.getInstance();
-  final lat = sp.getDouble('map_last_lat'), lon = sp.getDouble('map_last_lon');
-  return lat == null || lon == null ? null : (lat, lon);
+export 'locate.dart' show lastLocation, saveLastLocation;
+
+/// Karttojen mukana niiden korkeustiedot, jos asetus on päällä.
+List<MapPack> withElev(Iterable<MapPack> packs) => [
+  for (final x in packs) ...[x, if (settings.elevWithMaps && !x.isElevation) ?x.elev],
+];
+
+/// Ladattava koko tekstinä; ensimmäisen latauksen mukana tuleva yleiskartta erikseen, ettei pienen kunnan
+/// latauksen koko (yleiskartan takia satakertainen) hämmennä.
+/// [overview] false: lataus ilman yleiskarttaa.
+String mapSizeText(Iterable<MapPack> packs, {bool overview = true}) {
+  final over = _mapSizeOf(packs, overviewOnly: true);
+  final size = _mapSizeOf(packs) - (overview ? 0 : over);
+  if (!overview) return fmtBytes(size);
+  return over == 0 ? fmtBytes(size) : t('{0}, josta yleiskartta {1}', [fmtBytes(size), fmtBytes(over)]);
 }
 
-Future<void> saveLastLocation(double lat, double lon) async {
-  final sp = await SharedPreferences.getInstance();
-  await sp.setDouble('map_last_lat', lat);
-  await sp.setDouble('map_last_lon', lon);
+/// Ladattava koko: puuttuvat paketit ja niiden maiden yleiskartat, joita ei vielä ole.
+/// [overviewOnly]: vain yleiskarttojen osuus.
+int _mapSizeOf(Iterable<MapPack> packs, {bool overviewOnly = false}) {
+  final todo = withElev(packs).where((x) => !MapStore.instance.isInstalled(x)).toList();
+  var over = 0;
+  for (final cc in {
+    for (final x in todo)
+      if (!x.isElevation) x.country,
+  }) {
+    final c = MapStore.instance.catalogs[cc];
+    if (c != null &&
+        !MapStore.instance.isInstalled(c.overview) &&
+        !(c.all != null && MapStore.instance.isInstalled(c.all!))) {
+      over += c.overview.size;
+    }
+  }
+  return overviewOnly ? over : todo.fold<int>(0, (a, x) => a + x.size) + over;
 }
 
 /// Oletussäde lajin mukaan: juoksu ja kävely 20 km, pyöräily 100 km, hiihto ja luistelu 40 km.
@@ -91,8 +112,12 @@ class _MapsScreenState extends State<MapsScreen> {
     if (mounted) setState(() {});
   }
 
+  /// Näkymä suljettu: sijainnin haku loppuu heti eikä jää pyörimään taustalle.
+  final _closed = Completer<void>();
+
   @override
   void dispose() {
+    _closed.complete();
     store.removeListener(_changed);
     super.dispose();
   }
@@ -158,75 +183,33 @@ class _MapsScreenState extends State<MapsScreen> {
     _ => t('{0} kuntaa · {1}', [n, size]),
   };
 
-  /// Sijainti kerran GPS:llä (enintään minuutti); ei tallennusta.
+  /// Sijainti kerran (puhelimen tietämä tai GPS); ei tallennusta.
   Future<void> _locate() async {
-    final st = await Permission.locationWhenInUse.request();
-    if (!mounted) return;
-    if (!st.isGranted) {
-      // Lupa evätty (toisella kerralla pysyvästi: Android ei enää kysy): ei hiljaista umpikujaa (yötesti 16.11.).
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(t('Sijaintilupaa ei annettu. Valitse kunnat listasta.')),
-          action: st.isPermanentlyDenied
-              ? SnackBarAction(label: t('Avaa sovelluksen luvat'), onPressed: openAppSettings)
-              : null,
-          persist: false,
-        ),
-      );
-      return;
-    }
     setState(() => _locating = true);
-    final src = AndroidGpsSource();
-    // Kesken jäänyt tai käynnissä oleva reitin tallennus: käytetään sen paikannuksia, eikä palvelua pysäytetä
-    // tai tallennettuja paikannuksia poisteta.
-    final bool recording;
     try {
-      recording = await GpsRecorder.pendingSport() != null || await src.running();
-    } catch (_) {
-      // Virhe tilan kyselyssä ei saa jättää painiketta pysyvästi "haetaan"-tilaan.
-      if (mounted) setState(() => _locating = false);
-      return;
-    }
-    final done = Completer<(double, double)?>();
-    final sub = src.events.listen((e) {
-      final f = fixFromEvent(e);
-      if (f != null && f.accuracy <= 100 && !done.isCompleted) done.complete((f.lat, f.lon));
-    });
-    try {
-      if (!recording) {
-        await src.start(
-          title: t('Haetaan sijaintia'),
-          text: t('Karttojen latausta varten'),
-          channel: t('Reitin tallennus'),
-        );
-      }
-      final loc = await done.future.timeout(const Duration(seconds: 60), onTimeout: () => null);
-      if (loc != null) {
-        await saveLastLocation(loc.$1, loc.$2);
-        if (mounted) {
-          setState(() {
-            _setCenter(loc.$1, loc.$2);
-            final here = store.packAt(loc.$1, loc.$2);
-            if (here != null) store.country = here.country;
-          });
-        }
-      } else if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(t('Sijaintia ei löytynyt. Valitse kunnat listasta.'))));
+      final loc = await locateOnce(
+        context,
+        purpose: t('Karttojen latausta varten'),
+        denied: t('Sijaintilupaa ei annettu. Valitse kunnat listasta.'),
+        notFound: t('Sijaintia ei löytynyt. Valitse kunnat listasta.'),
+        cancel: _closed.future,
+        area: true,
+      );
+      if (loc != null && mounted) {
+        setState(() {
+          _setCenter(loc.$1, loc.$2);
+          final here = store.packAt(loc.$1, loc.$2);
+          if (here != null) store.country = here.country;
+        });
       }
     } finally {
-      await sub.cancel();
-      if (!recording) {
-        await src.stop();
-        await src.clearSaved();
-      }
       if (mounted) setState(() => _locating = false);
     }
   }
 
   /// Sijainnin ympäristön karttojen latauspainike (koko sisältää korkeustiedot, jos ne ladataan mukana).
   Widget _mapButton(List<MapPack> within, bool busy, MapCatalog c) {
-    final size = _sizeText(within);
+    final size = mapSizeText(within);
     final missing = within.where((x) => !store.isInstalled(x)).length;
     final kunnat = within.every((x) => _unit(store.catalogs[x.country] ?? c) == 'kunta');
     return FilledButton(
@@ -242,13 +225,8 @@ class _MapsScreenState extends State<MapsScreen> {
     );
   }
 
-  /// Karttojen mukana niiden korkeustiedot, jos asetus on päällä.
-  List<MapPack> _withElev(Iterable<MapPack> packs) => [
-    for (final x in packs) ...[x, if (settings.elevWithMaps && !x.isElevation) ?x.elev],
-  ];
-
   Future<void> _download(List<MapPack> packs, {bool update = false}) async {
-    if (!update) packs = _withElev(packs);
+    if (!update) packs = withElev(packs);
     final failed = update ? await store.update(packs) : await store.download(packs);
     _used = await store.usedBytes();
     _selected.clear();
@@ -441,31 +419,6 @@ class _MapsScreenState extends State<MapsScreen> {
         : const Icon(Icons.file_open_outlined),
     label: Text(_importing ? t('Tuodaan…') : t('Tuo karttapaketti tiedostosta')),
   );
-
-  /// Ladattava koko tekstinä; ensimmäisen latauksen mukana tuleva yleiskartta erikseen, ettei pienen kunnan
-  /// latauksen koko (yleiskartan takia satakertainen) hämmennä.
-  String _sizeText(Iterable<MapPack> packs) {
-    final size = _sizeOf(packs);
-    final over = _sizeOf(packs, overviewOnly: true);
-    return over == 0 ? fmtBytes(size) : t('{0}, josta yleiskartta {1}', [fmtBytes(size), fmtBytes(over)]);
-  }
-
-  /// Ladattava koko: puuttuvat paketit ja niiden maiden yleiskartat, joita ei vielä ole.
-  /// [overviewOnly]: vain yleiskarttojen osuus.
-  int _sizeOf(Iterable<MapPack> packs, {bool overviewOnly = false}) {
-    final todo = _withElev(packs).where((x) => !store.isInstalled(x)).toList();
-    var over = 0;
-    for (final cc in {
-      for (final x in todo)
-        if (!x.isElevation) x.country,
-    }) {
-      final c = store.catalogs[cc];
-      if (c != null && !store.isInstalled(c.overview) && !(c.all != null && store.isInstalled(c.all!))) {
-        over += c.overview.size;
-      }
-    }
-    return overviewOnly ? over : todo.fold<int>(0, (a, x) => a + x.size) + over;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -702,7 +655,7 @@ class _MapsScreenState extends State<MapsScreen> {
                   child: Text(
                     t('Lataa valitut ({0}) · {1}', [
                       _selected.length,
-                      _sizeText(store.allPacks.where((x) => _selected.contains(x.file))),
+                      mapSizeText(store.allPacks.where((x) => _selected.contains(x.file))),
                     ]),
                   ),
                 ),
@@ -908,30 +861,7 @@ class _MapsScreenState extends State<MapsScreen> {
     if (mounted) setState(() {});
   }
 
-  Widget _progress(ColorScheme cs) {
-    final total = store.downloads.values.fold<int>(0, (a, d) => a + d.pack.size);
-    final got = store.downloads.values.fold<int>(0, (a, d) => a + (d.done ? d.pack.size : d.received));
-    return Padding(
-      padding: const EdgeInsets.only(top: 14),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(t('Ladataan karttoja: {0} / {1}', [fmtBytes(got), fmtBytes(total)])),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(value: total == 0 ? null : got / total),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(onPressed: store.cancel, child: Text(t('Peruuta'))),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _progress(ColorScheme cs) => const MapDownloadCard();
 
   Widget _region(String r, MapCatalog c, TextStyle sub) {
     final packs = c.packs
@@ -1050,4 +980,39 @@ class _ImportProgressDialog extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Käynnissä olevan karttalatauksen edistyminen ja peruutus.
+class MapDownloadCard extends StatelessWidget {
+  const MapDownloadCard({super.key});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: MapStore.instance,
+    builder: (context, _) {
+      final store = MapStore.instance;
+      final total = store.downloads.values.fold<int>(0, (a, d) => a + d.pack.size);
+      final got = store.downloads.values.fold<int>(0, (a, d) => a + (d.done ? d.pack.size : d.received));
+      return Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(t('Ladataan karttoja: {0} / {1}', [fmtBytes(got), fmtBytes(total)])),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(value: total == 0 ? null : got / total),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(onPressed: store.cancel, child: Text(t('Peruuta'))),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }

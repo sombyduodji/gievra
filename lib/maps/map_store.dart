@@ -542,15 +542,16 @@ class MapStore extends ChangeNotifier {
 
   /// Lataa paketit (yleiskartta mukaan, jos puuttuu). Tarkistaa SHA-256:n; keskeneräinen tiedosto ei jää.
   /// [replace]: ladataan myös jo asennetut (päivitys); vanha kartta pysyy käytössä, kunnes uusi on tarkistettu.
+  /// [overview] false: ilman yleiskarttaa (Liikuntapaikat: pieni lataus, yleiskartta vapaaehtoinen).
   /// Palauttaa epäonnistuneet lataukset (tyhjä = kaikki onnistui). Latauslista tyhjenee aina lopuksi.
-  Future<List<MapDownload>> download(List<MapPack> packs, {bool replace = false}) async {
+  Future<List<MapDownload>> download(List<MapPack> packs, {bool replace = false, bool overview = true}) async {
     if (catalogs.isEmpty || downloads.isNotEmpty) return const [];
     // Jokaisen maan yleiskartta mukaan, jos sitä (tai koko maata) ei vielä ole.
     // (Pelkät korkeustiedot eivät tuo yleiskarttaa.)
     final maps = packs.where((x) => !x.isElevation);
     final countries = packs.isEmpty ? {country} : {for (final x in maps) x.country};
     final todo = [
-      for (final cc in countries)
+      for (final cc in overview ? countries : const <String>{})
         if (catalogs[cc] case final c? when !isInstalled(c.overview) && !(c.all != null && isInstalled(c.all!)))
           c.overview,
       ...packs.where((x) => replace || !isInstalled(x)),

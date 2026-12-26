@@ -957,12 +957,7 @@ void main() {
           settings.setBodyTracker(false);
           settings.setRestTimer(false);
         });
-        await tester.pumpWidget(
-          const _TApp(
-            home: Scaffold(drawer: AppDrawer(), body: SizedBox()),
-          ),
-        );
-        tester.state<ScaffoldState>(find.byType(Scaffold)).openDrawer();
+        await tester.pumpWidget(const _TApp(home: MoreScreen()));
         await tester.pumpAndSettle();
         expect(find.text(t('Käytössä')), findsOneWidget, reason: 'vammatila päällä');
         await check(tester, 'valikko');

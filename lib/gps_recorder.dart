@@ -53,6 +53,15 @@ class AndroidGpsSource implements GpsSource {
   @override
   Future<bool> running() async => await _ctl.invokeMethod<bool>('running') ?? false;
 
+  /// Puhelimen jo tietämä sijainti, enintään [maxAge] vanha ja [maxAcc] metriä epätarkka. Ei käynnistä paikannusta.
+  Future<GpsFix?> lastKnown(Duration maxAge, double maxAcc) async {
+    final m = await _ctl.invokeMapMethod<String, Object?>('lastKnown', {
+      'maxAgeMs': maxAge.inMilliseconds,
+      'maxAcc': maxAcc,
+    });
+    return m == null ? null : fixFromEvent(m);
+  }
+
   Future<File> _raw() async => File((await _ctl.invokeMethod<String>('rawPath'))!);
 
   @override
@@ -263,11 +272,20 @@ class GpsRecorder extends ChangeNotifier {
     unawaited(Ongoing.refresh());
   }
 
+  /// GPS on jonkin treenin tallennuksen käytössä: sijainnin haku (ui/locate.dart) ei saa pysäyttää sitä.
+  static bool inUse = false;
+
+  /// Kesken oleva sijainnin haku. Paikannusten kanava on yhteinen: haun peruutus katkaisisi juuri avatun tallennuksen,
+  /// joten tallennus odottaa haun loppuun (näkymän sulkeminen lopettaa haun heti).
+  static Future<void>? locating;
+
   /// Avaa GPS:n ja odottaa signaalia (ajanotto ei vielä käy). [title] ja [text] ilmoitukseen.
   Future<void> open(String sport, {required String title, required String text, required String channel}) async {
     this.sport = sport;
+    inUse = true;
     _filter = GpsFilter(GpsLimits.forSport(sport));
     _lastFedTime = null;
+    await locating?.timeout(const Duration(seconds: 2), onTimeout: () {});
     gpsDisabled = !await source.enabled();
     _listen();
     await source.clearSaved();
@@ -285,6 +303,7 @@ class GpsRecorder extends ChangeNotifier {
       if (!await f.exists()) return false;
       final m = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
       sport = m['sport'] as String? ?? '';
+      inUse = true;
       _filter = GpsFilter(GpsLimits.forSport(sport));
       _lastFedTime = null;
       startedAt = DateTime.tryParse(m['started'] as String? ?? '')?.toLocal();
@@ -416,6 +435,7 @@ class GpsRecorder extends ChangeNotifier {
       await source.clearSaved();
     } catch (_) {}
     await _clearState();
+    inUse = false;
     state = RecState.idle;
     _syncOngoing();
   }

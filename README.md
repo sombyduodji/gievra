@@ -196,6 +196,9 @@ tervehdys on aina saameksi (*Buorre iđit!*, *Buorre eahket!*).
   paikallishallinnon alueittain (council areas), Espanja maakunnittain (provincias) ja Irlanti kreivikunnittain (counties); lataus säteen mukaan (juoksu
   ja kävely 20 km, pyöräily 100 km, säädettävä, myös rajan yli), omat alueet tai koko maa; ladattujen karttojen
   poisto ja päivitys
+- **Liikuntapaikat** (*Lisää → Liikuntapaikat*): lähimmät kuntosalit, kentät, uimapaikat, laavut ja muut paikat kartalla
+  ja listana ilman treeniäkin; reittiohjeet ja arvostelut puhelimen karttasovelluksessa, kotisivu selaimessa. Suomen
+  paikat, ladut ja reitit (Lipas) tulevat sovelluksen mukana ja toimivat myös ilman ladattua karttaa
 - kartat myös kotisivun karttahausta tiedostoina; tuonnissa kartta tunnistetaan sisällöstä (SHA-256), myös vanhemmat
   versiot ja ilman verkkoa kotisivun tarkistetaulukolla; tunnistamattoman voi tuoda tarkistamattomana
 - korkeustiedot alueittain karttojen tapaan (Suomi: Maanmittauslaitoksen korkeusmalli 25 m:n ruudukkona; Ruotsi,
@@ -211,7 +214,7 @@ tervehdys on aina saameksi (*Buorre iđit!*, *Buorre eahket!*).
   uuteen puhelimeen palautettaessa myös asetukset ja ohjelma sellaisinaan; käytössä olevaan päiväkirjaan sairas- ja
   lomatauot yhdistetään ja vammatilasta kysytään), yksittäisten `.md`-tiedostojen tuonti
 - automaattinen varmuuskopio, kun uusi versio käynnistyy ensimmäisen kerran: treenikansion `backup/`-kansioon,
-  enintään kolme, oma varmuuskopio korvaa ne; Lisää → Tuonti, vienti ja varmuuskopio: tallenna, jaa tai poista
+  enintään kolme, oma varmuuskopio korvaa ne; Lisää → Varmuuskopio: tallenna, jaa tai poista
 - lukukelvottomat treenitiedostot (esim. vaurioitunut tai väärä merkistö) kerrotaan syineen: väärän merkistön voi
   korjata (alkuperäinen jää `.bak`-tiedostoksi), muut voi lähettää ongelmaraporttina; sama tarkistus tuonnissa
 
@@ -225,6 +228,8 @@ verkkoyhteys kirjattiin käytön aikana.
 - Kartat-näkymä ja karttojen lataus: **vain GitHub** (github.com, release-assets.githubusercontent.com; tuonnin
   *Tarkista verkosta* myös api.github.com); GitHub
   näkee IP-osoitteen ja ladatut kuntapaketit, ei sijaintia, laitteen tunnisteita eikä tiliä
+- Liikuntapaikat: paikat luetaan puhelimesta; jos alueen karttaa ei ole ladattu, karttaluettelo haetaan GitHubista.
+  Karttasovellus ja kotisivut avautuvat vain napauttamalla
 - vikailmoitus ja varmuuskopio: Androidin jakovalikko, itse valitsemasi sovellus lähettää
 - ei analytiikkaa, mainoksia, kaatumisraportointia eikä Googlen Play-palveluita
 - ruudunlukija (TalkBack): painikkeet, sarjan paino ja toistot sekä kalenterin päivät nimettyinä; tallennettu sarja
@@ -281,6 +286,10 @@ korkeustiedot: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and �
 of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus
 WorldDEM-30. Paketit tehdään työkaluilla
 `tools/map_extract.py`, `tools/osm_bounds.py`, `tools/ons_bounds.py` ja `tools/map_country.py`.
+
+**Suomen liikuntapaikat ja reitit:** [Lipas](https://www.lipas.fi/), Jyväskylän yliopisto,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), muokattu skriptillä [`tools/lipas_data.py`](tools/lipas_data.py)
+(osa lajeista ja tiedoista, reitit yksinkertaistettu, ei yhteystietoja).
 
 Rakentaminen (Flutter):
 

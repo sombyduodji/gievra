@@ -81,6 +81,7 @@ flutter:
     - assets/l10n/
     - assets/map/
     - assets/body/
+    - assets/lipas/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

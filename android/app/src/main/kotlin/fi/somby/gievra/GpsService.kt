@@ -58,6 +58,24 @@ class GpsService : Service(), LocationListener {
         fun gpsEnabled(ctx: Context): Boolean =
             (ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager)
                 .isProviderEnabled(LocationManager.GPS_PROVIDER)
+
+        /**
+         * Puhelimen jo tietämä sijainti (tarkin riittävän tuoreista), tai null. Ei käynnistä paikannusta eikä
+         * verkkoyhteyksiä: Android vain kertoo, minkä se on aiemmin selvittänyt.
+         */
+        @SuppressLint("MissingPermission") // lupa pyydetään Dartissa; ilman lupaa SecurityException -> null
+        fun lastKnown(ctx: Context, maxAgeMs: Long, maxAcc: Double): Map<String, Any>? = try {
+            val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            lm.allProviders.mapNotNull { lm.getLastKnownLocation(it) }
+                .filter {
+                    val age = (android.os.SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos) / 1_000_000
+                    age in 0..maxAgeMs && it.hasAccuracy() && it.accuracy <= maxAcc
+                }
+                .minByOrNull { it.accuracy }
+                ?.let { mapOf("t" to it.time, "lat" to it.latitude, "lon" to it.longitude, "acc" to it.accuracy.toDouble()) }
+        } catch (e: Exception) {
+            null
+        }
     }
 
     private val main = Handler(Looper.getMainLooper())

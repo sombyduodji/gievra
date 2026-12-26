@@ -5,6 +5,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../l10n.dart';
+import '../models.dart' show fmtDec;
+import '../theme.dart';
 import 'places.dart';
 
 /// Kuntosalit ja ulkokuntosalit merkkeinä kartalla, kun on lähennetty kaupunginosan tasolle. Napautus näyttää nimen.
@@ -70,7 +72,11 @@ class _PlacesLayerState extends State<PlacesLayer> {
     _want = _visible(cam, z);
     if (_want.any((t) => widget.cache.peek(t.$1, t.$2) == null)) _fill();
     final cs = Theme.of(context).colorScheme;
-    final places = uniquePlaces([for (final t in _want) ...?widget.cache.peek(t.$1, t.$2)]);
+    final places = uniquePlaces([
+      for (final t in _want)
+        for (final p in widget.cache.peek(t.$1, t.$2) ?? const <MapPlace>[])
+          if (gymKinds.contains(p.kind)) p,
+    ]);
     return MarkerLayer(
       markers: [
         for (final p in places)
@@ -103,6 +109,134 @@ class _PlacesLayerState extends State<PlacesLayer> {
 
 /// "Kuntosali · Nimi", nimettömälle pelkkä laji.
 String placeLabel(MapPlace p) {
-  final kind = p.outdoor ? t('Ulkokuntosali') : t('Kuntosali');
+  final kind = placeKindLabel(p);
   return p.name.isEmpty ? kind : '$kind · ${p.name}';
 }
+
+/// Paikan laji käyttöliittymän kielellä, esim. "Tenniskenttä".
+String placeKindLabel(MapPlace p) => switch ((p.kind, p.sport)) {
+  ('fitness_station', _) => t('Ulkokuntosali'),
+  ('fitness_centre', _) => t('Kuntosali'),
+  ('disc_golf_course', _) => t('Frisbeegolfrata'),
+  ('golf_course', _) => t('Golfkenttä'),
+  ('miniature_golf', _) => t('Minigolf'),
+  ('bowling_alley', _) => t('Keilahalli'),
+  ('beach', _) => t('Uimaranta'),
+  ('swimming_area' || 'bathing_place', _) => t('Uimapaikka'),
+  ('swimming_pool', _) => t('Uima-allas'),
+  ('water_park', _) => t('Vesipuisto'),
+  // OpenStreetMapin shelter: laavu, kota tai pelkkä katos; tarkenne ei ole kartoissa mukana.
+  ('shelter', _) => t('Laavu tai katos'),
+  ('firepit', _) => t('Nuotiopaikka'),
+  ('bbq', _) => t('Grillipaikka'),
+  ('picnic_site', _) => t('Taukopaikka'),
+  ('viewpoint', _) => t('Näköalapaikka'),
+  ('camp_site', _) => t('Leiripaikka'),
+  ('wilderness_hut', _) => t('Autiotupa'),
+  ('alpine_hut', _) => t('Retkeilymaja'),
+  ('bird_hide', _) => t('Lintutorni'),
+  ('trailhead', _) => t('Reitin lähtöpaikka'),
+  ('winter_sports', _) => t('Talviurheilupaikka'),
+  ('ski', _) || (_, 'skiing') => t('Hiihtokeskus'),
+  ('ice_rink', _) || (_, 'ice_hockey' || 'ice_skating') => t('Luistelupaikka'),
+  (_, 'curling' || 'ski_jumping') => t('Talviurheilupaikka'),
+  (_, 'swimming') => t('Uimahalli tai uimala'),
+  (_, 'climbing' || 'climbing_adventure') => t('Kiipeilypaikka'),
+  ('sports_centre', _) => t('Urheilukeskus'),
+  ('sports_hall', _) => t('Liikuntahalli'),
+  ('stadium', _) => t('Stadion'),
+  ('track', _) => t('Urheilurata'),
+  (_, 'tennis') => t('Tenniskenttä'),
+  (_, 'padel') => t('Padelkenttä'),
+  (_, 'soccer' || 'futsal') => t('Jalkapallokenttä'),
+  (_, 'basketball') => t('Koripallokenttä'),
+  (_, 'beachvolleyball') => t('Rantalentopallokenttä'),
+  (_, 'volleyball') => t('Lentopallokenttä'),
+  (_, 'table_tennis') => t('Pöytätennispaikka'),
+  (_, 'skateboard' || 'bmx') => t('Skeittipaikka'),
+  (_, 'pesäpallo') => t('Pesäpallokenttä'),
+  (_, 'athletics' || 'running') => t('Yleisurheilukenttä'),
+  (_, 'parkour') => t('Parkour-paikka'),
+  (_, 'equestrian') => t('Ratsastuskenttä'),
+  (_, 'cycling') => t('Pyöräilyalue'),
+  ('activity_park', _) => t('Lähiliikuntapaikka'),
+  ('winter_swim', _) => t('Talviuintipaikka'),
+  ('hut', _) => t('Tupa'),
+  ('lodge', _) => t('Ulkoilumaja'),
+  ('nature_area', _) => t('Ulkoilualue'),
+  ('sledding', _) => t('Pulkkamäki'),
+  ('ski_track', _) => t('Hiihtolatu'),
+  ('fitness_trail', _) => t('Kuntorata'),
+  ('hiking_trail', _) => t('Retkeilyreitti'),
+  ('nature_trail', _) => t('Luontopolku'),
+  ('outdoor_route', _) => t('Ulkoilureitti'),
+  ('cycling_route', _) => t('Pyöräilyreitti'),
+  ('mtb_route', _) => t('Maastopyöräreitti'),
+  ('canoe_route', _) => t('Melontareitti'),
+  _ => t('Urheilukenttä'),
+};
+
+String placeGroupLabel(PlaceGroup g) => switch (g) {
+  PlaceGroup.gym => t('Kuntoilu'),
+  PlaceGroup.games => t('Pelit'),
+  PlaceGroup.swim => t('Uinti'),
+  PlaceGroup.hike => t('Retkeily'),
+  PlaceGroup.routes => t('Reitit'),
+  PlaceGroup.winter => t('Talvi'),
+};
+
+IconData placeGroupIcon(PlaceGroup g) => switch (g) {
+  PlaceGroup.gym => Icons.fitness_center,
+  PlaceGroup.games => Icons.sports_tennis,
+  PlaceGroup.swim => Icons.pool,
+  PlaceGroup.hike => Icons.hiking,
+  PlaceGroup.routes => Icons.route,
+  PlaceGroup.winter => Icons.ac_unit,
+};
+
+IconData placeIcon(MapPlace p) => switch ((p.kind, p.sport)) {
+  ('fitness_station', _) => Icons.park,
+  ('beach', _) => Icons.beach_access,
+  ('shelter' || 'wilderness_hut' || 'alpine_hut' || 'hut' || 'lodge', _) => Icons.cabin,
+  ('firepit', _) => Icons.local_fire_department,
+  ('bbq', _) => Icons.outdoor_grill,
+  ('viewpoint' || 'bird_hide', _) => Icons.visibility,
+  ('nature_area', _) => Icons.forest,
+  ('activity_park', _) => Icons.park,
+  ('sledding', _) => Icons.sledding,
+  ('ski_track', _) => Icons.downhill_skiing,
+  ('fitness_trail', _) => Icons.directions_run,
+  ('cycling_route' || 'mtb_route', _) || (_, 'cycling') => Icons.directions_bike,
+  ('canoe_route', _) => Icons.kayaking,
+  ('camp_site', _) => Icons.holiday_village,
+  ('golf_course' || 'miniature_golf', _) => Icons.golf_course,
+  ('disc_golf_course', _) => Icons.album,
+  ('stadium', _) => Icons.stadium,
+  ('pitch', 'soccer' || 'futsal') => Icons.sports_soccer,
+  ('pitch', 'basketball') => Icons.sports_basketball,
+  ('pitch', 'volleyball' || 'beachvolleyball') => Icons.sports_volleyball,
+  ('pitch', 'skateboard' || 'bmx') => Icons.skateboarding,
+  ('pitch', 'tennis' || 'padel' || 'table_tennis') => Icons.sports_tennis,
+  ('pitch', _) when p.group == PlaceGroup.games => Icons.sports,
+  _ => placeGroupIcon(p.group),
+};
+
+/// Ryhmän väri kuvakkeessa (luettava vaalealla ja tummalla pohjalla).
+Color placeColor(BuildContext context, PlaceGroup g) {
+  final dark = Theme.of(context).brightness == Brightness.dark;
+  return switch (g) {
+    PlaceGroup.gym => dark ? Sami.redLight : Sami.redDark,
+    PlaceGroup.games => dark ? Sami.yellow : Sami.yellowDark,
+    PlaceGroup.swim => dark ? Sami.blueLight : Sami.blue,
+    PlaceGroup.hike || PlaceGroup.routes => dark ? Sami.greenLight : Sami.green,
+    PlaceGroup.winter => Theme.of(context).colorScheme.onSurface,
+  };
+}
+
+/// "Hiihtolatu", reitillä myös pituus: "Hiihtolatu, 5,2 km".
+String placeKindText(MapPlace p) =>
+    p is RoutePlace && p.length > 0 ? '${placeKindLabel(p)}, ${placeDistance(p.length.toDouble())}' : placeKindLabel(p);
+
+/// "650 m" tai "1,2 km".
+String placeDistance(double m) =>
+    m < 995 ? t('{0} m', [(m / 10).round() * 10]) : t('{0} km', [fmtDec(m / 1000, m < 9950 ? 1 : 0)]);

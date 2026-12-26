@@ -4,10 +4,11 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'maps_screen.dart';
+import 'places_screen.dart';
 import 'licenses_screen.dart';
-import 'stats_screen.dart';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:flutter/services.dart';
@@ -49,8 +50,6 @@ import '../picker_guard.dart';
 
 Future<void> _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
-/// ☰-valikko samaan tapaan kuin Sátni FST:ssä: nimi ja tekijä, avattavat asetukset,
-/// lopuksi Tietoa, Lähetä palautetta, Osallistu ja tue sekä versio.
 // Samat Futuret joka rakennuksella: muuten versio ja kansiopolku vilkkuvat tyhjinä jokaisen asetusmuutoksen jälkeen.
 final Future<PackageInfo> _packageInfo = PackageInfo.fromPlatform();
 String? _rootKey;
@@ -63,13 +62,7 @@ Future<Directory> _rootDir() {
   return _root!;
 }
 
-/// Valikon kohta: suljetaan valikko ja avataan näkymä.
-void _go(BuildContext context, {required WidgetBuilder builder}) {
-  Navigator.pop(context);
-  Navigator.of(context).push(MaterialPageRoute(builder: builder));
-}
-
-/// Valikon ryhmän pieni otsikko.
+/// Ryhmän pieni otsikko.
 Widget _cap(BuildContext context, String text) => Padding(
   padding: const EdgeInsets.fromLTRB(18, 10, 18, 2),
   child: Text(
@@ -77,10 +70,6 @@ Widget _cap(BuildContext context, String text) => Padding(
     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurfaceVariant),
   ),
 );
-
-/// Alarivin teksti ja "Käytössä"-merkki rinnakkain.
-Widget _withBadge(Widget text) =>
-    Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [text, const ActiveBadge()]);
 
 /// Pieni "Käytössä"-merkki valikossa (vammatila, tauko).
 class ActiveBadge extends StatelessWidget {
@@ -96,158 +85,11 @@ class ActiveBadge extends StatelessWidget {
   );
 }
 
-/// Valikon kohdat: ☰-valikko ([drawer]) tai alapalkin Lisää-välilehti (ulkoasun kohennus 16.11.).
-/// Kartat-valikko vain, kun liikunta on käytössä (käyttäjä 18.11.).
+/// Kartat vain, kun liikunta on käytössä (käyttäjä 18.11.). Liikuntapaikat näkyy aina (käyttäjä 26.12.), ja sen
+/// yläpalkista pääsee karttoihin, jotta ladatut voi poistaa myös pelkällä salilla.
 bool mapsInMenu(String trainMode) => trainMode != 'gym';
 
-List<Widget> menuEntries(BuildContext context, {bool drawer = true}) {
-  final cs = Theme.of(context).colorScheme;
-  final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
-  void go({required WidgetBuilder builder}) =>
-      drawer ? _go(context, builder: builder) : Navigator.of(context).push(MaterialPageRoute(builder: builder));
-  return [
-    Padding(
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
-      child: Row(
-        children: [
-          const AppLogo(size: 48),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(AppInfo.fullName, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-                InkWell(
-                  onTap: () => showAbout(context),
-                  child: Text(
-                    t('Tekijä: {0}', [AppInfo.author]),
-                    style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-    const Padding(padding: EdgeInsets.symmetric(horizontal: 18), child: SamiBand(height: 4, pattern: false)),
-    const SizedBox(height: 8),
-    _cap(context, t('Treeni ja terveys')),
-    if (drawer)
-      ListTile(
-        leading: const Icon(Icons.event_note),
-        title: Text(t('Ohjelma ja tavoitteet')),
-        subtitle: Text(settings.program?.displayTitle ?? t('Treenaat vapaasti'), style: sub),
-        onTap: () => go(builder: (_) => const ProgramScreen()),
-      ),
-    if (drawer)
-      ListTile(
-        leading: const Icon(Icons.insights),
-        title: Text(t('Edistyminen ja tilastot')),
-        subtitle: Text(t('Sali, juoksu ja askeleet: jaksot, vertailu, fiilis ja voimakehitys'), style: sub),
-        onTap: () => go(builder: (_) => const StatsScreen()),
-      ),
-    ListTile(
-      leading: const Icon(Icons.healing),
-      title: Text(t('Vammatila')),
-      // Kuvaus myös pois päältä, jotta vammatila löytyy; "Käytössä" alarivillä, ettei otsikko rivity.
-      subtitle: knownInjuries(settings.injuries).isEmpty
-          ? Text(t('Kipu tai vamma: vältettävät liikkeet ja korvaavat'), style: sub)
-          : _withBadge(
-              Text(
-                knownInjuries(settings.injuries).length == 1
-                    ? t('1 alue valittuna')
-                    : t('{0} aluetta valittuna', [knownInjuries(settings.injuries).length]),
-                style: sub,
-              ),
-            ),
-      onTap: () => go(builder: (_) => InjuryScreen(initial: settings.injuries)),
-    ),
-    ListTile(
-      leading: Icon(settings.activePause == null ? Icons.bedtime_outlined : Icons.play_circle_outline),
-      title: Text(settings.activePause == null ? t('Tauko: sairas tai loma') : t('Lopeta tauko')),
-      subtitle: settings.activePause == null
-          ? null
-          : _withBadge(
-              Text(
-                settings.activePause!.injury
-                    ? t('Vammatauolla')
-                    : settings.activePause!.sick
-                    ? t('Sairauslomalla')
-                    : t('Lomalla'),
-                style: sub,
-              ),
-            ),
-      onTap: () {
-        // Valikon konteksti poistuu valikon mukana: dialogit navigaattorin kontekstilla.
-        final nav = Navigator.of(context);
-        if (drawer) nav.pop();
-        settings.activePause == null ? showPauseDialog(nav.context) : stopPause(nav.context);
-      },
-    ),
-    // Kartat, synkronointi ja tiedostot (ei selainversiossa).
-    if (!isDemo) ...[
-      const Divider(indent: 18, endIndent: 18),
-      _cap(context, t('Tiedot ja laitteet')),
-      // Kartat vain, kun liikunta on käytössä (käyttäjä 18.11.: pelkälle salille ei turhaa valikkoa).
-      if (Platform.isAndroid && mapsInMenu(settings.trainMode))
-        ListTile(
-          leading: const Icon(Icons.map_outlined),
-          title: Text(t('Kartat')),
-          subtitle: Text(t('Offline-kartat GPS-reiteille: lataa alue tai kunnat'), style: sub),
-          onTap: () => go(builder: (_) => const MapsScreen()),
-        ),
-      // Ohjelmapohjan (.gmd) tuonti: Tuo tiedosto, sekä Ohjelma ja tavoitteet.
-      ListTile(
-        leading: const Icon(Icons.import_export),
-        title: Text(t('Tuonti, vienti ja varmuuskopio')),
-        onTap: () => go(builder: (_) => const ImportExportScreen()),
-      ),
-    ],
-    const Divider(indent: 18, endIndent: 18),
-    ListTile(
-      leading: const Icon(Icons.settings_outlined),
-      title: Text(t('Asetukset')),
-      onTap: () => go(builder: (_) => const SettingsScreen()),
-    ),
-    ListTile(
-      leading: const Icon(Icons.info_outline),
-      title: Text(t('Tietoa, palaute ja tuki')),
-      onTap: () => go(builder: (_) => const AboutScreen()),
-    ),
-    FutureBuilder(
-      future: _packageInfo,
-      builder: (context, snap) => Padding(
-        padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
-        child: Text(
-          snap.hasData ? t('Versio {0}', [snap.data!.version]) : '',
-          style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-        ),
-      ),
-    ),
-  ];
-}
-
-class AppDrawer extends StatelessWidget {
-  const AppDrawer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    // Suurella tekstillä leveämpi valikko: pitkät saamen sanat (esim. "Roasmmohuvvan") katkesivat keskeltä.
-    final w = MediaQuery.sizeOf(context).width;
-    return Drawer(
-      width: bigText(context) ? (w * 0.92).clamp(304.0, 480.0) : null,
-      child: SafeArea(
-        child: ListenableBuilder(
-          listenable: Listenable.merge([settings, store]),
-          builder: (context, _) => ListView(padding: EdgeInsets.zero, children: menuEntries(context)),
-        ),
-      ),
-    );
-  }
-}
-
-/// Alapalkin Lisää-välilehti: samat kohdat kuin ☰-valikossa, Ohjelma ja Tilastot omina välilehtinään.
+/// Alapalkin Lisää-välilehti (malli A, käyttäjä 26.12.): Liikuntapaikat-kartta isona korttina, neljä ruutua ja lyhyt lista.
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
@@ -255,42 +97,280 @@ class MoreScreen extends StatelessWidget {
   // Otsikko kuuntelee myös asetuksia: kielen vaihdon jälkeen otsikko jäi edelliselle kielelle (tarkistus 17.11.:
   // "Lisää" englanninkielisessä näkymässä).
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: settings,
-    builder: (context, _) => Scaffold(
-      appBar: AppBar(title: BarTitle(Text(isSami ? 'Eanet' : (isEnglish ? 'More' : 'Lisää')))),
-      body: ListenableBuilder(
-        listenable: Listenable.merge([settings, store]),
-        builder: (context, _) => ListView(
-          padding: const EdgeInsets.only(bottom: 24),
+    listenable: Listenable.merge([settings, store]),
+    builder: (context, _) {
+      final cs = Theme.of(context).colorScheme;
+      final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
+      void push({required WidgetBuilder builder}) => Navigator.of(context).push(MaterialPageRoute(builder: builder));
+      final injuries = knownInjuries(settings.injuries).length;
+      final pause = settings.activePause;
+      // Kartat eivät ole selainversiossa.
+      final places = !isDemo && defaultTargetPlatform == TargetPlatform.android;
+      final maps = places && mapsInMenu(settings.trainMode);
+      final tiles = [
+        _MoreTile(
+          icon: Icons.healing,
+          title: t('Vammatila'),
+          subtitle: switch (injuries) {
+            0 => t('Kipu tai vamma'),
+            1 => t('1 alue valittuna'),
+            _ => t('{0} aluetta valittuna', [injuries]),
+          },
+          active: injuries > 0,
+          onTap: () => push(builder: (_) => InjuryScreen(initial: settings.injuries)),
+        ),
+        _MoreTile(
+          icon: pause == null ? Icons.bedtime_outlined : Icons.play_circle_outline,
+          title: pause == null ? t('Tauko') : t('Lopeta tauko'),
+          subtitle: pause == null
+              ? t('Sairas tai loma')
+              : pause.injury
+              ? t('Vammatauolla')
+              : pause.sick
+              ? t('Sairauslomalla')
+              : t('Lomalla'),
+          active: pause != null,
+          onTap: () => pause == null ? showPauseDialog(context) : stopPause(context),
+        ),
+        if (maps)
+          _MoreTile(
+            icon: Icons.map_outlined,
+            title: t('Kartat'),
+            subtitle: t('Lataa ja hallitse'),
+            onTap: () => push(builder: (_) => const MapsScreen()),
+          ),
+        // Ohjelmapohjan (.gmd) tuonti: Tuo tiedosto, sekä Ohjelma ja tavoitteet. Ei selainversiossa.
+        if (!isDemo)
+          _MoreTile(
+            icon: Icons.import_export,
+            title: t('Varmuuskopio'),
+            subtitle: t('Tuonti ja vienti'),
+            onTap: () => push(builder: (_) => const ImportExportScreen()),
+          ),
+      ];
+      final perRow = bigText(context) ? 1 : 2;
+      Widget row(IconData icon, String title, VoidCallback onTap, {String? subtitle, Key? key}) => ListTile(
+        key: key,
+        leading: Icon(icon),
+        title: Text(title),
+        subtitle: subtitle == null ? null : Text(subtitle, style: sub),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      );
+      return Scaffold(
+        appBar: AppBar(title: BarTitle(Text(isSami ? 'Eanet' : (isEnglish ? 'More' : 'Lisää')))),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
           children: [
-            ...menuEntries(context, drawer: false),
-            // Ongelmailmoitus suoraan Lisää-välilehdellä (luonnos valilehdet).
-            ListTile(
-              key: const ValueKey('moreReport'),
-              leading: const Icon(Icons.bug_report_outlined),
-              title: Text(t('Ilmoita ongelmasta')),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BugReportScreen())),
-            ),
-            // Vapaaehtoinen tuki alimpana omana korttinaan (käyttäjä 16.11.).
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              child: Card(
-                color: Sami.yellow.withValues(alpha: .12),
-                child: ListTile(
-                  key: const ValueKey('moreCoffee'),
-                  leading: const Text('☕', style: TextStyle(fontSize: 22)),
-                  title: Text(t('Tarjoa kahvit')),
-                  subtitle: Text('Buy Me a Coffee · ${t('Vapaaehtoinen tuki kehitykselle')}'),
-                  trailing: const Icon(Icons.open_in_new, size: 18),
-                  onTap: () => _open(AppInfo.coffee),
+            const SamiBand(height: 4, pattern: false),
+            const SizedBox(height: 14),
+            if (places) ...[
+              _PlacesCard(onTap: () => push(builder: (_) => const PlacesScreen())),
+              const SizedBox(height: 10),
+            ],
+            for (var i = 0; i < tiles.length; i += perRow) ...[
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: tiles[i]),
+                    // Pariton viimeinen koko leveydelle.
+                    if (perRow == 2 && i + 1 < tiles.length) ...[
+                      const SizedBox(width: 10),
+                      Expanded(child: tiles[i + 1]),
+                    ],
+                  ],
                 ),
+              ),
+              const SizedBox(height: 10),
+            ],
+            Card(
+              margin: EdgeInsets.zero,
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  row(Icons.settings_outlined, t('Asetukset'), () => push(builder: (_) => const SettingsScreen())),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  // Ongelmailmoitus suoraan Lisää-välilehdellä (luonnos valilehdet).
+                  row(
+                    Icons.bug_report_outlined,
+                    t('Ilmoita ongelmasta'),
+                    () => push(builder: (_) => const BugReportScreen()),
+                    key: const ValueKey('moreReport'),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  FutureBuilder(
+                    future: _packageInfo,
+                    builder: (context, snap) => row(
+                      Icons.info_outline,
+                      t('Tietoa, palaute ja tuki'),
+                      () => push(builder: (_) => const AboutScreen()),
+                      subtitle: snap.hasData ? t('Versio {0}', [snap.data!.version]) : null,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            // Vapaaehtoinen tuki alimpana omana korttinaan (käyttäjä 16.11. ja 26.12.).
+            Card(
+              margin: EdgeInsets.zero,
+              clipBehavior: Clip.antiAlias,
+              color: Sami.yellow.withValues(alpha: .12),
+              child: ListTile(
+                key: const ValueKey('moreCoffee'),
+                leading: const Text('☕', style: TextStyle(fontSize: 22)),
+                title: Text(t('Tarjoa kahvit')),
+                subtitle: Text(t('Vapaaehtoinen tuki kehitykselle'), style: sub),
+                trailing: const Icon(Icons.open_in_new, size: 18),
+                onTap: () => _open(AppInfo.coffee),
               ),
             ),
           ],
         ),
-      ),
-    ),
+      );
+    },
   );
+}
+
+/// Lisää-välilehden ruutu: kuvake, otsikko ja lyhyt selite; [active] = "Käytössä"-merkki.
+class _MoreTile extends StatelessWidget {
+  final IconData icon;
+  final String title, subtitle;
+  final bool active;
+  final VoidCallback onTap;
+  const _MoreTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.active = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Icon(icon, size: 26, color: cs.onSurfaceVariant),
+                      if (active) const ActiveBadge(),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  Text(subtitle, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Liikuntapaikat-kortti: pieni piirretty kartta ja nimi.
+class _PlacesCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const _PlacesCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: const ValueKey('morePlaces'),
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ExcludeSemantics(
+              child: SizedBox(
+                height: 96,
+                child: CustomPaint(painter: _MiniMapPainter(Theme.of(context).brightness == Brightness.dark)),
+              ),
+            ),
+            ListTile(
+              title: Text(t('Liikuntapaikat'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              subtitle: Text(
+                t('Salit, kentät, rannat ja laavut lähellä'),
+                style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Koristekartta: maa, vesi, tiet ja kolme merkkiä. Ei oikea kartta, joten toimii ilman ladattuja karttoja.
+class _MiniMapPainter extends CustomPainter {
+  final bool dark;
+  const _MiniMapPainter(this.dark);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    canvas.clipRect(Offset.zero & s);
+    canvas.drawRect(Offset.zero & s, Paint()..color = dark ? const Color(0xFF1F3327) : const Color(0xFFDDEBDD));
+    final water = Path()
+      ..moveTo(s.width * .66, 0)
+      ..quadraticBezierTo(s.width * .56, s.height * .5, s.width * .76, s.height)
+      ..lineTo(s.width, s.height)
+      ..lineTo(s.width, 0)
+      ..close();
+    canvas.drawPath(water, Paint()..color = dark ? const Color(0xFF1D3350) : const Color(0xFFBFD6F0));
+    final road = Paint()
+      ..color = dark ? const Color(0xFF5B6B60) : Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, s.height * .72)
+        ..quadraticBezierTo(s.width * .34, s.height * .2, s.width * .66, s.height * .86),
+      road,
+    );
+    canvas.drawLine(Offset(s.width * .24, 0), Offset(s.width * .36, s.height), road);
+    void pin(double x, double y, Color c, IconData icon) {
+      final at = Offset(s.width * x, s.height * y);
+      canvas.drawCircle(at, 15, Paint()..color = Colors.white);
+      canvas.drawCircle(at, 13, Paint()..color = c);
+      final text = TextPainter(
+        textDirection: TextDirection.ltr,
+        text: TextSpan(
+          text: String.fromCharCode(icon.codePoint),
+          style: TextStyle(fontFamily: icon.fontFamily, package: icon.fontPackage, fontSize: 16, color: Colors.white),
+        ),
+      )..layout();
+      text.paint(canvas, at - Offset(text.width / 2, text.height / 2));
+      text.dispose();
+    }
+
+    pin(.2, .4, Sami.red, Icons.fitness_center);
+    pin(.5, .36, Sami.green, Icons.hiking);
+    pin(.8, .56, Sami.blue, Icons.pool);
+  }
+
+  @override
+  bool shouldRepaint(_MiniMapPainter old) => old.dark != dark;
 }
 
 enum SettingsGroup { general, home, training, rest, body, storage }
@@ -501,12 +581,6 @@ class AboutScreen extends StatelessWidget {
                 leading: const Icon(Icons.favorite_outline, color: Sami.red),
                 title: Text(t('Osallistu ja tue')),
                 onTap: () => showSupport(context),
-              ),
-              ListTile(
-                leading: const Text('☕', style: TextStyle(fontSize: 20)),
-                title: Text(t('Tarjoa kahvit')),
-                subtitle: Text(t('Vapaaehtoinen tuki kehitykselle'), style: sub),
-                onTap: () => _open(AppInfo.coffee),
               ),
             ],
           );

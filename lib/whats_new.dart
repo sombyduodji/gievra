@@ -13,6 +13,18 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.7.9',
+    Icons.place_outlined,
+    'Liikuntapaikat',
+    'Uusi kartta Lisää-valikossa: lähimmät kuntosalit, kentät, uimapaikat ja laavut, myös ilman treeniä. Napauta paikkaa, niin saat reittiohjeet, tiedot ja kotisivun. Suomessa lähimmät näkyvät listana, vaikka karttaa ei ole ladattu.',
+  ),
+  NewFeature(
+    '0.7.9',
+    Icons.route,
+    'Ladut ja reitit',
+    'Suomen hiihtoladut, kuntoradat, retkeilyreitit ja pyöräilyreitit näkyvät Liikuntapaikat-kartalla viivoina pituuden kanssa. Tiedot: Lipas, Jyväskylän yliopisto. Latujen kuntoa ei näy.',
+  ),
+  NewFeature(
     '0.7.8',
     Icons.accessibility_new,
     'Lihaskartta',
@@ -112,7 +124,7 @@ const whatsNew = <NewFeature>[
     '0.7.3',
     Icons.monitor_heart_outlined,
     'Kaikki treenit Health Connectista',
-    'Lisää → Tuonti, vienti ja varmuuskopio → Tuo Health Connectista tuo kerralla kellon tai muun sovelluksen harjoitukset, myös sovelluksesta, jolla ei ole omaa vientiä. Valitset tuotavat; jo Gievrassa olevia ei tuoda toiste, ja niihin voi täydentää puuttuvat tiedot.',
+    'Lisää → Varmuuskopio → Tuo Health Connectista tuo kerralla kellon tai muun sovelluksen harjoitukset, myös sovelluksesta, jolla ei ole omaa vientiä. Valitset tuotavat; jo Gievrassa olevia ei tuoda toiste, ja niihin voi täydentää puuttuvat tiedot.',
   ),
   NewFeature(
     '0.7.3',
