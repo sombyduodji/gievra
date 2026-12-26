@@ -351,6 +351,13 @@ class Settings extends ChangeNotifier {
     _persist();
   }
 
+  /// Kuntosalit ja ulkokuntosalit reittikartalla (maps/places_layer.dart; oletus päällä).
+  bool mapGyms = true;
+  void setMapGyms(bool v) {
+    mapGyms = v;
+    _persist();
+  }
+
   /// Päivän askeleet Health Connectista (Android; oletus pois): etusivun kortti ja tilastot (daily_steps.dart).
   bool dailySteps = false;
   bool swimPer100m = false; // uinnin vauhti 100 metrille (näyttö)
@@ -640,10 +647,47 @@ class Settings extends ChangeNotifier {
     _persist();
   }
 
-  Future<void> _persist() async {
+  /// Tallennukset jonossa yksi kerrallaan: kaksi nopeaa muutosta ei kirjoita päällekkäin, eikä vanhempi kopio voi
+  /// voittaa kilpailua uudemman jälkeen (yötestit 16. ja 17.12.). Sisältö otetaan talteen kutsuhetkellä.
+  Future<void> _saveQueue = Future.value();
+
+  /// Jonon vyöhyke. Sovellus toimii yhdessä vyöhykkeessä, joten tallennukset ovat aina jonossa. Testeissä jokaisella
+  /// testillä on oma (FakeAsync-)vyöhykkeensä: edellisen testin kesken jäänyt kirjoitus ei saa jumittaa seuraavaa.
+  Zone? _saveZone;
+
+  /// Valmis, kun kaikki tähän mennessä pyydetyt asetusten tallennukset on kirjoitettu (testeille).
+  @visibleForTesting
+  Future<void> get saved => _saveQueue;
+
+  Future<void> _persist() {
     notifyListeners();
     final md = settingsToMarkdown();
-    await _p?.setString('settingsMd', md);
+    return _enqueue(() => _writeSettings(md));
+  }
+
+  /// Työ jonon perään. Virhe palautuu kutsujalle, mutta ei pysäytä jonoa.
+  Future<void> _enqueue(Future<void> Function() job) {
+    if (!identical(_saveZone, Zone.current)) {
+      _saveZone = Zone.current;
+      _saveQueue = Future.value();
+    }
+    final done = _saveQueue.then((_) => job());
+    _saveQueue = done.catchError((Object _) {});
+    return done;
+  }
+
+  /// Varmuuskopion palautus tyhjään päiväkirjaan: asetukset.md sellaisenaan, samassa jonossa muiden tallennusten
+  /// kanssa, jotta aiemmin pyydetty tallennus ei kirjoita palautetun päälle (yötesti 18.12.). Virhe kutsujalle.
+  Future<void> replaceSettingsFile(String md) => _enqueue(() async {
+    await files.write(settingsFileName, md);
+  });
+
+  Future<void> _writeSettings(String md) async {
+    try {
+      await _p?.setString('settingsMd', md);
+    } catch (e) {
+      debugPrint('Asetusten välimuisti: $e');
+    }
     try {
       await files.write(settingsFileName, md);
     } catch (_) {
@@ -701,6 +745,7 @@ class Settings extends ChangeNotifier {
       ..writeln('daily_steps: $dailySteps')
       ..writeln('ongoing_note: $ongoingNote')
       ..writeln('elev_with_maps: $elevWithMaps')
+      ..writeln('map_gyms: $mapGyms')
       ..writeln('rest_timer: $restTimer')
       ..write(restByHr ? 'rest_hr: true\n' : '')
       ..writeln('rest_sound: $restSound')
@@ -901,6 +946,8 @@ class Settings extends ChangeNotifier {
             ongoingNote = v != 'false';
           case 'elev_with_maps':
             elevWithMaps = v != 'false';
+          case 'map_gyms':
+            mapGyms = v != 'false';
           case 'rest_timer':
             restTimer = v == 'true';
           case 'rest_hr':

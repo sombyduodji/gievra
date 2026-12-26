@@ -475,7 +475,7 @@ Future<int> applyImport(ImportResult r, {bool addInjuries = false}) async {
     if (!await files.exists(rel)) await files.write(rel, e.value);
   }
   if (restoresAll(r)) {
-    if (r.settingsMd != null) await files.write(settingsFileName, r.settingsMd!);
+    if (r.settingsMd != null) await settings.replaceSettingsFile(r.settingsMd!);
     if (r.programMd != null) await files.write(programFileName, r.programMd!);
     await settings.loadFromFolder();
   } else if (r.settingsMd != null) {

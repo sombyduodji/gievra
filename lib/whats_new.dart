@@ -13,6 +13,18 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.7.8',
+    Icons.accessibility_new,
+    'Lihaskartta',
+    'Viikon kuorma näkyy myös kuvana kehosta: mitä on tällä viikolla tehty ja mitä puuttuu. Napauta lihasta, niin näet sen sarjat. Löydät sen Tilastoista.',
+  ),
+  NewFeature(
+    '0.7.8',
+    Icons.fitness_center,
+    'Kuntosalit kartalla',
+    'Kuntosalit ja ulkokuntosalit näkyvät reittikartalla, kun lähennät. Napauta merkkiä, niin näet nimen. Pois päältä: Kartat, Ladatut.',
+  ),
+  NewFeature(
     '0.7.7',
     Icons.play_circle_outline,
     'Seuraava treeni alkaa suoraan',

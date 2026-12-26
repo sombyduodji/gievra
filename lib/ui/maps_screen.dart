@@ -15,6 +15,7 @@ import '../models.dart';
 import '../theme.dart';
 import 'widgets.dart';
 import '../picker_guard.dart';
+import '../temp_cleanup.dart';
 
 /// Viimeisin tunnettu sijainti (tallennuksesta tai sijainnin hausta) karttojen ehdotusta varten. Vain puhelimeen.
 Future<(double, double)?> lastLocation() async {
@@ -272,10 +273,20 @@ class _MapsScreenState extends State<MapsScreen> {
   /// Tuo karttapaketti tiedostosta (zip tai .pmtiles), esim. Seafilesta, kun verkkolataus ei onnistu. Tarkistuksen
   /// ajan näkyy edistyminen; tunnistamattomista kartoista kysytään (tarkista verkosta / tuo tarkistamatta / ohita).
   Future<void> _import() async {
-    final files =
-        (await pickOnce(() => FilePicker.pickFiles(dialogTitle: t('Valitse karttapaketti (.zip tai .pmtiles)'))) ??
-        const []);
-    if (files.isEmpty || !mounted) return;
+    holdPickedFiles();
+    final List<PlatformFile> files;
+    try {
+      files =
+          (await pickOnce(() => FilePicker.pickFiles(dialogTitle: t('Valitse karttapaketti (.zip tai .pmtiles)'))) ??
+          const []);
+    } catch (_) {
+      await releasePickedFiles();
+      rethrow;
+    }
+    if (files.isEmpty || !mounted) {
+      await releasePickedFiles();
+      return;
+    }
     setState(() => _importing = true);
     final progress = ValueNotifier<MapImportProgress?>(null);
     final nav = Navigator.of(context, rootNavigator: true);
@@ -300,6 +311,8 @@ class _MapsScreenState extends State<MapsScreen> {
     } catch (e) {
       err = t('Karttapakettia ei voitu tuoda: {0}', [errorText(e)]);
     }
+    // Valitun paketin kopio (jopa satoja megatavuja) pois välimuistista; kartat on jo tallennettu omaan kansioonsa.
+    await releasePickedFiles();
     if (progressOpen) nav.removeRoute(route);
     progress.dispose();
     if (!mounted) return;
@@ -842,6 +855,17 @@ class _MapsScreenState extends State<MapsScreen> {
             ),
           ),
         if (_files.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: settings.mapGyms,
+            onChanged: (v) => setState(() => settings.setMapGyms(v)),
+            title: Text(t('Kuntosalit kartalla')),
+            subtitle: Text(
+              t('Kuntosalit ja ulkokuntosalit reittikartalla, kun lähennät. Napauta merkkiä, niin näet nimen.'),
+              style: sub,
+            ),
+          ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: busy ? null : _deleteAll,

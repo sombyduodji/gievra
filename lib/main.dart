@@ -30,6 +30,7 @@ import 'ui/intro.dart';
 import 'ui/onboarding.dart';
 import 'ui/orientation_lock.dart';
 import 'ui/tap_guard.dart';
+import 'temp_cleanup.dart';
 import 'time_zone.dart';
 
 Future<void> main() async {
@@ -95,6 +96,8 @@ Future<void> main() async {
     unawaited(Permission.notification.isGranted.then((v) => RestTimer.notificationsOk = v));
   }
   weeklyMaxHr = (d) => hrProfile()?.maxHr(d) ?? maxHrFor(d);
+  // Ennen listenOpenedFiles: keskeytyneen tuonnin tai viennin väliaikaiskopio pois (yötesti 17.12.).
+  await removeImportLeftovers();
   runApp(const TreeniApp());
   listenOpenedFiles();
   // Uuden version ensimmäinen käynnistys: treenikansio backup/-kansioon (etusivulla edistymisrivi). Ei verkkodemossa:

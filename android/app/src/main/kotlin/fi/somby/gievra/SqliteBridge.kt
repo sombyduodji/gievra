@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteStatement
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
@@ -42,7 +43,12 @@ class SqliteBridge : MethodChannel.MethodCallHandler {
             val d = SQLiteDatabase.openDatabase(call.argument<String>("path")!!, null, flags)
             // Tuodun tiedoston skeemaan ei luoteta (lisäturva, sama kuin lib/sql_db.dart untrustedSchemaPragma).
             // Vanha SQLite ohittaa tuntemattoman pragman; virhe ei saa estää tuontia.
-            try { d.execSQL("PRAGMA trusted_schema = OFF") } catch (e: Exception) {}
+            // Epäonnistuminen lokiin ilman tiedoston tietoja (yötesti 17.12.), jotta näkyy vikailmoituksessa.
+            try {
+                d.execSQL("PRAGMA trusted_schema = OFF")
+            } catch (e: Exception) {
+                Log.w("GievraSqlite", "trusted_schema OFF epäonnistui: ${e.javaClass.simpleName}")
+            }
             val id = nextId++
             open[id] = d
             id

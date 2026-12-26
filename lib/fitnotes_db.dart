@@ -16,6 +16,13 @@ import 'models.dart';
 Future<ImportResult> readFitnotes(String dbPath, {bool translate = true}) async {
   final db = await openSqlDb(dbPath, readOnly: true);
   try {
+    // Luettavien taulujen on oltava tavallisia tauluja: ketjutetut näkymät kaatavat SQLiten (< 3.55.0, Androidissa puhelimen
+    // oma) pinon ylivuotoon, jota ei voi ottaa kiinni (CVE-2026-159502).
+    final views = await db.select('''
+      SELECT name FROM sqlite_master WHERE type = 'view' AND lower(name) IN ('training_log', 'exercise', 'category',
+        'measurementrecord', 'measurement', 'bodyweight', 'workoutcomment')''');
+    if (views.isNotEmpty) throw FormatException('FitNotes: näkymä taulun tilalla: ${views.first['name']}');
+
     final rows = await db.select('''
       SELECT t.date AS date, e.name AS name, c.name AS cat, t.metric_weight AS kg, t.reps AS reps,
              t.distance AS dist, t.duration_seconds AS secs, t.is_personal_record AS pr

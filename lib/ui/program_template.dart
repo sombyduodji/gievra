@@ -8,6 +8,7 @@ import '../app_state.dart';
 import '../exercises.dart' show exerciseLabel;
 import '../l10n.dart';
 import '../program.dart';
+import '../temp_cleanup.dart';
 import '../picker_guard.dart';
 
 /// Ohjelmapohjan (.gmd) tallennus: nimi ja tekijä valinnaisia; maksimit ja aloituspäivä jäävät pois.
@@ -71,13 +72,18 @@ const templateMaxBytes = 1000000;
 /// [activate] false: pohja tallennetaan vain ohjelmaluetteloon (☰ → Asetukset → Ohjelmat).
 Future<bool> importTemplate(BuildContext context, {String? text, bool activate = true}) async {
   if (text == null) {
-    final files =
-        (await pickOnce(() => FilePicker.pickFiles(dialogTitle: t('Valitse ohjelmapohja (.gmd)'))) ?? const []);
-    if (files.isEmpty) return false;
-    // Pohja on pieni tekstitiedosto: yli 1 Mt ei ole pohja (sama raja kuin avatuilla ja jaetuilla tiedostoilla).
-    text = await files.first.xFile.length() > templateMaxBytes
-        ? ''
-        : utf8.decode(await files.first.xFile.readAsBytes(), allowMalformed: true);
+    holdPickedFiles();
+    try {
+      final files =
+          (await pickOnce(() => FilePicker.pickFiles(dialogTitle: t('Valitse ohjelmapohja (.gmd)'))) ?? const []);
+      if (files.isEmpty) return false;
+      // Pohja on pieni tekstitiedosto: yli 1 Mt ei ole pohja (sama raja kuin avatuilla ja jaetuilla tiedostoilla).
+      text = await files.first.xFile.length() > templateMaxBytes
+          ? ''
+          : utf8.decode(await files.first.xFile.readAsBytes(), allowMalformed: true);
+    } finally {
+      await releasePickedFiles();
+    }
   }
   final p = looksLikeProgram(text) ? parseProgram(text) : null;
   if (!context.mounted) return false;

@@ -10,10 +10,13 @@ import 'package:vector_map_tiles/vector_map_tiles.dart';
 import 'package:vector_tile_renderer/vector_tile_renderer.dart' show Theme, ThemeReader;
 
 import '../app_info.dart';
+import '../app_state.dart';
 import '../gps_filter.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'map_store.dart';
+import 'places.dart';
+import 'places_layer.dart';
 import 'pmtiles.dart';
 
 // Reitti offline-kartalla: ladatut OpenStreetMap-paketit (map_store.dart) vektorikarttana, tyyli Protomapsin
@@ -72,6 +75,7 @@ class _RouteMapState extends State<RouteMap> {
   final _map = MapController();
   Future<(Theme, List<PmTilesFile>)>? _load;
   Brightness? _brightness;
+  PlaceCache? _places; // kuntosalit avatuista kartoista; uusi, kun tiedostot avataan uudelleen
   bool _follow = true;
   bool _ready = false;
 
@@ -83,7 +87,9 @@ class _RouteMapState extends State<RouteMap> {
       _brightness = b;
       _load = () async {
         await MapStore.instance.load(network: false);
-        return (await mapTheme(b), await MapStore.instance.openFiles());
+        final files = await MapStore.instance.openFiles();
+        _places = PlaceCache(files);
+        return (await mapTheme(b), files);
       }();
     }
   }
@@ -170,6 +176,8 @@ class _RouteMapState extends State<RouteMap> {
                     // sama laatta uudelleen pyydettynä odotti sitä loputtomiin (vector_map_tiles 9.0.0-beta.13).
                     layerMode: VectorTileLayerMode.vector,
                   ),
+                  // Reitin alla, ettei merkki peitä reittiä.
+                  if (settings.mapGyms && !missing && _places != null) PlacesLayer(cache: _places!),
                   PolylineLayer(
                     polylines: [
                       for (final s in widget.original ?? const <List<TrackPoint>>[])

@@ -6,6 +6,7 @@ import '../models.dart' show fmtDec, fmtNum;
 import '../program_check.dart';
 import '../program_edit.dart';
 import '../theme.dart';
+import 'muscle_map.dart';
 import 'picker.dart';
 import 'widgets.dart';
 import '../l10n.dart';
@@ -522,6 +523,12 @@ class WeeklyLoadCard extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 8),
+          MuscleMap(
+            planned: {...stats.weekly, ...sub},
+            done: done,
+            doneLabel: doneLabel ?? t('toteutunut tällä viikolla'),
+          ),
+          const SizedBox(height: 10),
           for (final m in load) ...[
             // Ryhmät (käyttäjä 16.11.): käsivarret ja jalat otsikon alla, kuten olkapää ja selkä osineen.
             if (m.muscle == 'hauis') _groupHeader(context, t('käsivarret')),

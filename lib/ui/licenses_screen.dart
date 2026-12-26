@@ -124,6 +124,33 @@ class LicensesScreen extends StatelessWidget {
                 ],
               ),
             ),
+          SectionLabel(t('Kuvat')),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Ryan Graves', style: TextStyle(fontWeight: FontWeight.w600)),
+                      Text(
+                        t(
+                          'Lihaskartan piirros. Muutettu: lihakset yhdistetty ryhmiksi, yksityiskohtia karsittu, '
+                          'alaselkä lisätty.',
+                        ),
+                        style: sub,
+                      ),
+                      Text('figma.com/community/file/1320468164820924031', style: sub),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text('CC BY 4.0', style: sub),
+              ],
+            ),
+          ),
           // Laskentakaavat (käyttäjä 17.11.: lähteet ja käyttöehdot tarkistettu; yhtälöt ja luvut eivät ole
           // tekijänoikeuden suojaamia, Compendium sallii käytön lähteen mainiten: pacompendium.com).
           SectionLabel(t('Laskentakaavat')),

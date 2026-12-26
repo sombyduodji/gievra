@@ -452,6 +452,43 @@ void main() {
 // asetukset.md ennen 0.5.5:ttä: omien liikkeiden kategoriat kirjoitettiin mittaustapojen, vammojen ja taukojen
 // perään, jolloin ne luettiin väärään osioon ja omat liikkeet katosivat.
 void settingsOrderTests() {
+  test(
+    'Palautus tyhjään päiväkirjaan: aiemmin pyydetty tallennus ei kirjoita palautetun päälle (yötesti 18.12.)',
+    () async {
+      final dir = Directory.systemTemp.createTempSync('gievra-palautus');
+      SharedPreferences.setMockInitialValues({});
+      _fresh(dir);
+      addTearDown(() {
+        _fresh(Directory.systemTemp);
+        settings.folder = null;
+        dir.deleteSync(recursive: true);
+      });
+      settings.setStepsGoal(4000); // jonoon ennen palautusta
+      final restored = (Settings()..stepsGoal = 12000).settingsToMarkdown();
+      await settings.replaceSettingsFile(restored);
+      await settings.saved;
+      final back = Settings()..applyMarkdown(await files.read(settingsFileName) ?? '');
+      expect(back.stepsGoal, 12000);
+    },
+  );
+
+  test('Nopeat asetusmuutokset tallentuvat järjestyksessä: tiedostoon jää viimeisin (yötestit 16.–17.12.)', () async {
+    final dir = Directory.systemTemp.createTempSync('gievra-jono');
+    SharedPreferences.setMockInitialValues({});
+    _fresh(dir);
+    addTearDown(() {
+      _fresh(Directory.systemTemp);
+      settings.folder = null;
+      dir.deleteSync(recursive: true);
+    });
+    for (var i = 1; i <= 20; i++) {
+      settings.setStepsGoal(1000 + i * 500);
+    }
+    await settings.saved;
+    final back = Settings()..applyMarkdown(await files.read(settingsFileName) ?? '');
+    expect(back.stepsGoal, 11000);
+  });
+
   test('asetukset.md: omat liikkeet säilyvät mittaustapojen, vammojen ja taukojen kanssa', () {
     final s = Settings()
       ..customExercises = ['Oma veto', 'Oma punnerrus']

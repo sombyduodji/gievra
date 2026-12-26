@@ -168,11 +168,29 @@ void main() {
       Scaffold(
         body: ListView(
           padding: const EdgeInsets.all(16),
-          children: [WeeklyLoadCard(program: p, done: const {})],
+          children: [
+            WeeklyLoadCard(
+              program: p,
+              done: const {
+                'rinta': 9.0,
+                'etuolkapää': 3.0,
+                'hauis': 6.0,
+                'ojentaja': 2.0,
+                'leveä selkälihas': 9.0,
+                'yläselkä': 4.0,
+                'vatsa': 2.0,
+              },
+            ),
+          ],
         ),
       ),
     );
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pump();
     await _shot(tester, key, 'weekly-load');
+    await tester.tap(find.widgetWithText(ChoiceChip, t('suunniteltu')));
+    await tester.pumpAndSettle();
+    await _shot(tester, key, 'weekly-load-plan');
     final w = Workout(date: DateTime(2026, 11, 10), title: 'Koko keho A')
       ..exercises.add(ExerciseEntry('Takakyykky', [SetEntry(100, 5), SetEntry(105, 5, pr: true)]));
     await app(tester, key, SavedScreen(workout: w));

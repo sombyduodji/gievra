@@ -265,7 +265,9 @@ näkyvät sovelluksessa (Lisää → Tietoa, palaute ja tuki → Avoin lähdekoo
 
 **Kuvat:** treeni-ilmoituksen taustakuvat (`note_bg_*.png`) on piirretty Gievraa varten skriptillä
 [`tools/make_note_bg.py`](tools/make_note_bg.py) (ei kolmannen osapuolen kuvia), ja ne ovat sovelluksen kanssa
-samalla lisenssillä.
+samalla lisenssillä. Lihaskartan piirros: [Ryan Graves](https://www.figma.com/community/file/1320468164820924031),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), muokattu skriptillä [`tools/body_map.py`](tools/body_map.py)
+(lihakset ryhmitelty, yksityiskohtia karsittu, alaselkä lisätty).
 
 **Kartat:** ladattavat karttapaketit perustuvat OpenStreetMap-aineistoon (© OpenStreetMap contributors) ja
 ovat [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) -lisenssin alaisia (sovelluksen koodista

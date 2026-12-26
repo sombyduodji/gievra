@@ -157,7 +157,10 @@ void main() {
         ..homeHidden = {};
       await sleepData.load();
     });
-    tearDown(() {
+    tearDown(() async {
+      // Asetusten tallennus voi olla vielä jonossa: kirjoitus poistettavaan kansioon kaatoi poiston ("Directory not
+      // empty", yötesti 20.12., siirretty kello 28.3.2027 02.50).
+      await settings.saved;
       sleepData.debugSource = null;
       sleepData.nights.clear();
       // Kortin testi voi jättää Health Connect -haun kesken (kanava ei vastaa testissä): seuraava haku ei saa
@@ -166,6 +169,7 @@ void main() {
       settings
         ..folder = null
         ..homeHidden = {...homeCardsOffByDefault};
+      await settings.saved;
       dir.deleteSync(recursive: true);
     });
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
@@ -20,6 +21,7 @@ import '../models.dart' show isoDate;
 import '../theme.dart';
 import 'widgets.dart';
 import '../picker_guard.dart';
+import '../temp_cleanup.dart';
 
 /// ☰ → Ilmoita ongelmasta: ongelman tyyppi, kuvaus ja liitteet (treenitiedostot, asetukset, kuvakaappaukset).
 /// Androidilla avautuu sähköpostisovellus valmiilla vastaanottajalla, aiheella ja liitteillä; muualla jakovalikko.
@@ -197,6 +199,8 @@ class _BugReportScreenState extends State<BugReportScreen> {
   @override
   void dispose() {
     _desc.dispose();
+    // Valitut liitteet (valitsimen kopiot) pois, kun näkymä suljetaan; lähetys on jo kopioinut ne reports/-kansioon.
+    unawaited(releasePickedFiles());
     super.dispose();
   }
 
@@ -255,6 +259,8 @@ class _BugReportScreenState extends State<BugReportScreen> {
   @override
   void initState() {
     super.initState();
+    // Valitut liitteet ovat valitsimen kopioita: muu tuonti ei saa poistaa niitä ennen lähetystä (yötesti 20.12.).
+    holdPickedFiles();
     if (widget.type != null) _type = widget.type!;
     if (widget.description != null) _desc.text = widget.description!;
     for (final (name, path) in widget.attach) {

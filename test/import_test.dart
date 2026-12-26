@@ -43,6 +43,22 @@ void main() {
   });
   tearDown(() => tmp.deleteSync(recursive: true));
 
+  test('FitNotes: näkymä luettavan taulun tilalla hylätään, muu näkymä ei haittaa (CVE-2026-159502)', () async {
+    final path = makeFitnotesDb(tmp);
+    var db = sqlite3.open(path);
+    db.execute('CREATE VIEW oma AS SELECT * FROM training_log');
+    db.close();
+    expect((await readFitnotes(path)).sets, 4);
+    for (final name in ['training_log', 'Exercise', 'Measurement']) {
+      File(path).deleteSync();
+      makeFitnotesDb(tmp);
+      db = sqlite3.open(path);
+      db.execute('ALTER TABLE $name RENAME TO alku; CREATE VIEW $name AS SELECT * FROM alku');
+      db.close();
+      await expectLater(readFitnotes(path), throwsFormatException);
+    }
+  });
+
   test('FitNotes: liikkeet suomeksi, ennätykset, kehonpaino, kardio muistiinpanoihin', () async {
     final r = await readFitnotes(makeFitnotesDb(tmp));
     expect(r.workouts.length, 2);

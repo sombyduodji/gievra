@@ -28,6 +28,7 @@ import 'program_template.dart' show importTemplate, templateMaxBytes;
 import 'widgets.dart';
 import '../l10n.dart';
 import '../picker_guard.dart';
+import '../temp_cleanup.dart';
 
 /// Tuonti muista sovelluksista ja oma varmuuskopio (zip .md-tiedostoista).
 class ImportExportScreen extends StatefulWidget {
@@ -63,11 +64,15 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     // väliaikaistiedoston, ja tallennus epäonnistuisi (jäljelle jäi 0 tavun tiedosto).
     if (_busy) return;
     setState(() => _busy = true);
+    holdPickedFiles();
     try {
       await f();
     } catch (e) {
       if (mounted) _snack(t('Virhe: {0}', [errorText(e)]));
     } finally {
+      // Valitut tiedostot on jo luettu muistiin: valitsimen kopiot pois (myös peruttaessa tai virheen jälkeen), ellei
+      // jokin muu tuonti tai vikailmoitus vielä käytä niitä.
+      await releasePickedFiles();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -143,7 +148,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
 
   Future<void> _importFitnotesBytes(List<int> bytes) async {
     // SQLite tarvitsee tiedostopolun: kopioidaan väliaikaiskansioon.
-    final tmp = File(p.join((await getTemporaryDirectory()).path, 'fitnotes-import.db'));
+    final tmp = File(p.join((await getTemporaryDirectory()).path, fitnotesImportTmp));
     await tmp.writeAsBytes(bytes);
     try {
       final ImportResult r;
@@ -429,17 +434,23 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
       ),
     );
     if (ok != true) return;
-    final tmp = p.join((await getTemporaryDirectory()).path, 'FitNotes_Backup.fitnotes');
-    final sets = await writeFitnotes(tmp, store.workouts, weighIns: settings.body.weights);
+    final tmp = p.join((await getTemporaryDirectory()).path, fitnotesExportTmp);
     final file = File(tmp);
-    final uri = await pickOnce(
-      () async => FilePicker.saveFile(
-        fileName: 'FitNotes_Backup_${isoDate(DateTime.now())}.fitnotes',
-        bytes: await file.readAsBytes(),
-        dialogTitle: t('Tallenna FitNotes-varmuuskopio'),
-      ),
-    );
-    await file.delete();
+    final int sets;
+    final Uri? uri;
+    // Väliaikainen kopio (terveystietoja) pois myös, jos kirjoitus tai tallennusdialogi kaatuu (yötesti 18.12.).
+    try {
+      sets = await writeFitnotes(tmp, store.workouts, weighIns: settings.body.weights);
+      uri = await pickOnce<Uri?>(
+        () async => FilePicker.saveFile(
+          fileName: 'FitNotes_Backup_${isoDate(DateTime.now())}.fitnotes',
+          bytes: await file.readAsBytes(),
+          dialogTitle: t('Tallenna FitNotes-varmuuskopio'),
+        ),
+      );
+    } finally {
+      if (await file.exists()) await file.delete();
+    }
     if (uri != null && mounted) _snack(t('Viety {0} treeniä, {1} sarjaa.', [store.workouts.length, sets]));
   });
 
@@ -478,12 +489,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
             children: [
               _row(t('Treenejä'), '${r.workouts.length}'),
               if (r.sets > 0 || r.workouts.every((w) => w.activity == null)) _row(t('Sarjoja'), '${r.sets}'),
-              if (r.workouts.any((w) => w.activity != null))
-                _row(
-                  t('Liikuntaa'),
-                  '${r.workouts.where((w) => w.activity != null).length} · '
-                  '${fmtNum((r.workouts.fold<double>(0, (a, w) => a + (w.distanceKm ?? 0)) * 10).round() / 10)} km',
-                ),
+              if (r.workouts.any((w) => w.activity != null)) _row(t('Liikuntaa'), _cardioSummary(r)),
               if (r.first != null)
                 _row(t('Aikaväli'), '${_noBreak(isoDate(r.first!))} – ${_noBreak(isoDate(r.last!))}'),
               // Päivän askeleet (askeleet.md): puuttuvat päivät lisätään, tämän laitteen luvut pysyvät.
@@ -567,7 +573,14 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                 ),
               Text(
                 newWeighIns > 0
-                    ? t('Tuodaan {0} uutta treeniä ja {1} punnitusta.', [newCount, newWeighIns])
+                    ? _weighInText(
+                        newCount,
+                        newWeighIns,
+                        oneOne: t('Tuodaan 1 uusi treeni ja 1 punnitus.'),
+                        oneMany: t('Tuodaan 1 uusi treeni ja {0} punnitusta.', [newWeighIns]),
+                        manyOne: t('Tuodaan {0} uutta treeniä ja 1 punnitus.', [newCount]),
+                        manyMany: t('Tuodaan {0} uutta treeniä ja {1} punnitusta.', [newCount, newWeighIns]),
+                      )
                     : newCount == 1
                     ? t('Tuodaan 1 uusi treeni.')
                     : t('Tuodaan {0} uutta treeniä.', [newCount]),
@@ -603,11 +616,31 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     if (mounted) {
       _snack(
         newWeighIns > 0
-            ? t('Tuotiin {0} treeniä ja {1} punnitusta. Giitu!', [n, newWeighIns])
+            ? _weighInText(
+                n,
+                newWeighIns,
+                oneOne: t('Tuotiin 1 treeni ja 1 punnitus. Giitu!'),
+                oneMany: t('Tuotiin 1 treeni ja {0} punnitusta. Giitu!', [newWeighIns]),
+                manyOne: t('Tuotiin {0} treeniä ja 1 punnitus. Giitu!', [n]),
+                manyMany: t('Tuotiin {0} treeniä ja {1} punnitusta. Giitu!', [n, newWeighIns]),
+              )
+            : n == 1
+            ? t('Tuotiin 1 treeni. Giitu!')
             : t('Tuotiin {0} treeniä. Giitu!', [n]),
       );
     }
   }
+
+  /// Treenien ja punnitusten määrä yhteen ja monikkoon (yötesti 17.12.: "1 punnitusta" / "1 weigh-ins"). Kaikki
+  /// neljä lausetta kokonaisina, jotta kääntäjä voi taivuttaa verbin ja sanat (pohjoissaame).
+  static String _weighInText(
+    int workouts,
+    int weighIns, {
+    required String oneOne,
+    required String oneMany,
+    required String manyOne,
+    required String manyMany,
+  }) => workouts == 1 ? (weighIns == 1 ? oneOne : oneMany) : (weighIns == 1 ? manyOne : manyMany);
 
   /// Lukukelvottomat tiedostot sellaisinaan (alkuperäiset tavut) ongelmaraportin liitteiksi.
   Future<void> _reportUnreadable(ImportResult r) async {
@@ -750,3 +783,11 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
 
 /// Päivämäärä ei katkea väliviivoista (2026-10-01): sananliittäjä viivojen ympärille.
 String _noBreak(String d) => d.replaceAll('-', '\u2060-\u2060');
+
+/// Esikatselun liikuntarivi: kerrat ja yhteismatka. Ilman matkaa vain kerrat (yötesti 19.12.: "1 · 0 km" kävelylle,
+/// jolle ei ollut kirjattu matkaa).
+String _cardioSummary(ImportResult r) {
+  final n = r.workouts.where((w) => w.activity != null).length;
+  final km = (r.workouts.fold<double>(0, (a, w) => a + (w.distanceKm ?? 0)) * 10).round() / 10;
+  return km > 0 ? '$n · ${fmtNum(km)} km' : '$n';
+}
