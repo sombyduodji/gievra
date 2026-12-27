@@ -108,13 +108,13 @@ class _InjuryScreenState extends State<InjuryScreen> {
               tilePadding: EdgeInsets.zero,
               leading: const Icon(Icons.warning_amber, color: Sami.red),
               title: Text(t('Punaiset liput: milloin lääkäriin')),
-              children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Md(injuryRedFlags))],
+              children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Rules(injuryRedFlags))],
             ),
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
               leading: const Icon(Icons.speed),
               title: Text(t('Kipuasteikko ja paluu kuormaan')),
-              children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Md(injuryGeneralRules))],
+              children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Rules(injuryGeneralRules))],
             ),
             SectionLabel(t('Missä vaiva on?')),
             for (final r in injuryRegions)
@@ -140,13 +140,13 @@ class _InjuryScreenState extends State<InjuryScreen> {
                       Text(t('Vältä aluksi: {0}', [r.avoid.map(exerciseLabel).join(', ')]), style: sub),
                     ],
                     if (r.recommended.isNotEmpty)
-                      Text(t('Yleensä hyvin siedetyt: {0}', [r.recommended.join(', ')]), style: sub),
+                      Text(t('Yleensä hyvin siedetyt: {0}', [r.recommended.map(exerciseLabel).join(', ')]), style: sub),
                     if (r.tendon.isNotEmpty) ...[const SizedBox(height: 6), Text(t(r.tendon), style: sub)],
                   ],
                 ),
               ),
             const SizedBox(height: 8),
-            Text(t('Lähteet: docs/tutkimus/vammatila.md (JOSPT-hoitosuositukset, Käypä hoito, BJSM ym.).'), style: sub),
+            Text(t('Lähteet: JOSPT-hoitosuositukset, Käypä hoito, BJSM ym.'), style: sub),
           ],
         ),
       ),
@@ -154,28 +154,32 @@ class _InjuryScreenState extends State<InjuryScreen> {
   }
 }
 
-/// Yksinkertainen Markdown-näyttö (lihavointi ja luettelot) ohjeteksteille.
-class _Md extends StatelessWidget {
-  final String text;
-  const _Md(this.text);
+/// Ohjeteksti otsikoittain käyttöliittymän (tai ohjeiden) kielellä; **lihavointi** tekstin sisällä.
+class _Rules extends StatelessWidget {
+  final List<(String, List<String>)> sections;
+  const _Rules(this.sections);
 
   @override
-  Widget build(BuildContext context) {
-    final lines = text.split('\n').where((l) => l.trim().isNotEmpty);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final l in lines)
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (i, (title, items)) in sections.indexed) ...[
+        Padding(
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 8, bottom: 4),
+          child: Text(t(title), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+        ),
+        for (final x in items)
           Padding(
-            padding: EdgeInsets.only(left: l.startsWith('  ') ? 16 : 0, bottom: 4),
+            padding: const EdgeInsets.only(bottom: 4),
             child: Text.rich(
-              _rich(l.trim().replaceFirst(RegExp(r'^[-*]\s+'), '• ').replaceFirst(RegExp(r'^\d+\.\s+'), '• ')),
+              // Numeroidut vaiheet ilman luettelomerkkiä.
+              _rich(x.startsWith(RegExp(r'\d+\. ')) ? t(x) : '• ${t(x)}'),
               style: const TextStyle(fontSize: 13),
             ),
           ),
       ],
-    );
-  }
+    ],
+  );
 
   TextSpan _rich(String s) {
     final parts = s.split('**');

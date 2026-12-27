@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart' show PlatformException, rootBundle;
 
 import 'exercises.dart' show exerciseLabel;
-import 'injury_data.dart' show injuryRegions;
+import 'injury_data.dart' show injuryGeneralRules, injuryRedFlags, injuryRegions;
 import 'models.dart' show decimalComma;
 import 'injuries.dart' show mergeInjuryNotes;
 
@@ -42,6 +42,7 @@ String healthTextLang = 'fi';
 /// Vammatilan tekstit, joiden kieli valitaan saamenkielisessä käyttöliittymässä erikseen.
 final Set<String> _health = {
   for (final r in injuryRegions) ...[r.name, r.explanation, r.tendon, ...r.modify.values],
+  for (final (title, items) in [...injuryGeneralRules, ...injuryRedFlags]) ...[title, ...items],
 };
 String? _healthText(String key) {
   if (_lang != 'se' || healthTextLang == 'se' || !_health.contains(key)) return null;

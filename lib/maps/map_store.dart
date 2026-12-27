@@ -417,7 +417,8 @@ class MapStore extends ChangeNotifier {
   /// Luettelot: ensin tallennetut kopiot, sitten verkosta (jos [refresh]): maaluettelo ja jokaisen maan luettelo.
   /// Jos maaluetteloa ei saada, haetaan pelkkä Suomen luettelo. Palauttaa virheen tekstinä tai null.
   /// [network] false: vain tallennetut luettelot ja ladatut tiedostot (nopea, ei verkkoa).
-  Future<String?> load({bool refresh = false, bool network = true}) async {
+  /// [maxAge]: ei verkkoa, jos kaikki luettelot on haettu tätä uudemmin (noin 3 Mt joka avauksella, 17.11.).
+  Future<String?> load({bool refresh = false, bool network = true, Duration maxAge = Duration.zero}) async {
     final d = await dir();
     if (catalogs.isEmpty) {
       await for (final e in d.list()) {
@@ -433,7 +434,7 @@ class MapStore extends ChangeNotifier {
     await _loadUnverified();
     notifyListeners(); // tallennetut luettelot näkyvät heti, verkosta haku jatkuu taustalla
     String? err;
-    if (network && (refresh || catalogs.isEmpty)) {
+    if (network && (catalogs.isEmpty || (refresh && !await _fetchedWithin(maxAge)))) {
       final client = clientOverride ?? http.Client();
       // GitHubin tiedostopalvelin vastaa välillä 502/503/504 (tai aikakatkaisu): yritetään uudelleen.
       Future<String> get(String url) async {
@@ -461,6 +462,7 @@ class MapStore extends ChangeNotifier {
 
       try {
         List<(String, String)> countries;
+        var indexed = true;
         try {
           final index = jsonDecode(await get(mapIndexUrl)) as Map<String, dynamic>;
           countries = [
@@ -468,6 +470,7 @@ class MapStore extends ChangeNotifier {
           ];
         } catch (_) {
           countries = [('fi', mapCatalogUrl)]; // vanha julkaisu ilman maaluetteloa
+          indexed = false;
         }
         final errors = <String>[];
         await Future.wait([
@@ -481,6 +484,8 @@ class MapStore extends ChangeNotifier {
             ),
         ]);
         if (errors.isNotEmpty && catalogs.isEmpty) err = errors.join('; ');
+        // Vain täysi haku kelpaa tuoreeksi: jos maaluettelo tai yksikin maa puuttui, seuraava avaus yrittää uudelleen.
+        if (errors.isEmpty && indexed) await _markFetched([for (final (cc, _) in countries) cc]);
       } catch (e) {
         err = l10n.errorText(e);
       } finally {
@@ -489,6 +494,39 @@ class MapStore extends ChangeNotifier {
     }
     notifyListeners();
     return err;
+  }
+
+  /// Kartta- ja paikkanäkymien luettelon ikäraja: korkeintaan yksi haku vuorokaudessa.
+  static const catalogMaxAge = Duration(hours: 24);
+
+  /// Viimeisin täysi haku: osoite (uusi karttajulkaisu haetaan heti), aika ja maat.
+  Future<File> _fetchedFile() async => File(p.join((await dir()).path, 'haettu.json'));
+
+  Future<bool> _fetchedWithin(Duration maxAge) async {
+    if (maxAge <= Duration.zero) return false;
+    try {
+      final j = jsonDecode(await (await _fetchedFile()).readAsString()) as Map<String, dynamic>;
+      if (j['url'] != mapIndexUrl || !(j['countries'] as List).every(catalogs.containsKey)) return false;
+      final age = DateTime.now().difference(DateTime.fromMillisecondsSinceEpoch(j['time'] as int));
+      return !age.isNegative && age < maxAge; // kelloa siirretty taaksepäin: haetaan
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _markFetched(List<String> countries) async {
+    try {
+      await (await _fetchedFile()).writeAsString(
+        jsonEncode({'url': mapIndexUrl, 'time': DateTime.now().millisecondsSinceEpoch, 'countries': countries}),
+      );
+    } catch (_) {}
+  }
+
+  /// Seuraava avaus hakee luettelot verkosta (esim. ladattu kartta ei vastannut luetteloa).
+  Future<void> _forgetFetched() async {
+    try {
+      await (await _fetchedFile()).delete();
+    } catch (_) {}
   }
 
   static bool _isCatalogName(String n) => n == 'kartat.json' || RegExp(r'^[a-z]{2}\.json$').hasMatch(n);
@@ -586,6 +624,8 @@ class MapStore extends ChangeNotifier {
               ? l10n.t('ei verkkoyhteyttä')
               : l10n.errorText(e);
           failed.add(dl);
+          // Tarkiste ei täsmää tai tiedostoa ei ole: luettelo voi olla vanhentunut.
+          if (!_cancel && (e is FormatException || e is HttpException)) await _forgetFetched();
         }
         notifyListeners();
       }

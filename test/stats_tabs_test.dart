@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/models.dart';
+import 'package:treenipaivakirja/program.dart';
 import 'package:treenipaivakirja/ui/stats_screen.dart';
 
 // Keksityt treenit (ei oikeita tietoja).
@@ -46,7 +47,9 @@ void main() {
     // Edellinen viikko ja takaisin.
     await tester.tap(find.byKey(const ValueKey('weekPrev')));
     await tester.pumpAndSettle();
-    expect(find.text('Ei treenejä tällä viikolla.'), findsOneWidget);
+    // Mennyt viikko ei ole "tämä viikko" (yötesti 23.11.).
+    expect(find.text('Ei treenejä.'), findsOneWidget);
+    expect(find.textContaining('tällä viikolla'), findsNothing);
 
     // Ennätykset: paras arvio 100 × 5 → 117 kg (Epley), uusi-merkki; napautus näyttää kerrat.
     await tester.tap(find.text('Ennätykset'));
@@ -67,5 +70,21 @@ void main() {
     expect(find.text('Paras sarja joka kerralta'), findsOneWidget);
     expect(find.text('🏆'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Viikon kuorman selite: tämä viikko ja mennyt viikko (yötesti 23.11.)', (tester) async {
+    tester.view.physicalSize = const Size(1080, 6000);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    final old = settings.program;
+    addTearDown(() => settings.program = old);
+    settings.program = generateProgram(goal: 'kunto', experience: 'keski', days: 3, minutes: 60, injuries: const []);
+    await tester.pumpWidget(const MaterialApp(home: StatsScreen()));
+    await tester.pumpAndSettle();
+    expect(find.text('toteutunut tällä viikolla'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('weekPrev')));
+    await tester.pumpAndSettle();
+    expect(find.text('toteutunut'), findsWidgets);
+    expect(find.textContaining('tällä viikolla'), findsNothing);
   });
 }

@@ -426,7 +426,7 @@ class _DayScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        w.minutes != null || w.feeling != null
+                        w.minutes != null || w.feeling != null || w.importedDone()
                             ? Text(feelingOf(w.feeling)?.$2 ?? '✓', style: const TextStyle(fontSize: 20))
                             : Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

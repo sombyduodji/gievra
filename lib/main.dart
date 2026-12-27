@@ -27,6 +27,7 @@ import 'ongoing.dart';
 import 'theme.dart';
 import 'ui/shell.dart';
 import 'ui/intro.dart';
+import 'ui/locate.dart' show lastLocation;
 import 'ui/onboarding.dart';
 import 'ui/orientation_lock.dart';
 import 'ui/tap_guard.dart';
@@ -57,6 +58,7 @@ Future<void> main() async {
   unawaited(dailySteps.load());
   unawaited(sleepData.load()); // yöunet uni.md:stä (Uni-kortti)
   unawaited(hr.load()); // valittu sykevyö (tällä puhelimella)
+  unawaited(lastLocation()); // vanhan version sijainti pois varmuuskopioitavista asetuksista
   // Akunsäästö: saako Gievra toimia taustalla (tila päivittyy, kun palataan asetuksista).
   WidgetsBinding.instance.addObserver(battery);
   unawaited(battery.refresh());

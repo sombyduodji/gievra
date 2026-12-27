@@ -2,7 +2,11 @@
 """Suomen liikuntapaikat ja -reitit sovelluksen mukaan: Lipas (Jyväskylän yliopisto, CC BY 4.0, lipas.fi).
 
   tools/lipas_data.py --fetch SIVUT       hakee rekisterin sivuina kansioon SIVUT (noin 600 sivua, muutama minuutti)
+  tools/lipas_data.py --check-hosts SIVUT kokeilee kotisivujen palvelimet nimipalvelusta (SIVUT/../palvelimet.json)
   tools/lipas_data.py SIVUT               kirjoittaa assets/lipas/lipas.bin
+
+Kuolleen kotisivun verkkotunnuksen voi rekisteröidä kuka tahansa, joten sen linkki jätetään pois. Hetkellinen häiriö ei
+riitä: palvelimen pitää puuttua kahdesta viimeisestä kokeesta, jotka on tehty eri päivinä. Paikka itse jää mukaan.
 
 Mukaan tulevat vain nimi, laji, sijainti, reitin viiva ja pituus sekä kotisivu; ei yhteystietoja eikä kommentteja.
 Pois jäävät lakkautetut ja suunnitellut paikat, koulujen liikuntasalit, ampuma-, moottori- ja koiraurheilu ym.
@@ -19,9 +23,12 @@ import json
 import math
 import os
 import re
+import socket
 import struct
+import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 import zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -153,6 +160,77 @@ def url(s):
     return s if ok and ' ' not in s and len(s) < 300 else ''
 
 
+def host(www):
+    """Palvelimen nimi nimipalvelun muodossa (ä ja ö punycodena), tyhjä jos osoite on viallinen."""
+    try:
+        return (urllib.parse.urlsplit(www).hostname or '').encode('idna').decode()
+    except (UnicodeError, ValueError):
+        return ''
+
+
+def read_sites(folder):
+    sites = {}
+    for name in os.listdir(folder):
+        if name.endswith('.json'):
+            with open(os.path.join(folder, name), encoding='utf-8') as f:
+                for x in json.load(f)['items']:
+                    sites[x['lipas-id']] = x
+    return sites
+
+
+def used(x):
+    code = x['type']['type-code']
+    return x['status'] in STATUS and (code in POINTS or code in ROUTES)
+
+
+def hosts_file(folder):
+    return os.path.join(os.path.dirname(os.path.abspath(folder)), 'palvelimet.json')
+
+
+def resolves(name):
+    """Löytyykö osoite: koneen oma nimipalvelu, sitten kaksi julkista (oma verkko voi suodattaa nimiä)."""
+    try:
+        socket.getaddrinfo(name, 443, proto=socket.IPPROTO_TCP)
+        return True
+    except OSError:
+        pass
+    for server in ('1.1.1.1', '9.9.9.9'):
+        for kind in ('A', 'AAAA'):
+            out = subprocess.run(['dig', '+short', '+time=3', '+tries=2', f'@{server}', name, kind], capture_output=True,
+                                 text=True, check=False).stdout
+            if any(re.match(r'[0-9a-fA-F.:]+$', li) and ('.' in li or ':' in li) for li in out.split()):
+                return True
+    return False
+
+
+def check_hosts(folder):
+    names = sorted({host(url(x.get('www'))) for x in read_sites(folder).values() if used(x)} - {''})
+    with ThreadPoolExecutor(24) as ex:
+        bad = [n for n, ok in zip(names, ex.map(resolves, names)) if not ok]
+    if len(bad) > len(names) / 10:
+        sys.exit(f'{len(bad)}/{len(names)} ei löydy: verkko tai nimipalvelu ei toimi, ei tallennettu')
+    path = hosts_file(folder)
+    checks = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            checks = json.load(f)
+    checks[datetime.date.today().isoformat()] = bad
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(checks, f, ensure_ascii=False, indent=1)
+    print(f'{len(names)} palvelinta, {len(bad)} ei löydy; kokeita {len(checks)}, pois jää {len(dead_hosts(folder))}')
+
+
+def dead_hosts(folder):
+    """Palvelimet, jotka puuttuivat kahdesta viimeisestä kokeesta (yksi koe päivää kohden)."""
+    path = hosts_file(folder)
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as f:
+        checks = json.load(f)
+    last = sorted(checks)[-2:]
+    return set(checks[last[0]]) & set(checks[last[1]]) if len(last) == 2 else set()
+
+
 def center(ring):
     """Alueen keskikohta kärkien rajoista."""
     xs, ys = [p[0] for p in ring], [p[1] for p in ring]
@@ -162,19 +240,16 @@ def center(ring):
 def build(folder, out, eps):
     cells, n, skipped = {}, {'P': 0, 'L': 0}, 0
     date = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(folder, '1.json'))).isoformat()
-    sites = {}
-    for name in os.listdir(folder):
-        if name.endswith('.json'):
-            with open(os.path.join(folder, name), encoding='utf-8') as f:
-                for x in json.load(f)['items']:
-                    sites[x['lipas-id']] = x
+    sites, dead, dropped = read_sites(folder), dead_hosts(folder), 0
     for i in sorted(sites):
         x = sites[i]
         code = x['type']['type-code']
-        if x['status'] not in STATUS or (code not in POINTS and code not in ROUTES):
+        if not used(x):
             skipped += 1
             continue
         name, www = clean(x['name']), url(x.get('www'))
+        if www and host(www) in dead:
+            www, dropped = '', dropped + 1
         geoms = [f['geometry'] for f in x['location']['geometries']['features']]
         if code in ROUTES:
             lines = [[p[:2] for p in g['coordinates']] for g in geoms if g['type'] == 'LineString']
@@ -213,14 +288,20 @@ def build(folder, out, eps):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'wb') as f:
         f.write(b'GLP1' + struct.pack('<I', len(head)) + head + blob)
-    print(f"{n['P']} paikkaa, {n['L']} reittiä, {skipped} pois, {len(index)} ruutua, {os.path.getsize(out) / 1e6:.2f} Mt")
+    print(f"{n['P']} paikkaa, {n['L']} reittiä, {skipped} pois, {dropped} kuollutta linkkiä pois, {len(index)} ruutua, {os.path.getsize(out) / 1e6:.2f} Mt")
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('folder')
     ap.add_argument('--fetch', action='store_true')
+    ap.add_argument('--check-hosts', action='store_true')
     ap.add_argument('--out', default=OUT)
     ap.add_argument('--eps', type=float, default=12, help='reittiviivan yksinkertaistus metreinä')
     a = ap.parse_args()
-    fetch(a.folder) if a.fetch else build(a.folder, a.out, a.eps)
+    if a.fetch:
+        fetch(a.folder)
+    elif a.check_hosts:
+        check_hosts(a.folder)
+    else:
+        build(a.folder, a.out, a.eps)

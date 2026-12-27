@@ -125,7 +125,7 @@ class _WeekStatsTabState extends State<WeekStatsTab> {
         if (ws.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(t('Ei treenejä tällä viikolla.'), style: sub),
+            child: Text(_back == 0 ? t('Ei treenejä tällä viikolla.') : t('Ei treenejä.'), style: sub),
           )
         else
           for (final w in ws) WorkoutRow(w),
@@ -134,7 +134,7 @@ class _WeekStatsTabState extends State<WeekStatsTab> {
           WeeklyLoadCard(
             program: settings.program!,
             done: loggedSets(store.workouts, from, to),
-            doneLabel: _back == 0 ? null : t('toteutunut tällä viikolla'),
+            doneLabel: _back == 0 ? null : t('toteutunut'),
           ),
         ],
       ],

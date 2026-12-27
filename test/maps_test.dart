@@ -147,6 +147,70 @@ void main() {
     });
   });
 
+  test('Luettelot haetaan enintään kerran vuorokaudessa (17.11.: noin 3 Mt joka avauksella)', () async {
+    final tmp = Directory.systemTemp.createTempSync('gievra-ika');
+    final store = MapStore.instance;
+    addTearDown(() {
+      store
+        ..dirOverride = null
+        ..clientOverride = null
+        ..catalog = null
+        ..installed.clear();
+      tmp.deleteSync(recursive: true);
+    });
+    var hits = 0;
+    var seOk = false;
+    store
+      ..dirOverride = tmp
+      ..catalog = null
+      ..clientOverride = MockClient((req) async {
+        hits++;
+        final n = req.url.pathSegments.last;
+        if (n == 'maat.json') {
+          return http.Response(
+            jsonEncode({
+              'countries': [
+                {'id': 'fi', 'catalog': 'https://github.com/x/kartat.json'},
+                {'id': 'se', 'catalog': 'https://github.com/x/se.json'},
+              ],
+            }),
+            200,
+          );
+        }
+        if (n == 'kartat.json') return http.Response.bytes(utf8.encode(jsonEncode(catalogJson())), 200);
+        if (n == 'se.json' && seOk) {
+          return http.Response.bytes(utf8.encode(jsonEncode({...catalogJson(), 'country': 'se'})), 200);
+        }
+        return http.Response('', 404);
+      });
+    Future<int> open({Duration maxAge = MapStore.catalogMaxAge}) async {
+      hits = 0;
+      expect(await store.load(refresh: true, maxAge: maxAge), isNull);
+      return hits;
+    }
+
+    expect(await open(), 3);
+    expect(await open(), 3, reason: 'Ruotsi puuttui: vajaa haku ei ole tuore');
+    seOk = true;
+    expect(await open(), 3);
+    expect(await open(), 0, reason: 'juuri haettu');
+    store.catalog = null; // sovellus käynnistetty uudelleen
+    expect(await open(), 0);
+    expect(store.catalogs.keys, ['fi', 'se']);
+    expect(await open(maxAge: Duration.zero), 3, reason: 'tuonnin verkkotarkistus hakee aina');
+    // Yli vuorokausi vanha tai tulevaisuudessa (kelloa siirretty): haetaan.
+    final f = File('${tmp.path}/haettu.json');
+    for (final d in const [Duration(hours: -25), Duration(hours: 5)]) {
+      final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      f.writeAsStringSync(jsonEncode({...j, 'time': DateTime.now().add(d).millisecondsSinceEpoch}));
+      expect(await open(), 3);
+    }
+    // Karttaa ei ole palvelimella: luettelo voi olla vanhentunut, joten seuraava avaus hakee sen.
+    expect(await open(), 0);
+    expect(await store.download([store.catalogs['fi']!.packs.first], overview: false), hasLength(1));
+    expect(await open(), 3);
+  });
+
   test('yötesti 18.11.: luettelo ilman verkkoa: tiivis virhe, ei raakaa poikkeustekstiä osoitteineen', () async {
     final tmp = Directory.systemTemp.createTempSync('gievra-offline');
     addTearDown(() {

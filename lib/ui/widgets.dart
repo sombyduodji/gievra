@@ -726,6 +726,40 @@ class ExName extends StatelessWidget {
   }
 }
 
+/// Liikkeen nimi yläpalkissa. Pitkä nimi pienenee mahtuakseen, mutta rinnakkaisnimi pysyy omassa koossaan tai jää pois:
+/// saamen pitkien nimien alla se kutistui lukukelvottomaksi (6–7 pistettä, yötesti 27.12.).
+class BarExName extends StatelessWidget {
+  final String name;
+  const BarExName(this.name, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final second = effectiveNameMode == 'both' ? englishOf(name) : finnishBesideSami(name);
+    if (second == null || !(bigText(context) || isSami)) return BarTitle(ExName(name));
+    final small = TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final painter = TextPainter(
+          text: TextSpan(text: '($second)', style: DefaultTextStyle.of(context).style.merge(small)),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final fits = painter.width <= box.maxWidth - 8; // BarTitlen väli oikeassa reunassa
+        painter.dispose();
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Flexible(child: BarTitle(Text(exerciseDisplay(name)))),
+            if (fits) Text('($second)', style: small, maxLines: 1, softWrap: false),
+          ],
+        );
+      },
+    );
+  }
+}
+
 /// Treenitila: Sali / Liikunta / Molemmat (asetukset ja aloituskysely).
 /// Tekstin koko: Pieni (entinen koko), Normaali ja Suuri. Jokaisessa vaihtoehdossa "Aa" omassa koossaan, jotta
 /// ero näkyy ennen valintaa (aloitus ja Asetukset → Yleiset).

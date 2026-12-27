@@ -643,6 +643,265 @@ msgstr "Sihkkarvurkemis lea menddo stuora fiila: {0}"
 msgid "Varmuuskopio on purettuna liian suuri (yli {0} Mt)."
 msgstr "Sihkkarvurken lea rahpama maŋŋá menddo stuoris (badjel {0} MB)."
 
+#: lib/injury_data.dart:535
+msgid "Kipuasteikko 0–10 harjoituksen aikana"
+msgstr "Bávččasskála 0–10 hárjehallama áigge"
+
+#: lib/injury_data.dart:537
+msgid "**0–2 = turvallinen.** Jatka normaalisti."
+msgstr "**0–2 = dorvvolaš.** Joatkke nugo dábálaččat."
+
+#: lib/injury_data.dart:538
+msgid ""
+"**3–5 = hyväksyttävä.** Saa jatkaa, kunhan kipu rauhoittuu ennalleen "
+"**seuraavaan aamuun mennessä** eikä kipu tai jäykkyys lisäänny "
+"viikosta toiseen."
+msgstr ""
+"**3–5 = dohkálaš.** Oaččut joatkit, jus bávččas jaskkoda **čuovvovaš "
+"iđidii** seamma dássái go álggus, iige bávččas dahje stirddasvuohta "
+"lassán vahkus vahkkui."
+
+#: lib/injury_data.dart:539
+msgid ""
+"**Yli 5 = liikaa.** Kevennä kuormaa, lyhennä liikerataa tai vaihda "
+"liike."
+msgstr ""
+"**Badjel 5 = menddo ollu.** Geahpet noađi, oanit lihkadusa dahje "
+"molsso hárjehusa."
+
+#: lib/injury_data.dart:540
+msgid "**Äkillinen lihasrevähdys (esim. takareisi): enintään 4/10.**"
+msgstr ""
+"**Fáhkka deahkkeroasmmohuvvan (omd. badjeváhká maŋŋebealli): "
+"eanemusat 4/10.**"
+
+#: lib/injury_data.dart:541
+msgid ""
+"**Seuraava aamu:** jos kipu tai jäykkyys on aamulla selvästi pahempi "
+"kuin ennen harjoitusta, kevennä seuraavaa kertaa."
+msgstr ""
+"**Čuovvovaš iđit:** jus bávččas dahje stirddasvuohta lea iđđes "
+"čielgasit vearrát go ovdal hárjehallama, de geahpet čuovvovaš geardde."
+
+#: lib/injury_data.dart:542
+msgid ""
+"Asteikko on tutkittu akilles- ja polvivaivoissa. Muilla alueilla sitä "
+"käytetään yleisen käytännön mukaan. Lievä kipu harjoituksen aikana ei "
+"heikennä tuloksia pitkittyneessä tuki- ja liikuntaelinkivussa."
+msgstr ""
+"Skála lea dutkojuvvon šušmesuona ja čippi bákčasiin. Eará sajiin dat "
+"geavahuvvo dábálaš vuogi mielde. Veaháš bávččas hárjehallama áigge ii "
+"heajut bohtosiid, go dehkiid, lađđasiid dahje suonaid bávččas lea "
+"bistán guhká."
+
+#: lib/injury_data.dart:545
+msgid "Suhteellinen lepo, ei täyslepo"
+msgstr "Geahpeduvvon hárjehallan, ii ollislaš vuoiŋŋasteapmi"
+
+#: lib/injury_data.dart:545
+msgid ""
+"Jatka kaikkea, mikä ei pahenna oiretta. Kevennä vain sitä, mikä "
+"pahentaa."
+msgstr ""
+"Joatkke buot, mas bávččas ii vearrán. Geahpet dušše dan, mas bávččas "
+"vearrána."
+
+#: lib/injury_data.dart:547
+msgid "Paluun vaiheet"
+msgstr "Máhccama muttut"
+
+#: lib/injury_data.dart:549
+msgid ""
+"1. **Rauhoitus (1–2 viikkoa):** vältä pahentavia liikkeitä, tee "
+"isometrisiä pitoja ja korvaavia liikkeitä."
+msgstr ""
+"1. **Jaskkodeapmi (1–2 vahku):** garvve hárjehusaid main bávččas "
+"vearrána, daga isometralaš doallamiid ja eará hárjehusaid daid sajis."
+
+#: lib/injury_data.dart:550
+msgid ""
+"2. **Kevyt liike:** rajattu liikerata, hidas tempo, kipu enintään "
+"3–5/10."
+msgstr ""
+"2. **Geahppa lihkadus:** oanehis lihkadus, njoazes leahttu, bávččas "
+"eanemusat 3–5/10."
+
+#: lib/injury_data.dart:551
+msgid ""
+"3. **Raskas ja hidas:** kuorma kasvaa, 3 s ylös ja 3 s alas, 2–3 "
+"kertaa viikossa."
+msgstr ""
+"3. **Lossa ja njoazes:** noađđi lassána, 3 s bajás ja 3 s vulos, 2–3 "
+"geardde vahkus."
+
+#: lib/injury_data.dart:552
+msgid ""
+"4. **Täysi liikerata ja alkuperäiset liikkeet:** ensin noin 50–70 % "
+"entisestä kuormasta."
+msgstr ""
+"4. **Olles lihkadus ja álgoálgosaš hárjehusat:** vuos sullii 50–70 % "
+"ovddeš noađis."
+
+#: lib/injury_data.dart:553
+msgid "5. **Normaali harjoittelu ja nopeat liikkeet** (hypyt, push press)."
+msgstr ""
+"5. **Dábálaš hárjehallan ja jođánis lihkadusat** (njuikumat, push "
+"press)."
+
+#: lib/injury_data.dart:554
+msgid ""
+"**Seuraavaan vaiheeseen,** kun kaksi peräkkäistä harjoitusta on "
+"mennyt kipurajoissa ja seuraava aamu on ollut kunnossa."
+msgstr ""
+"**Čuovvovaš muddui,** go guokte hárjehallama maŋŋálagaid leat mannan "
+"nu ahte bávččas lea bisson rájiid siste ja čuovvovaš iđit lea leamaš "
+"buorre."
+
+#: lib/injury_data.dart:555
+msgid ""
+"**Kuorman lisäys:** noin 2–10 % kerrallaan, kun pystyt tekemään 1–2 "
+"toistoa yli tavoitteen."
+msgstr ""
+"**Noađi lasiheapmi:** sullii 2–10 % hávális, go nagodat dahkat 1–2 "
+"geardduheami badjel mihttomeari."
+
+#: lib/injury_data.dart:559
+msgid "Voinnin seuranta"
+msgstr "Čuovo mo veaját"
+
+#: lib/injury_data.dart:561
+msgid "Arvioi vointiasi jokaisen harjoituksen jälkeen ja seuraavana aamuna."
+msgstr "Árvvoštala mo veaját juohke hárjehallama maŋŋá ja čuovvovaš iđida."
+
+#: lib/injury_data.dart:562
+msgid ""
+"Mieti viikoittain, voitko siirtyä seuraavaan vaiheeseen tai poistaa "
+"vammatilan käytöstä."
+msgstr ""
+"Smiehta juohke vahku, sáhtátgo sirdásit čuovvovaš muddui dahje "
+"jáddadit Roasmmohuvvan-dili."
+
+#: lib/injury_data.dart:563
+msgid ""
+"**Jos olo ei parane 2 viikossa tai pahenee, hakeudu "
+"fysioterapeutille.**"
+msgstr ""
+"**Jus dilli ii buorrán 2 vahkus dahje jus dat vearrána, mana "
+"fysioterapevtta lusa.**"
+
+#: lib/injury_data.dart:564
+msgid ""
+"Jännevaivoissa toipuminen kestää usein 3–6 kk. Raskaat ja hitaat "
+"harjoitusohjelmat kestävät 12 viikkoa, ja akillesjänteen toipumista "
+"arvioidaan 6–12 kuukauden kohdalla."
+msgstr ""
+"Go suotna lea bávččas, de buorráneapmi ádjána dávjá 3–6 mánu. Lossa "
+"ja njoazes hárjehallanprográmmat bistet 12 vahku, ja šušmesuona "
+"buorráneapmi árvvoštallojuvvo 6–12 mánu geahčen."
+
+#: lib/injury_data.dart:573
+msgid "Heti päivystykseen"
+msgstr "Dakkaviđe akuhttavuostáiváldimii"
+
+#: lib/injury_data.dart:575
+msgid ""
+"Virtsaamisvaikeus, virtsan tai ulosteen pidätyskyvyttömyys, tai "
+"tunnottomuus haarojen välissä, pakaroissa tai reisien sisäsivuilla "
+"(ratsupaikka) selkäkivun kanssa"
+msgstr ""
+"Čielgebávččas, ja dasa lassin lea váttis gožžat, it nagot doallat "
+"gočča dahje baikka, dahje it dovdda juolgesuori, bađaid dahje "
+"badjeváhkáid siskkobeali"
+
+#: lib/injury_data.dart:576
+msgid ""
+"Nopeasti etenevä lihasheikkous tai halvausoire raajassa, tai "
+"molempien jalkojen puutuminen"
+msgstr ""
+"Giehta dahje juolgi šaddá jođánit fámuheapmin dahje gáldná, dahje "
+"goappašat juolggit leat jámas (it dovdda daid)"
+
+#: lib/injury_data.dart:577
+msgid "Rintakipu, hengenahdistus tai pyörtyminen rasituksessa"
+msgstr "Raddebávččas, vuoigŋanváttut dahje jámálgat go rahčat garrasit"
+
+#: lib/injury_data.dart:578
+msgid ""
+"Äkillinen kova niskakipu tai päänsärky, johon liittyy huimaus, "
+"näköhäiriö, kaksoiskuvat, puhe- tai nielemisvaikeus tai kasvojen "
+"puutuminen"
+msgstr ""
+"Fáhkka garra niskebávččas dahje oaivebávččas, ja seammás oaivi jorrá, "
+"leat oaidninváttut, oainnát guovttegeardánit, lea váttis hupmat dahje "
+"njiellat, dahje ámadadju lea jámas (it dovdda dan)"
+
+#: lib/injury_data.dart:582
+msgid "Pikaisesti lääkärille (saman tai seuraavan päivän aikana)"
+msgstr "Johtilit doaktára lusa (seamma dahje čuovvovaš beaivvi)"
+
+#: lib/injury_data.dart:584
+msgid ""
+"Napsahdus tai repeämän tunne ja sen jälkeen mustelma, turvotus, "
+"lihaksen muodon muutos tai voimattomuus (hauis, rintalihas, "
+"takareisi, akillesjänne)"
+msgstr ""
+"Coahkeheapmi dahje dovdu ahte juoga gaikánii, ja dan maŋŋá "
+"sáhpodeapmi, bohtaneapmi, deahki hámi rievdan dahje fámuheapme "
+"deahkki (gieđa sojaheaddji deahkki, raddedeahkki, badjeváhká "
+"maŋŋebealli, šušmesuotna)"
+
+#: lib/injury_data.dart:585
+msgid ""
+"Raaja ei kanna painoa, nivel on selvästi virheasennossa tai olkapää "
+"on mennyt sijoiltaan"
+msgstr ""
+"Juolgi dahje giehta ii guotte deattu, lađas ii čielgasit leat riekta "
+"sajis dahje oalgi lea mannan sajis eret"
+
+#: lib/injury_data.dart:586
+msgid "Polvi turposi heti vamman jälkeen, lukittuu tai pettää"
+msgstr "Čibbi bohtanii dakkaviđe vahága maŋŋá, lohkkašuvvá dahje ii guotte"
+
+#: lib/injury_data.dart:587
+msgid "Kaatuminen käden varaan ja ranteessa kipua peukalon puolella"
+msgstr "Gahččet gieđa ala ja giehtaruohtas lea bávččas bealggi bealde"
+
+#: lib/injury_data.dart:588
+msgid ""
+"Selkäkipu kovan iskun tai kaatumisen jälkeen, tai pienestäkin syystä, "
+"jos on osteoporoosi tai pitkäaikainen kortisonilääkitys "
+"(murtumaepäily)"
+msgstr ""
+"Čielgebávččas garra časkima dahje gahččama maŋŋá, dahje vaikko sivva "
+"lea unni, jus dus lea osteoporosa (dávttit leat hedjonan) dahje jus "
+"leat guhká geavahan kortisondálkasiid (dákti sáhttá leat doddjon)"
+
+#: lib/injury_data.dart:589
+msgid ""
+"Kuume, yleinen sairaudentunne, selittämätön laihtuminen, aiempi "
+"syöpä, tai yöllä levossa jatkuva paheneva kipu"
+msgstr ""
+"Feber, illáveadjin, ruoidnan almmá čielga siva haga, ovddeš "
+"borasdávda, dahje bávččas mii bistá ja vearrána ihkku go vuoiŋŋastat"
+
+#: lib/injury_data.dart:590
+msgid "Kuuma, punoittava ja turvonnut nivel"
+msgstr "Lađas mii lea báhkas, ruoksat ja bohtanan"
+
+#: lib/injury_data.dart:591
+msgid ""
+"Käteen tai jalkaan säteilevä kipu, johon liittyy puutumista tai "
+"heikkoutta"
+msgstr ""
+"Bávččas mii leavvá gihtii dahje juolgái, ja giehta dahje juolgi lea "
+"jámas (it dovdda dan) dahje fámuheapme"
+
+#: lib/injury_data.dart:592
+msgid "Kipu, joka pahenee jatkuvasti 1–2 viikon ajan kevennyksestä huolimatta"
+msgstr ""
+"Bávččas mii vearrána oppa áigge 1–2 vahku, vaikko leat geahpedan "
+"hárjehallama"
+
 #: lib/l10n.dart:8
 msgid "…"
 msgstr "…"
@@ -700,7 +959,7 @@ msgstr "allodatfiilla namma ii heive: {0}"
 msgid "maakoodi ei kelpaa: {0}"
 msgstr "riikakoda ii heive: {0}"
 
-#: lib/maps/map_store.dart:248 lib/ui/maps_screen.dart:730 lib/ui/maps_screen.dart:730 lib/ui/maps_screen.dart:738
+#: lib/maps/map_store.dart:248 lib/ui/maps_screen.dart:732 lib/ui/maps_screen.dart:732 lib/ui/maps_screen.dart:740
 msgid "Yleiskartta"
 msgstr "Badjekárta"
 
@@ -710,23 +969,23 @@ msgstr "Olles riika"
 
 #. {0} = c.country
 #. {1} = expect
-#: lib/maps/map_store.dart:456
+#: lib/maps/map_store.dart:457
 msgid "luettelon maa {0} ≠ {1}"
 msgstr "listtu riika {0} ≠ {1}"
 
-#: lib/maps/map_store.dart:479 lib/maps/map_store.dart:586
+#: lib/maps/map_store.dart:482 lib/maps/map_store.dart:624
 msgid "ei verkkoyhteyttä"
 msgstr "ii leat neahttaoktavuohta"
 
-#: lib/maps/map_store.dart:584
+#: lib/maps/map_store.dart:622
 msgid "peruttu"
 msgstr "gaskkaduvvon"
 
-#: lib/maps/map_store.dart:634
+#: lib/maps/map_store.dart:674
 msgid "tarkiste ei täsmää"
 msgstr "dárkkistanárvu ii heive"
 
-#: lib/maps/map_view.dart:247 lib/ui/places_screen.dart:506
+#: lib/maps/map_view.dart:247 lib/ui/places_screen.dart:511
 msgid "Tämän alueen karttaa ei ole ladattu"
 msgstr "Dán guovllu kárta ii leat vižžojuvvon"
 
@@ -996,55 +1255,55 @@ msgstr "{0} km"
 msgid "ei PMTiles v3 -tiedosto"
 msgstr "ii leat PMTiles v3 -fiila"
 
-#: lib/models.dart:604
+#: lib/models.dart:616
 msgid "Päivämäärä puuttuu"
 msgstr "Beaivemearri váilu"
 
-#: lib/models.dart:384
+#: lib/models.dart:396
 msgid "väsynyt"
 msgstr "váiban"
 
-#: lib/models.dart:385
+#: lib/models.dart:397
 msgid "huonosti nukuttu"
 msgstr "headjut oađđán"
 
-#: lib/models.dart:386
+#: lib/models.dart:398
 msgid "rankka päivä"
 msgstr "lossa beaivi"
 
-#: lib/models.dart:387
+#: lib/models.dart:399
 msgid "stressi"
 msgstr "streassa"
 
-#: lib/models.dart:388
+#: lib/models.dart:400
 msgid "sairastumassa"
 msgstr "buohccáme"
 
-#: lib/models.dart:389
+#: lib/models.dart:401
 msgid "huono ruokailu"
 msgstr "heajos borran"
 
-#: lib/models.dart:390
+#: lib/models.dart:402
 msgid "kipua"
 msgstr "bákčasat"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Raskas"
 msgstr "Lossat"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Tahmea"
 msgstr "Njoahci"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Ok"
 msgstr "Ok"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Hyvä"
 msgstr "Buorre"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Loistava"
 msgstr "Hui buorre"
 
@@ -1109,12 +1368,12 @@ msgstr "✓ Vuoiŋŋastan"
 msgid "✓ Tauko ohi"
 msgstr "✓ Vuoiŋŋasteapmi nohkai"
 
-#: lib/ongoing.dart:206 lib/ui/widgets.dart:873 lib/ui/workout.dart:1481 lib/ui/workout.dart:1907
+#: lib/ongoing.dart:206 lib/ui/widgets.dart:908 lib/ui/workout.dart:1481 lib/ui/workout.dart:1907
 msgid "1 sarja"
 msgstr "1 ráidu"
 
 #. {0} = n
-#: lib/ongoing.dart:206 lib/share_text.dart:29 lib/ui/widgets.dart:873 lib/ui/workout.dart:1481 …
+#: lib/ongoing.dart:206 lib/share_text.dart:29 lib/ui/widgets.dart:908 lib/ui/workout.dart:1481 …
 msgid "{0} sarjaa"
 msgstr "{0} ráiddu"
 
@@ -2788,7 +3047,7 @@ msgstr "Molsso valáštallama"
 msgid "Tämän alueen karttaa ei ole ladattu. GPS toimii ilmankin."
 msgstr "Dán guovllu kárta ii leat vižžojuvvon. GPS doaibmá dattetge."
 
-#: lib/ui/activity.dart:1769 lib/ui/maps_screen.dart:608
+#: lib/ui/activity.dart:1769 lib/ui/maps_screen.dart:610
 msgid "Lataa"
 msgstr "Viečča"
 
@@ -3397,7 +3656,7 @@ msgstr "Buohccin"
 msgid "Lomalla"
 msgstr "Luomus"
 
-#: lib/ui/drawer.dart:138 lib/ui/drawer.dart:1479 lib/ui/maps_screen.dart:430 lib/ui/places_screen.dart:301
+#: lib/ui/drawer.dart:138 lib/ui/drawer.dart:1479 lib/ui/maps_screen.dart:432 lib/ui/places_screen.dart:306
 msgid "Kartat"
 msgstr "Kárttat"
 
@@ -3434,7 +3693,7 @@ msgstr "Fála káffe"
 msgid "Vapaaehtoinen tuki kehitykselle"
 msgstr "Eaktodáhtolaš doarjja ovddideapmái"
 
-#: lib/ui/drawer.dart:311 lib/ui/places_screen.dart:296 lib/whats_new.dart:24
+#: lib/ui/drawer.dart:311 lib/ui/places_screen.dart:301 lib/whats_new.dart:24
 msgid "Liikuntapaikat"
 msgstr "Lihkadanbáikkit"
 
@@ -3654,7 +3913,7 @@ msgstr ""
 msgid "Liikkeiden nimet"
 msgstr "Hárjehusaid namat"
 
-#: lib/ui/drawer.dart:944 lib/ui/widgets.dart:787
+#: lib/ui/drawer.dart:944 lib/ui/widgets.dart:822
 msgid "Molemmat"
 msgstr "Goappašat"
 
@@ -5008,7 +5267,7 @@ msgid "Tarkista"
 msgstr "Dárkkis"
 
 #. {0} = c.kcal
-#: lib/ui/health_sheet.dart:189 lib/ui/watch.dart:229
+#: lib/ui/health_sheet.dart:189 lib/ui/watch.dart:237
 msgid "🔥 {0} kcal"
 msgstr "🔥 {0} kcal"
 
@@ -6511,7 +6770,7 @@ msgstr "Loahpat ohcama"
 msgid "Etsi sykevyö"
 msgstr "Oza pulsaboahkána"
 
-#: lib/ui/hr_ui.dart:284 lib/ui/locate.dart:47 lib/ui/record_screen.dart:287 lib/ui/record_screen.dart:372
+#: lib/ui/hr_ui.dart:284 lib/ui/locate.dart:83 lib/ui/record_screen.dart:287 lib/ui/record_screen.dart:372
 msgid "Avaa sovelluksen luvat"
 msgstr "Raba prográmma lobiid"
 
@@ -7369,18 +7628,14 @@ msgstr "Gos lea váttisvuohta?"
 msgid "Vältä aluksi: {0}"
 msgstr "Garvve álggus: {0}"
 
-#. {0} = r.recommended.join(', ')
+#. {0} = r.recommended.map(exerciseLabel).join(', ')
 #: lib/ui/injury_screen.dart:143
 msgid "Yleensä hyvin siedetyt: {0}"
 msgstr "Dábálaččat bures girdojuvvon: {0}"
 
 #: lib/ui/injury_screen.dart:149
-msgid ""
-"Lähteet: docs/tutkimus/vammatila.md (JOSPT-hoitosuositukset, Käypä "
-"hoito, BJSM ym.)."
-msgstr ""
-"Gáldut: docs/tutkimus/vammatila.md (JOSPT-dikšunrávvagat, Käypä "
-"hoito, BJSM ja earát)."
+msgid "Lähteet: JOSPT-hoitosuositukset, Käypä hoito, BJSM ym."
+msgstr "Gáldut: JOSPT-dikšunrávvagat, Käypä hoito, BJSM ja earát."
 
 #: lib/ui/intro.dart:121
 msgid "Treenejä on vielä liian vähän ehdotuksiin (vähintään 4)."
@@ -8060,19 +8315,19 @@ msgstr ""
 msgid "Näytä täydet lisenssitekstit"
 msgstr "Čájet ollislaš liseansateavsttaid"
 
-#: lib/ui/locate.dart:73 lib/ui/record_screen.dart:394
+#: lib/ui/locate.dart:109 lib/ui/record_screen.dart:394
 msgid "Sijainti on pois päältä puhelimen asetuksista."
 msgstr "Sajádat lea jáddaduvvon telefovnna ásahusain."
 
-#: lib/ui/locate.dart:75 lib/ui/record_screen.dart:398
+#: lib/ui/locate.dart:111 lib/ui/record_screen.dart:398
 msgid "Avaa sijaintiasetukset"
 msgstr "Raba sajádatásahusaid"
 
-#: lib/ui/locate.dart:128
+#: lib/ui/locate.dart:164
 msgid "Haetaan sijaintia"
 msgstr "Sajádat ohccojuvvo"
 
-#: lib/ui/locate.dart:128
+#: lib/ui/locate.dart:164
 msgid "Reitin tallennus"
 msgstr "Ruvtto vurken"
 
@@ -8117,17 +8372,32 @@ msgstr "Oza eanagotti"
 msgid "Hae kuntaa, kaupunkia tai maakuntaa"
 msgstr "Oza gieldda, gávpoga dahje eanagotti"
 
+#. {0} = size
+#: lib/ui/maps_screen.dart:181
+msgid "1 alue · {0}"
+msgstr "1 guovlu · {0}"
+
 #. {0} = n
 #. {1} = size
 #: lib/ui/maps_screen.dart:181
 msgid "{0} aluetta · {1}"
 msgstr "{0} guovllu · {1}"
 
+#. {0} = size
+#: lib/ui/maps_screen.dart:182
+msgid "1 maakunta · {0}"
+msgstr "1 eanangoddi · {0}"
+
 #. {0} = n
 #. {1} = size
 #: lib/ui/maps_screen.dart:182
 msgid "{0} maakuntaa · {1}"
 msgstr "{0} eanagotti · {1}"
+
+#. {0} = size
+#: lib/ui/maps_screen.dart:183
+msgid "1 kunta · {0}"
+msgstr "1 gielda · {0}"
 
 #. {0} = n
 #. {1} = size
@@ -8151,49 +8421,59 @@ msgstr "Sajádat ii gávdnon. Vállje gielddaid listtus."
 msgid "Alueen kartat on ladattu ✓"
 msgstr "Guovllu kárttat leat vižžojuvvon ✓"
 
+#. {0} = size
+#: lib/ui/maps_screen.dart:222
+msgid "Lataa 1 kunta · {0}"
+msgstr "Viečča 1 gieldda · {0}"
+
+#. {0} = size
+#: lib/ui/maps_screen.dart:222
+msgid "Lataa 1 kartta · {0}"
+msgstr "Viečča 1 kártta · {0}"
+
 #. {0} = missing
 #. {1} = size
-#: lib/ui/maps_screen.dart:222
+#: lib/ui/maps_screen.dart:224
 msgid "Lataa {0} kuntaa · {1}"
 msgstr "Viečča {0} gieldda · {1}"
 
 #. {0} = missing
 #. {1} = size
-#: lib/ui/maps_screen.dart:223
+#: lib/ui/maps_screen.dart:225
 msgid "Lataa {0} karttaa · {1}"
 msgstr "Viečča {0} kártta · {1}"
 
-#: lib/ui/maps_screen.dart:238
+#: lib/ui/maps_screen.dart:240
 msgid "Kartat ladattu."
 msgstr "Kárttat vižžojuvvon."
 
 #. {0} = failed.first.error
-#: lib/ui/maps_screen.dart:242 lib/ui/places_screen.dart:266
+#: lib/ui/maps_screen.dart:244 lib/ui/places_screen.dart:271
 msgid "Karttoja ei voitu ladata: {0}"
 msgstr "Kárttat eai sáhttán vižžojuvvot: {0}"
 
 #. {0} = failed.length
 #. {1} = failed.first.error
-#: lib/ui/maps_screen.dart:243
+#: lib/ui/maps_screen.dart:245
 msgid "{0} karttaa ei voitu ladata: {1}"
 msgstr "{0} kárta ii sáhttán vižžojuvvot: {1}"
 
-#: lib/ui/maps_screen.dart:258
+#: lib/ui/maps_screen.dart:260
 msgid "Valitse karttapaketti (.zip tai .pmtiles)"
 msgstr "Vállje kártapáhka (.zip dahje .pmtiles)"
 
 #. {0} = errorText(e)
-#: lib/ui/maps_screen.dart:290
+#: lib/ui/maps_screen.dart:292
 msgid "Karttapakettia ei voitu tuoda: {0}"
 msgstr "Kártapáhka ii sáhttán buktit: {0}"
 
 #. {0} = r.imported.length
-#: lib/ui/maps_screen.dart:305 lib/ui/maps_screen.dart:318
+#: lib/ui/maps_screen.dart:307 lib/ui/maps_screen.dart:320
 msgid "Tuotu {0} karttaa."
 msgstr "Buktojuvvui {0} kártta."
 
 #. {0} = r.checksums
-#: lib/ui/maps_screen.dart:307
+#: lib/ui/maps_screen.dart:309
 msgid ""
 "Tarkistetaulukko tuotu: {0} karttatiedoston tarkisteet. Kartat voi "
 "nyt tarkistaa ilman verkkoa."
@@ -8201,16 +8481,16 @@ msgstr ""
 "Dárkkistantabealla buktojuvvon: {0} kártafiilla dárkkistanárvvut. "
 "Kárttaid sáhttá dál dárkkistit neahta haga."
 
-#: lib/ui/maps_screen.dart:310
+#: lib/ui/maps_screen.dart:312
 msgid "Tiedostosta ei löytynyt karttoja."
 msgstr "Fiillas eai gávdnon kárttat."
 
-#: lib/ui/maps_screen.dart:318
+#: lib/ui/maps_screen.dart:320
 msgid "Karttoja ei tuotu"
 msgstr "Kárttat eai buktojuvvon"
 
 #. {0} = res.unverified.join(', ')
-#: lib/ui/maps_screen.dart:331
+#: lib/ui/maps_screen.dart:333
 msgid ""
 "Tarkistamatta tuotu: {0}. Ne merkitään tarkistamattomiksi, ja "
 "sovellus tarjoaa tarkistettua versiota, kun olet verkossa."
@@ -8218,29 +8498,29 @@ msgstr ""
 "Buktojuvvon dárkkisteami haga: {0}. Dat merkejuvvojit, ja prográmma "
 "fállá dárkkistuvvon veršuvnna go leat neahtas."
 
-#: lib/ui/maps_screen.dart:339
+#: lib/ui/maps_screen.dart:341
 msgid "Ohitettu:"
 msgstr "Njuikejuvvon:"
 
-#: lib/ui/maps_screen.dart:359
+#: lib/ui/maps_screen.dart:361
 msgid "Tarkistus epäonnistui"
 msgstr "Dárkkisteapmi ii lihkostuvvan"
 
-#: lib/ui/maps_screen.dart:367
+#: lib/ui/maps_screen.dart:369
 msgid "Karttaluetteloa ei ole vielä haettu, joten karttaa ei voi tarkistaa:"
 msgstr ""
 "Kártalistu ii leat vel vižžojuvvon, nu ahte kártta ii sáhte "
 "dárkkistit:"
 
-#: lib/ui/maps_screen.dart:369
+#: lib/ui/maps_screen.dart:371
 msgid "Tarkistetta ei löytynyt verkostakaan (tai yhteyttä ei ole):"
 msgstr "Dárkkistanárvu ii gávdnon neahtasge (dahje oktavuohta ii leat):"
 
-#: lib/ui/maps_screen.dart:370
+#: lib/ui/maps_screen.dart:372
 msgid "Tarkiste ei vastaa yhtään tunnettua Gievran karttaa:"
 msgstr "Dárkkistanárvu ii heive ovttage dovdosis Gievra-kártii:"
 
-#: lib/ui/maps_screen.dart:377
+#: lib/ui/maps_screen.dart:379
 msgid ""
 "Tiedosto voi olla vioittunut tai muokattu, tai se on "
 "karttajulkaisusta, jota sovellus ei vielä tunne. Tarkistamaton kartta "
@@ -8250,27 +8530,27 @@ msgstr ""
 "kártaalmmuhusas maid prográmma ii vel dovdda. Dárkkisteami haga kárta "
 "sáhttá čájehit dieđuid boastut."
 
-#: lib/ui/maps_screen.dart:388
+#: lib/ui/maps_screen.dart:390
 msgid "Tuo tarkistamatta"
 msgstr "Buvtte dárkkisteami haga"
 
-#: lib/ui/maps_screen.dart:393
+#: lib/ui/maps_screen.dart:395
 msgid "Tarkista verkosta"
 msgstr "Dárkkis neahtas"
 
-#: lib/ui/maps_screen.dart:402
+#: lib/ui/maps_screen.dart:404
 msgid "ei karttatiedosto (.pmtiles) eikä karttapaketti (.zip)"
 msgstr "ii kártafiila (.pmtiles) iige kártapáhkka (.zip)"
 
-#: lib/ui/maps_screen.dart:403
+#: lib/ui/maps_screen.dart:405
 msgid "karttaluettelo ei kelpaa"
 msgstr "kártalistu ii leat dohkálaš"
 
-#: lib/ui/maps_screen.dart:404
+#: lib/ui/maps_screen.dart:406
 msgid "tiedosto on vajaa (lataus jäi kesken). Lataa se uudelleen."
 msgstr "fiila lea váilevaš (viežžan bisánii gaskan). Viečča dan ođđasit."
 
-#: lib/ui/maps_screen.dart:406
+#: lib/ui/maps_screen.dart:408
 msgid ""
 "tiedosto ei vastaa karttaluettelon versiota: se on vioittunut tai eri "
 "karttajulkaisusta. Lataa se uudelleen."
@@ -8278,11 +8558,11 @@ msgstr ""
 "fiila ii heive kártalisttu veršuvdnii: dat lea billašuvvan dahje eará "
 "kártaalmmuhusas. Viečča dan ođđasit."
 
-#: lib/ui/maps_screen.dart:408
+#: lib/ui/maps_screen.dart:410
 msgid "tuntematon kartta: tarkiste ei vastaa yhtään Gievran karttaa"
 msgstr "amas kárta: dárkkistanárvu ii heive ovttage Gievra-kártii"
 
-#: lib/ui/maps_screen.dart:410
+#: lib/ui/maps_screen.dart:412
 msgid ""
 "karttaa ei voi tarkistaa ilman karttaluetteloa. Avaa Kartat kerran "
 "verkkoyhteydellä ja yritä uudelleen."
@@ -8290,7 +8570,7 @@ msgstr ""
 "kártta ii sáhte dárkkistit kártalisttu haga. Raba Kárttaid oktii "
 "neahttaoktavuođain ja geahččal ođđasit."
 
-#: lib/ui/maps_screen.dart:412
+#: lib/ui/maps_screen.dart:414
 msgid ""
 "samanniminen tarkistettu kartta on jo ladattu, eikä tarkistamaton "
 "korvaa sitä"
@@ -8298,31 +8578,31 @@ msgstr ""
 "seamma namat dárkkistuvvon kárta lea juo vižžojuvvon, iige kárta "
 "dárkkisteami haga buhtte dan"
 
-#: lib/ui/maps_screen.dart:420
+#: lib/ui/maps_screen.dart:422
 msgid "Tuodaan…"
 msgstr "Buktojuvvo…"
 
-#: lib/ui/maps_screen.dart:420
+#: lib/ui/maps_screen.dart:422
 msgid "Tuo karttapaketti tiedostosta"
 msgstr "Buvtte kártapáhka fiillas"
 
-#: lib/ui/maps_screen.dart:444
+#: lib/ui/maps_screen.dart:446
 msgid "Verkosta"
 msgstr "Neahtas"
 
-#: lib/ui/maps_screen.dart:446
+#: lib/ui/maps_screen.dart:448
 msgid "Tiedostosta"
 msgstr "Fiillas"
 
-#: lib/ui/maps_screen.dart:447
+#: lib/ui/maps_screen.dart:449
 msgid "Ladatut"
 msgstr "Vižžojuvvon"
 
-#: lib/ui/maps_screen.dart:469
+#: lib/ui/maps_screen.dart:471
 msgid "Haetaan karttaluetteloa…"
 msgstr "Kártalistu vižžojuvvo…"
 
-#: lib/ui/maps_screen.dart:480
+#: lib/ui/maps_screen.dart:482
 msgid ""
 "Offline-kartat näyttävät reitin kartalla ja auttavat korjaamaan sen "
 "poluille. Kartat tallentuvat vain puhelimeen; sijaintiasi ei lähetetä "
@@ -8332,80 +8612,80 @@ msgstr ""
 "Kárttat vurkejuvvojit dušše telefovdnii; du sajádat ii sáddejuvvo "
 "gosage."
 
-#: lib/ui/maps_screen.dart:486
+#: lib/ui/maps_screen.dart:488
 msgid "Lataa alue"
 msgstr "Viečča guovllu"
 
-#: lib/ui/maps_screen.dart:493 lib/ui/places_screen.dart:757
+#: lib/ui/maps_screen.dart:495 lib/ui/places_screen.dart:762
 msgid "Haetaan sijaintia…"
 msgstr "Sajádat ohccojuvvo…"
 
-#: lib/ui/maps_screen.dart:493
+#: lib/ui/maps_screen.dart:495
 msgid "Käytä nykyistä sijaintia"
 msgstr "Geavat dálá sajádaga"
 
-#: lib/ui/maps_screen.dart:500
+#: lib/ui/maps_screen.dart:502
 msgid "Nykyinen sijainti"
 msgstr "Dálá sajádat"
 
-#: lib/ui/maps_screen.dart:501
+#: lib/ui/maps_screen.dart:503
 msgid "Päivitä"
 msgstr "Ođasmahte"
 
 #. {0} = _radius.round()
-#: lib/ui/maps_screen.dart:504
+#: lib/ui/maps_screen.dart:506
 msgid "Etäisyys joka suuntaan: {0} km"
 msgstr "Gaska juohke guvlui: {0} km"
 
-#: lib/ui/maps_screen.dart:513
+#: lib/ui/maps_screen.dart:515
 msgid "Juoksu ja kävely 20 km, pyöräily 100 km. Merialueet jäävät pois."
 msgstr ""
 "Viehkan ja vázzin 20 km, sihkkelastin 100 km. Mearraguovllut eai leat "
 "mielde."
 
-#: lib/ui/maps_screen.dart:533
+#: lib/ui/maps_screen.dart:535
 msgid "Alueen korkeustiedot on ladattu ✓"
 msgstr "Guovllu allodatdieđut leat vižžojuvvon ✓"
 
 #. {0} = fmtBytes(elevSize)
-#: lib/ui/maps_screen.dart:534
+#: lib/ui/maps_screen.dart:536
 msgid "Lataa korkeustiedot · {0}"
 msgstr "Viečča allodatdieđuid · {0}"
 
-#: lib/ui/maps_screen.dart:545
+#: lib/ui/maps_screen.dart:547
 msgid "Korkeustiedot karttojen mukana"
 msgstr "Allodatdieđut kárttaid mielde"
 
-#: lib/ui/maps_screen.dart:547
+#: lib/ui/maps_screen.dart:549
 msgid "Nousut ja korkeusprofiili reitille. Suomi: Maanmittauslaitos."
 msgstr "Goargŋumat ja allodatprofiila ruvttuide. Suopma: Eanandiehtovirgi."
 
-#: lib/ui/maps_screen.dart:559
+#: lib/ui/maps_screen.dart:561
 msgid "Maa"
 msgstr "Riika"
 
-#: lib/ui/maps_screen.dart:602 lib/ui/maps_screen.dart:731 lib/ui/maps_screen.dart:738
+#: lib/ui/maps_screen.dart:604 lib/ui/maps_screen.dart:733 lib/ui/maps_screen.dart:740
 msgid "Koko Suomi"
 msgstr "Olles Suopma"
 
 #. {0} = c.label(uiLang)
-#: lib/ui/maps_screen.dart:602 lib/ui/maps_screen.dart:731
+#: lib/ui/maps_screen.dart:604 lib/ui/maps_screen.dart:733
 msgid "Koko maa: {0}"
 msgstr "Olles {0}"
 
 #. {0} = fmtBytes(all.size)
-#: lib/ui/maps_screen.dart:603
+#: lib/ui/maps_screen.dart:605
 msgid "Yksi tiedosto, {0}"
 msgstr "Okta fiila, {0}"
 
 #. {0} = fmtBytes(_used)
-#: lib/ui/maps_screen.dart:612 lib/ui/maps_screen.dart:765 lib/ui/maps_screen.dart:849
+#: lib/ui/maps_screen.dart:614 lib/ui/maps_screen.dart:767 lib/ui/maps_screen.dart:851
 msgid "Ladattu: {0}"
 msgstr "Vižžojuvvon: {0}"
 
 #. {0} = MapCredits.osm
 #. {1} = c.osmDate
-#: lib/ui/maps_screen.dart:616
+#: lib/ui/maps_screen.dart:618
 msgid ""
 "Karttatiedot {0} ({1}), lisenssi ODbL. Kuntarajat: Tilastokeskus, CC "
 "BY 4.0."
@@ -8416,58 +8696,58 @@ msgstr ""
 #. {0} = MapCredits.osm
 #. {1} = c.osmDate
 #. {2} = c.boundaries
-#: lib/ui/maps_screen.dart:620
+#: lib/ui/maps_screen.dart:622
 msgid "Karttatiedot {0} ({1}), lisenssi ODbL. Aluerajat: {2}."
 msgstr "Kártadieđut {0} ({1}), liseansa ODbL. Guovlorájit: {2}."
 
 #. {0} = elevSourceText(c.elevSource)
-#: lib/ui/maps_screen.dart:630
+#: lib/ui/maps_screen.dart:632
 msgid "Korkeustiedot: {0}."
 msgstr "Allodatdieđut: {0}."
 
 #. {0} = _selected.length
 #. {1} = mapSizeText(store.allPacks.where((x) => _selected.contains(x.file)))
-#: lib/ui/maps_screen.dart:656
+#: lib/ui/maps_screen.dart:658
 msgid "Lataa valitut ({0}) · {1}"
 msgstr "Viečča válljejuvvon ({0}) · {1}"
 
-#: lib/ui/maps_screen.dart:675 lib/ui/places_screen.dart:287
+#: lib/ui/maps_screen.dart:677 lib/ui/places_screen.dart:292
 msgid "Karttaluetteloa ei saatu. Tarkista verkkoyhteys."
 msgstr "Kártalistu ii oažžun. Dárkkis neahttaoktavuođa."
 
-#: lib/ui/maps_screen.dart:683 lib/ui/record_screen.dart:300 lib/ui/record_screen.dart:385
+#: lib/ui/maps_screen.dart:685 lib/ui/record_screen.dart:300 lib/ui/record_screen.dart:385
 msgid "Yritä uudelleen"
 msgstr "Geahččal ođđasit"
 
-#: lib/ui/maps_screen.dart:686
+#: lib/ui/maps_screen.dart:688
 msgid "Tuo tiedostosta"
 msgstr "Buvtte fiillas"
 
-#: lib/ui/maps_screen.dart:725
+#: lib/ui/maps_screen.dart:727
 msgid "tarkistamaton"
 msgstr "dárkkisteami haga"
 
 #. {0} = _withCountry(e.label(uiLang), c.country)
-#: lib/ui/maps_screen.dart:736
+#: lib/ui/maps_screen.dart:738
 msgid "{0}: korkeustiedot"
 msgstr "{0}: allodatdieđut"
 
-#: lib/ui/maps_screen.dart:745
+#: lib/ui/maps_screen.dart:747
 msgid "Poistetaanko kaikki kartat?"
 msgstr "Sihkkogo buot kárttaid?"
 
 #. {0} = fmtBytes(_used)
-#: lib/ui/maps_screen.dart:746
+#: lib/ui/maps_screen.dart:748
 msgid "{0} vapautuu. Kartat voi ladata tai tuoda myöhemmin uudelleen."
 msgstr ""
 "{0} friddjejuvvo. Kárttaid sáhttá viežžat dahje buktit maŋŋelis "
 "ođđasit."
 
-#: lib/ui/maps_screen.dart:749
+#: lib/ui/maps_screen.dart:751
 msgid "Poista kaikki"
 msgstr "Sihko buot"
 
-#: lib/ui/maps_screen.dart:766
+#: lib/ui/maps_screen.dart:768
 msgid ""
 "Poista kartat, joita et tarvitse (esim. matkan jälkeen), niin tilaa "
 "vapautuu."
@@ -8477,24 +8757,24 @@ msgstr ""
 
 #. {0} = _outdated.length
 #. {1} = fmtBytes(_outdated.fold<int>(0, (a, x) => a + x.size))
-#: lib/ui/maps_screen.dart:773
+#: lib/ui/maps_screen.dart:775
 msgid "Päivitä kartat ({0}) · {1}"
 msgstr "Ođasmahte kárttaid ({0}) · {1}"
 
-#: lib/ui/maps_screen.dart:784
+#: lib/ui/maps_screen.dart:786
 msgid "Ei ladattuja karttoja."
 msgstr "Ii leat vižžojuvvon kárttat."
 
 #. {0} = fmtBytes(size)
-#: lib/ui/maps_screen.dart:796
+#: lib/ui/maps_screen.dart:798
 msgid "{0} · uudempi versio saatavilla"
 msgstr "{0} · ođđasut veršuvdna lea fidnemis"
 
-#: lib/ui/maps_screen.dart:816 lib/whats_new.dart:42
+#: lib/ui/maps_screen.dart:818 lib/whats_new.dart:42
 msgid "Kuntosalit kartalla"
 msgstr "Álšasálet kárttas"
 
-#: lib/ui/maps_screen.dart:818
+#: lib/ui/maps_screen.dart:820
 msgid ""
 "Kuntosalit ja ulkokuntosalit reittikartalla, kun lähennät. Napauta "
 "merkkiä, niin näet nimen."
@@ -8502,11 +8782,11 @@ msgstr ""
 "Álšasálet ja olgohárjehallanbáikkit oidnojit kárttas, go stuoridat "
 "dan. Deaddil mearkka, de oainnát nama."
 
-#: lib/ui/maps_screen.dart:826
+#: lib/ui/maps_screen.dart:828
 msgid "Poista kaikki kartat"
 msgstr "Sihko buot kárttaid"
 
-#: lib/ui/maps_screen.dart:839
+#: lib/ui/maps_screen.dart:841
 msgid ""
 "Tuo kartat tiedostosta, kun verkkolataus ei onnistu tai kartat ovat "
 "jo toisella laitteella: karttapaketti (.zip) tai yksittäinen kartta "
@@ -8524,37 +8804,37 @@ msgstr ""
 #. {0} = have
 #. {1} = packs.length
 #. {2} = fmtBytes(size)
-#: lib/ui/maps_screen.dart:884
+#: lib/ui/maps_screen.dart:886
 msgid "{0}/{1} ladattu · {2}"
 msgstr "{0}/{1} vižžojuvvon · {2}"
 
-#: lib/ui/maps_screen.dart:901
+#: lib/ui/maps_screen.dart:903
 msgid "Valitse koko maakunta"
 msgstr "Vállje olles eanagotti"
 
-#: lib/ui/maps_screen.dart:901
+#: lib/ui/maps_screen.dart:903
 msgid "Valitse koko alue"
 msgstr "Vállje olles guovllu"
 
-#: lib/ui/maps_screen.dart:940
+#: lib/ui/maps_screen.dart:942
 msgid "Puretaan pakettia…"
 msgstr "Rahppojuvvo páhkka…"
 
-#: lib/ui/maps_screen.dart:941
+#: lib/ui/maps_screen.dart:943
 msgid "Haetaan tarkisteita verkosta…"
 msgstr "Vižžojuvvojit dárkkistanárvvut neahtas…"
 
-#: lib/ui/maps_screen.dart:942
+#: lib/ui/maps_screen.dart:944
 msgid "Tallennetaan…"
 msgstr "Vurkejuvvo…"
 
-#: lib/ui/maps_screen.dart:943
+#: lib/ui/maps_screen.dart:945
 msgid "Tarkistetaan karttaa…"
 msgstr "Dárkkistuvvo kárta…"
 
 #. {0} = fmtBytes(got)
 #. {1} = fmtBytes(total)
-#: lib/ui/maps_screen.dart:1004
+#: lib/ui/maps_screen.dart:1006
 msgid "Ladataan karttoja: {0} / {1}"
 msgstr "Kárttat vižžojuvvojit: {0} / {1}"
 
@@ -9040,75 +9320,83 @@ msgstr "Ráhkat iežat hárjehusa \"{0}\""
 msgid "Lähimpien liikuntapaikkojen näyttämiseen"
 msgstr "Lagamus lihkadanbáikkiid čájeheapmái"
 
-#: lib/ui/places_screen.dart:162
+#: lib/ui/places_screen.dart:164
 msgid "Sijaintilupaa ei annettu. Voit silti selata karttaa."
 msgstr "Sajádatlohpi ii addojuvvon. Sáhtát goittotge geahčadit kártta."
 
-#: lib/ui/places_screen.dart:163
+#: lib/ui/places_screen.dart:165
+msgid "Sijaintilupaa ei annettu. Voit valita kartat itse."
+msgstr "Sajádatlohpi ii addojuvvon. Sáhtát válljet kárttaid ieš."
+
+#: lib/ui/places_screen.dart:167
 msgid "Sijaintia ei löytynyt. Voit silti selata karttaa."
 msgstr "Sajádat ii gávdnon. Sáhtát goittotge geahčadit kártta."
 
-#: lib/ui/places_screen.dart:241
+#: lib/ui/places_screen.dart:168
+msgid "Sijaintia ei löytynyt. Voit valita kartat itse."
+msgstr "Sajádat ii gávdnon. Sáhtát válljet kárttaid ieš."
+
+#: lib/ui/places_screen.dart:246
 msgid "Sivua ei voitu avata."
 msgstr "Siiddu ii sáhttán rahpat."
 
-#: lib/ui/places_screen.dart:256
+#: lib/ui/places_screen.dart:261
 msgid "Karttasovellusta ei löytynyt tästä puhelimesta."
 msgstr "Kártaprográmma ii gávdnon dán telefovnnas."
 
-#: lib/ui/places_screen.dart:415 lib/ui/places_screen.dart:470
+#: lib/ui/places_screen.dart:420 lib/ui/places_screen.dart:475
 msgid "Oma sijainti"
 msgstr "Iežat sajádat"
 
-#: lib/ui/places_screen.dart:509 lib/ui/places_screen.dart:760
+#: lib/ui/places_screen.dart:514 lib/ui/places_screen.dart:765
 msgid "Valitse kartat itse"
 msgstr "Vállje kárttaid ieš"
 
 #. {0} = pack.label(uiLang)
 #. {1} = mapSizeText([pack], overview: false)
-#: lib/ui/places_screen.dart:513 lib/ui/places_screen.dart:742
+#: lib/ui/places_screen.dart:518 lib/ui/places_screen.dart:747
 msgid "Lataa {0} · {1}"
 msgstr "Viečča {0} · {1}"
 
 #. {0} = fmtBytes(over.size)
-#: lib/ui/places_screen.dart:524
+#: lib/ui/places_screen.dart:529
 msgid "Lataa yleiskartta · {0}"
 msgstr "Viečča badjekártta · {0}"
 
-#: lib/ui/places_screen.dart:566
+#: lib/ui/places_screen.dart:571
 msgid "Reittiohjeet"
 msgstr "Geaidnorávvagat"
 
-#: lib/ui/places_screen.dart:567
+#: lib/ui/places_screen.dart:572
 msgid "Tiedot ja arvostelut"
 msgstr "Dieđut ja árvvoštallamat"
 
-#: lib/ui/places_screen.dart:592
+#: lib/ui/places_screen.dart:597
 msgid "Kotisivu"
 msgstr "Ruovttusiidu"
 
-#: lib/ui/places_screen.dart:617
+#: lib/ui/places_screen.dart:622
 msgid "Lähimmät"
 msgstr "Lagamusat"
 
-#: lib/ui/places_screen.dart:617
+#: lib/ui/places_screen.dart:622
 msgid "Lähimmät kartan keskeltä"
 msgstr "Lagamusat kártta guovddážis"
 
-#: lib/ui/places_screen.dart:626
+#: lib/ui/places_screen.dart:631
 msgid "Valitse ylhäältä, mitä paikkoja näytetään."
 msgstr "Vállje bajábealde, makkár báikkit čájehuvvojit."
 
-#: lib/ui/places_screen.dart:627
+#: lib/ui/places_screen.dart:632
 msgid "Ladatuista kartoista ei löytynyt näitä paikkoja läheltä."
 msgstr "Vižžojuvvon kárttain eai gávdnon dákkár báikkit lahka."
 
-#: lib/ui/places_screen.dart:645
+#: lib/ui/places_screen.dart:650
 msgid "Paikat ovat OpenStreetMapista, ja osa voi puuttua."
 msgstr "Báikkit leat OpenStreetMapas, ja oassi sáhttá váilut."
 
 #. {0} = numDate(DateTime.parse(_lipas!.date), year: true)
-#: lib/ui/places_screen.dart:647
+#: lib/ui/places_screen.dart:652
 msgid ""
 "Paikat: OpenStreetMap ja Suomessa Lipas (Jyväskylän yliopisto, CC BY "
 "4.0, tiedot {0}). Osa voi puuttua, eikä latujen kuntoa näy."
@@ -9116,11 +9404,11 @@ msgstr ""
 "Báikkit: OpenStreetMap ja Suomas Lipas (Jyväskylä universitehta, CC "
 "BY 4.0, dieđut {0}). Oassi sáhttá váilut, eaige láhtuid dilit oidno."
 
-#: lib/ui/places_screen.dart:676
+#: lib/ui/places_screen.dart:681
 msgid "Tai etsi ilman latausta"
 msgstr "Dahje oza viežžama haga"
 
-#: lib/ui/places_screen.dart:679
+#: lib/ui/places_screen.dart:684
 msgid ""
 "Haku avautuu puhelimesi karttasovelluksessa. Gievra ei anna sille "
 "sijaintiasi."
@@ -9128,35 +9416,35 @@ msgstr ""
 "Ohcan rahpasa telefovnnat kártaprográmmas. Gievra ii atte dasa du "
 "sajádaga."
 
-#: lib/ui/places_screen.dart:689
+#: lib/ui/places_screen.dart:694
 msgid "Kuntosalit"
 msgstr "Álšasálet"
 
-#: lib/ui/places_screen.dart:690
+#: lib/ui/places_screen.dart:695
 msgid "Ulkokuntosalit"
 msgstr "Olgohárjehallanbáikkit"
 
-#: lib/ui/places_screen.dart:691
+#: lib/ui/places_screen.dart:696
 msgid "Urheilukentät"
 msgstr "Valáštallanšiljut"
 
-#: lib/ui/places_screen.dart:692
+#: lib/ui/places_screen.dart:697
 msgid "Uimapaikat"
 msgstr "Vuojadanbáikkit"
 
-#: lib/ui/places_screen.dart:693
+#: lib/ui/places_screen.dart:698
 msgid "Laavut"
 msgstr "Lávut"
 
-#: lib/ui/places_screen.dart:694
+#: lib/ui/places_screen.dart:699
 msgid "Hiihtoladut"
 msgstr "Čuoiganláhtut"
 
-#: lib/ui/places_screen.dart:718
+#: lib/ui/places_screen.dart:723
 msgid "Lataa ensin kartta"
 msgstr "Viečča vuos kártta"
 
-#: lib/ui/places_screen.dart:725
+#: lib/ui/places_screen.dart:730
 msgid ""
 "Kartalla näkyvät kuntosalit, kentät, uimapaikat, laavut ja muut "
 "liikuntapaikat. Kartta toimii ladattuna ilman verkkoa, eikä "
@@ -9166,12 +9454,12 @@ msgstr ""
 "lihkadanbáikkit. Vižžojuvvon kárta doaibmá fierpmádaga haga, eaige du "
 "sajádatdieđut sáddejuvvo gosage."
 
-#: lib/ui/places_screen.dart:757
+#: lib/ui/places_screen.dart:762
 msgid "Etsi oma alueeni"
 msgstr "Oza mu guovllu"
 
 #. {0} = g.length
-#: lib/ui/places_screen.dart:851
+#: lib/ui/places_screen.dart:856
 msgid "{0} paikkaa, lähennä"
 msgstr "{0} báikki, stuorit"
 
@@ -9549,7 +9837,7 @@ msgstr ""
 msgid "Viikon kuorma (sarjaa viikossa)"
 msgstr "Vahku noađđi (ráiddut vahkus)"
 
-#: lib/ui/program_view.dart:506 lib/ui/program_view.dart:527 lib/ui/stats_tabs.dart:137
+#: lib/ui/program_view.dart:506 lib/ui/program_view.dart:527
 msgid "toteutunut tällä viikolla"
 msgstr "dahkkon dán vahkus"
 
@@ -11543,6 +11831,14 @@ msgstr "lihkadeapmi"
 msgid "Ei treenejä tällä viikolla."
 msgstr "Eai hárjehallamat dán vahkus."
 
+#: lib/ui/stats_tabs.dart:128
+msgid "Ei treenejä."
+msgstr "Eai hárjehallamat."
+
+#: lib/ui/stats_tabs.dart:137
+msgid "toteutunut"
+msgstr "dahkkon"
+
 #: lib/ui/stats_tabs.dart:202
 msgid "uusi"
 msgstr "ođđa"
@@ -12002,72 +12298,72 @@ msgstr "Lobálaš {0}–{1}"
 msgid "Tarkista luku"
 msgstr "Dárkkis logu"
 
-#: lib/ui/widgets.dart:747
+#: lib/ui/widgets.dart:782
 msgid "Pieni"
 msgstr "Unni"
 
-#: lib/ui/widgets.dart:747
+#: lib/ui/widgets.dart:782
 msgid "Normaali"
 msgstr "Dábálaš"
 
-#: lib/ui/widgets.dart:747
+#: lib/ui/widgets.dart:782
 msgid "Suuri"
 msgstr "Stuoris"
 
-#: lib/ui/widgets.dart:846
+#: lib/ui/widgets.dart:881
 msgid "Muokataanko tallennettua treeniä?"
 msgstr "Rievdatgo vurkejuvvon hárjehallama?"
 
-#: lib/ui/widgets.dart:847
+#: lib/ui/widgets.dart:882
 msgid "Treeni on merkitty valmiiksi. Muutokset tallentuvat sen tiedostoon."
 msgstr ""
 "Hárjehallan lea merkejuvvon gárvvisin. Rievdadusat vurkejuvvojit dan "
 "fiilii."
 
-#: lib/ui/widgets.dart:865
+#: lib/ui/widgets.dart:900
 msgid "Tallennettu treeni: muokkaa"
 msgstr "Vurkejuvvon hárjehallan: rievdat"
 
-#: lib/ui/widgets.dart:895
+#: lib/ui/widgets.dart:930
 msgid "Mikä laji tämä on?"
 msgstr "Makkár šládja dát lea?"
 
-#: lib/ui/widgets.dart:913
+#: lib/ui/widgets.dart:948
 msgid "Ohita, älä tuo"
 msgstr "Njuike, ale buvtte"
 
 #. {0} = n
-#: lib/ui/widgets.dart:1025
+#: lib/ui/widgets.dart:1060
 msgid "🩹 Vammatauko päällä · {0}. päivä"
 msgstr "🩹 Vahátbottu lea doaimmas · {0}. beaivi"
 
 #. {0} = n
-#: lib/ui/widgets.dart:1027
+#: lib/ui/widgets.dart:1062
 msgid "🤒 Sairastauko päällä · {0}. päivä"
 msgstr "🤒 Buohccibottu lea doaimmas · {0}. beaivi"
 
 #. {0} = n
-#: lib/ui/widgets.dart:1028
+#: lib/ui/widgets.dart:1063
 msgid "🏖 Loma päällä · {0}. päivä"
 msgstr "🏖 Luomus lea doaimmas · {0}. beaivi"
 
-#: lib/ui/widgets.dart:1048
+#: lib/ui/widgets.dart:1083
 msgid "Treenaa ja liiku kevyesti. Tauko jatkuu, kunnes lopetat sen itse."
 msgstr ""
 "Hárjehala ja lihkat geahppasit. Bottu joatkašuvvá dassážii go ieš "
 "loahpahat dan."
 
 #. {0} = shortDate(p.end!)
-#: lib/ui/widgets.dart:1049
+#: lib/ui/widgets.dart:1084
 msgid "Treenaa ja liiku kevyesti. Tauko päättyy {0} jälkeen."
 msgstr "Hárjehala ja lihkat geahppasit. Bottu nohká {0} maŋŋel."
 
 #. {0} = names
-#: lib/ui/widgets.dart:1082
+#: lib/ui/widgets.dart:1117
 msgid "🩹 Vammatila: {0}"
 msgstr "🩹 Roasmmohuvvan: {0}"
 
-#: lib/ui/widgets.dart:1087
+#: lib/ui/widgets.dart:1122
 msgid ""
 "Merkityt liikkeet: 🩹 kevennä, ⚠️ vältä. Kipu yli 3–5/10? Lopeta liike "
 "tai vaihda se."
@@ -12075,16 +12371,16 @@ msgstr ""
 "Merkejuvvon lihkadusat: 🩹 geahpat, ⚠️ garvve. Bávččas badjel 3–5/10? "
 "Bisset lihkadusa dahje molsso dan."
 
-#: lib/ui/widgets.dart:1101
+#: lib/ui/widgets.dart:1136
 msgid "vältä"
 msgstr "garvve"
 
 #. {0} = exerciseLabel(st.substitute!)
-#: lib/ui/widgets.dart:1101
+#: lib/ui/widgets.dart:1136
 msgid "korvaava: {0}"
 msgstr "buhttejeaddji: {0}"
 
-#: lib/ui/widgets.dart:1103
+#: lib/ui/widgets.dart:1138
 msgid "kevennä (vammatila)"
 msgstr "geahpat (roasmmohuvvan)"
 

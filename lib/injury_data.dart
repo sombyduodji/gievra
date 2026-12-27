@@ -528,8 +528,68 @@ const injuryRegions = <InjuryRegion>[
   ),
 ];
 
-const injuryGeneralRules =
-    "**Kipuasteikko 0–10 harjoituksen aikana** (Silbernagelin kipuseurantamalli, S2; vyöhykkeet S29):\n- **0–2 = turvallinen.** Jatka normaalisti.\n- **3–5 = hyväksyttävä.** Saa jatkaa, kunhan kipu rauhoittuu ennalleen **seuraavaan aamuun mennessä** eikä kipu tai jäykkyys lisäänny viikosta toiseen.\n- **Yli 5 = liikaa.** Kevennä kuormaa, lyhennä liikerataa tai vaihda liike.\n- **Äkillinen lihasrevähdys (esim. takareisi): enintään 4/10**.\n- **Seuraava aamu:** jos kipu tai jäykkyys on aamulla selvästi pahempi kuin ennen harjoitusta, kevennä seuraavaa kertaa.\n\nHuom.: malli on validoitu akilles- ja polvivaivoissa. Muihin alueisiin sitä sovelletaan yleisenä konventiona. Lievä kipu harjoituksen aikana ei heikennä tuloksia pitkittyneessä tuki- ja liikuntaelinkivussa.\n\n**Suhteellinen lepo, ei täyslepo:** jatka kaikkea, mikä ei pahenna oiretta. Kevennä vain sitä, mikä pahentaa.\n\n**Paluun vaiheet:**\n1. **Rauhoitus (1–2 vk):** vältä pahentavat liikkeet, tee isometrisiä pitoja ja korvaavia liikkeitä.\n2. **Kevyt dynaaminen:** rajattu liikerata, hidas tempo, kipu enintään 3–5/10.\n3. **Raskas hidas:** kuorma kasvaa, tempo 3 s / 3 s, 2–3 krt/vk.\n4. **Täysi liikerata ja alkuperäiset liikkeet:** ensin noin 50–70 % entisestä kuormasta.\n5. **Normaali harjoittelu ja nopeat liikkeet** (hypyt, push press).\n- **Seuraavaan vaiheeseen,** kun kaksi peräkkäistä harjoitusta on mennyt kipurajoissa ja seuraava aamu on ollut kunnossa.\n- **Kuorman lisäys:** noin 2–10 % kerrallaan, kun pystyt tekemään 1–2 toistoa yli tavoitteen.\n\n**Uudelleenarviointi:**\n- Kysy käyttäjältä vointia jokaisen harjoituksen jälkeen ja seuraavana aamuna.\n- Ehdota vaiheen nostoa tai tilan purkua viikoittain.\n- **Jos olo ei parane 2 viikossa tai pahenee, kehota hakeutumaan fysioterapeutille.** (Konventio. Akuutti selkäkipu on määritelty alle 6 viikon vaivaksi, S3.)\n- Jännevaivoissa toipuminen kestää usein 3–6 kk. HSR-ohjelmat ovat 12 viikkoa, ja akillesohjeen onnistumisen arvio tehdään 6–12 kk:n kohdalla.\n\n---";
+/// Kipuasteikko ja paluu kuormaan: (otsikko, kohdat). **Lihavointi** näkyy lihavoituna. Lähteet: S2, S3 ja S29.
+// l10n: data
+const injuryGeneralRules = <(String, List<String>)>[
+  (
+    "Kipuasteikko 0–10 harjoituksen aikana",
+    [
+      "**0–2 = turvallinen.** Jatka normaalisti.",
+      "**3–5 = hyväksyttävä.** Saa jatkaa, kunhan kipu rauhoittuu ennalleen **seuraavaan aamuun mennessä** eikä kipu tai jäykkyys lisäänny viikosta toiseen.",
+      "**Yli 5 = liikaa.** Kevennä kuormaa, lyhennä liikerataa tai vaihda liike.",
+      "**Äkillinen lihasrevähdys (esim. takareisi): enintään 4/10.**",
+      "**Seuraava aamu:** jos kipu tai jäykkyys on aamulla selvästi pahempi kuin ennen harjoitusta, kevennä seuraavaa kertaa.",
+      "Asteikko on tutkittu akilles- ja polvivaivoissa. Muilla alueilla sitä käytetään yleisen käytännön mukaan. Lievä kipu harjoituksen aikana ei heikennä tuloksia pitkittyneessä tuki- ja liikuntaelinkivussa.",
+    ],
+  ),
+  ("Suhteellinen lepo, ei täyslepo", ["Jatka kaikkea, mikä ei pahenna oiretta. Kevennä vain sitä, mikä pahentaa."]),
+  (
+    "Paluun vaiheet",
+    [
+      "1. **Rauhoitus (1–2 viikkoa):** vältä pahentavia liikkeitä, tee isometrisiä pitoja ja korvaavia liikkeitä.",
+      "2. **Kevyt liike:** rajattu liikerata, hidas tempo, kipu enintään 3–5/10.",
+      "3. **Raskas ja hidas:** kuorma kasvaa, 3 s ylös ja 3 s alas, 2–3 kertaa viikossa.",
+      "4. **Täysi liikerata ja alkuperäiset liikkeet:** ensin noin 50–70 % entisestä kuormasta.",
+      "5. **Normaali harjoittelu ja nopeat liikkeet** (hypyt, push press).",
+      "**Seuraavaan vaiheeseen,** kun kaksi peräkkäistä harjoitusta on mennyt kipurajoissa ja seuraava aamu on ollut kunnossa.",
+      "**Kuorman lisäys:** noin 2–10 % kerrallaan, kun pystyt tekemään 1–2 toistoa yli tavoitteen.",
+    ],
+  ),
+  (
+    "Voinnin seuranta",
+    [
+      "Arvioi vointiasi jokaisen harjoituksen jälkeen ja seuraavana aamuna.",
+      "Mieti viikoittain, voitko siirtyä seuraavaan vaiheeseen tai poistaa vammatilan käytöstä.",
+      "**Jos olo ei parane 2 viikossa tai pahenee, hakeudu fysioterapeutille.**",
+      "Jännevaivoissa toipuminen kestää usein 3–6 kk. Raskaat ja hitaat harjoitusohjelmat kestävät 12 viikkoa, ja akillesjänteen toipumista arvioidaan 6–12 kuukauden kohdalla.",
+    ],
+  ),
+];
 
-const injuryRedFlags =
-    "**Heti päivystykseen:**\n- Virtsaamisvaikeus, virtsan tai ulosteen pidätyskyvyttömyys, tai tunnottomuus haarojen välissä, pakaroissa tai reisien sisäsivuilla (ratsupaikka) selkäkivun kanssa\n- Nopeasti etenevä lihasheikkous tai halvausoire raajassa, tai molempien jalkojen puutuminen\n- Rintakipu, hengenahdistus tai pyörtyminen rasituksessa\n- Äkillinen kova niskakipu tai päänsärky, johon liittyy huimaus, näköhäiriö, kaksoiskuvat, puhe- tai nielemisvaikeus tai kasvojen puutuminen\n\n**Pikaisesti lääkärille (saman tai seuraavan päivän aikana):**\n- Napsahdus tai repeämän tunne ja sen jälkeen mustelma, turvotus, lihaksen muodon muutos tai voimattomuus (hauis, rintalihas, takareisi, akillesjänne)\n- Raaja ei kanna painoa, nivel on selvästi virheasennossa tai olkapää on mennyt sijoiltaan\n- Polvi turposi heti vamman jälkeen, lukittuu tai pettää\n- Kaatuminen käden varaan ja ranteessa kipua peukalon puolella\n- Selkäkipu kovan iskun tai kaatumisen jälkeen, tai pienestäkin syystä, jos on osteoporoosi tai pitkäaikainen kortisonilääkitys (murtumaepäily)\n- Kuume, yleinen sairaudentunne, selittämätön laihtuminen, aiempi syöpä, tai yöllä levossa jatkuva paheneva kipu\n- Kuuma, punoittava ja turvonnut nivel\n- Käteen tai jalkaan säteilevä kipu, johon liittyy puutumista tai heikkoutta\n- Kipu, joka pahenee jatkuvasti 1–2 viikon ajan kevennyksestä huolimatta\n\n---";
+/// Milloin lääkäriin: (otsikko, kohdat).
+// l10n: data
+const injuryRedFlags = <(String, List<String>)>[
+  (
+    "Heti päivystykseen",
+    [
+      "Virtsaamisvaikeus, virtsan tai ulosteen pidätyskyvyttömyys, tai tunnottomuus haarojen välissä, pakaroissa tai reisien sisäsivuilla (ratsupaikka) selkäkivun kanssa",
+      "Nopeasti etenevä lihasheikkous tai halvausoire raajassa, tai molempien jalkojen puutuminen",
+      "Rintakipu, hengenahdistus tai pyörtyminen rasituksessa",
+      "Äkillinen kova niskakipu tai päänsärky, johon liittyy huimaus, näköhäiriö, kaksoiskuvat, puhe- tai nielemisvaikeus tai kasvojen puutuminen",
+    ],
+  ),
+  (
+    "Pikaisesti lääkärille (saman tai seuraavan päivän aikana)",
+    [
+      "Napsahdus tai repeämän tunne ja sen jälkeen mustelma, turvotus, lihaksen muodon muutos tai voimattomuus (hauis, rintalihas, takareisi, akillesjänne)",
+      "Raaja ei kanna painoa, nivel on selvästi virheasennossa tai olkapää on mennyt sijoiltaan",
+      "Polvi turposi heti vamman jälkeen, lukittuu tai pettää",
+      "Kaatuminen käden varaan ja ranteessa kipua peukalon puolella",
+      "Selkäkipu kovan iskun tai kaatumisen jälkeen, tai pienestäkin syystä, jos on osteoporoosi tai pitkäaikainen kortisonilääkitys (murtumaepäily)",
+      "Kuume, yleinen sairaudentunne, selittämätön laihtuminen, aiempi syöpä, tai yöllä levossa jatkuva paheneva kipu",
+      "Kuuma, punoittava ja turvonnut nivel",
+      "Käteen tai jalkaan säteilevä kipu, johon liittyy puutumista tai heikkoutta",
+      "Kipu, joka pahenee jatkuvasti 1–2 viikon ajan kevennyksestä huolimatta",
+    ],
+  ),
+];

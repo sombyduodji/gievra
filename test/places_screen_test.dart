@@ -11,6 +11,7 @@ import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/maps/lipas.dart';
 import 'package:treenipaivakirja/maps/map_store.dart';
 import 'package:treenipaivakirja/maps/pmtiles.dart';
+import 'package:treenipaivakirja/ui/locate.dart' show lastLocationDir;
 import 'package:treenipaivakirja/ui/places_screen.dart';
 
 import 'lipas_test.dart' show encode, lipasOf;
@@ -220,6 +221,11 @@ void main() {
       mess.setMockMethodCallHandler(perm, null);
     });
     SharedPreferences.setMockInitialValues({});
+    lastLocationDir = Directory.systemTemp.createTempSync('sijainti');
+    addTearDown(() {
+      lastLocationDir!.deleteSync(recursive: true);
+      lastLocationDir = null;
+    });
     File('${tmp.path}/testi.pmtiles').deleteSync();
     await tester.pumpWidget(const MaterialApp(home: PlacesScreen()));
     for (var i = 0; i < 30 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
@@ -235,8 +241,8 @@ void main() {
     }
     expect(find.text('Karttaluetteloa ei saatu. Tarkista verkkoyhteys.'), findsOneWidget);
     expect(calls, ['lastKnown'], reason: 'GPS-palvelua ei käynnistetä');
-    final sp = await SharedPreferences.getInstance();
-    expect(sp.getDouble('map_last_lat'), 60.1);
+    expect(File('${lastLocationDir!.path}/laite/sijainti.txt').readAsStringSync(), '60.1\n25.1\n');
+    expect((await SharedPreferences.getInstance()).getDouble('map_last_lat'), isNull);
     await close(tester);
   });
 

@@ -305,6 +305,18 @@ class Workout {
   }) : date = dateOnly(date),
        exercises = exercises ?? [];
 
+  /// Vanha salitreeni ilman kestoa, fiilistä ja aloitusaikaa, eikä ohjelmasta: tuotu (esim. FitNotes) eikä kesken.
+  /// Gievrassa kesken jääneellä treenillä on aloitusaika. Tuonnista ei jää merkintää tiedostoon.
+  bool importedDone({DateTime? now}) =>
+      activity == null &&
+      minutes == null &&
+      feeling == null &&
+      started == null &&
+      programDay == null &&
+      warmup == null &&
+      title == 'Treeni' &&
+      date.isBefore(dateOnly(now ?? DateTime.now()));
+
   bool get isEmpty =>
       warmup == null &&
       activity == null &&

@@ -14,6 +14,7 @@ import 'package:treenipaivakirja/injury_data.dart';
 import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/ui/exercise_guide.dart';
+import 'package:treenipaivakirja/ui/injury_screen.dart';
 import 'package:treenipaivakirja/ui/widgets.dart';
 
 // Saamenkieliset liikenimet, liikevinkit ja vammatilan ohjeet.
@@ -136,5 +137,94 @@ void main() {
       final p = tester.renderObject<RenderParagraph>(find.text(exerciseSami[e]!));
       expect(p.didExceedMaxLines || p.size.width < p.getMaxIntrinsicWidth(double.infinity) - 0.5, isFalse, reason: e);
     }
+  });
+
+  testWidgets('vammatila: siedetyt liikkeet käyttöliittymän kielellä, ei väliviivoja tekstinä', (tester) async {
+    tester.view.physicalSize = const Size(360, 9000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    healthTextLang = 'se';
+    await tester.pumpWidget(const MaterialApp(home: InjuryScreen(initial: [])));
+    final r = injuryRegions.first;
+    await tester.tap(find.text(t(r.name)));
+    await tester.tap(find.byIcon(Icons.speed));
+    await tester.tap(find.byIcon(Icons.warning_amber));
+    await tester.pumpAndSettle();
+    expect(r.recommended, contains('Käsipainosoutu'));
+    expect(find.textContaining('Käsipainosoutu'), findsNothing);
+    expect(find.textContaining(exerciseSami['Käsipainosoutu']!), findsWidgets);
+    expect(find.text('---'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('lääkärin ohjeet ja kipuasteikko: käännetty, valitulla ohjeiden kielellä, ei lähdekoodeja', () {
+    final all = [
+      for (final (title, items) in [...injuryGeneralRules, ...injuryRedFlags]) ...[title, ...items],
+    ];
+    expect(all.length, greaterThan(30));
+    int bolds(String x) => '**'.allMatches(x).length;
+    for (final x in all) {
+      expect(x, isNot(matches(RegExp(r'\bS\d+\b|käyttäjältä|Ehdota|---'))));
+      for (final (lang, map) in [('se', se), ('en', en)]) {
+        expect(map[x], isNotNull, reason: '$lang: $x');
+        expect(bolds(map[x]!), bolds(x), reason: '$lang: $x');
+        // Rajat (kipu 0–10, prosentit, viikot) samat kaikilla kielillä.
+        List<String> nums(String s) => [for (final m in RegExp(r'\d+').allMatches(s)) m[0]!]..sort();
+        expect(nums(map[x]!), nums(x), reason: '$lang: $x');
+      }
+    }
+    final x = injuryRedFlags.first.$2.first;
+    healthTextLang = 'se';
+    expect(t(x), se[x]);
+    healthTextLang = 'fi';
+    expect(t(x), x);
+    healthTextLang = 'en';
+    expect(t(x), en[x]);
+    debugSetCatalog('en', en);
+    expect(t(x), en[x]);
+  });
+
+  testWidgets('yläpalkin rinnakkaisnimi luettava tai pois, ei kutistettuna', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final shown = <String>{}, hidden = <String>{}; // tavallisella tekstillä
+    for (final scale in [1.0, 2.0]) {
+      for (final e in exerciseSami.keys) {
+        await tester.pumpWidget(
+          MaterialApp(
+            builder: (c, w) => MediaQuery(
+              data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+              child: w!,
+            ),
+            home: Scaffold(
+              appBar: AppBar(
+                leading: const BackButton(),
+                title: BarExName(e),
+                actions: [
+                  for (var i = 0; i < 2; i++) IconButton(onPressed: () {}, icon: const Icon(Icons.help_outline)),
+                ],
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull, reason: '$e $scale');
+        expect(find.text(exerciseSami[e]!), findsOneWidget);
+        final second = find.text('($e)');
+        if (scale == 1.0) (second.evaluate().isEmpty ? hidden : shown).add(e);
+        if (second.evaluate().isEmpty) continue;
+        expect(
+          find.ancestor(of: second, matching: find.byType(FittedBox)),
+          findsNothing,
+          reason: e,
+        );
+        final p = tester.renderObject<RenderParagraph>(second);
+        expect(p.size.width, greaterThanOrEqualTo(p.getMaxIntrinsicWidth(double.infinity) - 0.5), reason: e);
+      }
+    }
+    // Testifontin merkit ovat neliöitä, joten puhelimessa mahtuu useampi.
+    expect(shown, contains('Takakyykky'));
+    expect(hidden, isNotEmpty);
+    expect(shown.every((e) => e.length <= 25), isTrue);
   });
 }

@@ -159,8 +159,13 @@ class _PlacesScreenState extends State<PlacesScreen> {
       final loc = await locateOnce(
         context,
         purpose: t('Lähimpien liikuntapaikkojen näyttämiseen'),
-        denied: t('Sijaintilupaa ei annettu. Voit silti selata karttaa.'),
-        notFound: t('Sijaintia ei löytynyt. Voit silti selata karttaa.'),
+        // Ilman ladattua karttaa ei ole mitä selata: neuvotaan painike, jolla kartat voi valita.
+        denied: _hasMaps
+            ? t('Sijaintilupaa ei annettu. Voit silti selata karttaa.')
+            : t('Sijaintilupaa ei annettu. Voit valita kartat itse.'),
+        notFound: _hasMaps
+            ? t('Sijaintia ei löytynyt. Voit silti selata karttaa.')
+            : t('Sijaintia ei löytynyt. Voit valita kartat itse.'),
         cancel: _closed.future,
         quiet: quiet,
         area: area,
@@ -278,7 +283,7 @@ class _PlacesScreenState extends State<PlacesScreen> {
     if (!mounted || _here == null) return;
     setState(() => _locating = true);
     try {
-      await _store.load(refresh: true);
+      await _store.load(refresh: true, maxAge: MapStore.catalogMaxAge);
     } catch (_) {}
     if (!mounted) return;
     setState(() => _locating = false);

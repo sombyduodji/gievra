@@ -893,7 +893,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
             )
           : const RestBanner(),
       appBar: AppBar(
-        title: BarTitle(ExName(e.name)),
+        title: BarExName(e.name),
         actions: [
           // Prosenttilaskuri painoliikkeissä (napautus valitsee painon).
           if (_m == Measure.reps)

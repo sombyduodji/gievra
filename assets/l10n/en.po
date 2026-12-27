@@ -641,6 +641,256 @@ msgstr "The backup contains a file that is too large: {0}"
 msgid "Varmuuskopio on purettuna liian suuri (yli {0} Mt)."
 msgstr "The backup is too large when unpacked (over {0} MB)."
 
+#: lib/injury_data.dart:535
+msgid "Kipuasteikko 0–10 harjoituksen aikana"
+msgstr "Pain scale 0–10 during exercise"
+
+#: lib/injury_data.dart:537
+msgid "**0–2 = turvallinen.** Jatka normaalisti."
+msgstr "**0–2 = safe.** Carry on as normal."
+
+#: lib/injury_data.dart:538
+msgid ""
+"**3–5 = hyväksyttävä.** Saa jatkaa, kunhan kipu rauhoittuu ennalleen "
+"**seuraavaan aamuun mennessä** eikä kipu tai jäykkyys lisäänny "
+"viikosta toiseen."
+msgstr ""
+"**3–5 = acceptable.** You may continue as long as the pain settles "
+"back to its earlier level **by the next morning** and the pain or "
+"stiffness does not increase from week to week."
+
+#: lib/injury_data.dart:539
+msgid ""
+"**Yli 5 = liikaa.** Kevennä kuormaa, lyhennä liikerataa tai vaihda "
+"liike."
+msgstr ""
+"**Over 5 = too much.** Lighten the load, shorten the range of motion "
+"or switch the exercise."
+
+#: lib/injury_data.dart:540
+msgid "**Äkillinen lihasrevähdys (esim. takareisi): enintään 4/10.**"
+msgstr "**Acute muscle strain (e.g. hamstring): at most 4/10.**"
+
+#: lib/injury_data.dart:541
+msgid ""
+"**Seuraava aamu:** jos kipu tai jäykkyys on aamulla selvästi pahempi "
+"kuin ennen harjoitusta, kevennä seuraavaa kertaa."
+msgstr ""
+"**The next morning:** if the pain or stiffness is clearly worse than "
+"before the workout, go lighter next time."
+
+#: lib/injury_data.dart:542
+msgid ""
+"Asteikko on tutkittu akilles- ja polvivaivoissa. Muilla alueilla sitä "
+"käytetään yleisen käytännön mukaan. Lievä kipu harjoituksen aikana ei "
+"heikennä tuloksia pitkittyneessä tuki- ja liikuntaelinkivussa."
+msgstr ""
+"The scale has been studied for Achilles tendon and knee problems. For "
+"other areas it is used as common practice. Mild pain during exercise "
+"does not weaken the results in long-lasting muscle and joint pain."
+
+#: lib/injury_data.dart:545
+msgid "Suhteellinen lepo, ei täyslepo"
+msgstr "Relative rest, not complete rest"
+
+#: lib/injury_data.dart:545
+msgid ""
+"Jatka kaikkea, mikä ei pahenna oiretta. Kevennä vain sitä, mikä "
+"pahentaa."
+msgstr ""
+"Keep doing everything that does not make the symptom worse. Lighten "
+"only what makes it worse."
+
+#: lib/injury_data.dart:547
+msgid "Paluun vaiheet"
+msgstr "Stages of the return"
+
+#: lib/injury_data.dart:549
+msgid ""
+"1. **Rauhoitus (1–2 viikkoa):** vältä pahentavia liikkeitä, tee "
+"isometrisiä pitoja ja korvaavia liikkeitä."
+msgstr ""
+"1. **Settling down (1–2 weeks):** avoid movements that make it worse, "
+"and do isometric holds and substitute exercises."
+
+#: lib/injury_data.dart:550
+msgid ""
+"2. **Kevyt liike:** rajattu liikerata, hidas tempo, kipu enintään "
+"3–5/10."
+msgstr ""
+"2. **Light movement:** limited range of motion, slow tempo, pain at "
+"most 3–5/10."
+
+#: lib/injury_data.dart:551
+msgid ""
+"3. **Raskas ja hidas:** kuorma kasvaa, 3 s ylös ja 3 s alas, 2–3 "
+"kertaa viikossa."
+msgstr ""
+"3. **Heavy and slow:** the load increases, 3 s up and 3 s down, 2–3 "
+"times a week."
+
+#: lib/injury_data.dart:552
+msgid ""
+"4. **Täysi liikerata ja alkuperäiset liikkeet:** ensin noin 50–70 % "
+"entisestä kuormasta."
+msgstr ""
+"4. **Full range of motion and the original exercises:** first about "
+"50–70% of the earlier load."
+
+#: lib/injury_data.dart:553
+msgid "5. **Normaali harjoittelu ja nopeat liikkeet** (hypyt, push press)."
+msgstr "5. **Normal training and fast movements** (jumps, push press)."
+
+#: lib/injury_data.dart:554
+msgid ""
+"**Seuraavaan vaiheeseen,** kun kaksi peräkkäistä harjoitusta on "
+"mennyt kipurajoissa ja seuraava aamu on ollut kunnossa."
+msgstr ""
+"**Move to the next stage** when two workouts in a row have stayed "
+"within the pain limits and the next morning has been fine."
+
+#: lib/injury_data.dart:555
+msgid ""
+"**Kuorman lisäys:** noin 2–10 % kerrallaan, kun pystyt tekemään 1–2 "
+"toistoa yli tavoitteen."
+msgstr ""
+"**Adding load:** about 2–10% at a time, once you can do 1–2 reps more "
+"than the target."
+
+#: lib/injury_data.dart:559
+msgid "Voinnin seuranta"
+msgstr "Keep track of how you feel"
+
+#: lib/injury_data.dart:561
+msgid "Arvioi vointiasi jokaisen harjoituksen jälkeen ja seuraavana aamuna."
+msgstr "Check how you feel after every workout and the next morning."
+
+#: lib/injury_data.dart:562
+msgid ""
+"Mieti viikoittain, voitko siirtyä seuraavaan vaiheeseen tai poistaa "
+"vammatilan käytöstä."
+msgstr ""
+"Consider every week whether you can move to the next stage or turn "
+"injury mode off."
+
+#: lib/injury_data.dart:563
+msgid ""
+"**Jos olo ei parane 2 viikossa tai pahenee, hakeudu "
+"fysioterapeutille.**"
+msgstr ""
+"**If it does not improve in 2 weeks, or gets worse, see a "
+"physiotherapist.**"
+
+#: lib/injury_data.dart:564
+msgid ""
+"Jännevaivoissa toipuminen kestää usein 3–6 kk. Raskaat ja hitaat "
+"harjoitusohjelmat kestävät 12 viikkoa, ja akillesjänteen toipumista "
+"arvioidaan 6–12 kuukauden kohdalla."
+msgstr ""
+"Recovering from tendon problems often takes 3–6 months. Heavy slow "
+"training programs last 12 weeks, and recovery of the Achilles tendon "
+"is assessed at 6–12 months."
+
+#: lib/injury_data.dart:573
+msgid "Heti päivystykseen"
+msgstr "Go to emergency care right away"
+
+#: lib/injury_data.dart:575
+msgid ""
+"Virtsaamisvaikeus, virtsan tai ulosteen pidätyskyvyttömyys, tai "
+"tunnottomuus haarojen välissä, pakaroissa tai reisien sisäsivuilla "
+"(ratsupaikka) selkäkivun kanssa"
+msgstr ""
+"Difficulty urinating, loss of bladder or bowel control, or numbness "
+"between the legs, in the buttocks or on the inner thighs (saddle "
+"area) together with back pain"
+
+#: lib/injury_data.dart:576
+msgid ""
+"Nopeasti etenevä lihasheikkous tai halvausoire raajassa, tai "
+"molempien jalkojen puutuminen"
+msgstr ""
+"Rapidly worsening muscle weakness or signs of paralysis in an arm or "
+"leg, or numbness in both legs"
+
+#: lib/injury_data.dart:577
+msgid "Rintakipu, hengenahdistus tai pyörtyminen rasituksessa"
+msgstr "Chest pain, shortness of breath or fainting during exertion"
+
+#: lib/injury_data.dart:578
+msgid ""
+"Äkillinen kova niskakipu tai päänsärky, johon liittyy huimaus, "
+"näköhäiriö, kaksoiskuvat, puhe- tai nielemisvaikeus tai kasvojen "
+"puutuminen"
+msgstr ""
+"Sudden severe neck pain or headache together with dizziness, "
+"disturbed vision, double vision, difficulty speaking or swallowing, "
+"or numbness in the face"
+
+#: lib/injury_data.dart:582
+msgid "Pikaisesti lääkärille (saman tai seuraavan päivän aikana)"
+msgstr "See a doctor soon (the same or the next day)"
+
+#: lib/injury_data.dart:584
+msgid ""
+"Napsahdus tai repeämän tunne ja sen jälkeen mustelma, turvotus, "
+"lihaksen muodon muutos tai voimattomuus (hauis, rintalihas, "
+"takareisi, akillesjänne)"
+msgstr ""
+"A snap or a tearing feeling followed by bruising, swelling, a change "
+"in the shape of the muscle or loss of strength (biceps, chest muscle, "
+"hamstring, Achilles tendon)"
+
+#: lib/injury_data.dart:585
+msgid ""
+"Raaja ei kanna painoa, nivel on selvästi virheasennossa tai olkapää "
+"on mennyt sijoiltaan"
+msgstr ""
+"An arm or leg cannot bear weight, a joint is clearly out of position, "
+"or the shoulder is dislocated"
+
+#: lib/injury_data.dart:586
+msgid "Polvi turposi heti vamman jälkeen, lukittuu tai pettää"
+msgstr "The knee swelled up right after the injury, locks or gives way"
+
+#: lib/injury_data.dart:587
+msgid "Kaatuminen käden varaan ja ranteessa kipua peukalon puolella"
+msgstr "A fall onto your hand, with pain on the thumb side of the wrist"
+
+#: lib/injury_data.dart:588
+msgid ""
+"Selkäkipu kovan iskun tai kaatumisen jälkeen, tai pienestäkin syystä, "
+"jos on osteoporoosi tai pitkäaikainen kortisonilääkitys "
+"(murtumaepäily)"
+msgstr ""
+"Back pain after a hard blow or a fall, or even from a minor cause if "
+"you have osteoporosis or have used cortisone medication for a long "
+"time (possible fracture)"
+
+#: lib/injury_data.dart:589
+msgid ""
+"Kuume, yleinen sairaudentunne, selittämätön laihtuminen, aiempi "
+"syöpä, tai yöllä levossa jatkuva paheneva kipu"
+msgstr ""
+"Fever, feeling generally unwell, unexplained weight loss, earlier "
+"cancer, or pain that continues and gets worse at night while resting"
+
+#: lib/injury_data.dart:590
+msgid "Kuuma, punoittava ja turvonnut nivel"
+msgstr "A hot, red and swollen joint"
+
+#: lib/injury_data.dart:591
+msgid ""
+"Käteen tai jalkaan säteilevä kipu, johon liittyy puutumista tai "
+"heikkoutta"
+msgstr "Pain that spreads to an arm or leg together with numbness or weakness"
+
+#: lib/injury_data.dart:592
+msgid "Kipu, joka pahenee jatkuvasti 1–2 viikon ajan kevennyksestä huolimatta"
+msgstr ""
+"Pain that keeps getting worse for 1–2 weeks even though you have gone "
+"lighter"
+
 #: lib/l10n.dart:8
 msgid "…"
 msgstr "…"
@@ -698,7 +948,7 @@ msgstr "invalid elevation file name: {0}"
 msgid "maakoodi ei kelpaa: {0}"
 msgstr "invalid country code: {0}"
 
-#: lib/maps/map_store.dart:248 lib/ui/maps_screen.dart:730 lib/ui/maps_screen.dart:730 lib/ui/maps_screen.dart:738
+#: lib/maps/map_store.dart:248 lib/ui/maps_screen.dart:732 lib/ui/maps_screen.dart:732 lib/ui/maps_screen.dart:740
 msgid "Yleiskartta"
 msgstr "Overview map"
 
@@ -708,23 +958,23 @@ msgstr "Whole country"
 
 #. {0} = c.country
 #. {1} = expect
-#: lib/maps/map_store.dart:456
+#: lib/maps/map_store.dart:457
 msgid "luettelon maa {0} ≠ {1}"
 msgstr "catalog country {0} ≠ {1}"
 
-#: lib/maps/map_store.dart:479 lib/maps/map_store.dart:586
+#: lib/maps/map_store.dart:482 lib/maps/map_store.dart:624
 msgid "ei verkkoyhteyttä"
 msgstr "no network connection"
 
-#: lib/maps/map_store.dart:584
+#: lib/maps/map_store.dart:622
 msgid "peruttu"
 msgstr "cancelled"
 
-#: lib/maps/map_store.dart:634
+#: lib/maps/map_store.dart:674
 msgid "tarkiste ei täsmää"
 msgstr "checksum doesn't match"
 
-#: lib/maps/map_view.dart:247 lib/ui/places_screen.dart:506
+#: lib/maps/map_view.dart:247 lib/ui/places_screen.dart:511
 msgid "Tämän alueen karttaa ei ole ladattu"
 msgstr "The map for this area is not downloaded"
 
@@ -994,55 +1244,55 @@ msgstr "{0} km"
 msgid "ei PMTiles v3 -tiedosto"
 msgstr "not a PMTiles v3 file"
 
-#: lib/models.dart:604
+#: lib/models.dart:616
 msgid "Päivämäärä puuttuu"
 msgstr "Date is missing"
 
-#: lib/models.dart:384
+#: lib/models.dart:396
 msgid "väsynyt"
 msgstr "tired"
 
-#: lib/models.dart:385
+#: lib/models.dart:397
 msgid "huonosti nukuttu"
 msgstr "slept poorly"
 
-#: lib/models.dart:386
+#: lib/models.dart:398
 msgid "rankka päivä"
 msgstr "rough day"
 
-#: lib/models.dart:387
+#: lib/models.dart:399
 msgid "stressi"
 msgstr "stress"
 
-#: lib/models.dart:388
+#: lib/models.dart:400
 msgid "sairastumassa"
 msgstr "getting sick"
 
-#: lib/models.dart:389
+#: lib/models.dart:401
 msgid "huono ruokailu"
 msgstr "poor eating"
 
-#: lib/models.dart:390
+#: lib/models.dart:402
 msgid "kipua"
 msgstr "pain"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Raskas"
 msgstr "Heavy"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Tahmea"
 msgstr "Sluggish"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Ok"
 msgstr "OK"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Hyvä"
 msgstr "Good"
 
-#: lib/models.dart:394
+#: lib/models.dart:406
 msgid "Loistava"
 msgstr "Great"
 
@@ -1107,12 +1357,12 @@ msgstr "✓ Recovered"
 msgid "✓ Tauko ohi"
 msgstr "✓ Rest over"
 
-#: lib/ongoing.dart:206 lib/ui/widgets.dart:873 lib/ui/workout.dart:1481 lib/ui/workout.dart:1907
+#: lib/ongoing.dart:206 lib/ui/widgets.dart:908 lib/ui/workout.dart:1481 lib/ui/workout.dart:1907
 msgid "1 sarja"
 msgstr "1 set"
 
 #. {0} = n
-#: lib/ongoing.dart:206 lib/share_text.dart:29 lib/ui/widgets.dart:873 lib/ui/workout.dart:1481 …
+#: lib/ongoing.dart:206 lib/share_text.dart:29 lib/ui/widgets.dart:908 lib/ui/workout.dart:1481 …
 msgid "{0} sarjaa"
 msgstr "{0} sets"
 
@@ -2770,7 +3020,7 @@ msgstr "Change sport"
 msgid "Tämän alueen karttaa ei ole ladattu. GPS toimii ilmankin."
 msgstr "This area's map isn't downloaded. GPS works without it."
 
-#: lib/ui/activity.dart:1769 lib/ui/maps_screen.dart:608
+#: lib/ui/activity.dart:1769 lib/ui/maps_screen.dart:610
 msgid "Lataa"
 msgstr "Download"
 
@@ -3370,7 +3620,7 @@ msgstr "On sick leave"
 msgid "Lomalla"
 msgstr "On vacation"
 
-#: lib/ui/drawer.dart:138 lib/ui/drawer.dart:1479 lib/ui/maps_screen.dart:430 lib/ui/places_screen.dart:301
+#: lib/ui/drawer.dart:138 lib/ui/drawer.dart:1479 lib/ui/maps_screen.dart:432 lib/ui/places_screen.dart:306
 msgid "Kartat"
 msgstr "Maps"
 
@@ -3407,7 +3657,7 @@ msgstr "Buy me a coffee"
 msgid "Vapaaehtoinen tuki kehitykselle"
 msgstr "Optional support for development"
 
-#: lib/ui/drawer.dart:311 lib/ui/places_screen.dart:296 lib/whats_new.dart:24
+#: lib/ui/drawer.dart:311 lib/ui/places_screen.dart:301 lib/whats_new.dart:24
 msgid "Liikuntapaikat"
 msgstr "Places to exercise"
 
@@ -3624,7 +3874,7 @@ msgstr ""
 msgid "Liikkeiden nimet"
 msgstr "Exercise names"
 
-#: lib/ui/drawer.dart:944 lib/ui/widgets.dart:787
+#: lib/ui/drawer.dart:944 lib/ui/widgets.dart:822
 msgid "Molemmat"
 msgstr "Both"
 
@@ -4969,7 +5219,7 @@ msgid "Tarkista"
 msgstr "Check"
 
 #. {0} = c.kcal
-#: lib/ui/health_sheet.dart:189 lib/ui/watch.dart:229
+#: lib/ui/health_sheet.dart:189 lib/ui/watch.dart:237
 msgid "🔥 {0} kcal"
 msgstr "🔥 {0} kcal"
 
@@ -6466,7 +6716,7 @@ msgstr "Stop search"
 msgid "Etsi sykevyö"
 msgstr "Find heart rate strap"
 
-#: lib/ui/hr_ui.dart:284 lib/ui/locate.dart:47 lib/ui/record_screen.dart:287 lib/ui/record_screen.dart:372
+#: lib/ui/hr_ui.dart:284 lib/ui/locate.dart:83 lib/ui/record_screen.dart:287 lib/ui/record_screen.dart:372
 msgid "Avaa sovelluksen luvat"
 msgstr "Open app permissions"
 
@@ -7304,18 +7554,16 @@ msgstr "Where is the problem?"
 msgid "Vältä aluksi: {0}"
 msgstr "Avoid at first: {0}"
 
-#. {0} = r.recommended.join(', ')
+#. {0} = r.recommended.map(exerciseLabel).join(', ')
 #: lib/ui/injury_screen.dart:143
 msgid "Yleensä hyvin siedetyt: {0}"
 msgstr "Usually well tolerated: {0}"
 
 #: lib/ui/injury_screen.dart:149
-msgid ""
-"Lähteet: docs/tutkimus/vammatila.md (JOSPT-hoitosuositukset, Käypä "
-"hoito, BJSM ym.)."
+msgid "Lähteet: JOSPT-hoitosuositukset, Käypä hoito, BJSM ym."
 msgstr ""
-"Sources: docs/tutkimus/vammatila.md (JOSPT clinical practice "
-"guidelines, Käypä hoito, BJSM et al.)."
+"Sources: JOSPT clinical practice guidelines, Käypä hoito (Finnish "
+"Current Care Guidelines), BJSM and others."
 
 #: lib/ui/intro.dart:121
 msgid "Treenejä on vielä liian vähän ehdotuksiin (vähintään 4)."
@@ -7981,19 +8229,19 @@ msgstr ""
 msgid "Näytä täydet lisenssitekstit"
 msgstr "Show full license texts"
 
-#: lib/ui/locate.dart:73 lib/ui/record_screen.dart:394
+#: lib/ui/locate.dart:109 lib/ui/record_screen.dart:394
 msgid "Sijainti on pois päältä puhelimen asetuksista."
 msgstr "Location is turned off in the phone settings."
 
-#: lib/ui/locate.dart:75 lib/ui/record_screen.dart:398
+#: lib/ui/locate.dart:111 lib/ui/record_screen.dart:398
 msgid "Avaa sijaintiasetukset"
 msgstr "Open location settings"
 
-#: lib/ui/locate.dart:128
+#: lib/ui/locate.dart:164
 msgid "Haetaan sijaintia"
 msgstr "Finding location"
 
-#: lib/ui/locate.dart:128
+#: lib/ui/locate.dart:164
 msgid "Reitin tallennus"
 msgstr "Route recording"
 
@@ -8038,17 +8286,32 @@ msgstr "Search province"
 msgid "Hae kuntaa, kaupunkia tai maakuntaa"
 msgstr "Search municipality, city or region"
 
+#. {0} = size
+#: lib/ui/maps_screen.dart:181
+msgid "1 alue · {0}"
+msgstr "1 area · {0}"
+
 #. {0} = n
 #. {1} = size
 #: lib/ui/maps_screen.dart:181
 msgid "{0} aluetta · {1}"
 msgstr "{0} areas · {1}"
 
+#. {0} = size
+#: lib/ui/maps_screen.dart:182
+msgid "1 maakunta · {0}"
+msgstr "1 province · {0}"
+
 #. {0} = n
 #. {1} = size
 #: lib/ui/maps_screen.dart:182
 msgid "{0} maakuntaa · {1}"
 msgstr "{0} provinces · {1}"
+
+#. {0} = size
+#: lib/ui/maps_screen.dart:183
+msgid "1 kunta · {0}"
+msgstr "1 municipality · {0}"
 
 #. {0} = n
 #. {1} = size
@@ -8072,49 +8335,59 @@ msgstr "Location not found. Choose municipalities from the list."
 msgid "Alueen kartat on ladattu ✓"
 msgstr "Maps for this area are downloaded ✓"
 
+#. {0} = size
+#: lib/ui/maps_screen.dart:222
+msgid "Lataa 1 kunta · {0}"
+msgstr "Download 1 municipality · {0}"
+
+#. {0} = size
+#: lib/ui/maps_screen.dart:222
+msgid "Lataa 1 kartta · {0}"
+msgstr "Download 1 map · {0}"
+
 #. {0} = missing
 #. {1} = size
-#: lib/ui/maps_screen.dart:222
+#: lib/ui/maps_screen.dart:224
 msgid "Lataa {0} kuntaa · {1}"
 msgstr "Download {0} municipalities · {1}"
 
 #. {0} = missing
 #. {1} = size
-#: lib/ui/maps_screen.dart:223
+#: lib/ui/maps_screen.dart:225
 msgid "Lataa {0} karttaa · {1}"
 msgstr "Download {0} maps · {1}"
 
-#: lib/ui/maps_screen.dart:238
+#: lib/ui/maps_screen.dart:240
 msgid "Kartat ladattu."
 msgstr "Maps downloaded."
 
 #. {0} = failed.first.error
-#: lib/ui/maps_screen.dart:242 lib/ui/places_screen.dart:266
+#: lib/ui/maps_screen.dart:244 lib/ui/places_screen.dart:271
 msgid "Karttoja ei voitu ladata: {0}"
 msgstr "Maps couldn't be downloaded: {0}"
 
 #. {0} = failed.length
 #. {1} = failed.first.error
-#: lib/ui/maps_screen.dart:243
+#: lib/ui/maps_screen.dart:245
 msgid "{0} karttaa ei voitu ladata: {1}"
 msgstr "{0} maps could not be downloaded: {1}"
 
-#: lib/ui/maps_screen.dart:258
+#: lib/ui/maps_screen.dart:260
 msgid "Valitse karttapaketti (.zip tai .pmtiles)"
 msgstr "Choose a map package (.zip or .pmtiles)"
 
 #. {0} = errorText(e)
-#: lib/ui/maps_screen.dart:290
+#: lib/ui/maps_screen.dart:292
 msgid "Karttapakettia ei voitu tuoda: {0}"
 msgstr "Could not import the map package: {0}"
 
 #. {0} = r.imported.length
-#: lib/ui/maps_screen.dart:305 lib/ui/maps_screen.dart:318
+#: lib/ui/maps_screen.dart:307 lib/ui/maps_screen.dart:320
 msgid "Tuotu {0} karttaa."
 msgstr "Imported {0} maps."
 
 #. {0} = r.checksums
-#: lib/ui/maps_screen.dart:307
+#: lib/ui/maps_screen.dart:309
 msgid ""
 "Tarkistetaulukko tuotu: {0} karttatiedoston tarkisteet. Kartat voi "
 "nyt tarkistaa ilman verkkoa."
@@ -8122,16 +8395,16 @@ msgstr ""
 "Checksum table imported: checksums for {0} map files. Maps can now be "
 "verified without a connection."
 
-#: lib/ui/maps_screen.dart:310
+#: lib/ui/maps_screen.dart:312
 msgid "Tiedostosta ei löytynyt karttoja."
 msgstr "No maps found in the file."
 
-#: lib/ui/maps_screen.dart:318
+#: lib/ui/maps_screen.dart:320
 msgid "Karttoja ei tuotu"
 msgstr "No maps imported"
 
 #. {0} = res.unverified.join(', ')
-#: lib/ui/maps_screen.dart:331
+#: lib/ui/maps_screen.dart:333
 msgid ""
 "Tarkistamatta tuotu: {0}. Ne merkitään tarkistamattomiksi, ja "
 "sovellus tarjoaa tarkistettua versiota, kun olet verkossa."
@@ -8139,29 +8412,29 @@ msgstr ""
 "Imported without verification: {0}. They are marked as unverified, "
 "and the app offers a verified version when you are online."
 
-#: lib/ui/maps_screen.dart:339
+#: lib/ui/maps_screen.dart:341
 msgid "Ohitettu:"
 msgstr "Skipped:"
 
-#: lib/ui/maps_screen.dart:359
+#: lib/ui/maps_screen.dart:361
 msgid "Tarkistus epäonnistui"
 msgstr "Verification failed"
 
-#: lib/ui/maps_screen.dart:367
+#: lib/ui/maps_screen.dart:369
 msgid "Karttaluetteloa ei ole vielä haettu, joten karttaa ei voi tarkistaa:"
 msgstr "The map list hasn't been fetched yet, so the map can't be checked:"
 
-#: lib/ui/maps_screen.dart:369
+#: lib/ui/maps_screen.dart:371
 msgid "Tarkistetta ei löytynyt verkostakaan (tai yhteyttä ei ole):"
 msgstr ""
 "No matching checksum was found online either (or there is no "
 "connection):"
 
-#: lib/ui/maps_screen.dart:370
+#: lib/ui/maps_screen.dart:372
 msgid "Tarkiste ei vastaa yhtään tunnettua Gievran karttaa:"
 msgstr "The checksum doesn't match any known Gievra map:"
 
-#: lib/ui/maps_screen.dart:377
+#: lib/ui/maps_screen.dart:379
 msgid ""
 "Tiedosto voi olla vioittunut tai muokattu, tai se on "
 "karttajulkaisusta, jota sovellus ei vielä tunne. Tarkistamaton kartta "
@@ -8171,29 +8444,29 @@ msgstr ""
 "the app doesn't know yet. An unverified map may show incorrect "
 "information."
 
-#: lib/ui/maps_screen.dart:388
+#: lib/ui/maps_screen.dart:390
 msgid "Tuo tarkistamatta"
 msgstr "Import without verifying"
 
-#: lib/ui/maps_screen.dart:393
+#: lib/ui/maps_screen.dart:395
 msgid "Tarkista verkosta"
 msgstr "Check online"
 
-#: lib/ui/maps_screen.dart:402
+#: lib/ui/maps_screen.dart:404
 msgid "ei karttatiedosto (.pmtiles) eikä karttapaketti (.zip)"
 msgstr "not a map file (.pmtiles) or map package (.zip)"
 
-#: lib/ui/maps_screen.dart:403
+#: lib/ui/maps_screen.dart:405
 msgid "karttaluettelo ei kelpaa"
 msgstr "the map list is not valid"
 
-#: lib/ui/maps_screen.dart:404
+#: lib/ui/maps_screen.dart:406
 msgid "tiedosto on vajaa (lataus jäi kesken). Lataa se uudelleen."
 msgstr ""
 "the file is incomplete (the download was cut short). Download it "
 "again."
 
-#: lib/ui/maps_screen.dart:406
+#: lib/ui/maps_screen.dart:408
 msgid ""
 "tiedosto ei vastaa karttaluettelon versiota: se on vioittunut tai eri "
 "karttajulkaisusta. Lataa se uudelleen."
@@ -8201,11 +8474,11 @@ msgstr ""
 "the file doesn't match the version in the map list: it is damaged or "
 "from another map release. Download it again."
 
-#: lib/ui/maps_screen.dart:408
+#: lib/ui/maps_screen.dart:410
 msgid "tuntematon kartta: tarkiste ei vastaa yhtään Gievran karttaa"
 msgstr "unknown map: the checksum doesn't match any Gievra map"
 
-#: lib/ui/maps_screen.dart:410
+#: lib/ui/maps_screen.dart:412
 msgid ""
 "karttaa ei voi tarkistaa ilman karttaluetteloa. Avaa Kartat kerran "
 "verkkoyhteydellä ja yritä uudelleen."
@@ -8213,7 +8486,7 @@ msgstr ""
 "the map can't be checked without the map list. Open Maps once with an "
 "internet connection and try again."
 
-#: lib/ui/maps_screen.dart:412
+#: lib/ui/maps_screen.dart:414
 msgid ""
 "samanniminen tarkistettu kartta on jo ladattu, eikä tarkistamaton "
 "korvaa sitä"
@@ -8221,31 +8494,31 @@ msgstr ""
 "a verified map with the same name is already downloaded, and an "
 "unverified one won't replace it"
 
-#: lib/ui/maps_screen.dart:420
+#: lib/ui/maps_screen.dart:422
 msgid "Tuodaan…"
 msgstr "Importing…"
 
-#: lib/ui/maps_screen.dart:420
+#: lib/ui/maps_screen.dart:422
 msgid "Tuo karttapaketti tiedostosta"
 msgstr "Import a map package from a file"
 
-#: lib/ui/maps_screen.dart:444
+#: lib/ui/maps_screen.dart:446
 msgid "Verkosta"
 msgstr "Online"
 
-#: lib/ui/maps_screen.dart:446
+#: lib/ui/maps_screen.dart:448
 msgid "Tiedostosta"
 msgstr "From file"
 
-#: lib/ui/maps_screen.dart:447
+#: lib/ui/maps_screen.dart:449
 msgid "Ladatut"
 msgstr "Downloaded"
 
-#: lib/ui/maps_screen.dart:469
+#: lib/ui/maps_screen.dart:471
 msgid "Haetaan karttaluetteloa…"
 msgstr "Fetching the map list…"
 
-#: lib/ui/maps_screen.dart:480
+#: lib/ui/maps_screen.dart:482
 msgid ""
 "Offline-kartat näyttävät reitin kartalla ja auttavat korjaamaan sen "
 "poluille. Kartat tallentuvat vain puhelimeen; sijaintiasi ei lähetetä "
@@ -8254,80 +8527,80 @@ msgstr ""
 "Offline maps show the route on a map and help correct it to paths. "
 "Maps are stored on the phone only; your location is not sent anywhere."
 
-#: lib/ui/maps_screen.dart:486
+#: lib/ui/maps_screen.dart:488
 msgid "Lataa alue"
 msgstr "Download an area"
 
-#: lib/ui/maps_screen.dart:493 lib/ui/places_screen.dart:757
+#: lib/ui/maps_screen.dart:495 lib/ui/places_screen.dart:762
 msgid "Haetaan sijaintia…"
 msgstr "Finding location…"
 
-#: lib/ui/maps_screen.dart:493
+#: lib/ui/maps_screen.dart:495
 msgid "Käytä nykyistä sijaintia"
 msgstr "Use current location"
 
-#: lib/ui/maps_screen.dart:500
+#: lib/ui/maps_screen.dart:502
 msgid "Nykyinen sijainti"
 msgstr "Current location"
 
-#: lib/ui/maps_screen.dart:501
+#: lib/ui/maps_screen.dart:503
 msgid "Päivitä"
 msgstr "Update"
 
 #. {0} = _radius.round()
-#: lib/ui/maps_screen.dart:504
+#: lib/ui/maps_screen.dart:506
 msgid "Etäisyys joka suuntaan: {0} km"
 msgstr "Distance in every direction: {0} km"
 
-#: lib/ui/maps_screen.dart:513
+#: lib/ui/maps_screen.dart:515
 msgid "Juoksu ja kävely 20 km, pyöräily 100 km. Merialueet jäävät pois."
 msgstr "Running and walking 20 km, cycling 100 km. Sea areas are left out."
 
-#: lib/ui/maps_screen.dart:533
+#: lib/ui/maps_screen.dart:535
 msgid "Alueen korkeustiedot on ladattu ✓"
 msgstr "Elevation data for the area downloaded ✓"
 
 #. {0} = fmtBytes(elevSize)
-#: lib/ui/maps_screen.dart:534
+#: lib/ui/maps_screen.dart:536
 msgid "Lataa korkeustiedot · {0}"
 msgstr "Download elevation data · {0}"
 
-#: lib/ui/maps_screen.dart:545
+#: lib/ui/maps_screen.dart:547
 msgid "Korkeustiedot karttojen mukana"
 msgstr "Elevation data with maps"
 
-#: lib/ui/maps_screen.dart:547
+#: lib/ui/maps_screen.dart:549
 msgid "Nousut ja korkeusprofiili reitille. Suomi: Maanmittauslaitos."
 msgstr ""
 "Climbs and an elevation profile for routes. Finland: National Land "
 "Survey."
 
-#: lib/ui/maps_screen.dart:559
+#: lib/ui/maps_screen.dart:561
 msgid "Maa"
 msgstr "Country"
 
-#: lib/ui/maps_screen.dart:602 lib/ui/maps_screen.dart:731 lib/ui/maps_screen.dart:738
+#: lib/ui/maps_screen.dart:604 lib/ui/maps_screen.dart:733 lib/ui/maps_screen.dart:740
 msgid "Koko Suomi"
 msgstr "All of Finland"
 
 #. {0} = c.label(uiLang)
-#: lib/ui/maps_screen.dart:602 lib/ui/maps_screen.dart:731
+#: lib/ui/maps_screen.dart:604 lib/ui/maps_screen.dart:733
 msgid "Koko maa: {0}"
 msgstr "All of {0}"
 
 #. {0} = fmtBytes(all.size)
-#: lib/ui/maps_screen.dart:603
+#: lib/ui/maps_screen.dart:605
 msgid "Yksi tiedosto, {0}"
 msgstr "One file, {0}"
 
 #. {0} = fmtBytes(_used)
-#: lib/ui/maps_screen.dart:612 lib/ui/maps_screen.dart:765 lib/ui/maps_screen.dart:849
+#: lib/ui/maps_screen.dart:614 lib/ui/maps_screen.dart:767 lib/ui/maps_screen.dart:851
 msgid "Ladattu: {0}"
 msgstr "Downloaded: {0}"
 
 #. {0} = MapCredits.osm
 #. {1} = c.osmDate
-#: lib/ui/maps_screen.dart:616
+#: lib/ui/maps_screen.dart:618
 msgid ""
 "Karttatiedot {0} ({1}), lisenssi ODbL. Kuntarajat: Tilastokeskus, CC "
 "BY 4.0."
@@ -8338,56 +8611,56 @@ msgstr ""
 #. {0} = MapCredits.osm
 #. {1} = c.osmDate
 #. {2} = c.boundaries
-#: lib/ui/maps_screen.dart:620
+#: lib/ui/maps_screen.dart:622
 msgid "Karttatiedot {0} ({1}), lisenssi ODbL. Aluerajat: {2}."
 msgstr "Map data {0} ({1}), licence ODbL. Area boundaries: {2}."
 
 #. {0} = elevSourceText(c.elevSource)
-#: lib/ui/maps_screen.dart:630
+#: lib/ui/maps_screen.dart:632
 msgid "Korkeustiedot: {0}."
 msgstr "Elevation data: {0}."
 
 #. {0} = _selected.length
 #. {1} = mapSizeText(store.allPacks.where((x) => _selected.contains(x.file)))
-#: lib/ui/maps_screen.dart:656
+#: lib/ui/maps_screen.dart:658
 msgid "Lataa valitut ({0}) · {1}"
 msgstr "Download selected ({0}) · {1}"
 
-#: lib/ui/maps_screen.dart:675 lib/ui/places_screen.dart:287
+#: lib/ui/maps_screen.dart:677 lib/ui/places_screen.dart:292
 msgid "Karttaluetteloa ei saatu. Tarkista verkkoyhteys."
 msgstr "Could not get the map list. Check your network connection."
 
-#: lib/ui/maps_screen.dart:683 lib/ui/record_screen.dart:300 lib/ui/record_screen.dart:385
+#: lib/ui/maps_screen.dart:685 lib/ui/record_screen.dart:300 lib/ui/record_screen.dart:385
 msgid "Yritä uudelleen"
 msgstr "Try again"
 
-#: lib/ui/maps_screen.dart:686
+#: lib/ui/maps_screen.dart:688
 msgid "Tuo tiedostosta"
 msgstr "Import from file"
 
-#: lib/ui/maps_screen.dart:725
+#: lib/ui/maps_screen.dart:727
 msgid "tarkistamaton"
 msgstr "unverified"
 
 #. {0} = _withCountry(e.label(uiLang), c.country)
-#: lib/ui/maps_screen.dart:736
+#: lib/ui/maps_screen.dart:738
 msgid "{0}: korkeustiedot"
 msgstr "{0}: elevation"
 
-#: lib/ui/maps_screen.dart:745
+#: lib/ui/maps_screen.dart:747
 msgid "Poistetaanko kaikki kartat?"
 msgstr "Delete all maps?"
 
 #. {0} = fmtBytes(_used)
-#: lib/ui/maps_screen.dart:746
+#: lib/ui/maps_screen.dart:748
 msgid "{0} vapautuu. Kartat voi ladata tai tuoda myöhemmin uudelleen."
 msgstr "{0} will be freed. You can download or import the maps again later."
 
-#: lib/ui/maps_screen.dart:749
+#: lib/ui/maps_screen.dart:751
 msgid "Poista kaikki"
 msgstr "Delete all"
 
-#: lib/ui/maps_screen.dart:766
+#: lib/ui/maps_screen.dart:768
 msgid ""
 "Poista kartat, joita et tarvitse (esim. matkan jälkeen), niin tilaa "
 "vapautuu."
@@ -8395,24 +8668,24 @@ msgstr "Delete maps you no longer need (e.g. after a trip) to free up space."
 
 #. {0} = _outdated.length
 #. {1} = fmtBytes(_outdated.fold<int>(0, (a, x) => a + x.size))
-#: lib/ui/maps_screen.dart:773
+#: lib/ui/maps_screen.dart:775
 msgid "Päivitä kartat ({0}) · {1}"
 msgstr "Update maps ({0}) · {1}"
 
-#: lib/ui/maps_screen.dart:784
+#: lib/ui/maps_screen.dart:786
 msgid "Ei ladattuja karttoja."
 msgstr "No downloaded maps."
 
 #. {0} = fmtBytes(size)
-#: lib/ui/maps_screen.dart:796
+#: lib/ui/maps_screen.dart:798
 msgid "{0} · uudempi versio saatavilla"
 msgstr "{0} · newer version available"
 
-#: lib/ui/maps_screen.dart:816 lib/whats_new.dart:42
+#: lib/ui/maps_screen.dart:818 lib/whats_new.dart:42
 msgid "Kuntosalit kartalla"
 msgstr "Gyms on the map"
 
-#: lib/ui/maps_screen.dart:818
+#: lib/ui/maps_screen.dart:820
 msgid ""
 "Kuntosalit ja ulkokuntosalit reittikartalla, kun lähennät. Napauta "
 "merkkiä, niin näet nimen."
@@ -8420,11 +8693,11 @@ msgstr ""
 "Gyms and outdoor gyms on the route map when you zoom in. Tap a marker "
 "to see its name."
 
-#: lib/ui/maps_screen.dart:826
+#: lib/ui/maps_screen.dart:828
 msgid "Poista kaikki kartat"
 msgstr "Delete all maps"
 
-#: lib/ui/maps_screen.dart:839
+#: lib/ui/maps_screen.dart:841
 msgid ""
 "Tuo kartat tiedostosta, kun verkkolataus ei onnistu tai kartat ovat "
 "jo toisella laitteella: karttapaketti (.zip) tai yksittäinen kartta "
@@ -8442,37 +8715,37 @@ msgstr ""
 #. {0} = have
 #. {1} = packs.length
 #. {2} = fmtBytes(size)
-#: lib/ui/maps_screen.dart:884
+#: lib/ui/maps_screen.dart:886
 msgid "{0}/{1} ladattu · {2}"
 msgstr "{0}/{1} downloaded · {2}"
 
-#: lib/ui/maps_screen.dart:901
+#: lib/ui/maps_screen.dart:903
 msgid "Valitse koko maakunta"
 msgstr "Select the whole region"
 
-#: lib/ui/maps_screen.dart:901
+#: lib/ui/maps_screen.dart:903
 msgid "Valitse koko alue"
 msgstr "Select the whole area"
 
-#: lib/ui/maps_screen.dart:940
+#: lib/ui/maps_screen.dart:942
 msgid "Puretaan pakettia…"
 msgstr "Unpacking…"
 
-#: lib/ui/maps_screen.dart:941
+#: lib/ui/maps_screen.dart:943
 msgid "Haetaan tarkisteita verkosta…"
 msgstr "Fetching checksums online…"
 
-#: lib/ui/maps_screen.dart:942
+#: lib/ui/maps_screen.dart:944
 msgid "Tallennetaan…"
 msgstr "Saving…"
 
-#: lib/ui/maps_screen.dart:943
+#: lib/ui/maps_screen.dart:945
 msgid "Tarkistetaan karttaa…"
 msgstr "Verifying the map…"
 
 #. {0} = fmtBytes(got)
 #. {1} = fmtBytes(total)
-#: lib/ui/maps_screen.dart:1004
+#: lib/ui/maps_screen.dart:1006
 msgid "Ladataan karttoja: {0} / {1}"
 msgstr "Downloading maps: {0} / {1}"
 
@@ -8957,75 +9230,83 @@ msgstr "Create custom exercise \"{0}\""
 msgid "Lähimpien liikuntapaikkojen näyttämiseen"
 msgstr "To show the nearest places to exercise"
 
-#: lib/ui/places_screen.dart:162
+#: lib/ui/places_screen.dart:164
 msgid "Sijaintilupaa ei annettu. Voit silti selata karttaa."
 msgstr "Location permission was not given. You can still browse the map."
 
-#: lib/ui/places_screen.dart:163
+#: lib/ui/places_screen.dart:165
+msgid "Sijaintilupaa ei annettu. Voit valita kartat itse."
+msgstr "Location permission was not given. You can choose the maps yourself."
+
+#: lib/ui/places_screen.dart:167
 msgid "Sijaintia ei löytynyt. Voit silti selata karttaa."
 msgstr "Location not found. You can still browse the map."
 
-#: lib/ui/places_screen.dart:241
+#: lib/ui/places_screen.dart:168
+msgid "Sijaintia ei löytynyt. Voit valita kartat itse."
+msgstr "Location not found. You can choose the maps yourself."
+
+#: lib/ui/places_screen.dart:246
 msgid "Sivua ei voitu avata."
 msgstr "The page could not be opened."
 
-#: lib/ui/places_screen.dart:256
+#: lib/ui/places_screen.dart:261
 msgid "Karttasovellusta ei löytynyt tästä puhelimesta."
 msgstr "No maps app was found on this phone."
 
-#: lib/ui/places_screen.dart:415 lib/ui/places_screen.dart:470
+#: lib/ui/places_screen.dart:420 lib/ui/places_screen.dart:475
 msgid "Oma sijainti"
 msgstr "My location"
 
-#: lib/ui/places_screen.dart:509 lib/ui/places_screen.dart:760
+#: lib/ui/places_screen.dart:514 lib/ui/places_screen.dart:765
 msgid "Valitse kartat itse"
 msgstr "Choose maps yourself"
 
 #. {0} = pack.label(uiLang)
 #. {1} = mapSizeText([pack], overview: false)
-#: lib/ui/places_screen.dart:513 lib/ui/places_screen.dart:742
+#: lib/ui/places_screen.dart:518 lib/ui/places_screen.dart:747
 msgid "Lataa {0} · {1}"
 msgstr "Download {0} · {1}"
 
 #. {0} = fmtBytes(over.size)
-#: lib/ui/places_screen.dart:524
+#: lib/ui/places_screen.dart:529
 msgid "Lataa yleiskartta · {0}"
 msgstr "Download overview map · {0}"
 
-#: lib/ui/places_screen.dart:566
+#: lib/ui/places_screen.dart:571
 msgid "Reittiohjeet"
 msgstr "Directions"
 
-#: lib/ui/places_screen.dart:567
+#: lib/ui/places_screen.dart:572
 msgid "Tiedot ja arvostelut"
 msgstr "Info and reviews"
 
-#: lib/ui/places_screen.dart:592
+#: lib/ui/places_screen.dart:597
 msgid "Kotisivu"
 msgstr "Website"
 
-#: lib/ui/places_screen.dart:617
+#: lib/ui/places_screen.dart:622
 msgid "Lähimmät"
 msgstr "Nearest"
 
-#: lib/ui/places_screen.dart:617
+#: lib/ui/places_screen.dart:622
 msgid "Lähimmät kartan keskeltä"
 msgstr "Nearest to the map centre"
 
-#: lib/ui/places_screen.dart:626
+#: lib/ui/places_screen.dart:631
 msgid "Valitse ylhäältä, mitä paikkoja näytetään."
 msgstr "Choose above which places to show."
 
-#: lib/ui/places_screen.dart:627
+#: lib/ui/places_screen.dart:632
 msgid "Ladatuista kartoista ei löytynyt näitä paikkoja läheltä."
 msgstr "No places like these were found nearby in the downloaded maps."
 
-#: lib/ui/places_screen.dart:645
+#: lib/ui/places_screen.dart:650
 msgid "Paikat ovat OpenStreetMapista, ja osa voi puuttua."
 msgstr "The places come from OpenStreetMap, and some may be missing."
 
 #. {0} = numDate(DateTime.parse(_lipas!.date), year: true)
-#: lib/ui/places_screen.dart:647
+#: lib/ui/places_screen.dart:652
 msgid ""
 "Paikat: OpenStreetMap ja Suomessa Lipas (Jyväskylän yliopisto, CC BY "
 "4.0, tiedot {0}). Osa voi puuttua, eikä latujen kuntoa näy."
@@ -9034,11 +9315,11 @@ msgstr ""
 "Jyväskylä, CC BY 4.0, data from {0}). Some may be missing, and ski "
 "trail conditions are not shown."
 
-#: lib/ui/places_screen.dart:676
+#: lib/ui/places_screen.dart:681
 msgid "Tai etsi ilman latausta"
 msgstr "Or search without downloading"
 
-#: lib/ui/places_screen.dart:679
+#: lib/ui/places_screen.dart:684
 msgid ""
 "Haku avautuu puhelimesi karttasovelluksessa. Gievra ei anna sille "
 "sijaintiasi."
@@ -9046,35 +9327,35 @@ msgstr ""
 "The search opens in your phone's maps app. Gievra does not give it "
 "your location."
 
-#: lib/ui/places_screen.dart:689
+#: lib/ui/places_screen.dart:694
 msgid "Kuntosalit"
 msgstr "Gyms"
 
-#: lib/ui/places_screen.dart:690
+#: lib/ui/places_screen.dart:695
 msgid "Ulkokuntosalit"
 msgstr "Outdoor gyms"
 
-#: lib/ui/places_screen.dart:691
+#: lib/ui/places_screen.dart:696
 msgid "Urheilukentät"
 msgstr "Sports fields"
 
-#: lib/ui/places_screen.dart:692
+#: lib/ui/places_screen.dart:697
 msgid "Uimapaikat"
 msgstr "Swimming spots"
 
-#: lib/ui/places_screen.dart:693
+#: lib/ui/places_screen.dart:698
 msgid "Laavut"
 msgstr "Lean-tos"
 
-#: lib/ui/places_screen.dart:694
+#: lib/ui/places_screen.dart:699
 msgid "Hiihtoladut"
 msgstr "Ski trails"
 
-#: lib/ui/places_screen.dart:718
+#: lib/ui/places_screen.dart:723
 msgid "Lataa ensin kartta"
 msgstr "Download a map first"
 
-#: lib/ui/places_screen.dart:725
+#: lib/ui/places_screen.dart:730
 msgid ""
 "Kartalla näkyvät kuntosalit, kentät, uimapaikat, laavut ja muut "
 "liikuntapaikat. Kartta toimii ladattuna ilman verkkoa, eikä "
@@ -9084,12 +9365,12 @@ msgstr ""
 "to exercise. Once downloaded, it works offline, and your location is "
 "not sent anywhere."
 
-#: lib/ui/places_screen.dart:757
+#: lib/ui/places_screen.dart:762
 msgid "Etsi oma alueeni"
 msgstr "Find my area"
 
 #. {0} = g.length
-#: lib/ui/places_screen.dart:851
+#: lib/ui/places_screen.dart:856
 msgid "{0} paikkaa, lähennä"
 msgstr "{0} places, zoom in"
 
@@ -9467,7 +9748,7 @@ msgstr ""
 msgid "Viikon kuorma (sarjaa viikossa)"
 msgstr "Weekly volume (sets per week)"
 
-#: lib/ui/program_view.dart:506 lib/ui/program_view.dart:527 lib/ui/stats_tabs.dart:137
+#: lib/ui/program_view.dart:506 lib/ui/program_view.dart:527
 msgid "toteutunut tällä viikolla"
 msgstr "done this week"
 
@@ -11451,6 +11732,14 @@ msgstr "activity"
 msgid "Ei treenejä tällä viikolla."
 msgstr "No workouts this week."
 
+#: lib/ui/stats_tabs.dart:128
+msgid "Ei treenejä."
+msgstr "No workouts."
+
+#: lib/ui/stats_tabs.dart:137
+msgid "toteutunut"
+msgstr "done"
+
 #: lib/ui/stats_tabs.dart:202
 msgid "uusi"
 msgstr "new"
@@ -11905,68 +12194,68 @@ msgstr "Allowed {0}–{1}"
 msgid "Tarkista luku"
 msgstr "Check the number"
 
-#: lib/ui/widgets.dart:747
+#: lib/ui/widgets.dart:782
 msgid "Pieni"
 msgstr "Small"
 
-#: lib/ui/widgets.dart:747
+#: lib/ui/widgets.dart:782
 msgid "Normaali"
 msgstr "Normal"
 
-#: lib/ui/widgets.dart:747
+#: lib/ui/widgets.dart:782
 msgid "Suuri"
 msgstr "Large"
 
-#: lib/ui/widgets.dart:846
+#: lib/ui/widgets.dart:881
 msgid "Muokataanko tallennettua treeniä?"
 msgstr "Edit the saved workout?"
 
-#: lib/ui/widgets.dart:847
+#: lib/ui/widgets.dart:882
 msgid "Treeni on merkitty valmiiksi. Muutokset tallentuvat sen tiedostoon."
 msgstr "The workout is marked as done. Changes are saved to its file."
 
-#: lib/ui/widgets.dart:865
+#: lib/ui/widgets.dart:900
 msgid "Tallennettu treeni: muokkaa"
 msgstr "Saved workout: edit"
 
-#: lib/ui/widgets.dart:895
+#: lib/ui/widgets.dart:930
 msgid "Mikä laji tämä on?"
 msgstr "Which activity is this?"
 
-#: lib/ui/widgets.dart:913
+#: lib/ui/widgets.dart:948
 msgid "Ohita, älä tuo"
 msgstr "Skip, don't import"
 
 #. {0} = n
-#: lib/ui/widgets.dart:1025
+#: lib/ui/widgets.dart:1060
 msgid "🩹 Vammatauko päällä · {0}. päivä"
 msgstr "🩹 Injury break on · day {0}"
 
 #. {0} = n
-#: lib/ui/widgets.dart:1027
+#: lib/ui/widgets.dart:1062
 msgid "🤒 Sairastauko päällä · {0}. päivä"
 msgstr "🤒 Sick break on · day {0}"
 
 #. {0} = n
-#: lib/ui/widgets.dart:1028
+#: lib/ui/widgets.dart:1063
 msgid "🏖 Loma päällä · {0}. päivä"
 msgstr "🏖 Holiday on · day {0}"
 
-#: lib/ui/widgets.dart:1048
+#: lib/ui/widgets.dart:1083
 msgid "Treenaa ja liiku kevyesti. Tauko jatkuu, kunnes lopetat sen itse."
 msgstr "Train and move lightly. The break continues until you end it yourself."
 
 #. {0} = shortDate(p.end!)
-#: lib/ui/widgets.dart:1049
+#: lib/ui/widgets.dart:1084
 msgid "Treenaa ja liiku kevyesti. Tauko päättyy {0} jälkeen."
 msgstr "Train and move lightly. The break ends after {0}."
 
 #. {0} = names
-#: lib/ui/widgets.dart:1082
+#: lib/ui/widgets.dart:1117
 msgid "🩹 Vammatila: {0}"
 msgstr "🩹 Injury mode: {0}"
 
-#: lib/ui/widgets.dart:1087
+#: lib/ui/widgets.dart:1122
 msgid ""
 "Merkityt liikkeet: 🩹 kevennä, ⚠️ vältä. Kipu yli 3–5/10? Lopeta liike "
 "tai vaihda se."
@@ -11974,16 +12263,16 @@ msgstr ""
 "Marked exercises: 🩹 go lighter, ⚠️ avoid. Pain above 3–5/10? Stop the "
 "exercise or swap it."
 
-#: lib/ui/widgets.dart:1101
+#: lib/ui/widgets.dart:1136
 msgid "vältä"
 msgstr "avoid"
 
 #. {0} = exerciseLabel(st.substitute!)
-#: lib/ui/widgets.dart:1101
+#: lib/ui/widgets.dart:1136
 msgid "korvaava: {0}"
 msgstr "alternative: {0}"
 
-#: lib/ui/widgets.dart:1103
+#: lib/ui/widgets.dart:1138
 msgid "kevennä (vammatila)"
 msgstr "go lighter (injury mode)"
 

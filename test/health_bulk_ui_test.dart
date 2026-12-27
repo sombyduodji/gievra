@@ -16,6 +16,7 @@ const _ch = MethodChannel('fi.somby.gievra/health');
 void main() {
   final calls = <MethodCall>[];
   var allow = false;
+  var history = false; // laite tukee historialupaa, eikä sitä ole annettu
   var failAfter = -1; // rangeStats heittää tämän monennen kutsun jälkeen (-1 = ei koskaan)
   final now = DateTime.now();
   List<Map<String, Object?>> sessions(int n) => [
@@ -38,6 +39,7 @@ void main() {
     debugSetCatalog('fi', const {});
     calls.clear();
     allow = false;
+    history = false;
     failAfter = -1;
     list = sessions(3);
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(_ch, (call) async {
@@ -45,10 +47,12 @@ void main() {
       switch (call.method) {
         case 'status':
           return 'available';
-        case 'request' || 'granted':
+        case 'request':
           return allow;
+        case 'granted':
+          return allow && !(history && (call.arguments as Map)['history'] == true);
         case 'historyAvailable':
-          return false;
+          return history;
         case 'sessionList':
           return list;
         case 'rangeStats':
@@ -108,6 +112,20 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
     expect(find.text('3 uutta harjoitusta'), findsOneWidget);
+  });
+
+  testWidgets('Historialupa kysytään vasta omasta painikkeestaan (yötesti 22.11.)', (tester) async {
+    history = true;
+    await open(tester);
+    allow = true;
+    await tester.tap(find.text('Anna lupa'));
+    await settle(tester);
+    bool asked(MethodCall c) => (c.arguments as Map)['history'] == true;
+    expect(calls.where((c) => c.method == 'request').map(asked), [false]);
+    expect(find.text('3 uutta harjoitusta'), findsOneWidget);
+    await tester.tap(find.text('Salli vanhempi historia'));
+    await settle(tester);
+    expect(calls.where((c) => c.method == 'request').map(asked), [false, true]);
   });
 
   testWidgets('Tuo-painikkeen kaksoisnapautus tuo kerran', (tester) async {

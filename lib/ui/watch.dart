@@ -147,7 +147,7 @@ class WatchCard extends StatelessWidget {
                   w.hrAvg,
                   (v) {
                     w.hrAvg = v;
-                    w.hrSource = 'käsin';
+                    w.hrSource = hrSourceAfterEdit(w, v);
                   },
                   def: 130,
                   max: 250,
@@ -164,7 +164,7 @@ class WatchCard extends StatelessWidget {
                   w.hrMax,
                   (v) {
                     w.hrMax = v;
-                    w.hrSource = 'käsin';
+                    w.hrSource = hrSourceAfterEdit(w, v);
                   },
                   def: 170,
                   max: 250,
@@ -220,6 +220,14 @@ class WatchCard extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Sykkeen lähde, kun keski- tai maksimisyke on juuri muutettu käsin arvoon [v] (null = tyhjennetty). Tyhjennys ei tee
+/// jäljelle jäävästä arvosta tai käyrästä käsin kirjattua; kun mitään ei jää, lähdettäkään ei ole (yötesti 21.11.).
+String? hrSourceAfterEdit(Workout w, int? v) {
+  if (v != null) return 'käsin';
+  if (w.hrAvg != null || w.hrMax != null) return w.hrSource;
+  return w.hrSeries != null && w.hrSource != 'käsin' ? w.hrSource : null;
 }
 
 /// Lyhyt rivi tuloksiin ja jakoon: "❤️ 142 / 178 · 🔥 520 kcal".

@@ -129,7 +129,7 @@ class _MapsScreenState extends State<MapsScreen> {
     try {
       // Ladatut ensin, kun karttoja on jo: ei verkkoyhteyttä ennen kuin Verkosta-välilehti avataan (käyttäjä 16.11.).
       if (widget.initialTab == null && (await store.installedFiles()).isEmpty && mounted) setState(() => _tab = 0);
-      err = await store.load(refresh: true, network: _tab == 0);
+      err = await store.load(refresh: true, network: _tab == 0, maxAge: MapStore.catalogMaxAge);
       if (_tab == 0) _fetched = true;
       loc = await lastLocation();
       _used = await store.usedBytes();
@@ -178,9 +178,9 @@ class _MapsScreenState extends State<MapsScreen> {
     _ => t('Hae kuntaa, kaupunkia tai maakuntaa'),
   };
   String _count(MapCatalog c, int n, String size) => switch (_unit(c)) {
-    'alue' => t('{0} aluetta · {1}', [n, size]),
-    'maakunta' => t('{0} maakuntaa · {1}', [n, size]),
-    _ => t('{0} kuntaa · {1}', [n, size]),
+    'alue' => n == 1 ? t('1 alue · {0}', [size]) : t('{0} aluetta · {1}', [n, size]),
+    'maakunta' => n == 1 ? t('1 maakunta · {0}', [size]) : t('{0} maakuntaa · {1}', [n, size]),
+    _ => n == 1 ? t('1 kunta · {0}', [size]) : t('{0} kuntaa · {1}', [n, size]),
   };
 
   /// Sijainti kerran (puhelimen tietämä tai GPS); ei tallennusta.
@@ -218,6 +218,8 @@ class _MapsScreenState extends State<MapsScreen> {
       child: Text(
         missing == 0
             ? t('Alueen kartat on ladattu ✓')
+            : missing == 1
+            ? (kunnat ? t('Lataa 1 kunta · {0}', [size]) : t('Lataa 1 kartta · {0}', [size]))
             : kunnat
             ? t('Lataa {0} kuntaa · {1}', [missing, size])
             : t('Lataa {0} karttaa · {1}', [missing, size]),
@@ -694,7 +696,7 @@ class _MapsScreenState extends State<MapsScreen> {
     setState(() => _loading = store.catalog == null);
     String? err;
     try {
-      err = await store.load(refresh: true);
+      err = await store.load(refresh: true, maxAge: MapStore.catalogMaxAge);
     } catch (e) {
       err = errorText(e);
     }

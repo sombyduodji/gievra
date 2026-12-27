@@ -147,8 +147,8 @@ class _HealthBulkImportScreenState extends State<HealthBulkImportScreen> with Wi
   Future<void> _ask({bool history = false}) async {
     _asking = true;
     try {
-      final h = history || await HealthConnect.historyAvailable();
-      await HealthConnect.request(import: true, history: h).catchError((_) => false);
+      // Vanhempi historia kysytään vain omasta painikkeestaan, ei ensimmäisessä lupakyselyssä (yötesti 22.11.).
+      await HealthConnect.request(import: true, history: history).catchError((_) => false);
     } finally {
       _asking = false;
     }

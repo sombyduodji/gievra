@@ -268,6 +268,10 @@ Every exercise name below is an exact catalog string. A list that has no hard av
 
 ---
 
+> Sovelluksen tekstit (27.12.2026): kohtien 2 ja 3 käyttäjälle näkyvä versio on tiedostossa lib/injury_data.dart
+> (`injuryGeneralRules`, `injuryRedFlags`), josta on jätetty pois lähdekoodit ja kehittäjälle kirjoitetut ohjeet
+> (mm. "Uudelleenarviointi" on siellä "Voinnin seuranta"). Kun muutat näitä kohtia, muuta sama sinne ja käännöksiin.
+
 ## 2. Yleiset säännöt (UI-teksti)
 
 **Kipuasteikko 0–10 harjoituksen aikana** (Silbernagelin kipuseurantamalli, S2; vyöhykkeet S29):
