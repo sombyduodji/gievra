@@ -341,6 +341,66 @@ void main() {
     expect(dailySteps.today, 1746);
   });
 
+  testWidgets('Health Connectista lisätty kävely päivittää etusivun askeleet heti, myös muokkaus ja poisto', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    var fetches = 0;
+    var delay = Duration.zero;
+    dailySteps.debugSource = (a, b) async {
+      fetches++;
+      await Future<void>.delayed(delay);
+      return {
+        today: (1746, ['Puhelimen askelmittari']),
+      };
+    };
+    dailySteps.debugRange = (s, e) async => 200;
+    // Testin oma kello ja oikeat tiedostotoiminnot vuorotellen.
+    Future<void> settle([int rounds = 15]) async {
+      for (var i = 0; i < rounds; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await settle();
+    expect(dailySteps.today, 1746);
+    final walk = Workout(date: today, title: 'Kävely')
+      ..activity = 'Kävely'
+      ..started = today
+      ..seconds = 3600
+      ..steps = 6000
+      ..healthSource = 'WalkingPad';
+    await tester.runAsync(() => store.save(walk));
+    await settle();
+    expect(dailySteps.today, 1746 + 6000 - 200);
+    expect(find.textContaining(RegExp(r'^7.?546$')), findsWidgets, reason: 'etusivulla ilman alas vetämistä');
+    // Muu muutos (muistiinpano) ei hae askeleita turhaan.
+    final before = fetches;
+    await tester.runAsync(() => store.save(walk.copy()..notes = 'x'));
+    await settle();
+    expect(fetches, before);
+    // Askelten muutos kesken haun ei katoa.
+    delay = const Duration(milliseconds: 150);
+    await tester.runAsync(() async {
+      final f = dailySteps.refresh();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      await store.save(walk.copy()..steps = 7000);
+      await f;
+    });
+    await settle(30);
+    expect(dailySteps.today, 1746 + 7000 - 200);
+    // Poisto: maton askeleet pois, vaikka Health Connectissa ei olisi päivältä muuta.
+    dailySteps.debugSource = (a, b) async => {};
+    await tester.runAsync(() => store.delete(today));
+    await settle();
+    expect(dailySteps.today, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Kalenterissa päivän askeleet kehänä; tänään keltaisella ilman kehystä', (tester) async {
     tester.view.physicalSize = const Size(1080, 4000);
     tester.view.devicePixelRatio = 2.7;

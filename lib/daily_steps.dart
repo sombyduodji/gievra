@@ -174,6 +174,66 @@ class DailySteps extends ChangeNotifier {
     return v.isEmpty ? null : (v.reduce((a, b) => a + b) / v.length).round();
   }
 
+  /// Laitteen sovelluksesta tuotujen liikuntojen askeleet päivittäin (viimeiset [_watchDays] päivää), kun päivän
+  /// luvut viimeksi haettiin. Null = seuranta ei ole käynnissä (etusivu ei auki).
+  Map<DateTime, String>? _seen;
+
+  /// Päivät, joiden luku lasketaan heti uudelleen, kun tuotu liikunta muuttuu. Vanhempia ei: Health Connect antaa
+  /// varmasti vain noin 30 päivää, ja vajaa vastaus korvaisi tallennetun luvun.
+  static const _watchDays = 30;
+  DateTime? _pendingFrom;
+
+  static Map<DateTime, String> _imported() {
+    final first = addDays(dateOnly(DateTime.now()), -(_watchDays - 1));
+    final parts = <DateTime, List<String>>{};
+    for (final w in store.workouts) {
+      if (w.date.isBefore(first) || w.activity == null || (w.healthSource?.isEmpty ?? true)) continue;
+      if ((w.steps ?? 0) <= 0) continue;
+      (parts[dateOnly(w.date)] ??= []).add('${w.startedAt}|${w.durationSec}|${w.steps}|${w.healthSource}');
+    }
+    return {for (final e in parts.entries) e.key: (e.value..sort()).join('\n')};
+  }
+
+  /// Etusivu seuraa treenejä: Health Connectista lisätty, muokattu tai poistettu liikunta muuttaa päivän askeleita
+  /// ([_withActivities]). Ennen luku päivittyi vasta alas vetämällä tai 15 minuutin haussa (käyttäjä 28.12.).
+  void watchWorkouts() {
+    _seen ??= _imported();
+    store.removeListener(_workoutsChanged);
+    store.addListener(_workoutsChanged);
+  }
+
+  void unwatchWorkouts() {
+    store.removeListener(_workoutsChanged);
+    _seen = null;
+    _pendingFrom = null;
+  }
+
+  void _workoutsChanged() {
+    final seen = _seen;
+    if (seen == null) return;
+    final now = _imported();
+    _seen = now;
+    final first = addDays(dateOnly(DateTime.now()), -(_watchDays - 1));
+    DateTime? from;
+    for (final d in {...seen.keys, ...now.keys}) {
+      if (d.isBefore(first) || seen[d] == now[d]) continue;
+      if (from == null || d.isBefore(from)) from = d;
+    }
+    if (from == null) return;
+    // Haku kesken: uusi haku heti sen jälkeen, ettei muutos jää huomaamatta.
+    if (loading) {
+      final p = _pendingFrom;
+      _pendingFrom = p == null || from.isBefore(p) ? from : p;
+      return;
+    }
+    unawaited(_refreshFrom(from));
+  }
+
+  Future<void> _refreshFrom(DateTime day) {
+    final week = addDays(dateOnly(DateTime.now()), -(stepsRefreshDays - 1));
+    return refresh(from: day.isBefore(week) ? day : week);
+  }
+
   Future<void> load() async {
     try {
       final text = await files.read(stepsFileName);
@@ -226,15 +286,17 @@ class DailySteps extends ChangeNotifier {
       for (var d = start; !d.isAfter(end); d = addDays(d, 1)) {
         var r = got[d];
         // Liikuntojen (esim. kävelymatto) puuttuvat askeleet mukaan.
+        final hadAdded = added.containsKey(d);
         final fixed = await _withActivities(d, r?.$1 ?? 0, r?.$2 ?? const []);
         if (fixed.$1 != (r?.$1 ?? 0)) r = fixed;
         final n = r?.$1 ?? 0;
         // Ei askeleita: tallennettu luku poistetaan vain viimeisiltä päiviltä (esim. vahingossa tallentunut ja
         // Health Connectista poistettu). Vanhempia ei: Health Connect antaa yleensä vain noin 30 päivää ennen
         // luvan antamista, ja vanhemmat päivät voivat tulla nollina, vaikka ne on tallennettu aiemmin.
+        // Myös päivä, jonka luku tuli vain nyt poistetusta liikunnasta.
         if (n <= 0) {
           final recent = !d.isBefore(addDays(dateOnly(DateTime.now()), -(stepsRefreshDays - 1)));
-          if (recent && r != null && days.containsKey(d)) {
+          if (recent && (r != null || hadAdded) && days.containsKey(d)) {
             days.remove(d);
             apps.remove(d);
             changed = true;
@@ -259,6 +321,9 @@ class DailySteps extends ChangeNotifier {
     } finally {
       loading = false;
       notifyListeners();
+      final again = _pendingFrom;
+      _pendingFrom = null;
+      if (again != null) unawaited(_refreshFrom(again));
     }
   }
 

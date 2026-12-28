@@ -572,6 +572,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    dailySteps.watchWorkouts(); // tuotu kävely: päivän askeleet heti ilman alas vetämistä
     _refreshSteps();
     _resume();
     WidgetsBinding.instance.addPostFrameCallback(
@@ -603,7 +604,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    dailySteps.stopTimer();
+    dailySteps
+      ..stopTimer()
+      ..unwatchWorkouts();
     super.dispose();
   }
 
