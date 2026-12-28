@@ -1145,6 +1145,14 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             ),
           if (_finished) HrDetails(w),
           if (_finished)
+            BeltRestoreRow(
+              w,
+              onChanged: () async {
+                if (mounted) setState(() {});
+                await _save();
+              },
+            ),
+          if (_finished)
             EffortFeelingCard(
               feeling: w.feeling,
               onFeeling: (v) async {
@@ -1194,9 +1202,9 @@ class SavedScreen extends StatefulWidget {
 
 class _SavedScreenState extends State<SavedScreen> {
   // Muokkauksen jälkeen tallennettu versio varastosta (muokkausnäkymä käsittelee kopiota).
-  Workout get workout =>
-      store.workouts.where((w) => w.date == widget.workout.date && w.session == widget.workout.session).firstOrNull ??
-      widget.workout;
+  Workout get workout => _stored ?? widget.workout;
+  Workout? get _stored =>
+      store.workouts.where((w) => w.date == widget.workout.date && w.session == widget.workout.session).firstOrNull;
 
   /// Liikelista muokattavaksi (lukittu kuten ennen: muokkaus kysyy ensin).
   Future<void> _edit() async {
@@ -1534,6 +1542,9 @@ class _SavedScreenState extends State<SavedScreen> {
 
   Future<void> _persist() async {
     if (!workout.isEmpty) await store.save(workout);
+    // Tallennus vaihtoi varaston treenin kopioon: sivu piirretään uudelleen, jotta seuraava muutos koskee sitä eikä
+    // vanhaa oliota (yötesti 28.12.: sykevyön tietojen palautus heti muokkauksen jälkeen ei tallentunut).
+    if (mounted) setState(() {});
   }
 
   Future<void> _changeFeeling() async {
@@ -1554,27 +1565,32 @@ class _SavedScreenState extends State<SavedScreen> {
   }
 
   /// Kellon tiedot: Health Connect -haku ja käsin syöttö (sama kortti kuin kirjauksessa) paneelissa.
-  Future<void> _editWatch() => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setSheet) => SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(18, 0, 18, 18 + MediaQuery.viewInsetsOf(ctx).bottom),
-          child: WatchCard(
-            w: workout,
-            withDuration: workout.activity == null,
-            onChanged: () async {
-              setSheet(() {});
-              setState(() {});
-              await _persist();
-            },
+  /// Paneelilla on oma kopio koko ajan: tallennus vaihtaa varaston treenin uuteen olioon, ja seuraava muutos ennen hitaan
+  /// tallennuksen valmistumista menisi muuten vanhaan ja katoaisi (yötesti 28.12.).
+  Future<void> _editWatch() {
+    final w = workout.copy();
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(18, 0, 18, 18 + MediaQuery.viewInsetsOf(ctx).bottom),
+            child: WatchCard(
+              w: w,
+              withDuration: w.activity == null,
+              onChanged: () async {
+                setSheet(() {});
+                if (!w.isEmpty) await store.save(w);
+                if (mounted) setState(() {});
+              },
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   /// Tallennettu tiedosto (polku ja Markdown) paneelissa.
   Future<void> _showFile() => showModalBottomSheet<void>(
@@ -1879,6 +1895,14 @@ class _SavedScreenState extends State<SavedScreen> {
                 },
               ),
             HrDetails(workout),
+            BeltRestoreRow(
+              workout,
+              current: () => _stored,
+              onChanged: () async {
+                await _persist();
+                if (mounted) setState(() {});
+              },
+            ),
             // Salitreenin liikkeet sarjoineen: sarjat "pilleinä" (käyttäjä 17.11.: modernimmaksi); lämmittelyt
             // himmeinä, ennätykset kultaisina, pudotussarja nuolella.
             if (workout.activity == null && workout.exercises.any((e) => e.sets.isNotEmpty)) ...[
@@ -2073,6 +2097,14 @@ class _SavedScreenState extends State<SavedScreen> {
               ),
             ),
             HrDetails(workout),
+            BeltRestoreRow(
+              workout,
+              current: () => _stored,
+              onChanged: () async {
+                await _persist();
+                if (mounted) setState(() {});
+              },
+            ),
           ],
           // Sykevyöllä kävelty (esim. kävelymatolla): laitteen askeleet ja matka Health Connectista.
           if (PadMatch.wanted(workout) && HealthImportButton.available)

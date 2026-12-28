@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'belt_data.dart';
 import 'hr_calc.dart';
 import 'l10n.dart';
 import 'models.dart';
@@ -217,6 +218,7 @@ void applyCandidate(Workout w, HealthCandidate c, {bool steps = false, int? chos
   final keepHr = !replace && (w.hrSource == 'sykevyö' || w.hrSource == 'käsin');
   final keepKcal = !replace && (w.kcalSource == 'syke' || w.kcalSource == 'käsin');
   if (!keepHr && (c.hrAvg != null || c.hrMax != null)) {
+    keepBelt(w);
     // Kellon syke korvaa vyön tai aiemman kellon käyrän: käyrä kellon lukemista (käyttäjä 15.11.: Oura näyttää
     // käyrän, Gievra vain keskisykkeen), muuten pois, ettei käyrä ja alueet näytä eri lukuja kuin keskisyke ja maksimi.
     final series = hrSeriesFor(w, c.hrSamples);
@@ -230,6 +232,7 @@ void applyCandidate(Workout w, HealthCandidate c, {bool steps = false, int? chos
     w.hrSource = 'kello';
   }
   if (!keepKcal && c.kcal != null) {
+    keepBelt(w);
     w.kcal = c.kcal;
     w.kcalSource = 'kello';
   }

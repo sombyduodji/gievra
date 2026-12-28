@@ -10,6 +10,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
+import 'belt_data.dart';
 import 'hr_calc.dart';
 import 'l10n.dart';
 import 'models.dart';
@@ -115,6 +116,22 @@ HrProfile? hrProfile() {
 /// kestävyys: Keytel 2005, ks. hr_calc.dart). Käsin kirjattuja ei korvata. Sykevyö voittaa kellon tiedot, koska
 /// se mittaa juuri tämän treenin rinnasta.
 void applyHeartRate(Workout w, HrStats s) {
+  // Käsin kirjattu voittaa vyön tai vyön tiedoista on jo kopio (treeniä jatkettiin): kopioon uusi mittaus.
+  final keep = s.series != null && (w.belt != null || w.hrSource == 'käsin' || w.kcalSource == 'käsin');
+  if (keep) {
+    final own = w.copy()
+      ..belt = null
+      ..hrSource = null
+      ..kcalSource = null;
+    _applyHeartRate(own, s);
+    keepBelt(own);
+    w.belt = own.belt;
+  }
+  _applyHeartRate(w, s);
+  if (keep && w.hrSource == 'sykevyö' && !canRestoreBelt(w)) w.belt = null;
+}
+
+void _applyHeartRate(Workout w, HrStats s) {
   final series = s.series;
   if (series != null) w.hrSeries = series;
   if (w.hrSource != 'käsin') {

@@ -68,7 +68,10 @@ class _Attachment {
 }
 
 /// Treenitiedoston terveystiedot: syke (keskisyke, maksimi, käyrä, lähde) ja kalorit.
-const reportHrKeys = {'kcal', 'kcal_source', 'hr_avg', 'hr_max', 'hr_source', 'hr_series'};
+const reportHrKeys = {
+  'kcal', 'kcal_source', 'hr_avg', 'hr_max', 'hr_source', 'hr_series', //
+  'belt_hr_avg', 'belt_hr_max', 'belt_kcal', 'belt_kcal_source', 'belt_series',
+};
 
 /// Asetusten henkilötiedot sykevyön kalorilaskentaan: syntymävuosi, sukupuoli, oma maksimisyke, palautumisraja
 /// (sykkeen mukainen tauko) ja kalorien oma korjaus.

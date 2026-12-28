@@ -102,6 +102,16 @@ class HrSeries {
   }
 }
 
+bool sameSeries(HrSeries? a, HrSeries? b) => identical(a, b) || (a != null && b != null && a.encode() == b.encode());
+
+/// Sykevyön mittaamat tiedot ennen muutosta (ks. belt_data.dart).
+class BeltData {
+  final int? hrAvg, hrMax, kcal;
+  final String? kcalSource;
+  final HrSeries? series;
+  const BeltData({this.hrAvg, this.hrMax, this.kcal, this.kcalSource, this.series});
+}
+
 /// Kalorilaskennan tiedot: syntymävuosi, sukupuoli, pituus ja paino.
 class HrProfile {
   final int birthYear, heightCm;

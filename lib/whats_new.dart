@@ -13,6 +13,12 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.7.9.4',
+    Icons.settings_backup_restore,
+    'Sykevyön tiedot takaisin',
+    'Jos muutat sykevyön mittaamaa sykettä tai kaloreita käsin tai korvaat ne kellon tiedoilla, Gievra säilyttää vyön omat tiedot. Voit palauttaa ne sykekäyrän alla olevasta painikkeesta milloin tahansa.',
+  ),
+  NewFeature(
     '0.7.9.2',
     Icons.translate,
     'Liikkeet ja ohjeet saameksi',

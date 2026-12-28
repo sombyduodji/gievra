@@ -845,6 +845,14 @@ class _ActivityScreenState extends State<ActivityScreen> {
     return workoutToMarkdown(w);
   }
 
+  /// Heti tallentuva muutos (kellon päivitys, sykevyön palautus): poistuttaessa ei enää kysytä tallennusta eikä
+  /// luvata hylätä jo tallennettua (yötesti 28.12.).
+  Future<void> _saveApplied() async {
+    final snap = _snapshot();
+    await store.save(w);
+    if (_baseline != null) _baseline = snap;
+  }
+
   bool get _dirty =>
       _swStart != null || _swAcc > Duration.zero || _swDone || _baseline == null || _snapshot() != _baseline;
 
@@ -1827,12 +1835,22 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       key: ValueKey('hc_${w.date}_${w.session}'),
                       w: w,
                       onApplied: () async {
-                        await store.save(w);
+                        await _saveApplied();
                         if (mounted) setState(() {});
                       },
                     ),
                 // Sykevyön käyrä ja sykealueet.
                 if (!_live) HrDetails(w),
+                if (!_live)
+                  BeltRestoreRow(
+                    w,
+                    onChanged: () async {
+                      if (store.onDay(w.date).any((x) => x.session == w.session && x.activity != null)) {
+                        await _saveApplied();
+                      }
+                      if (mounted) setState(() {});
+                    },
+                  ),
                 // Rasitus ja fiilis yhdessä kortissa sykkeen jälkeen (ennen kellon tiedot ja syke olivat välissä).
                 // Uudessa liikunnassa molemmat kysytään lopussa Treeni valmis -ikkunassa.
                 if (!_live && w.hrSeries == null) HrEffortRow(w),

@@ -1,6 +1,7 @@
+import 'belt_data.dart';
 import 'health.dart';
 import 'heart_rate.dart' show hrProfile, repairWalkKcal;
-import 'hr_calc.dart' show HrSeries;
+import 'hr_calc.dart' show BeltData, HrSeries;
 import 'l10n.dart';
 import 'models.dart';
 import 'session_compare.dart' show fmtDuration;
@@ -112,6 +113,7 @@ List<HcChange> hcChanges(Workout w, HealthCandidate c) {
 void applyHcChanges(Workout w, HealthCandidate c, Set<HcField> pick) {
   if (pick.isEmpty) return;
   if (pick.contains(HcField.hr)) {
+    keepBelt(w);
     final series = hrSeriesFor(w, c.hrSamples);
     w.hrSeries = series;
     w.hrAvg = c.hrAvg ?? w.hrAvg;
@@ -119,6 +121,7 @@ void applyHcChanges(Workout w, HealthCandidate c, Set<HcField> pick) {
     w.hrSource = 'kello';
   }
   if (pick.contains(HcField.kcal) && c.kcal != null) {
+    keepBelt(w);
     w.kcal = c.kcal;
     w.kcalSource = 'kello';
   }
@@ -139,6 +142,7 @@ void applyHcChanges(Workout w, HealthCandidate c, Set<HcField> pick) {
 class HcSnapshot {
   final int? hrAvg, hrMax, kcal, steps, seconds, minutes;
   final HrSeries? hrSeries;
+  final BeltData? belt;
   final String? hrSource, kcalSource, healthSource;
   final double? distanceKm;
   final bool watchTime, manualTime;
@@ -150,6 +154,7 @@ class HcSnapshot {
       seconds = w.seconds,
       minutes = w.minutes,
       hrSeries = w.hrSeries,
+      belt = w.belt,
       hrSource = w.hrSource,
       kcalSource = w.kcalSource,
       healthSource = w.healthSource,
@@ -166,6 +171,7 @@ class HcSnapshot {
       ..seconds = seconds
       ..minutes = minutes
       ..hrSeries = hrSeries
+      ..belt = belt
       ..hrSource = hrSource
       ..kcalSource = kcalSource
       ..healthSource = healthSource

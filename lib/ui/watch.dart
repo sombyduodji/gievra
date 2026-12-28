@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../belt_data.dart';
+import '../health_update.dart' show HcSnapshot;
 import '../models.dart';
 import '../sports.dart';
 import '../theme.dart';
@@ -129,6 +131,7 @@ class WatchCard extends StatelessWidget {
                   t('Kalorit (kcal)'),
                   w.kcal,
                   (v) {
+                    keepBelt(w);
                     w.kcal = v;
                     w.kcalSource = v == null ? null : 'käsin';
                   },
@@ -146,6 +149,7 @@ class WatchCard extends StatelessWidget {
                   t('Keskisyke (lyöntiä/min)'),
                   w.hrAvg,
                   (v) {
+                    keepBelt(w);
                     w.hrAvg = v;
                     w.hrSource = hrSourceAfterEdit(w, v);
                   },
@@ -163,6 +167,7 @@ class WatchCard extends StatelessWidget {
                   t('Maksimisyke (lyöntiä/min)'),
                   w.hrMax,
                   (v) {
+                    keepBelt(w);
                     w.hrMax = v;
                     w.hrSource = hrSourceAfterEdit(w, v);
                   },
@@ -218,6 +223,69 @@ class WatchCard extends StatelessWidget {
           }, style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
         ),
       ],
+    );
+  }
+}
+
+/// Sykevyön alkuperäisten tietojen palautus: näkyy vain, kun nykyiset eroavat vyön mittaamista (käyttäjä 27.12.).
+class BeltRestoreRow extends StatelessWidget {
+  final Workout w;
+  final Future<void> Function() onChanged;
+
+  /// Treeni, johon Kumoa vaikuttaa: tallennus vaihtaa varaston treenin kopioon, eikä [w] ole enää se, joka tallentuu.
+  /// null = treeni on poistettu sillä välin.
+  final Workout? Function()? current;
+  const BeltRestoreRow(this.w, {super.key, required this.onChanged, this.current});
+
+  @override
+  Widget build(BuildContext context) {
+    final b = w.belt;
+    if (b == null || !canRestoreBelt(w)) return const SizedBox.shrink();
+    final cs = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Material(
+        color: cs.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+        child: ListTile(
+          key: const ValueKey('beltRestore'),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          leading: Icon(Icons.settings_backup_restore, color: blueText(context)),
+          title: Text(t('Palauta sykevyön tiedot')),
+          subtitle: Text(
+            t('Vyö mittasi: {0}', [
+              [
+                t('ka {0} · max {1}', [b.hrAvg ?? '–', b.hrMax ?? '–']),
+                if (b.kcal != null) '${b.kcal}\u00A0kcal',
+              ].join(' · '),
+            ]),
+            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+          ),
+          onTap: () async {
+            if (!canRestoreBelt(w)) return; // nopea toinen napautus
+            final messenger = ScaffoldMessenger.of(context);
+            final before = HcSnapshot(w);
+            restoreBelt(w);
+            await onChanged();
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(t('Sykevyön tiedot palautettu')),
+                persist: false,
+                duration: const Duration(seconds: 6),
+                action: SnackBarAction(
+                  label: t('Kumoa'),
+                  onPressed: () async {
+                    final now = current == null ? w : current!();
+                    if (now == null) return;
+                    before.restore(now);
+                    await onChanged();
+                  },
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

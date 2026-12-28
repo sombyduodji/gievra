@@ -239,6 +239,10 @@ class Workout {
   /// kcalSource 'syke' (laskettu sykevyöstä) / 'kello' / 'käsin'. Tiedostossa hr_series, hr_source, kcal_source.
   HrSeries? hrSeries;
   String? hrSource, kcalSource;
+
+  /// Sykevyön alkuperäiset tiedot, kun niitä on muutettu (ks. belt_data.dart). Tiedostossa belt_hr_avg, belt_hr_max,
+  /// belt_kcal, belt_kcal_source ja belt_series; käyrä vain, jos se eroaa nykyisestä ("-" = vyöllä ei ollut käyrää).
+  BeltData? belt;
   int? steps; // askeleet (kävely ja muut kävelylajit, valinnainen)
 
   /// Kirjoitetaanko laskettu askelpituus tiedostoon: uusiin treeneihin kyllä, vanhoihin vain jos rivi oli jo
@@ -488,6 +492,13 @@ String workoutToMarkdown(Workout w) {
   // Käyrä yhdellä rivillä otsakkeessa: vanhemmat versiot ohittavat tuntemattoman avaimen (oma ##-osio näkyisi niille
   // liikkeenä).
   if (w.hrSeries case final s?) b.writeln('hr_series: ${s.encode()}');
+  if (w.belt case final o?) {
+    if (o.hrAvg != null) b.writeln('belt_hr_avg: ${o.hrAvg}');
+    if (o.hrMax != null) b.writeln('belt_hr_max: ${o.hrMax}');
+    if (o.kcal != null) b.writeln('belt_kcal: ${o.kcal}');
+    if (o.kcalSource != null) b.writeln('belt_kcal_source: ${o.kcalSource}');
+    if (!sameSeries(o.series, w.hrSeries)) b.writeln('belt_series: ${o.series?.encode() ?? '-'}');
+  }
   if (w.hcId case final id?) b.writeln('hc_id: $id');
   if (w.healthSource case final src?) {
     b.writeln('watch_source: Health Connect${src.isEmpty ? '' : ' ($src)'}');
@@ -652,6 +663,16 @@ Workout parseWorkout(String text, {DateTime? fallbackDate, int fallbackSession =
   if (meta['hr_source']?.trim() case final s? when sources.contains(s)) w.hrSource = s;
   if (meta['kcal_source']?.trim() case final s? when sources.contains(s)) w.kcalSource = s;
   if (meta['hr_series'] case final s?) w.hrSeries = HrSeries.decode(s, w.date);
+  if (meta.keys.any((k) => k.startsWith('belt_'))) {
+    final ks = meta['belt_kcal_source']?.trim();
+    w.belt = BeltData(
+      hrAvg: num('belt_hr_avg'),
+      hrMax: num('belt_hr_max'),
+      kcal: num('belt_kcal'),
+      kcalSource: sources.contains(ks) ? ks : null,
+      series: meta['belt_series'] == null ? w.hrSeries : HrSeries.decode(meta['belt_series']!, w.date),
+    );
+  }
   w.watchTime = (meta['duration'] ?? '').contains('kello');
   w.manualTime = !w.watchTime && (meta['duration'] ?? '').contains('käsin');
   final src = RegExp(r'^Health Connect(?: \((.*)\))?$').firstMatch(meta['watch_source']?.trim() ?? '');
