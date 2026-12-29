@@ -42,7 +42,6 @@ void restoreBelt(Workout w) {
     ..hrMax = b.hrMax
     ..hrSeries = b.series
     ..hrSource = 'sykevyö'
-    ..healthSource =
-        null // kuten käsin muutettaessa: ei enää pelkkiä Health Connectin tietoja
+    ..setHealthSource(null) // kuten käsin muutettaessa: ei enää pelkkiä Health Connectin tietoja
     ..belt = null;
 }

@@ -104,13 +104,16 @@ class _InjuryScreenState extends State<InjuryScreen> {
                 style: TextStyle(fontSize: 13),
               ),
             ),
+            // Oma avain jokaiselle: ilman sitä avattu kohta sulkeutui, kun se vieritettiin pois näkyvistä (yötesti 29.12.).
             ExpansionTile(
+              key: const PageStorageKey('injuryRedFlags'),
               tilePadding: EdgeInsets.zero,
               leading: const Icon(Icons.warning_amber, color: Sami.red),
               title: Text(t('Punaiset liput: milloin lääkäriin')),
               children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Rules(injuryRedFlags))],
             ),
             ExpansionTile(
+              key: const PageStorageKey('injuryPainScale'),
               tilePadding: EdgeInsets.zero,
               leading: const Icon(Icons.speed),
               title: Text(t('Kipuasteikko ja paluu kuormaan')),
@@ -121,6 +124,7 @@ class _InjuryScreenState extends State<InjuryScreen> {
               Card(
                 margin: const EdgeInsets.only(bottom: 8),
                 child: ExpansionTile(
+                  key: PageStorageKey('injury_${r.id}'),
                   shape: const Border(),
                   // Ruudulle alueen nimi: TalkBack luki pelkän "Valintaruutu" (uiautomator NAF, yötesti 18.11.).
                   leading: Semantics(

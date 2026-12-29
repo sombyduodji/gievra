@@ -503,6 +503,37 @@ void main() {
     expect(dailySteps.at(kept), 6000);
   });
 
+  test('Vanha päivä, jolta Health Connect ei anna mitään: liikunta ei korvaa suurempaa tallennettua lukua', () async {
+    Workout walk(DateTime d, int steps) => Workout(date: d, title: 'Kävely')
+      ..activity = 'Kävely'
+      ..started = d
+      ..seconds = 1800
+      ..steps = steps
+      ..healthSource = 'WalkingPad';
+    final d25 = addDays(today, -25), d20 = addDays(today, -20);
+    // Uusi puhelin: varmuuskopiosta palautetut luvut, Health Connect tyhjä.
+    dailySteps.debugSource = (a, b) async => {};
+    dailySteps.debugRange = (s, e) async => 0;
+    store.workouts = [walk(d20, 3000), walk(d25, 2000)];
+    dailySteps.days[d20] = 9000;
+    for (var i = 0; i < 2; i++) {
+      await dailySteps.refresh(from: d25);
+      expect(dailySteps.at(d20), 9000, reason: 'haku ${i + 1}');
+    }
+    // Pelkästä liikunnasta tullut luku seuraa liikuntaa, myös pienemmäksi.
+    expect(dailySteps.at(d25), 2000);
+    store.workouts = [walk(d20, 3000), walk(d25, 1500)];
+    await dailySteps.refresh(from: d25);
+    expect(dailySteps.at(d25), 1500);
+    expect(dailySteps.at(d20), 9000);
+    // Kun Health Connect antaa päivältä lukuja, ne korvaavat tallennetun kuten ennenkin.
+    dailySteps.debugSource = (a, b) async => {
+      d20: (4000, <String>['Oura']),
+    };
+    await dailySteps.refresh(from: d25);
+    expect(dailySteps.at(d20), 7000);
+  });
+
   testWidgets('Asetuksissa Hae vanhemmat askeleet, kun Health Connect tukee historiaa', (tester) async {
     StepsHistoryTile.debugAvailable = true;
     addTearDown(() => StepsHistoryTile.debugAvailable = null);

@@ -237,13 +237,14 @@ void applyCandidate(Workout w, HealthCandidate c, {bool steps = false, int? chos
     w.kcalSource = 'kello';
   }
   final n = chosenSteps ?? c.steps;
-  if (steps && (n ?? 0) > 0) w.steps = n;
+  final newSteps = steps && (n ?? 0) > 0;
+  if (newSteps) w.steps = n;
   // Health Connectista lisätty liikunta (sama harjoitus): myös matka päivittyy, ellei sitä ole kirjoitettu käsin.
   // Ei salitreeniin (testikierros 21.11.: tuotu salitreeni sai kellon matkan).
   if (w.activity != null && w.hcId != null && w.hcId == c.id && (c.meters ?? 0) > 0 && !w.distanceManual) {
     w.distanceKm = (c.meters! / 10).round() / 100;
   }
-  w.healthSource = c.app;
+  w.setHealthSource(c.app, newSteps: newSteps);
 }
 
 /// Sykekäyrä treeniin [w]: alku treenin omana kellonaikana (käyrä tallennetaan kellonaikana kuten treenin alku).

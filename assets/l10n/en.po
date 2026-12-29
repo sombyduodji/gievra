@@ -162,7 +162,7 @@ msgstr "Average heart rate"
 msgid "Maksimisyke"
 msgstr "Maximum heart rate"
 
-#: lib/csv_export.dart:198 lib/csv_export.dart:241 lib/ui/watch.dart:131
+#: lib/csv_export.dart:198 lib/csv_export.dart:241 lib/ui/watch.dart:133
 msgid "Kalorit (kcal)"
 msgstr "Calories (kcal)"
 
@@ -198,7 +198,7 @@ msgstr "What weighed on you"
 msgid "salitreenit"
 msgstr "gym_workouts"
 
-#: lib/csv_export.dart:269 lib/ui/health_bulk_ui.dart:261 lib/ui/hr_ui.dart:1270
+#: lib/csv_export.dart:269 lib/ui/health_bulk_ui.dart:261 lib/ui/hr_ui.dart:1277
 msgid "syke"
 msgstr "heart rate"
 
@@ -1244,55 +1244,55 @@ msgstr "{0} km"
 msgid "ei PMTiles v3 -tiedosto"
 msgstr "not a PMTiles v3 file"
 
-#: lib/models.dart:627
+#: lib/models.dart:646
 msgid "Päivämäärä puuttuu"
 msgstr "Date is missing"
 
-#: lib/models.dart:400
+#: lib/models.dart:416
 msgid "väsynyt"
 msgstr "tired"
 
-#: lib/models.dart:401
+#: lib/models.dart:417
 msgid "huonosti nukuttu"
 msgstr "slept poorly"
 
-#: lib/models.dart:402
+#: lib/models.dart:418
 msgid "rankka päivä"
 msgstr "rough day"
 
-#: lib/models.dart:403
+#: lib/models.dart:419
 msgid "stressi"
 msgstr "stress"
 
-#: lib/models.dart:404
+#: lib/models.dart:420
 msgid "sairastumassa"
 msgstr "getting sick"
 
-#: lib/models.dart:405
+#: lib/models.dart:421
 msgid "huono ruokailu"
 msgstr "poor eating"
 
-#: lib/models.dart:406
+#: lib/models.dart:422
 msgid "kipua"
 msgstr "pain"
 
-#: lib/models.dart:410
+#: lib/models.dart:426
 msgid "Raskas"
 msgstr "Heavy"
 
-#: lib/models.dart:410
+#: lib/models.dart:426
 msgid "Tahmea"
 msgstr "Sluggish"
 
-#: lib/models.dart:410
+#: lib/models.dart:426
 msgid "Ok"
 msgstr "OK"
 
-#: lib/models.dart:410
+#: lib/models.dart:426
 msgid "Hyvä"
 msgstr "Good"
 
-#: lib/models.dart:410
+#: lib/models.dart:426
 msgid "Loistava"
 msgstr "Great"
 
@@ -1310,18 +1310,18 @@ msgstr "paused · {0}"
 msgid "Salitreeni käynnissä"
 msgstr "Gym workout in progress"
 
-#: lib/ongoing.dart:164 lib/ui/hr_ui.dart:1052 lib/ui/hr_ui.dart:1279
+#: lib/ongoing.dart:164 lib/ui/hr_ui.dart:1059 lib/ui/hr_ui.dart:1286
 msgid "alle alueiden"
 msgstr "below zones"
 
 #. {0} = z + 1
 #. {1} = t(zoneNames[z])
-#: lib/ongoing.dart:164 lib/ui/hr_ui.dart:1053
+#: lib/ongoing.dart:164 lib/ui/hr_ui.dart:1060
 msgid "Alue {0} · {1}"
 msgstr "Zone {0} · {1}"
 
 #. {0} = hr.battery!
-#: lib/ongoing.dart:165 lib/ui/hr_ui.dart:1090
+#: lib/ongoing.dart:165 lib/ui/hr_ui.dart:1097
 msgid "Sykevyön akku vähissä ({0} %)"
 msgstr "Heart rate strap battery low ({0} %)"
 
@@ -1332,7 +1332,7 @@ msgstr "≈ {0} kcal"
 
 #. {0} = so.avg
 #. {1} = so.max
-#: lib/ongoing.dart:177 lib/ui/hr_ui.dart:455 lib/ui/hr_ui.dart:465 lib/ui/watch.dart:258
+#: lib/ongoing.dart:177 lib/ui/hr_ui.dart:455 lib/ui/hr_ui.dart:465 lib/ui/watch.dart:260
 msgid "ka {0} · max {1}"
 msgstr "avg {0} · max {1}"
 
@@ -1357,12 +1357,12 @@ msgstr "✓ Recovered"
 msgid "✓ Tauko ohi"
 msgstr "✓ Rest over"
 
-#: lib/ongoing.dart:206 lib/ui/widgets.dart:908 lib/ui/workout.dart:1489 lib/ui/workout.dart:1931
+#: lib/ongoing.dart:206 lib/ui/widgets.dart:908 lib/ui/workout.dart:1491 lib/ui/workout.dart:1933
 msgid "1 sarja"
 msgstr "1 set"
 
 #. {0} = n
-#: lib/ongoing.dart:206 lib/share_text.dart:29 lib/ui/widgets.dart:908 lib/ui/workout.dart:1489 …
+#: lib/ongoing.dart:206 lib/share_text.dart:29 lib/ui/widgets.dart:908 lib/ui/workout.dart:1491 …
 msgid "{0} sarjaa"
 msgstr "{0} sets"
 
@@ -2706,7 +2706,7 @@ msgstr "Saturday"
 msgid "Sunnuntain"
 msgstr "Sunday"
 
-#: lib/ui/activity.dart:232 lib/ui/workout.dart:2327 lib/ui/workout.dart:2332
+#: lib/ui/activity.dart:232 lib/ui/workout.dart:2329 lib/ui/workout.dart:2334
 msgid "Aloitusaika"
 msgstr "Start time"
 
@@ -2730,7 +2730,7 @@ msgstr "time"
 msgid "matka"
 msgstr "distance"
 
-#: lib/ui/activity.dart:419 lib/ui/activity.dart:1382 lib/ui/activity.dart:1517 lib/ui/workout.dart:1328
+#: lib/ui/activity.dart:419 lib/ui/activity.dart:1382 lib/ui/activity.dart:1517 lib/ui/workout.dart:1330
 msgid "keskinopeus"
 msgstr "average speed"
 
@@ -2904,7 +2904,7 @@ msgstr "Stopwatch"
 msgid "Lopeta ajanotto ensin."
 msgstr "Stop timing first."
 
-#: lib/ui/activity.dart:1121 lib/ui/workout.dart:2330
+#: lib/ui/activity.dart:1121 lib/ui/workout.dart:2332
 msgid "ei tiedossa"
 msgstr "not known"
 
@@ -2946,7 +2946,7 @@ msgstr "Start"
 msgid "Aloitus- ja loppuaika tallentuvat; voit korjata ne lopuksi."
 msgstr "Start and end times are saved; you can correct them at the end."
 
-#: lib/ui/activity.dart:1260 lib/ui/new_workout.dart:304 lib/ui/workout.dart:2319
+#: lib/ui/activity.dart:1260 lib/ui/new_workout.dart:304 lib/ui/workout.dart:2321
 msgid "Kesto (min)"
 msgstr "Duration (min)"
 
@@ -2959,7 +2959,7 @@ msgid "Poistetaanko liikunta?"
 msgstr "Delete this activity?"
 
 #. {0} = workoutPath(w.date, w.session).split('/').last.replaceAll('.md', '')
-#: lib/ui/activity.dart:1301 lib/ui/workout.dart:378
+#: lib/ui/activity.dart:1301 lib/ui/workout.dart:380
 msgid "Tiedosto {0}.md poistetaan."
 msgstr "The file {0}.md will be deleted."
 
@@ -2967,12 +2967,12 @@ msgstr "The file {0}.md will be deleted."
 msgid "Poista"
 msgstr "Delete"
 
-#: lib/ui/activity.dart:1385 lib/ui/health_bulk_ui.dart:263 lib/ui/watch.dart:127
+#: lib/ui/activity.dart:1385 lib/ui/health_bulk_ui.dart:263 lib/ui/watch.dart:129
 msgid "kalorit"
 msgstr "calories"
 
 #. {0} = w.hrAvg
-#: lib/ui/activity.dart:1386 lib/ui/hr_ui.dart:1300
+#: lib/ui/activity.dart:1386 lib/ui/hr_ui.dart:1307
 msgid "ka {0}"
 msgstr "avg {0}"
 
@@ -2992,7 +2992,7 @@ msgstr "The GPS route is saved as a .gpx file next to the workout."
 msgid "Poista reitti"
 msgstr "Remove route"
 
-#: lib/ui/activity.dart:1653 lib/ui/workout.dart:1362 lib/ui/workout.dart:1724
+#: lib/ui/activity.dart:1653 lib/ui/workout.dart:1364 lib/ui/workout.dart:1726
 msgid "Treeni valmis!"
 msgstr "Workout done!"
 
@@ -3000,7 +3000,7 @@ msgstr "Workout done!"
 msgid "Liikunta"
 msgstr "Activity"
 
-#: lib/ui/activity.dart:1665 lib/ui/drawer.dart:746 lib/ui/share_card.dart:333 lib/ui/workout.dart:1063 …
+#: lib/ui/activity.dart:1665 lib/ui/drawer.dart:746 lib/ui/share_card.dart:333 lib/ui/workout.dart:1065 …
 msgid "Jaa"
 msgstr "Share"
 
@@ -3155,7 +3155,7 @@ msgstr "Enter a height of 100–250 cm."
 msgid "Anna paino 20–400 kg."
 msgstr "Enter a weight of 20–400 kg."
 
-#: lib/ui/body_screen.dart:37 lib/ui/body_screen.dart:101 lib/ui/hr_ui.dart:897 lib/ui/onboarding.dart:256
+#: lib/ui/body_screen.dart:37 lib/ui/body_screen.dart:101 lib/ui/hr_ui.dart:904 lib/ui/onboarding.dart:256
 msgid "Pituus"
 msgstr "Height"
 
@@ -4035,11 +4035,11 @@ msgstr "Birth year and sex"
 msgid "Valinnainen: tarkempi maksimisyke ja kalorit"
 msgstr "Optional: more accurate max heart rate and calories"
 
-#: lib/ui/drawer.dart:1207 lib/ui/hr_ui.dart:774
+#: lib/ui/drawer.dart:1207 lib/ui/hr_ui.dart:781
 msgid "mies"
 msgstr "male"
 
-#: lib/ui/drawer.dart:1207 lib/ui/hr_ui.dart:774
+#: lib/ui/drawer.dart:1207 lib/ui/hr_ui.dart:781
 msgid "nainen"
 msgstr "female"
 
@@ -4071,7 +4071,7 @@ msgstr ""
 "Log duration, calories, and average and max heart rate from your "
 "watch for workouts and activities."
 
-#: lib/ui/drawer.dart:1258 lib/ui/hr_ui.dart:850
+#: lib/ui/drawer.dart:1258 lib/ui/hr_ui.dart:857
 msgid "Sykealueet ja kalorit"
 msgstr "Heart rate zones and calories"
 
@@ -4450,7 +4450,7 @@ msgstr "Keep break"
 msgid "Tauko poistettu"
 msgstr "Break deleted"
 
-#: lib/ui/drawer.dart:1731 lib/ui/hc_update.dart:125 lib/ui/watch.dart:276
+#: lib/ui/drawer.dart:1731 lib/ui/hc_update.dart:125 lib/ui/watch.dart:278
 msgid "Kumoa"
 msgstr "Undo"
 
@@ -4754,7 +4754,7 @@ msgstr ""
 msgid "Valitse tämä liike"
 msgstr "Choose this exercise"
 
-#: lib/ui/finish_sheet.dart:146 lib/ui/finish_sheet.dart:607 lib/ui/workout.dart:1375 lib/ui/workout.dart:1961 …
+#: lib/ui/finish_sheet.dart:146 lib/ui/finish_sheet.dart:607 lib/ui/workout.dart:1377 lib/ui/workout.dart:1963 …
 msgid "Miltä tuntui?"
 msgstr "How did it feel?"
 
@@ -4762,7 +4762,7 @@ msgstr "How did it feel?"
 msgid "kesto"
 msgstr "duration"
 
-#: lib/ui/finish_sheet.dart:180 lib/ui/stats_screen.dart:462 lib/ui/stats_tabs.dart:113 lib/ui/workout.dart:1322 …
+#: lib/ui/finish_sheet.dart:180 lib/ui/stats_screen.dart:462 lib/ui/stats_tabs.dart:113 lib/ui/workout.dart:1324 …
 msgid "sarja"
 msgstr "set"
 
@@ -4770,24 +4770,24 @@ msgstr "set"
 msgid "sarjaa"
 msgstr "sets"
 
-#: lib/ui/finish_sheet.dart:182 lib/ui/share_card.dart:159 lib/ui/stats_screen.dart:466 lib/ui/workout.dart:1323 …
+#: lib/ui/finish_sheet.dart:182 lib/ui/share_card.dart:159 lib/ui/stats_screen.dart:466 lib/ui/workout.dart:1325 …
 msgid "volyymi"
 msgstr "volume"
 
-#: lib/ui/finish_sheet.dart:186 lib/ui/workout.dart:1332
+#: lib/ui/finish_sheet.dart:186 lib/ui/workout.dart:1334
 msgid "syke ka."
 msgstr "avg heart rate"
 
-#: lib/ui/finish_sheet.dart:189 lib/ui/stats_screen.dart:472 lib/ui/workout.dart:1335 lib/ui/workout.dart:1654
+#: lib/ui/finish_sheet.dart:189 lib/ui/stats_screen.dart:472 lib/ui/workout.dart:1337 lib/ui/workout.dart:1656
 msgid "ennätys"
 msgstr "record"
 
-#: lib/ui/finish_sheet.dart:189 lib/ui/stats_screen.dart:472 lib/ui/workout.dart:1335 lib/ui/workout.dart:1654
+#: lib/ui/finish_sheet.dart:189 lib/ui/stats_screen.dart:472 lib/ui/workout.dart:1337 lib/ui/workout.dart:1656
 msgid "ennätystä"
 msgstr "records"
 
 #. {0} = name
-#: lib/ui/finish_sheet.dart:218 lib/ui/workout.dart:1416 lib/ui/workout.dart:1825
+#: lib/ui/finish_sheet.dart:218 lib/ui/workout.dart:1418 lib/ui/workout.dart:1827
 msgid "Giitu! {0} tehty"
 msgstr "Giitu! {0} done"
 
@@ -5219,7 +5219,7 @@ msgid "Tarkista"
 msgstr "Check"
 
 #. {0} = c.kcal
-#: lib/ui/health_sheet.dart:189 lib/ui/watch.dart:305
+#: lib/ui/health_sheet.dart:189 lib/ui/watch.dart:307
 msgid "🔥 {0} kcal"
 msgstr "🔥 {0} kcal"
 
@@ -5309,7 +5309,7 @@ msgstr "Add"
 msgid "Health Connectin luku ei onnistunut: {0}"
 msgstr "Couldn't read Health Connect: {0}"
 
-#: lib/ui/health_sheet.dart:339 lib/ui/watch.dart:96
+#: lib/ui/health_sheet.dart:339 lib/ui/watch.dart:98
 msgid "Health Connect"
 msgstr "Health Connect"
 
@@ -5363,7 +5363,7 @@ msgstr "Workouts ({0})"
 msgid "Ei treenejä tälle päivälle."
 msgstr "No workouts for this day."
 
-#: lib/ui/home.dart:437 lib/ui/new_workout.dart:433 lib/ui/program_view.dart:1101 lib/ui/workout.dart:531
+#: lib/ui/home.dart:437 lib/ui/new_workout.dart:433 lib/ui/program_view.dart:1101 lib/ui/workout.dart:533
 msgid "kesken"
 msgstr "in progress"
 
@@ -6779,7 +6779,7 @@ msgstr ""
 
 #. {0} = i + 1
 #. {1} = t(zoneNames[i])
-#: lib/ui/hr_ui.dart:507 lib/ui/hr_ui.dart:1523
+#: lib/ui/hr_ui.dart:507 lib/ui/hr_ui.dart:1530
 msgid "{0} {1}"
 msgstr "{0} {1}"
 
@@ -6844,35 +6844,35 @@ msgstr ""
 "(battery saving can cut the strap connection) and moisten the "
 "electrodes."
 
-#: lib/ui/hr_ui.dart:668
+#: lib/ui/hr_ui.dart:673
 msgid "Sykealueisiin tarvitaan syntymävuosi."
 msgstr "Heart rate zones need your birth year."
 
-#: lib/ui/hr_ui.dart:669
+#: lib/ui/hr_ui.dart:674
 msgid ""
 "Kaloreihin ja sykealueisiin tarvitaan syntymävuosi, sukupuoli, pituus "
 "ja paino."
 msgstr "Calories and heart rate zones need birth year, sex, height and weight."
 
-#: lib/ui/hr_ui.dart:676
+#: lib/ui/hr_ui.dart:680
 msgid "Lisää tiedot"
 msgstr "Add details"
 
-#: lib/ui/hr_ui.dart:770
+#: lib/ui/hr_ui.dart:777
 msgid "Lisää syntymävuosi, sukupuoli, pituus ja paino"
 msgstr "Add birth year, sex, height and weight"
 
 #. {0} = now.year - y
-#: lib/ui/hr_ui.dart:773
+#: lib/ui/hr_ui.dart:780
 msgid "{0} v"
 msgstr "{0} y"
 
 #. {0} = max
-#: lib/ui/hr_ui.dart:777
+#: lib/ui/hr_ui.dart:784
 msgid "maksimisyke n. {0}"
 msgstr "max heart rate approx. {0}"
 
-#: lib/ui/hr_ui.dart:854
+#: lib/ui/hr_ui.dart:861
 msgid ""
 "Sykealueisiin riittää syntymävuosi. Kalorit sykkeestä lasketaan "
 "tutkituilla menetelmillä, joihin tarvitaan myös sukupuoli, pituus ja "
@@ -6882,46 +6882,46 @@ msgstr ""
 "rate use validated methods that also need sex, height and weight. The "
 "data is stored only in your settings."
 
-#: lib/ui/hr_ui.dart:865
+#: lib/ui/hr_ui.dart:872
 msgid "Syntymävuosi"
 msgstr "Birth year"
 
-#: lib/ui/hr_ui.dart:877
+#: lib/ui/hr_ui.dart:884
 msgid "Nainen"
 msgstr "Female"
 
-#: lib/ui/hr_ui.dart:878
+#: lib/ui/hr_ui.dart:885
 msgid "Mies"
 msgstr "Male"
 
-#: lib/ui/hr_ui.dart:885
+#: lib/ui/hr_ui.dart:892
 msgid "Laskentayhtälöt on tehty erikseen naisille ja miehille."
 msgstr "The equations were developed separately for women and men."
 
-#: lib/ui/hr_ui.dart:910 lib/ui/onboarding.dart:276
+#: lib/ui/hr_ui.dart:917 lib/ui/onboarding.dart:276
 msgid "Paino nyt"
 msgstr "Weight now"
 
-#: lib/ui/hr_ui.dart:923
+#: lib/ui/hr_ui.dart:930
 msgid "Oma maksimisyke"
 msgstr "Your max heart rate"
 
-#: lib/ui/hr_ui.dart:923 lib/ui/hr_ui.dart:1052
+#: lib/ui/hr_ui.dart:930 lib/ui/hr_ui.dart:1059
 msgid "lyöntiä/min"
 msgstr "beats/min"
 
-#: lib/ui/hr_ui.dart:924
+#: lib/ui/hr_ui.dart:931
 msgid "Valinnainen: jos et ole mitannut, maksimi arvioidaan iästä."
 msgstr ""
 "Optional: if you haven't measured it, the maximum is estimated from "
 "your age."
 
-#: lib/ui/hr_ui.dart:940
+#: lib/ui/hr_ui.dart:947
 msgid "Ei nyt"
 msgstr "Not now"
 
 #. {0} = fmtDurationSec(missingSec)
-#: lib/ui/hr_ui.dart:1117
+#: lib/ui/hr_ui.dart:1124
 msgid ""
 "Syke puuttui {0} tässä treenissä. Jos vyö katkeaa usein: kostuta "
 "elektrodit ja salli Gievran toiminta taustalla."
@@ -6931,83 +6931,83 @@ msgstr ""
 "background."
 
 #. {0} = trend
-#: lib/ui/hr_ui.dart:1195
+#: lib/ui/hr_ui.dart:1202
 msgid "laskee · {0} / 60 s"
 msgstr "falling · {0} / 60 s"
 
 #. {0} = trend
-#: lib/ui/hr_ui.dart:1196
+#: lib/ui/hr_ui.dart:1203
 msgid "nousee · +{0} / 60 s"
 msgstr "rising · +{0} / 60 s"
 
-#: lib/ui/hr_ui.dart:1209
+#: lib/ui/hr_ui.dart:1216
 msgid "✓ Palautunut: valmis seuraavaan sarjaan"
 msgstr "✓ Recovered: ready for the next set"
 
 #. {0} = target
-#: lib/ui/hr_ui.dart:1214
+#: lib/ui/hr_ui.dart:1221
 msgid "Palautunut, kun syke alle {0}"
 msgstr "Recovered when heart rate is below {0}"
 
-#: lib/ui/hr_ui.dart:1279
+#: lib/ui/hr_ui.dart:1286
 msgid "Lisää tiedot sykevyön asetuksiin: alueet ja kalorit"
 msgstr "Add your details in the strap settings for zones and calories"
 
 #. {0} = z + 1
 #. {1} = t(zoneNames[z])
 #. {2} = (v! / maxHr! * 100).round()
-#: lib/ui/hr_ui.dart:1280
+#: lib/ui/hr_ui.dart:1287
 msgid "Alue {0} · {1} · {2} %"
 msgstr "Zone {0} · {1} · {2} %"
 
 #. {0} = so.max
-#: lib/ui/hr_ui.dart:1301
+#: lib/ui/hr_ui.dart:1308
 msgid "max {0}"
 msgstr "max {0}"
 
 #. {0} = title
-#: lib/ui/hr_ui.dart:1348 lib/ui/set_logger.dart:1595 lib/ui/widgets.dart:179
+#: lib/ui/hr_ui.dart:1355 lib/ui/set_logger.dart:1595 lib/ui/widgets.dart:179
 msgid "Vähennä: {0}"
 msgstr "Decrease: {0}"
 
 #. {0} = title
-#: lib/ui/hr_ui.dart:1353 lib/ui/set_logger.dart:1596 lib/ui/widgets.dart:210
+#: lib/ui/hr_ui.dart:1360 lib/ui/set_logger.dart:1596 lib/ui/widgets.dart:210
 msgid "Lisää: {0}"
 msgstr "Increase: {0}"
 
-#: lib/ui/hr_ui.dart:1445
+#: lib/ui/hr_ui.dart:1452
 msgid "Kävelyn tiedot löytyivät"
 msgstr "Walk data found"
 
-#: lib/ui/hr_ui.dart:1445
+#: lib/ui/hr_ui.dart:1452
 msgid "Kävelymaton tai kellon askeleet"
 msgstr "Steps from walking pad or watch"
 
-#: lib/ui/hr_ui.dart:1460
+#: lib/ui/hr_ui.dart:1467
 msgid "Etsitään Health Connectista…"
 msgstr "Searching Health Connect…"
 
-#: lib/ui/hr_ui.dart:1461
+#: lib/ui/hr_ui.dart:1468
 msgid "Ei vielä löytynyt. Laite voi synkronoida muutaman minuutin viiveellä."
 msgstr "Not found yet. The device may sync a few minutes later."
 
-#: lib/ui/hr_ui.dart:1464
+#: lib/ui/hr_ui.dart:1471
 msgid "Syke ja kalorit pysyvät sykevyöstä."
 msgstr "Heart rate and calories stay from the strap."
 
-#: lib/ui/hr_ui.dart:1468
+#: lib/ui/hr_ui.dart:1475
 msgid "Lisää askeleet ja matka"
 msgstr "Add steps and distance"
 
-#: lib/ui/hr_ui.dart:1472
+#: lib/ui/hr_ui.dart:1479
 msgid "Hae uudelleen"
 msgstr "Search again"
 
-#: lib/ui/hr_ui.dart:1505
+#: lib/ui/hr_ui.dart:1512
 msgid "Sykealueet"
 msgstr "Heart rate zones"
 
-#: lib/ui/hr_ui.dart:1508
+#: lib/ui/hr_ui.dart:1515
 msgid ""
 "Alueet lasketaan prosentteina maksimisykkeestä. Mitä tarkempi "
 "maksimisyke, sitä osuvammat alueet."
@@ -7015,11 +7015,11 @@ msgstr ""
 "Zones are percentages of max heart rate. The more accurate your max "
 "heart rate, the better the zones fit."
 
-#: lib/ui/hr_ui.dart:1485
+#: lib/ui/hr_ui.dart:1492
 msgid "Hyvin kevyt: lämmittely, jäähdyttely ja palauttava liikunta."
 msgstr "Very light: warm-up, cool-down and recovery exercise."
 
-#: lib/ui/hr_ui.dart:1486
+#: lib/ui/hr_ui.dart:1493
 msgid ""
 "Kevyt peruskestävyys: pystyt puhumaan kokonaisin lausein. Suurin osa "
 "kestävyysharjoittelusta kannattaa tehdä tällä."
@@ -7027,11 +7027,11 @@ msgstr ""
 "Easy base endurance: you can talk in full sentences. Most endurance "
 "training is best done here."
 
-#: lib/ui/hr_ui.dart:1487
+#: lib/ui/hr_ui.dart:1494
 msgid "Reipas tasainen kestävyys: puhuminen onnistuu lyhyin lausein."
 msgstr "Brisk steady endurance: you can talk in short sentences."
 
-#: lib/ui/hr_ui.dart:1488
+#: lib/ui/hr_ui.dart:1495
 msgid ""
 "Kynnys: lähellä maitohappokynnystä, jonka yläpuolella väsymys kasvaa "
 "nopeasti. Kova, mutta kestettävissä noin 20–60 min."
@@ -7039,7 +7039,7 @@ msgstr ""
 "Threshold: near the lactate threshold, above which fatigue builds "
 "fast. Hard, but sustainable for about 20–60 min."
 
-#: lib/ui/hr_ui.dart:1489
+#: lib/ui/hr_ui.dart:1496
 msgid "Maksimi: lyhyet kovat vedot ja intervallit, kestää vain minuutteja."
 msgstr "Maximum: short hard efforts and intervals, lasting only minutes."
 
@@ -7537,29 +7537,29 @@ msgstr ""
 "training. If the pain is severe, gets worse or doesn't ease within a "
 "couple of weeks, see a professional."
 
-#: lib/ui/injury_screen.dart:110
+#: lib/ui/injury_screen.dart:112
 msgid "Punaiset liput: milloin lääkäriin"
 msgstr "Red flags: when to see a doctor"
 
-#: lib/ui/injury_screen.dart:116
+#: lib/ui/injury_screen.dart:119
 msgid "Kipuasteikko ja paluu kuormaan"
 msgstr "Pain scale and returning to load"
 
-#: lib/ui/injury_screen.dart:119
+#: lib/ui/injury_screen.dart:122
 msgid "Missä vaiva on?"
 msgstr "Where is the problem?"
 
 #. {0} = r.avoid.map(exerciseLabel).join(', ')
-#: lib/ui/injury_screen.dart:140
+#: lib/ui/injury_screen.dart:144
 msgid "Vältä aluksi: {0}"
 msgstr "Avoid at first: {0}"
 
 #. {0} = r.recommended.map(exerciseLabel).join(', ')
-#: lib/ui/injury_screen.dart:143
+#: lib/ui/injury_screen.dart:147
 msgid "Yleensä hyvin siedetyt: {0}"
 msgstr "Usually well tolerated: {0}"
 
-#: lib/ui/injury_screen.dart:149
+#: lib/ui/injury_screen.dart:153
 msgid "Lähteet: JOSPT-hoitosuositukset, Käypä hoito, BJSM ym."
 msgstr ""
 "Sources: JOSPT clinical practice guidelines, Käypä hoito (Finnish "
@@ -8915,7 +8915,7 @@ msgstr "plan complete"
 msgid "Kuva: {0}, muokattu"
 msgstr "Picture: {0}, modified"
 
-#: lib/ui/new_workout.dart:84 lib/ui/workout.dart:1760
+#: lib/ui/new_workout.dart:84 lib/ui/workout.dart:1762
 msgid "Uusi treeni"
 msgstr "New workout"
 
@@ -9686,7 +9686,7 @@ msgstr ""
 "workouts are kept."
 
 #. {0} = i.alts.map(exerciseLabel).join(', ')
-#: lib/ui/program_view.dart:140 lib/ui/share_card.dart:240 lib/ui/workout.dart:610
+#: lib/ui/program_view.dart:140 lib/ui/share_card.dart:240 lib/ui/workout.dart:612
 msgid "tai: {0}"
 msgstr "or: {0}"
 
@@ -9712,7 +9712,7 @@ msgstr "~{0} min"
 msgid "Siirrä: {0}"
 msgstr "Move: {0}"
 
-#: lib/ui/program_view.dart:262 lib/ui/workout.dart:1133
+#: lib/ui/program_view.dart:262 lib/ui/workout.dart:1135
 msgid "Lisää liike"
 msgstr "Add exercise"
 
@@ -10643,12 +10643,12 @@ msgid "Maraton"
 msgstr "Marathon"
 
 #. {0} = -s
-#: lib/ui/running_screen.dart:159 lib/ui/workout.dart:2255
+#: lib/ui/running_screen.dart:159 lib/ui/workout.dart:2257
 msgid "{0} s/km nopeampi"
 msgstr "{0} s/km faster"
 
 #. {0} = s
-#: lib/ui/running_screen.dart:159 lib/ui/workout.dart:2255
+#: lib/ui/running_screen.dart:159 lib/ui/workout.dart:2257
 msgid "{0} s/km hitaampi"
 msgstr "{0} s/km slower"
 
@@ -10668,7 +10668,7 @@ msgstr ""
 msgid "Merkitse silti"
 msgstr "Mark anyway"
 
-#: lib/ui/set_logger.dart:161 lib/ui/workout.dart:865
+#: lib/ui/set_logger.dart:161 lib/ui/workout.dart:867
 msgid "OK"
 msgstr "OK"
 
@@ -10994,7 +10994,7 @@ msgstr "The whole workout as a file (opens in note-taking apps)"
 msgid "treenipäiväkirja"
 msgstr "workout diary"
 
-#: lib/ui/share_card.dart:136 lib/ui/start_panels.dart:1145 lib/ui/stats_screen.dart:513 lib/ui/watch.dart:145 …
+#: lib/ui/share_card.dart:136 lib/ui/start_panels.dart:1145 lib/ui/stats_screen.dart:513 lib/ui/watch.dart:147 …
 msgid "keskisyke"
 msgstr "avg heart rate"
 
@@ -11174,7 +11174,7 @@ msgstr "Search sport…"
 msgid "Tyhjennä"
 msgstr "Clear"
 
-#: lib/ui/sport_picker.dart:137 lib/ui/workout.dart:1504
+#: lib/ui/sport_picker.dart:137 lib/ui/workout.dart:1506
 msgid "Näytä vähemmän"
 msgstr "Show less"
 
@@ -12094,36 +12094,36 @@ msgstr "Daily average: 7 d {0} · 30 d {1}"
 msgid "Keskiarvo: 7 pv {0} · 30 pv {1}"
 msgstr "Average: 7 d {0} · 30 d {1}"
 
-#: lib/ui/watch.dart:77
+#: lib/ui/watch.dart:79
 msgid "Kellon tiedot"
 msgstr "Watch data"
 
-#: lib/ui/watch.dart:88 lib/ui/watch.dart:203
+#: lib/ui/watch.dart:90 lib/ui/watch.dart:205
 msgid "Tiedot haettu Health Connectista"
 msgstr "Data fetched from Health Connect"
 
-#: lib/ui/watch.dart:111
+#: lib/ui/watch.dart:113
 msgid "Kesto kellosta (min)"
 msgstr "Duration from watch (min)"
 
-#: lib/ui/watch.dart:149
+#: lib/ui/watch.dart:151
 msgid "Keskisyke (lyöntiä/min)"
 msgstr "Average heart rate (bpm)"
 
-#: lib/ui/watch.dart:163 lib/ui/workout.dart:1667
+#: lib/ui/watch.dart:165 lib/ui/workout.dart:1669
 msgid "maksimisyke"
 msgstr "max heart rate"
 
-#: lib/ui/watch.dart:167
+#: lib/ui/watch.dart:169
 msgid "Maksimisyke (lyöntiä/min)"
 msgstr "Max heart rate (bpm)"
 
 #. {0} = w.healthSource!
-#: lib/ui/watch.dart:204
+#: lib/ui/watch.dart:206
 msgid "Tiedot haettu Health Connectista ({0})"
 msgstr "Data fetched from Health Connect ({0})"
 
-#: lib/ui/watch.dart:215
+#: lib/ui/watch.dart:217
 msgid ""
 "Hae Health Connectista tai napauta ja kirjoita arvo kellosta. Kellon "
 "kesto korvaa sovelluksen ajastimen. 0 tyhjentää."
@@ -12131,7 +12131,7 @@ msgstr ""
 "Get them from Health Connect or tap and type the value from your "
 "watch. The watch duration replaces the app's timer. 0 clears."
 
-#: lib/ui/watch.dart:218
+#: lib/ui/watch.dart:220
 msgid ""
 "Hae Health Connectista tai napauta ja kirjoita arvo kellosta. 0 "
 "tyhjentää."
@@ -12139,7 +12139,7 @@ msgstr ""
 "Get them from Health Connect or tap and type the value from your "
 "watch. 0 clears."
 
-#: lib/ui/watch.dart:220
+#: lib/ui/watch.dart:222
 msgid ""
 "Napauta ja kirjoita arvo kellosta. Kellon kesto korvaa sovelluksen "
 "ajastimen. 0 tyhjentää."
@@ -12147,11 +12147,11 @@ msgstr ""
 "Tap and enter the value from your watch. The watch duration replaces "
 "the app's timer. 0 clears it."
 
-#: lib/ui/watch.dart:222
+#: lib/ui/watch.dart:224
 msgid "Napauta ja kirjoita arvo kellosta. 0 tyhjentää."
 msgstr "Tap and enter the value from your watch. 0 clears it."
 
-#: lib/ui/watch.dart:254
+#: lib/ui/watch.dart:256
 msgid "Palauta sykevyön tiedot"
 msgstr "Restore heart rate strap data"
 
@@ -12159,11 +12159,11 @@ msgstr "Restore heart rate strap data"
                 t('ka {0} · max {1}', [b.hrAvg ?? '–', b.hrMax ?? '–']),
                 if (b.kcal != null) '${b.kcal}\u00A0kcal',
               ].join(' · ')
-#: lib/ui/watch.dart:256
+#: lib/ui/watch.dart:258
 msgid "Vyö mittasi: {0}"
 msgstr "The strap measured: {0}"
 
-#: lib/ui/watch.dart:272
+#: lib/ui/watch.dart:274
 msgid "Sykevyön tiedot palautettu"
 msgstr "Heart rate strap data restored"
 
@@ -12202,7 +12202,7 @@ msgstr "Choose a date"
 
 #. {0} = fmtNum(min)
 #. {1} = fmtNum(max)
-#: lib/ui/widgets.dart:310 lib/ui/workout.dart:2320
+#: lib/ui/widgets.dart:310 lib/ui/workout.dart:2322
 msgid "Sallittu {0}–{1}"
 msgstr "Allowed {0}–{1}"
 
@@ -12305,60 +12305,60 @@ msgstr "Which one today?"
 msgid "ei vielä tehty"
 msgstr "not done yet"
 
-#: lib/ui/workout.dart:291
+#: lib/ui/workout.dart:293
 msgid "Treenin nimi"
 msgstr "Workout name"
 
-#: lib/ui/workout.dart:376
+#: lib/ui/workout.dart:378
 msgid "Poistetaanko treeni?"
 msgstr "Delete workout?"
 
 #. {0} = label
-#: lib/ui/workout.dart:688
+#: lib/ui/workout.dart:690
 msgid "Kiertoharjoittelu {0}"
 msgstr "Circuit {0}"
 
 #. {0} = label
-#: lib/ui/workout.dart:688
+#: lib/ui/workout.dart:690
 msgid "Supersarja {0}"
 msgstr "Superset {0}"
 
-#: lib/ui/workout.dart:694
+#: lib/ui/workout.dart:696
 msgid "valmis ✓"
 msgstr "done ✓"
 
 #. {0} = round
 #. {1} = rounds
-#: lib/ui/workout.dart:696
+#: lib/ui/workout.dart:698
 msgid "kierros {0} / {1}"
 msgstr "round {0} / {1}"
 
 #. {0} = round
-#: lib/ui/workout.dart:697
+#: lib/ui/workout.dart:699
 msgid "kierros {0}"
 msgstr "round {0}"
 
-#: lib/ui/workout.dart:736
+#: lib/ui/workout.dart:738
 msgid "ei vielä sarjoja"
 msgstr "no sets yet"
 
-#: lib/ui/workout.dart:745
+#: lib/ui/workout.dart:747
 msgid "seuraava ›"
 msgstr "next ›"
 
-#: lib/ui/workout.dart:788 lib/ui/workout.dart:833
+#: lib/ui/workout.dart:790 lib/ui/workout.dart:835
 msgid "Lisää supersarjaan"
 msgstr "Add to superset"
 
-#: lib/ui/workout.dart:794 lib/ui/workout.dart:931
+#: lib/ui/workout.dart:796 lib/ui/workout.dart:933
 msgid "Pura supersarja"
 msgstr "Remove superset"
 
-#: lib/ui/workout.dart:799
+#: lib/ui/workout.dart:801
 msgid "Poista tästä treenistä"
 msgstr "Remove from this workout"
 
-#: lib/ui/workout.dart:840
+#: lib/ui/workout.dart:842
 msgid ""
 "Valitse liikkeet, jotka tehdään vuorotellen tämän kanssa. Tauko vasta "
 "kierroksen jälkeen."
@@ -12366,25 +12366,25 @@ msgstr ""
 "Choose the exercises to alternate with this one. Rest only after the "
 "round."
 
-#: lib/ui/workout.dart:848 lib/ui/workout.dart:951
+#: lib/ui/workout.dart:850 lib/ui/workout.dart:953
 msgid "Lisää ensin vähintään kaksi liikettä."
 msgstr "Add at least two exercises first."
 
 #. {0} = exerciseLabel(n)
-#: lib/ui/workout.dart:882
+#: lib/ui/workout.dart:884
 msgid "Poistetaanko {0} tästä treenistä?"
 msgstr "Remove {0} from this workout?"
 
 #. {0} = e.sets.length
-#: lib/ui/workout.dart:883
+#: lib/ui/workout.dart:885
 msgid "Kirjatut sarjat ({0}) poistuvat."
 msgstr "The logged sets ({0}) will be deleted."
 
-#: lib/ui/workout.dart:915 lib/ui/workout.dart:1065
+#: lib/ui/workout.dart:917 lib/ui/workout.dart:1067
 msgid "Supersarjat"
 msgstr "Supersets"
 
-#: lib/ui/workout.dart:922
+#: lib/ui/workout.dart:924
 msgid ""
 "Valitut liikkeet tehdään vuorotellen valintajärjestyksessä, tauko "
 "vasta kierroksen jälkeen."
@@ -12393,72 +12393,72 @@ msgstr ""
 "resting only after the round."
 
 #. {0} = picked.length
-#: lib/ui/workout.dart:964
+#: lib/ui/workout.dart:966
 msgid "Yhdistä ({0})"
 msgstr "Combine ({0})"
 
-#: lib/ui/workout.dart:1013
+#: lib/ui/workout.dart:1015
 msgid "Lopeta treeni"
 msgstr "End workout"
 
-#: lib/ui/workout.dart:1019
+#: lib/ui/workout.dart:1021
 msgid "osa liikkeistä jäi"
 msgstr "some exercises skipped"
 
 #. {0} = w.session
-#: lib/ui/workout.dart:1041
+#: lib/ui/workout.dart:1043
 msgid "{0}. treeni"
 msgstr "workout {0}"
 
 #. {0} = fmtDuration(w.minutes!)
-#: lib/ui/workout.dart:1043
+#: lib/ui/workout.dart:1045
 msgid "kesto {0}"
 msgstr "duration {0}"
 
-#: lib/ui/workout.dart:1064
+#: lib/ui/workout.dart:1066
 msgid "Nimeä treeni"
 msgstr "Rename workout"
 
-#: lib/ui/workout.dart:1067 lib/ui/workout.dart:2307
+#: lib/ui/workout.dart:1069 lib/ui/workout.dart:2309
 msgid "Muokkaa kestoa"
 msgstr "Edit duration"
 
-#: lib/ui/workout.dart:1068
+#: lib/ui/workout.dart:1070
 msgid "Poista treeni"
 msgstr "Delete workout"
 
 #. {0} = t(w.warmup!.equipment)
 #. {1} = w.warmup!.minutes
-#: lib/ui/workout.dart:1096
+#: lib/ui/workout.dart:1098
 msgid "Lämmittely · {0} {1} min"
 msgstr "Warm-up · {0} {1} min"
 
-#: lib/ui/workout.dart:1113
+#: lib/ui/workout.dart:1115
 msgid "Ei vielä liikkeitä."
 msgstr "No exercises yet."
 
-#: lib/ui/workout.dart:1175
+#: lib/ui/workout.dart:1177
 msgid "Kivut, unet, tavoitteet… (vapaaehtoinen)"
 msgstr "Pain, sleep, goals… (optional)"
 
-#: lib/ui/workout.dart:1333
+#: lib/ui/workout.dart:1335
 msgid "aktiiviset kcal"
 msgstr "active kcal"
 
-#: lib/ui/workout.dart:1333 lib/ui/workout.dart:1665
+#: lib/ui/workout.dart:1335 lib/ui/workout.dart:1667
 msgid "kcal"
 msgstr "kcal"
 
-#: lib/ui/workout.dart:1448
+#: lib/ui/workout.dart:1450
 msgid "Korjaa reittiä"
 msgstr "Fix route"
 
 #. {0} = moves.length - 3
-#: lib/ui/workout.dart:1504
+#: lib/ui/workout.dart:1506
 msgid "+{0} liikettä"
 msgstr "+{0} exercises"
 
-#: lib/ui/workout.dart:1538
+#: lib/ui/workout.dart:1540
 msgid ""
 "Kolme raskasta treeniä peräkkäin. Harkitse lepopäivää tai kevyempää "
 "viikkoa; uni, syöminen ja stressi vaikuttavat palautumiseen."
@@ -12466,64 +12466,64 @@ msgstr ""
 "Three hard workouts in a row. Consider a rest day or a lighter week; "
 "sleep, eating and stress affect recovery."
 
-#: lib/ui/workout.dart:1610
+#: lib/ui/workout.dart:1612
 msgid "Tallennettu tiedosto"
 msgstr "Saved file"
 
-#: lib/ui/workout.dart:1621
+#: lib/ui/workout.dart:1623
 msgid "(tyhjä treeni, ei tallennettu)"
 msgstr "(empty workout, not saved)"
 
-#: lib/ui/workout.dart:1658
+#: lib/ui/workout.dart:1660
 msgid "rasitus"
 msgstr "effort"
 
-#: lib/ui/workout.dart:1770
+#: lib/ui/workout.dart:1772
 msgid "Tiedosto"
 msgstr "File"
 
 #. {0} = workout.healthSource
-#: lib/ui/workout.dart:1862 lib/ui/workout.dart:2029
+#: lib/ui/workout.dart:1864 lib/ui/workout.dart:2031
 msgid "Health Connectista ({0})"
 msgstr "From Health Connect ({0})"
 
-#: lib/ui/workout.dart:1879 lib/ui/workout.dart:2046
+#: lib/ui/workout.dart:1881 lib/ui/workout.dart:2048
 msgid "Hae kellon tiedot"
 msgstr "Get watch data"
 
-#: lib/ui/workout.dart:1880 lib/ui/workout.dart:2047
+#: lib/ui/workout.dart:1882 lib/ui/workout.dart:2049
 msgid "Kalorit ja syke Health Connectista tai käsin"
 msgstr "Calories and heart rate from Health Connect or by hand"
 
 #. {0} = t(feel.$3).toLowerCase()
-#: lib/ui/workout.dart:1961 lib/ui/workout.dart:2076
+#: lib/ui/workout.dart:1963 lib/ui/workout.dart:2078
 msgid "Fiilis: {0}"
 msgstr "Feeling: {0}"
 
 #. {0} = workout.tooHeavy.map(exerciseLabel).join(', ')
-#: lib/ui/workout.dart:1970 lib/ui/workout.dart:2085
+#: lib/ui/workout.dart:1972 lib/ui/workout.dart:2087
 msgid "Liian raskas: {0}"
 msgstr "Too heavy: {0}"
 
-#: lib/ui/workout.dart:1978 lib/ui/workout.dart:2093
+#: lib/ui/workout.dart:1980 lib/ui/workout.dart:2095
 msgid "Valitse"
 msgstr "Choose"
 
-#: lib/ui/workout.dart:1978 lib/ui/workout.dart:2093
+#: lib/ui/workout.dart:1980 lib/ui/workout.dart:2095
 msgid "Muuta"
 msgstr "Change"
 
 #. {0} = c.prs
-#: lib/ui/workout.dart:2129
+#: lib/ui/workout.dart:2131
 msgid "{0} ennätystä!"
 msgstr "{0} records!"
 
-#: lib/ui/workout.dart:2129
+#: lib/ui/workout.dart:2131
 msgid "1 ennätys!"
 msgstr "1 record!"
 
 #. {0} = c.skipReason
-#: lib/ui/workout.dart:2142
+#: lib/ui/workout.dart:2144
 msgid ""
 "Tämä oli {0}: kuorma on tarkoituksella pienempi, joten tätä kertaa ei "
 "verrata aiempiin. Tärkeintä on palautua."
@@ -12531,46 +12531,46 @@ msgstr ""
 "This was a {0}: the load is intentionally lower, so this session "
 "isn't compared with earlier ones. Recovery comes first."
 
-#: lib/ui/workout.dart:2148
+#: lib/ui/workout.dart:2150
 msgid "Ensimmäinen kerta tällä treenillä. Ensi kerralla näet, miten kehityit."
 msgstr "First time with this workout. Next time you'll see how you progressed."
 
 #. {0} = sportName(workout.activity!)
 #. {1} = shortDateY(c.previous!.date)
-#: lib/ui/workout.dart:2151
+#: lib/ui/workout.dart:2153
 msgid "Edellinen kerta: {0} ({1})"
 msgstr "Last time: {0} ({1})"
 
 #. {0} = shortDateY(c.previous!.date)
-#: lib/ui/workout.dart:2158
+#: lib/ui/workout.dart:2160
 msgid "Verrattuna edelliseen kertaan ({0})"
 msgstr "Compared with last time ({0})"
 
 #. {0} = kg(c.previousVolume!)
 #. {1} = kg(c.volume)
 #. {2} = pct(c.volume, c.previousVolume!)
-#: lib/ui/workout.dart:2164
+#: lib/ui/workout.dart:2166
 msgid "Volyymi {0} → {1} ({2})"
 msgstr "Volume {0} → {1} ({2})"
 
 #. {0} = fmtDuration(c.previous!.minutes!)
 #. {1} = fmtDuration(workout.minutes!)
-#: lib/ui/workout.dart:2173
+#: lib/ui/workout.dart:2175
 msgid "Kesto {0} → {1}"
 msgstr "Duration {0} → {1}"
 
 #. {0} = feelingOf(c.previous!.feeling)!.$2
 #. {1} = feelingOf(workout.feeling)!.$2
-#: lib/ui/workout.dart:2178
+#: lib/ui/workout.dart:2180
 msgid "Fiilis {0} → {1}"
 msgstr "Feeling {0} → {1}"
 
 #. {0} = c.history.where((h) => h.$2 > 0).map((h) => fmtNum(h.$2.roundToDouble())).join(' → ')
-#: lib/ui/workout.dart:2219
+#: lib/ui/workout.dart:2221
 msgid "Volyymi viime kerroilla: {0} kg"
 msgstr "Volume in recent sessions: {0} kg"
 
-#: lib/ui/workout.dart:2228
+#: lib/ui/workout.dart:2230
 msgid ""
 "Paras sarja verrataan arvioituna maksimina, joten raskaampi paino tai "
 "useampi toisto näkyy nousuna. Kevennys- ja paluuviikot jätetään "
@@ -12583,16 +12583,16 @@ msgstr ""
 #. {0} = t('juoksu')
 #. {1} = shortDate(prev.date)
 #. {2} = fmtPace(prev.paceSecPerKm!)
-#: lib/ui/workout.dart:2254
+#: lib/ui/workout.dart:2256
 msgid "Edellinen {0} ({1}): {2} min/km"
 msgstr "Previous {0} ({1}): {2} min/km"
 
-#: lib/ui/workout.dart:2254
+#: lib/ui/workout.dart:2256
 msgid "juoksu"
 msgstr "run"
 
 #. {0} = end(_start!, m)
-#: lib/ui/workout.dart:2340
+#: lib/ui/workout.dart:2342
 msgid "Päättyi klo {0}"
 msgstr "Ended at {0}"
 

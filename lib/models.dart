@@ -259,6 +259,22 @@ class Workout {
   /// Kellon tietojen lähde, kun ne haettiin Health Connectista (esim. "Health Sync"; tyhjä = sovellusta ei tiedetä).
   String? healthSource;
 
+  /// Sovellus, josta askeleet tulivat, kun se ei ole [healthSource]: muita kellon tietoja on korjattu käsin tai haettu
+  /// toisesta sovelluksesta (yötesti 29.12.: sykkeen korjaus pudotti maton askeleet päivän luvusta). Tiedostossa
+  /// steps_source, vain silloin kun se eroaa watch_source-rivistä.
+  String? stepsSource;
+
+  /// Laitteen sovellus, josta askeleet tuotiin; null tai tyhjä = puhelimen omat tai käsin kirjatut.
+  String? get stepsFrom => stepsSource ?? healthSource;
+
+  /// Kellon tietojen lähde vaihtuu (null = muutettu käsin). Askelten lähde säilyy, ellei askeleita haettu samalla
+  /// ([newSteps]) tai kirjattu käsin treeniin, jossa niitä ei ollut.
+  void setHealthSource(String? app, {bool newSteps = false}) {
+    final old = stepsFrom;
+    healthSource = app;
+    stepsSource = newSteps || steps == null || (old ?? '').isEmpty || old == app ? null : old;
+  }
+
   /// Health Connectin harjoituksen tunniste, kun liikunta lisättiin sieltä (ei näytetä uudelleen lisättäväksi).
   String? hcId;
 
@@ -503,6 +519,9 @@ String workoutToMarkdown(Workout w) {
   if (w.healthSource case final src?) {
     b.writeln('watch_source: Health Connect${src.isEmpty ? '' : ' ($src)'}');
   }
+  if (w.stepsSource case final src? when w.steps != null && src.isNotEmpty && src != w.healthSource) {
+    b.writeln('steps_source: Health Connect ($src)');
+  }
   if (w.feeling != null) b.writeln('feeling: ${w.feeling} ${feelingOf(w.feeling)!.$2} ${feelingOf(w.feeling)!.$3}');
   if (w.moveFeeling.isNotEmpty) {
     b.writeln(
@@ -675,8 +694,11 @@ Workout parseWorkout(String text, {DateTime? fallbackDate, int fallbackSession =
   }
   w.watchTime = (meta['duration'] ?? '').contains('kello');
   w.manualTime = !w.watchTime && (meta['duration'] ?? '').contains('käsin');
-  final src = RegExp(r'^Health Connect(?: \((.*)\))?$').firstMatch(meta['watch_source']?.trim() ?? '');
+  final source = RegExp(r'^Health Connect(?: \((.*)\))?$');
+  final src = source.firstMatch(meta['watch_source']?.trim() ?? '');
   if (src != null) w.healthSource = src[1] ?? '';
+  final stepsSrc = source.firstMatch(meta['steps_source']?.trim() ?? '')?[1];
+  if (w.steps != null && (stepsSrc ?? '').isNotEmpty && stepsSrc != w.healthSource) w.stepsSource = stepsSrc;
   final hc = meta['hc_id']?.trim();
   if (hc != null && RegExp(r'^[\w.:-]{1,100}$').hasMatch(hc)) w.hcId = hc;
   final day = meta['day']?.trim();

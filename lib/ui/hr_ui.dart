@@ -659,27 +659,34 @@ class HrDetails extends StatelessWidget {
                 ),
               ),
             // Puuttuvat tiedot kysytään suoraan kortista (käyttäjä 15.11.: kellon syke ilman omia tietoja).
-            if (!compact && ((watch && maxHr == null) || (!watch && p == null)))
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      watch
-                          ? t('Sykealueisiin tarvitaan syntymävuosi.')
-                          : t('Kaloreihin ja sykealueisiin tarvitaan syntymävuosi, sukupuoli, pituus ja paino.'),
-                      style: sub,
-                    ),
-                  ),
-                  TextButton(
-                    key: const ValueKey('hrProfileAdd'),
-                    onPressed: () => askHrProfile(context),
-                    child: Text(t('Lisää tiedot')),
-                  ),
-                ],
-              ),
+            if (!compact && ((watch && maxHr == null) || (!watch && p == null))) _missingProfile(context, sub, watch),
           ],
         ),
       ),
+    );
+  }
+
+  /// Suurella tekstillä painike tekstin alle: vierekkäin "syntymävuosi" katkesi keskeltä (yötesti 29.12.).
+  Widget _missingProfile(BuildContext context, TextStyle sub, bool watch) {
+    final text = Text(
+      watch
+          ? t('Sykealueisiin tarvitaan syntymävuosi.')
+          : t('Kaloreihin ja sykealueisiin tarvitaan syntymävuosi, sukupuoli, pituus ja paino.'),
+      style: sub,
+    );
+    final add = TextButton(
+      key: const ValueKey('hrProfileAdd'),
+      onPressed: () => askHrProfile(context),
+      child: Text(t('Lisää tiedot')),
+    );
+    if (MediaQuery.textScalerOf(context).scale(12) > 12 * 1.5) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [text, add]);
+    }
+    return Row(
+      children: [
+        Expanded(child: text),
+        add,
+      ],
     );
   }
 }

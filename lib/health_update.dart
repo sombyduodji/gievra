@@ -125,7 +125,8 @@ void applyHcChanges(Workout w, HealthCandidate c, Set<HcField> pick) {
     w.kcal = c.kcal;
     w.kcalSource = 'kello';
   }
-  if (pick.contains(HcField.steps)) w.steps = hcSteps(c) ?? w.steps;
+  final newSteps = pick.contains(HcField.steps) ? hcSteps(c) : null;
+  if (newSteps != null) w.steps = newSteps;
   if (pick.contains(HcField.distance) && (c.meters ?? 0) > 0) w.distanceKm = (c.meters! / 10).round() / 100;
   if (pick.contains(HcField.duration) && c.session) {
     w.seconds = c.duration.inSeconds;
@@ -135,7 +136,7 @@ void applyHcChanges(Workout w, HealthCandidate c, Set<HcField> pick) {
   }
   // Matka tuli kellosta (esim. kävelymatto): kävelyn sykkeestä lasketut kalorit vauhdista (käyttäjä 17.11.).
   if (!pick.contains(HcField.kcal)) repairWalkKcal(w, hrProfile());
-  w.healthSource = c.app;
+  w.setHealthSource(c.app, newSteps: newSteps != null);
 }
 
 /// Kumoa: treenin kellotiedot ennen päivitystä.
@@ -143,7 +144,7 @@ class HcSnapshot {
   final int? hrAvg, hrMax, kcal, steps, seconds, minutes;
   final HrSeries? hrSeries;
   final BeltData? belt;
-  final String? hrSource, kcalSource, healthSource;
+  final String? hrSource, kcalSource, healthSource, stepsSource;
   final double? distanceKm;
   final bool watchTime, manualTime;
   HcSnapshot(Workout w)
@@ -158,6 +159,7 @@ class HcSnapshot {
       hrSource = w.hrSource,
       kcalSource = w.kcalSource,
       healthSource = w.healthSource,
+      stepsSource = w.stepsSource,
       distanceKm = w.distanceKm,
       watchTime = w.watchTime,
       manualTime = w.manualTime;
@@ -175,6 +177,7 @@ class HcSnapshot {
       ..hrSource = hrSource
       ..kcalSource = kcalSource
       ..healthSource = healthSource
+      ..stepsSource = stepsSource
       ..distanceKm = distanceKm
       ..watchTime = watchTime
       ..manualTime = manualTime;

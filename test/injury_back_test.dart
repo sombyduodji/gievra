@@ -75,4 +75,24 @@ void main() {
     expect(tester.getSemantics(first).getSemanticsData().label, t(injuryRegions.first.name));
     sem.dispose();
   });
+
+  testWidgets('Avattu kohta pysyy auki, kun se vieritetään pois näkyvistä ja takaisin', (tester) async {
+    await open(tester);
+    tester.view.physicalSize = const Size(1080, 2000);
+    await tester.pump();
+    await tester.tap(find.text('Kipuasteikko ja paluu kuormaan'));
+    await tester.pumpAndSettle();
+    final list = find.byType(Scrollable).first;
+    double height() => tester.getSize(find.byKey(const PageStorageKey('injuryPainScale'))).height;
+    final open1 = height();
+    expect(open1, greaterThan(150));
+    await tester.drag(list, const Offset(0, -6000));
+    await tester.pumpAndSettle();
+    expect(find.text('Kipuasteikko ja paluu kuormaan', skipOffstage: false), findsNothing);
+    await tester.drag(list, const Offset(0, 9000));
+    await tester.pumpAndSettle();
+    expect(height(), open1);
+    // Muut kohdat eivät aukea samalla.
+    expect(tester.getSize(find.byKey(const PageStorageKey('injuryRedFlags'))).height, lessThan(150));
+  });
 }

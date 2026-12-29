@@ -845,8 +845,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
     return workoutToMarkdown(w);
   }
 
-  /// Heti tallentuva muutos (kellon päivitys, sykevyön palautus): poistuttaessa ei enää kysytä tallennusta eikä
-  /// luvata hylätä jo tallennettua (yötesti 28.12.).
+  /// Heti tallentuva muutos (kellon tiedot käsin tai kellosta, sykevyön palautus): poistuttaessa ei enää kysytä
+  /// tallennusta eikä luvata hylätä jo tallennettua (yötestit 28.12. ja 29.12.).
   Future<void> _saveApplied() async {
     final snap = _snapshot();
     await store.save(w);
@@ -1823,7 +1823,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                         // Jo tallennettu liikunta: kellon tiedot (Health Connect tai käsin) tiedostoon heti, ettei
                         // takaisin-painike hukkaa niitä. Uusi kirjaus tallentuu Treeni valmis -painikkeella.
                         if (store.onDay(w.date).any((x) => x.session == w.session && x.activity != null)) {
-                          await store.save(w);
+                          await _saveApplied();
                         }
                       },
                     ),

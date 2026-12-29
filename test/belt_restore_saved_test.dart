@@ -117,7 +117,7 @@ void main() {
     expect(stored(), isNull);
   });
 
-  testWidgets('Liikunnan sivu: palautus on jo tallennettu, joten poistuttaessa ei luvata hylätä sitä', (tester) async {
+  Future<void> openRun(WidgetTester tester) async {
     tester.view.physicalSize = const Size(1080, 6000);
     tester.view.devicePixelRatio = 2.7;
     addTearDown(tester.view.reset);
@@ -146,9 +146,27 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Muokkaa').last);
     await settle(tester);
+  }
+
+  testWidgets('Liikunnan sivu: palautus on jo tallennettu, joten poistuttaessa ei luvata hylätä sitä', (tester) async {
+    await openRun(tester);
     await tester.tap(row);
     await until(tester, () => stored()!.hrAvg == 140 && find.text('Kumoa').evaluate().isNotEmpty);
     expect(stored()!.hrAvg, 140);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.text('Tallennetaanko muutokset?'), findsNothing);
+    expect(find.text('avaa'), findsOneWidget);
+  });
+
+  testWidgets('Liikunnan sivu: käsin muutettu syke on jo tallennettu, joten poistuttaessa ei kysytä', (tester) async {
+    await openRun(tester);
+    await tester.tap(find.text('keskisyke').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '101');
+    await tester.tap(find.text('OK'));
+    await until(tester, () => stored()?.hrAvg == 101);
+    expect(stored()!.hrAvg, 101);
     await tester.binding.handlePopRoute();
     await settle(tester);
     expect(find.text('Tallennetaanko muutokset?'), findsNothing);

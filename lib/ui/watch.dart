@@ -27,8 +27,10 @@ class WatchCard extends StatelessWidget {
     Future<void> ask(String title, int? current, void Function(int?) set, {int def = 0, required double max}) async {
       final v = await askNumber(context, title, (current ?? def).toDouble(), decimals: false, min: 0, max: max);
       if (v == null) return;
+      final hadSteps = w.steps != null;
       set(v <= 0 ? null : v.round());
-      w.healthSource = null; // käsin muutettu: ei enää pelkkiä Health Connectin tietoja
+      // Käsin muutettu: ei enää pelkkiä Health Connectin tietoja. Tuodut askeleet lasketaan silti päivään.
+      w.setHealthSource(null, newSteps: !hadSteps);
       onChanged();
     }
 

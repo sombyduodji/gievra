@@ -214,6 +214,7 @@ List<BulkGain> fillMissing(Workout w, HealthCandidate c) {
   if (out.isNotEmpty) {
     w.hcId ??= c.id;
     w.healthSource ??= c.app;
+    if (out.contains(BulkGain.steps)) w.stepsSource = c.app == w.healthSource ? null : c.app;
   }
   return out;
 }

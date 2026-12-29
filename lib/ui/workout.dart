@@ -254,7 +254,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
               : null);
       if (to == null || !mounted) {
         if (e.sets.isEmpty) w.exercises.remove(e);
-        setState(() {});
+        if (mounted) setState(() {});
         return;
       }
       w.exercises.remove(e);
@@ -267,6 +267,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       await _log(next);
       return;
     }
+    // Treeninäkymä sulkeutui sarjanäkymän alta (nopeat napautukset): sarjat on jo tallennettu (yötesti 29.12.).
+    if (!mounted) return;
     // Tyhjät liikkeet pois; supersarjan jäsenet näkyvät ryhmäkortissa silti (ryhmä on treenin tiedoissa).
     w.exercises.removeWhere((x) => x.sets.isEmpty && x != e);
     if (e.sets.isEmpty) w.exercises.remove(e);

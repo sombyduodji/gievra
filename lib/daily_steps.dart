@@ -115,7 +115,7 @@ class DailySteps extends ChangeNotifier {
   /// liikunnassa. Lisätään vain, kun koonnista puuttuu selvästi (alle puolet liikunnan askelista): pieni ero
   /// johtuu siitä, että sovellukset laskevat eri tavalla (esim. Oura ja puhelin), eikä sitä lisätä.
   ///
-  /// Vain laitteen sovelluksesta tuodut liikunnat (healthSource, esim. kävelymaton sovellus): Gievrassa tallennetun kävelyn
+  /// Vain laitteen sovelluksesta tuodut liikunnat (Workout.stepsFrom, esim. kävelymaton sovellus): Gievrassa tallennetun kävelyn
   /// askeleet tulevat puhelimesta tai sormuksesta, jotka ovat jo päivän luvussa. Oura kirjaa päivän yhtenä
   /// tietueena (4:00–23:59), jolloin koonti jakaa sen tasaisesti tunneille eikä kerro, mitä sormus kävelyn aikana
   /// laski: ulkokävely näyttäisi puuttuvan, vaikka se on Ouran luvussa (tuplaus).
@@ -125,7 +125,7 @@ class DailySteps extends ChangeNotifier {
     final adds = <StepsAddition>[], skips = <StepsAddition>[];
     for (final w in store.workouts) {
       if (w.date != d || w.activity == null) continue;
-      if (w.healthSource?.isEmpty ?? true) continue; // Gievran oma kävely: askeleet jo päivän luvussa
+      if (w.stepsFrom?.isEmpty ?? true) continue; // Gievran oma kävely: askeleet jo päivän luvussa
       final steps = w.steps ?? 0;
       final sec = w.durationSec ?? 0;
       final start = w.startedAt;
@@ -133,11 +133,11 @@ class DailySteps extends ChangeNotifier {
       final end = start.add(Duration(seconds: sec));
       // Päivän koonnin jo sisältämät maton askeleet + muiden sovellusten askeleet liikunnan ajalta. Testeissä ja,
       // jos sovellusta ei löydy, aikavälin koonti.
-      final dev = debugRange != null ? null : await HealthConnect.deviceSteps(d, start, end, w.healthSource!);
+      final dev = debugRange != null ? null : await HealthConnect.deviceSteps(d, start, end, w.stepsFrom!);
       final have = dev == null ? await (debugRange ?? HealthConnect.stepsInRange)(start, end) : dev.$1 + dev.$2;
       final a = (
         name: w.activity!,
-        source: (w.healthSource?.isNotEmpty ?? false) ? w.healthSource : null,
+        source: (w.stepsFrom?.isNotEmpty ?? false) ? w.stepsFrom : null,
         start: start,
         steps: steps,
         had: have,
@@ -161,6 +161,13 @@ class DailySteps extends ChangeNotifier {
       added[d] = adds;
     }
     return (sum, out);
+  }
+
+  /// Viimeksi laskettu päivän luku koostumuksesta (koonti + lisätyt), null = ei haettu tässä istunnossa.
+  int? _composed(DateTime d) {
+    final total = hcTotal[d];
+    if (total == null) return null;
+    return (added[d] ?? const <StepsAddition>[]).fold<int>(total, (sum, a) => sum + a.steps - a.had);
   }
 
   int? at(DateTime d) => days[dateOnly(d)];
@@ -187,9 +194,9 @@ class DailySteps extends ChangeNotifier {
     final first = addDays(dateOnly(DateTime.now()), -(_watchDays - 1));
     final parts = <DateTime, List<String>>{};
     for (final w in store.workouts) {
-      if (w.date.isBefore(first) || w.activity == null || (w.healthSource?.isEmpty ?? true)) continue;
+      if (w.date.isBefore(first) || w.activity == null || (w.stepsFrom?.isEmpty ?? true)) continue;
       if ((w.steps ?? 0) <= 0) continue;
-      (parts[dateOnly(w.date)] ??= []).add('${w.startedAt}|${w.durationSec}|${w.steps}|${w.healthSource}');
+      (parts[dateOnly(w.date)] ??= []).add('${w.startedAt}|${w.durationSec}|${w.steps}|${w.stepsFrom}');
     }
     return {for (final e in parts.entries) e.key: (e.value..sort()).join('\n')};
   }
@@ -285,8 +292,11 @@ class DailySteps extends ChangeNotifier {
       var changed = false;
       for (var d = start; !d.isAfter(end); d = addDays(d, 1)) {
         var r = got[d];
+        final recent = !d.isBefore(addDays(dateOnly(DateTime.now()), -(stepsRefreshDays - 1)));
+        final noData = (r?.$1 ?? 0) <= 0;
         // Liikuntojen (esim. kävelymatto) puuttuvat askeleet mukaan.
         final hadAdded = added.containsKey(d);
+        final before = _composed(d);
         final fixed = await _withActivities(d, r?.$1 ?? 0, r?.$2 ?? const []);
         if (fixed.$1 != (r?.$1 ?? 0)) r = fixed;
         final n = r?.$1 ?? 0;
@@ -295,12 +305,18 @@ class DailySteps extends ChangeNotifier {
         // luvan antamista, ja vanhemmat päivät voivat tulla nollina, vaikka ne on tallennettu aiemmin.
         // Myös päivä, jonka luku tuli vain nyt poistetusta liikunnasta.
         if (n <= 0) {
-          final recent = !d.isBefore(addDays(dateOnly(DateTime.now()), -(stepsRefreshDays - 1)));
           if (recent && (r != null || hadAdded) && days.containsKey(d)) {
             days.remove(d);
             apps.remove(d);
             changed = true;
           }
+          continue;
+        }
+        // Vanha päivä, jolta Health Connectissa ei ole mitään (esim. uusi puhelin ja palautettu varmuuskopio): pelkkä
+        // liikunta ei korvaa tallennettua suurempaa lukua, ellei sekin ollut pelkkä liikunta (yötesti 29.12.).
+        if (noData && !recent && (days[d] ?? 0) > n && days[d] != before) {
+          hcTotal.remove(d);
+          added.remove(d);
           continue;
         }
         if (days[d] != n || !listEquals(apps[d], r!.$2)) {

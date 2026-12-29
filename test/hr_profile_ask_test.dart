@@ -65,6 +65,17 @@ void main() {
     expect(find.textContaining('arvio iästä'), findsOneWidget);
   });
 
+  testWidgets('suurella tekstillä Lisää tiedot on tekstin alla, muuten vieressä', (tester) async {
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final (scale, below) in [(1.0, false), (1.3, false), (2.0, true)]) {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      await pump(tester, watchWorkout());
+      final text = tester.getRect(find.textContaining('Sykealueisiin tarvitaan syntymävuosi'));
+      final add = tester.getRect(find.byKey(const ValueKey('hrProfileAdd')));
+      expect(add.top >= text.bottom, below, reason: 'tekstikoko $scale');
+    }
+  });
+
   testWidgets('oma maksimisyke: virheellinen estää tallennuksen, kelvollinen käytetään (oma mittaus)', (tester) async {
     await pump(tester, watchWorkout());
     await tester.tap(find.byKey(const ValueKey('hrProfileAdd')));

@@ -30,10 +30,11 @@ void main() {
     store.workouts = [];
   });
 
-  Future<void> open(WidgetTester tester, OpenedFile f) async {
+  Future<void> open(WidgetTester tester, OpenedFile f, {Finder? until}) async {
     await tester.pumpWidget(MaterialApp(home: ImportExportScreen(opened: f)));
-    // Tiedostot ja SQLite oikeassa ajassa, sitten ruudut.
-    for (var i = 0; i < 6; i++) {
+    // Tiedostot ja SQLite oikeassa ajassa, sitten ruudut. [until]: odotetaan enintään ~10 s (kuormitettu testikone,
+    // yötestit 28.12. ja 29.12.: 0,3 s ei aina riittänyt).
+    for (var i = 0; i < 6 || (until != null && until.evaluate().isEmpty && i < 200); i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump();
     }
@@ -48,7 +49,7 @@ void main() {
       ]);
       return File(path).readAsBytes();
     });
-    await open(tester, OpenedFile('FitNotes_Backup.fitnotes', bytes!));
+    await open(tester, OpenedFile('FitNotes_Backup.fitnotes', bytes!), until: find.text('Tuo: FitNotes'));
     expect(find.text('Tuo: FitNotes'), findsOneWidget);
     expect(find.text('Ei ole Gievran ohjelmapohja.'), findsNothing);
   });
@@ -67,8 +68,9 @@ void main() {
       return File(path).readAsBytes();
     });
     for (final bytes in [broken, noTables!]) {
-      await open(tester, OpenedFile('x.fitnotes', bytes));
-      expect(find.textContaining('FitNotes-tiedostoa ei voitu lukea'), findsOneWidget);
+      final message = find.textContaining('FitNotes-tiedostoa ei voitu lukea');
+      await open(tester, OpenedFile('x.fitnotes', bytes), until: message);
+      expect(message, findsOneWidget);
       expect(find.textContaining('SQLITE'), findsNothing);
       expect(find.textContaining('SELECT'), findsNothing);
       await tester.pumpWidget(const SizedBox());
