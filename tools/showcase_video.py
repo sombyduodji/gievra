@@ -8,6 +8,7 @@ s1.mp4 … s6.mp4. Tarvitsee ffmpegin (imageio-ffmpeg käy) ja Pillowin.
   python3 tools/showcase_video.py --scenes KANSIO --ffmpeg FFMPEG --out Gievra-esittely.mp4
 """
 import argparse
+import math
 import os
 import subprocess
 import tempfile
@@ -74,7 +75,7 @@ USER = [
      "Juoksulla on oma kehitysnäkymä: kilometrit ja vauhti viikoittain, kevyiden lenkkien vauhti ja "
      "syke sekä ennätykset. Salitreeneillä omat tilastonsa ja ennätykset."),
 ]
-# Kotisivun video (0.7.5.8): kohtaukset v1 … v8 oikeasta sovelluksesta keksityillä tiedoilla, tiedostot v1_fi.mp4 / v1_en.mp4.
+# Kotisivun video (0.8): kohtaukset v1 … v9 oikeasta sovelluksesta keksityillä tiedoilla, tiedostot v1_fi.mp4 / v1_en.mp4.
 HOME = {
     "fi": [
         ("v1", "Oma etusivu",
@@ -83,22 +84,25 @@ HOME = {
         ("v2", "Sarja yhdellä napautuksella",
          "Ohjelman päivä ehdotetaan valmiiksi. Tavoite, ehdotus ja edellinen paras näkyvät päällekkäin. Vastaa "
          "»jäikö varaa?«, niin sarja tallentuu ja palautusajastin käynnistyy."),
-        ("v3", "Myös pelkät askeleet",
+        ("v3", "Ohjelma ja liikeohjeet",
+         "Lihaskartta näyttää, mitä ohjelma kuormittaa ja saako jokainen lihasryhmä tarpeeksi sarjoja. Liikkeen "
+         "ohjeessa on animaatio ja lyhyet vinkit."),
+        ("v4", "Myös pelkät askeleet",
          "Salilla ei tarvitse käydä. Askeleet tulevat Health Connectista, esim. puhelimesta, kellosta tai "
          "sormuksesta: päivittäin, jaksoittain ja omaan tavoitteeseen verrattuna."),
-        ("v4", "Palautuminen ja uni",
+        ("v5", "Palautuminen ja uni",
          "Valinnainen: yösyke, HRV, uni ja muut yöarvot omaan tavalliseen tasoosi verrattuna. Napauta ruutua, niin "
          "näet käyrän. Vain vihjeitä, ei diagnoosia."),
-        ("v5", "Näe kehityksesi",
+        ("v6", "Näe kehityksesi",
          "Viimeiset 30 päivää, 3 tai 6 kuukautta tai oma aikaväli, verrattuna edelliseen jaksoon. Ennätyksissä "
          "paras nosto ja arvioitu maksimi liikkeittäin."),
-        ("v6", "Tauot kalenterissa",
-         "Sairaus, loma ja vamma näkyvät omilla väreillään, eivätkä ne katkaise viikkoputkea. Tauon jälkeen "
-         "palataan kevyemmillä kuormilla."),
         ("v7", "GPS-reitti ja offline-kartat",
          "Reitti kartalla ilman verkkoa, nousut ja korkeusprofiili sekä vauhti kilometreittäin. Sijaintisi ei "
          "lähde puhelimesta. Kartat kahdeksaan maahan."),
-        ("v8", "Tiedot ovat sinun",
+        ("v8", "Liikuntapaikat lähellä",
+         "Kuntosalit, kentät, uimapaikat, laavut, ladut ja reitit kartalla. Valitse, mitä näytetään, ja napauta "
+         "paikkaa, niin saat tiedot. Suomessa lähimmät näkyvät myös listana."),
+        ("v9", "Tiedot ovat sinun",
          "Tuo treenit Health Connectista, FitNotesista tai Garmin Connectista. Varmuuskopio ja taulukkovienti "
          "yhdellä napautuksella, ja treenit ovat tavallisia tiedostoja omassa kansiossasi."),
     ],
@@ -109,22 +113,25 @@ HOME = {
         ("v2", "A set in one tap",
          "The program day is suggested for you. The target, today's suggestion and your previous best are shown "
          "together. Answer »Reps in reserve?« to save the set and start the rest timer."),
-        ("v3", "Or just your steps",
+        ("v3", "Program and exercise guides",
+         "The muscle map shows what your program trains and whether each muscle group gets enough sets. Every guide "
+         "has an animation and short tips."),
+        ("v4", "Or just your steps",
          "You don't have to go to the gym. Steps come from Health Connect, for example from your phone, watch or "
          "ring: per day, per period and against your own goal."),
-        ("v4", "Recovery and sleep",
+        ("v5", "Recovery and sleep",
          "Optional: night heart rate, HRV, sleep and other night metrics compared with your usual level. Tap a tile "
          "to see the curve. Hints only, not a diagnosis."),
-        ("v5", "See your progress",
+        ("v6", "See your progress",
          "The last 30 days, 3 or 6 months or your own period, compared with the one before. Records show your best "
          "lift and estimated max for each exercise."),
-        ("v6", "Breaks in the calendar",
-         "Sick days, vacations and injuries have their own colours, and they don't end your week streak. After a "
-         "break you return with lighter loads."),
         ("v7", "GPS route and offline maps",
          "Your route on a map without a connection, climbs and an elevation profile, and pace per kilometre. Your "
          "location never leaves the phone. Maps for eight countries."),
-        ("v8", "Your data is yours",
+        ("v8", "Places to exercise",
+         "Gyms, sports fields, swimming spots, shelters, ski tracks and trails on a map. Choose what to show and tap "
+         "a place for details. In Finland you also get a list of the nearest ones."),
+        ("v9", "Your data is yours",
          "Import workouts from Health Connect, FitNotes or Garmin Connect. Backup and spreadsheet export are one "
          "tap away, and workouts are plain files in your own folder."),
     ],
@@ -156,9 +163,29 @@ def wrap(d, text, f, width):
     return lines + [line]
 
 
-def scene_bg(path, n, title, body):
-    im = Image.new("RGB", (W, H), BG)
+def landscape(im, top):
+    """Sovelluksen tunturimaisema kuvan alareunaan: kolme aaltoilevaa harjannetta ja lumi (y alkaen top)."""
     d = ImageDraw.Draw(im)
+    for i, c in enumerate([(214, 226, 238), (186, 206, 226), (150, 180, 208), (236, 242, 245)]):
+        y0 = top + i * (H - top) / 5
+        pts = [(x, y0 + 26 * math.sin(x / (260 + 40 * i) + 1.7 * i) + 14 * math.sin(x / 97 + i)) for x in range(0, W + 8, 8)]
+        d.polygon([(0, H), *pts, (W, H)], fill=c)
+
+
+def screen_mask(path, w, h, r=36):
+    """Puhelimen näytön pyöristetyt kulmat."""
+    m = Image.new("L", (w * 2, h * 2), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w * 2 - 1, h * 2 - 1], r * 2, fill=255)
+    m.resize((w, h)).save(path)
+
+
+def scene_bg(path, n, title, body, home=False):
+    im = Image.new("RGB", (W, H), BG)
+    if home:
+        landscape(im, 760)
+    d = ImageDraw.Draw(im)
+    if home:
+        d.rounded_rectangle([108, 28, 582, 1052], 48, fill=TEXT)  # puhelimen kehys 450×1000 näytön ympärille
     band(d, 0)
     x = 820
     d.text((x, 150), f"{n}/{len(SCENES)}", font=font(30, True), fill=MUTED)
@@ -167,20 +194,22 @@ def scene_bg(path, n, title, body):
     for line in wrap(d, body, font(38), 1000):
         d.text((x, y), line, font=font(38), fill=TEXT)
         y += 58
-    d.text((x, H - 90), FOOTER[LANG], font=font(26), fill=MUTED)
+    d.text((x, H - 90), FOOTER[LANG], font=font(26), fill=TEXT if home else MUTED)
     band(d, H - 10)
     im.save(path)
 
 
-def card(path, lines):
+def card(path, lines, home=False):
     """lines: (teksti, koko, lihavointi, väri)"""
     im = Image.new("RGB", (W, H), BG)
+    if home:
+        landscape(im, 850)
     d = ImageDraw.Draw(im)
     band(d, 0, 14)
     band(d, H - 14, 14)
     logo = Image.open(os.path.join(ROOT, "assets/logo_icon.png")).convert("RGBA").resize((170, 170))
     total = 170 + 40 + sum(s * 1.5 for _, s, _, _ in lines)
-    y = (H - total) / 2
+    y = (H - total) / 2 - (90 if home else 0)  # maiseman yläpuolelle
     im.paste(logo, ((W - 170) // 2, int(y)), logo)
     y += 210
     for text, size, bold, color in lines:
@@ -212,7 +241,10 @@ def main():
     user = a.audience in ("kayttaja", "kotisivu")
     en = home and a.lang == "en"
     tmp = tempfile.mkdtemp()
-    enc = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30", "-preset", "medium", "-crf", "20", "-an"]
+    enc = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30", "-preset", "medium", "-crf", "20", "-an",
+           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+    # Värit merkitään BT.709:ksi: ilman merkintää selaimet tulkitsevat HD-videon punaiset väärin.
+    bt709 = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
     parts = []
 
     card(f"{tmp}/title.png", [
@@ -223,21 +255,28 @@ def main():
         ("Gievra – Treenipäiväkirja", 72, True, TEXT),
         ("Sinun treenisi, sinun tiedostosi." if user else "Esittely valmentajalle", 44, False, TEXT),
         ("Maksuton ja avoin · ei tiliä · ei mainoksia · toimii ilman verkkoa", 32, False, MUTED),
-    ])
-    run(a.ffmpeg, "-loop", "1", "-t", "4", "-i", f"{tmp}/title.png", *enc, f"{tmp}/p00.mp4")
+    ], home)
+    run(a.ffmpeg, "-loop", "1", "-t", "4", "-i", f"{tmp}/title.png", "-vf", bt709, *enc, f"{tmp}/p00.mp4")
     parts.append(f"{tmp}/p00.mp4")
 
     for n, (name, title, body) in enumerate(SCENES, 1):
         bg = f"{tmp}/{name}.png"
-        scene_bg(bg, n, title, body)
+        scene_bg(bg, n, title, body, home)
         src = os.path.join(a.scenes, f"{name}_{a.lang}.mp4" if home else f"{name}.mp4")
         out = f"{tmp}/p{n:02d}.mp4"
         # Selitys luettavaksi ennen liikettä: 2 s pysäytyskuva alussa, 1,5 s lopussa (kotisivu 3,5 s: screenrecord
         # jättää paikallaan olevan lopun pois).
-        run(a.ffmpeg, "-loop", "1", "-i", bg, "-i", src, "-filter_complex",
-            f"[1:v]setpts=PTS/{a.speed},scale=-2:1000,tpad=start_mode=clone:start_duration=2:stop_mode=clone:stop_duration={3.5 if home else 1.5},"
-            "setsar=1[ph];[0:v][ph]overlay=120:40:shortest=1,format=yuv420p",
-            *enc, out)
+        pad = ("tpad=start_mode=clone:start_duration=2:stop_mode=clone:stop_duration="
+               f"{3.5 if home else 1.5},setsar=1")
+        if home:
+            screen_mask(f"{tmp}/mask.png", 450, 1000)
+            run(a.ffmpeg, "-loop", "1", "-i", bg, "-i", src, "-loop", "1", "-i", f"{tmp}/mask.png", "-filter_complex",
+                f"[1:v]setpts=PTS/{a.speed},scale=450:1000,{pad},fps=30,format=yuva420p[v];[2:v]format=gray,fps=30[m];"
+                f"[v][m]alphamerge=shortest=1[ph];[0:v][ph]overlay=120:40:shortest=1:format=rgb,{bt709}", *enc, out)
+        else:
+            run(a.ffmpeg, "-loop", "1", "-i", bg, "-i", src, "-filter_complex",
+                f"[1:v]setpts=PTS/{a.speed},scale=-2:1000,{pad}[ph];[0:v][ph]overlay=120:40:shortest=1:format=rgb,{bt709}",
+                *enc, out)
         parts.append(out)
 
     card(f"{tmp}/end.png", [
@@ -261,8 +300,8 @@ def main():
         ("Liikeohjeet, animaatiot ja ohjelmat perustuvat tutkimuksiin ja avoimiin oppikirjoihin. "
          "Ammattilaisen tarkistus ja palaute ovat erittäin tervetulleita.", 30, False, MUTED),
         ("gievra.somby.fi · treeni@somby.fi", 36, True, (181, 36, 26)),
-    ])
-    run(a.ffmpeg, "-loop", "1", "-t", "7", "-i", f"{tmp}/end.png", *enc, f"{tmp}/p99.mp4")
+    ], home)
+    run(a.ffmpeg, "-loop", "1", "-t", "7", "-i", f"{tmp}/end.png", "-vf", bt709, *enc, f"{tmp}/p99.mp4")
     parts.append(f"{tmp}/p99.mp4")
 
     with open(f"{tmp}/list.txt", "w") as f:
