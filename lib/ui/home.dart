@@ -815,7 +815,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     // Kuvakaappauksia varten demo ilman ilmoitusta: --dart-define=SCREENSHOT=true
                     if (isDemo && !const bool.fromEnvironment('SCREENSHOT'))
                       Container(
-                        margin: const EdgeInsets.only(top: 12),
+                        margin: const EdgeInsets.symmetric(vertical: 12),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: Sami.blue.withValues(alpha: .14),
