@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../exercises.dart';
 import '../l10n.dart';
-import '../models.dart';
 import '../theme.dart';
+import '../models.dart';
 import 'widgets.dart';
+import 'choice_cards.dart';
+import 'landscape.dart';
 
 /// Kerran tehtävä tarkistus (käyttäjä 15.11.): kahden käsipainon liikkeet kirjataan nyt yhteispainona, mutta vanhoissa
 /// treeneissä (vanha versio, FitNotes) paino voi olla joko yhteensä tai käsipainoa kohden, liikkeittäin vaihdellen.
@@ -126,7 +128,7 @@ class _DumbbellReviewScreenState extends State<DumbbellReviewScreen> {
     final cs = Theme.of(context).colorScheme;
     final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Käsipainojen painot')))),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Käsipainojen painot')))),
       bottomNavigationBar: SafeArea(
         top: false,
         child: Padding(
@@ -142,7 +144,6 @@ class _DumbbellReviewScreenState extends State<DumbbellReviewScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
         children: [
-          const SamiBand(height: 4, pattern: false),
           const SizedBox(height: 12),
           Text(
             t(
@@ -152,7 +153,11 @@ class _DumbbellReviewScreenState extends State<DumbbellReviewScreen> {
             ),
             style: sub,
           ),
-          if (_rows.isEmpty) Padding(padding: const EdgeInsets.only(top: 24), child: Text(t('Ei tarkistettavaa.'))),
+          if (_rows.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: EmptyCard(Icons.fitness_center, greenText(context), t('Ei tarkistettavaa.')),
+            ),
           for (final MapEntry(key: name, value: l) in _rows.entries) ...[
             SectionLabel(exerciseLabel(name)),
             // Kapealla näytöllä ja pitkillä käännöksillä painikkeet jakavat leveyden ja teksti pienenee.

@@ -183,10 +183,10 @@ object OngoingNote {
         v.setImageViewResource(
             R.id.bg,
             when (l.kind) {
-                "gym" -> R.drawable.note_bg_gym
-                "run" -> R.drawable.note_bg_run
-                "walk" -> R.drawable.note_bg_walk
-                else -> R.drawable.note_bg_other
+                "gym" -> if (big) R.drawable.note_bg_gym else R.drawable.note_bg_gym_slim
+                "run" -> if (big) R.drawable.note_bg_run else R.drawable.note_bg_run_slim
+                "walk" -> if (big) R.drawable.note_bg_walk else R.drawable.note_bg_walk_slim
+                else -> if (big) R.drawable.note_bg_other else R.drawable.note_bg_other_slim
             },
         )
         // Kello: Chronometerin pohja on käynnistyksestä laskettua aikaa (elapsedRealtime), ei seinäkelloa.

@@ -7,6 +7,7 @@ import 'package:treenipaivakirja/insights.dart' show weekStart;
 import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/program.dart';
 import 'package:treenipaivakirja/program_edit.dart' show suggestDay;
+import 'package:treenipaivakirja/ui/landscape.dart';
 import 'package:treenipaivakirja/ui/home_extras_ui.dart';
 import 'package:treenipaivakirja/ui/new_workout.dart' show IgnoreWhileOpening;
 import 'package:treenipaivakirja/ui/start_panels.dart' show PeriodCard, showGymPanel;
@@ -14,6 +15,9 @@ import 'package:treenipaivakirja/ui/workout.dart' show WorkoutScreen;
 
 // Etusivun lisäkortit (17.11.): viikkoputki, seuraava ohjelman päivä ja yön alin syke. Keksityt tiedot.
 void main() {
+  // Rivikortit avattuina: testit katsovat niiden sisältöä.
+  setUp(() => HomeRowCard.open.addAll(['streak', 'recovery']));
+  tearDown(HomeRowCard.open.clear);
   final today = DateTime(2026, 11, 18); // keskiviikko
   final thisMon = weekStart(today);
 

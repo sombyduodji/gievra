@@ -63,6 +63,23 @@ void main() {
     expect(find.text('Jatka'), findsNothing);
   });
 
+  testWidgets('kaksi napautusta ennen näkymän päivitystä: Aloita ja Jatka ajanottoa käynnistävät kellon', (
+    tester,
+  ) async {
+    await open(tester, sport: 'Koripallo');
+    final running = find.descendant(of: find.byKey(const ValueKey('swPause')), matching: find.text('Tauko'));
+    await tester.tap(find.text('Aloita'));
+    await tester.tap(find.text('Aloita'));
+    await tester.pump();
+    expect(running, findsOneWidget);
+    await tester.tap(find.text('Lopeta'));
+    await tester.pump();
+    await tester.tap(find.text('Jatka ajanottoa'));
+    await tester.tap(find.text('Jatka ajanottoa'));
+    await tester.pump();
+    expect(running, findsOneWidget);
+  });
+
   testWidgets('vyöhyke vaihtui kesken ajanoton: loppu näkyy treenin omana kellonaikana (3.12.)', (tester) async {
     tester.view.physicalSize = const Size(1080, 4000);
     tester.view.devicePixelRatio = 2.7;

@@ -15,6 +15,7 @@ import 'injury_screen.dart';
 import 'drawer.dart' show showPauseDialog, stopPause;
 import '../injuries.dart' show knownInjuries;
 import '../theme.dart';
+import 'landscape.dart';
 
 /// ☰ → Ohjelma ja tavoitteet: nykyinen ohjelma, uusi ohjelma tai vapaa treeni.
 class ProgramScreen extends StatelessWidget {
@@ -27,14 +28,7 @@ class ProgramScreen extends StatelessWidget {
       final p = settings.program;
       void intro() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const IntroScreen()));
       return Scaffold(
-        appBar: AppBar(
-          title: BarTitle(Text(t('Ohjelma ja tavoitteet'))),
-          // Ohut saamen värien viiva kuten muilla välilehdillä (ulkoasun kohennus 16.11.).
-          bottom: const PreferredSize(
-            preferredSize: Size.fromHeight(10),
-            child: Padding(padding: EdgeInsets.fromLTRB(18, 0, 18, 6), child: SamiBand(height: 4, pattern: false)),
-          ),
-        ),
+        appBar: LandscapeBar(bell: true, title: BarTitle(Text(t('Ohjelma ja tavoitteet')))),
         body: p == null
             ? ListView(
                 padding: const EdgeInsets.all(20),
@@ -111,7 +105,7 @@ class _SavedProgramsState extends State<_SavedPrograms> {
           for (final (path, name, p) in list)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.swap_horiz),
+              leading: IconTile(Icons.swap_horiz, greenText(context), size: 38),
               title: Text(name),
               subtitle: Text(p.kindTitle, style: const TextStyle(fontSize: 12)),
               onTap: () async {
@@ -144,41 +138,46 @@ class _ModeCards extends StatelessWidget {
     final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
     final inj = knownInjuries(settings.injuries);
     final pause = settings.activePause;
-    Widget card(Key key, String title, String state, bool on, VoidCallback onTap) => Expanded(
-      child: Card(
-        key: key,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: on ? BorderSide(color: yellowText(context), width: 1.5) : BorderSide.none,
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Pitkä sana (saame Roasmmohuvvan) pienenee mahtumaan eikä katkea kesken sanan.
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(title, style: const TextStyle(fontWeight: FontWeight.w700), softWrap: false),
+    Widget card(Key key, IconData icon, Color tone, String title, String state, bool on, VoidCallback onTap) =>
+        Expanded(
+          child: Card(
+            key: key,
+            margin: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: on ? BorderSide(color: yellowText(context), width: 1.5) : BorderSide.none,
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    IconTile(icon, tone, size: 36),
+                    const SizedBox(height: 8),
+                    // Pitkä sana (saame Roasmmohuvvan) pienenee mahtumaan eikä katkea kesken sanan.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(title, style: const TextStyle(fontWeight: FontWeight.w700), softWrap: false),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(state, style: on ? sub.copyWith(color: yellowText(context)) : sub),
+                  ],
                 ),
-                const SizedBox(height: 2),
-                Text(state, style: on ? sub.copyWith(color: yellowText(context)) : sub),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
-    );
+        );
     return Row(
       children: [
         card(
           const ValueKey('modeInjury'),
-          '🩹 ${t('Vammatila')}',
+          Icons.healing,
+          redText(context),
+          t('Vammatila'),
           inj.isEmpty
               ? t('pois')
               : (inj.length == 1 ? t('1 alue valittuna') : t('{0} aluetta valittuna', [inj.length])),
@@ -188,7 +187,9 @@ class _ModeCards extends StatelessWidget {
         const SizedBox(width: 10),
         card(
           const ValueKey('modePause'),
-          '⏸ ${t('Tauko')}',
+          Icons.bedtime_outlined,
+          blueText(context),
+          t('Tauko'),
           pause == null ? t('aloita tauko') : t('käytössä · lopeta'),
           pause != null,
           () => pause == null ? showPauseDialog(context) : stopPause(context),
@@ -197,6 +198,14 @@ class _ModeCards extends StatelessWidget {
     );
   }
 }
+
+/// Hallintarivin kuvakkeen väri merkityksen mukaan.
+Color _manageTone(BuildContext context, String key) => switch (key) {
+  'manageMaxes' => yellowText(context),
+  'manageNew' => redText(context),
+  'manageSaved' => greenText(context),
+  _ => blueText(context),
+};
 
 /// Ohjelman hallinta riveinä: ennätykset, uusi ohjelma, tallennetut, pohjat, jako ja lopetus (punaisella tekstillä).
 class _ManageCard extends StatelessWidget {
@@ -211,7 +220,7 @@ class _ManageCard extends StatelessWidget {
     Widget row(String key, IconData icon, String title, String? subtitle, VoidCallback onTap, {Color? color}) =>
         ListTile(
           key: ValueKey(key),
-          leading: Icon(icon, color: color ?? cs.onSurfaceVariant),
+          leading: IconTile(icon, color ?? _manageTone(context, key), size: 38),
           title: Text(
             title,
             style: TextStyle(color: color, fontWeight: FontWeight.w500),
@@ -220,7 +229,7 @@ class _ManageCard extends StatelessWidget {
           trailing: color == null ? const Icon(Icons.chevron_right) : null,
           onTap: onTap,
         );
-    Widget divider() => Divider(height: 1, indent: 56, color: cs.outlineVariant.withValues(alpha: .5));
+    Widget divider() => Divider(height: 1, indent: 66, color: cs.outlineVariant.withValues(alpha: .5));
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,

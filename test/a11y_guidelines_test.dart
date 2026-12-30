@@ -12,6 +12,7 @@ import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/program.dart';
 import 'package:treenipaivakirja/sleep.dart';
 import 'package:treenipaivakirja/theme.dart';
+import 'package:treenipaivakirja/ui/landscape.dart';
 import 'package:treenipaivakirja/ui/home_extras_ui.dart';
 import 'package:treenipaivakirja/ui/home_settings.dart';
 import 'package:treenipaivakirja/ui/start_panels.dart';
@@ -20,6 +21,9 @@ import 'package:treenipaivakirja/ui/start_panels.dart';
 // 17.11. tulleille etusivun korteille ja Asetukset → Etusivu -näkymälle vaaleassa ja tummassa teemassa.
 // Keksityt tiedot.
 void main() {
+  // Rivikortit avattuina: testit katsovat niiden sisältöä.
+  setUp(() => HomeRowCard.open.addAll(['streak', 'recovery']));
+  tearDown(HomeRowCard.open.clear);
   setUpAll(() {
     final tmp = Directory.systemTemp.createTempSync('gievra-a11y').path;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(

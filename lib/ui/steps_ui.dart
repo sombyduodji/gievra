@@ -12,6 +12,7 @@ import '../l10n.dart';
 import '../models.dart';
 import '../share_text.dart' show thousands;
 import '../theme.dart';
+import 'landscape.dart';
 import 'stats_screen.dart';
 import 'running_screen.dart';
 import '../running.dart';
@@ -704,7 +705,11 @@ class _StepsStatsViewState extends State<StepsStatsView> {
             decoration: BoxDecoration(color: cs.surfaceContainer, borderRadius: BorderRadius.circular(14)),
             child: Column(
               children: [
-                Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                // Suuri teksti: "11 600" rivittyi kahdelle riville (30.12.).
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(value, maxLines: 1, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                ),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(label, style: sub, maxLines: 1),
@@ -739,7 +744,11 @@ class _StepsStatsViewState extends State<StepsStatsView> {
               ],
             ),
             const SizedBox(height: 12),
-            if (cur.isNotEmpty) _StepsBars(days: cur, weekly: span > 45, from: widget.from, to: widget.to),
+            if (cur.isNotEmpty)
+              CardGroup(
+                padding: const EdgeInsets.all(12),
+                children: [_StepsBars(days: cur, weekly: span > 45, from: widget.from, to: widget.to)],
+              ),
             if (span > 45)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -748,7 +757,13 @@ class _StepsStatsViewState extends State<StepsStatsView> {
             const SizedBox(height: 8),
             Row(
               children: [
-                Expanded(child: SectionLabel(t('Päivittäin'))),
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SectionLabel(t('Päivittäin')),
+                  ),
+                ),
                 TextButton.icon(
                   onPressed: dailySteps.loading ? null : _readNow,
                   icon: dailySteps.loading
@@ -763,21 +778,26 @@ class _StepsStatsViewState extends State<StepsStatsView> {
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(t('Ei askeltietoja tältä jaksolta.'), style: sub, textAlign: TextAlign.center),
               ),
-            for (final (d, n) in cur.reversed)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(shortDate(d)),
-                subtitle: Text(
-                  [
-                    if (d == today) t('tähän mennessä') else if (stepsMayChange(d)) t('voi vielä päivittyä'),
-                    ...?dailySteps.apps[d],
-                    ...stepsAddedNotes(d),
-                  ].join(' · '),
-                  style: sub,
-                ),
-                trailing: Text(thousands(n), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                onTap: () => showStepsDay(context, d),
+            if (cur.isNotEmpty)
+              CardGroup(
+                children: [
+                  for (final (d, n) in cur.reversed)
+                    ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                      dense: true,
+                      title: Text(shortDate(d)),
+                      subtitle: Text(
+                        [
+                          if (d == today) t('tähän mennessä') else if (stepsMayChange(d)) t('voi vielä päivittyä'),
+                          ...?dailySteps.apps[d],
+                          ...stepsAddedNotes(d),
+                        ].join(' · '),
+                        style: sub,
+                      ),
+                      trailing: Text(thousands(n), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                      onTap: () => showStepsDay(context, d),
+                    ),
+                ],
               ),
             const SizedBox(height: 8),
             Text(

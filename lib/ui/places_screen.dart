@@ -22,6 +22,7 @@ import '../theme.dart';
 import 'locate.dart';
 import 'maps_screen.dart';
 import 'widgets.dart';
+import 'landscape.dart';
 
 /// Liikuntapaikat: ladatut kartat ilman treeniä (käyttäjä 26.12.). Kuntosalit, kentät, uimapaikat, laavut ja talvipaikat
 /// kartalla ja lähimmät listana. Kaikki luetaan ladatuista kartoista ja Suomessa sovelluksen mukana tulevista tiedoista
@@ -297,7 +298,7 @@ class _PlacesScreenState extends State<PlacesScreen> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: settings,
     builder: (context, _) => Scaffold(
-      appBar: AppBar(
+      appBar: LandscapeBar(
         title: BarTitle(Text(t('Liikuntapaikat'))),
         actions: [
           IconButton(
@@ -311,7 +312,6 @@ class _PlacesScreenState extends State<PlacesScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 18), child: SamiBand(height: 4, pattern: false)),
           Expanded(
             child: _files == null || _theme == null
                 ? const Center(child: CircularProgressIndicator())
@@ -544,7 +544,7 @@ class _PlacesScreenState extends State<PlacesScreen> {
       child: Column(
         children: [
           ListTile(
-            leading: Icon(placeIcon(sel), color: placeColor(context, sel.group)),
+            leading: IconTile(placeIcon(sel), placeColor(context, sel.group), size: 38),
             title: Text(sel.name.isEmpty ? placeKindLabel(sel) : sel.name),
             subtitle: Text(
               [
@@ -638,7 +638,7 @@ class _PlacesScreenState extends State<PlacesScreen> {
             contentPadding: const EdgeInsets.symmetric(horizontal: 4),
             minVerticalPadding: 6,
             selected: identical(p, sel),
-            leading: Icon(placeIcon(p), color: placeColor(context, p.group)),
+            leading: IconTile(placeIcon(p), placeColor(context, p.group), size: 38),
             title: Text(p.name.isEmpty ? placeKindLabel(p) : p.name),
             subtitle: p.name.isEmpty && p is! RoutePlace ? null : Text(placeKindText(p), style: sub),
             trailing: Text(placeDistance(d), style: const TextStyle(fontSize: 14)),

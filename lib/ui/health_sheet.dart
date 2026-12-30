@@ -236,7 +236,7 @@ class _HealthSheetState extends State<_HealthSheet> {
                                 Icon(
                                   o == chosen ? Icons.radio_button_checked : Icons.radio_button_unchecked,
                                   size: 20,
-                                  color: o == chosen ? cs.primary : cs.onSurfaceVariant,
+                                  color: o == chosen ? redText(context) : cs.onSurfaceVariant,
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(

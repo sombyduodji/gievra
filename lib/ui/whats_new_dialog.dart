@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../auto_backup.dart';
 import '../l10n.dart';
 import '../whats_new.dart';
+import '../theme.dart';
 
 // "Uutta tässä versiossa" kerran päivityksen jälkeen. OK kuittaa, eikä ikkuna tule uudelleen ennen kuin
 // uudempi versio tuo uusia ominaisuuksia. Uusi asennus ei näe sitä (aloitus esittelee sovelluksen).
@@ -56,7 +57,7 @@ Future<void> showWhatsNew(BuildContext context, List<NewFeature> items, String v
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(f.icon, color: cs.primary),
+                    Icon(f.icon, color: redText(context)),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

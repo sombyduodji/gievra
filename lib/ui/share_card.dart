@@ -17,6 +17,7 @@ import '../share_text.dart' show thousands;
 import '../theme.dart';
 import 'widgets.dart' show BarTitle, ScrollSafeArea, shortDate;
 import '../picker_guard.dart';
+import 'landscape.dart';
 
 // Jaa kuvana (käyttäjä 16.11.: "WhatsApp ym., kauniisti, kuvakaappauksen tyyliin"). Kortti näytetään ensin
 // esikatseluna, ja Jaa tekee siitä PNG-kuvan (3 × tarkkuus) jakovalikkoon. Kortti on aina vaalea, ettei
@@ -304,7 +305,7 @@ class _ShareCardScreenState extends State<ShareCardScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: BarTitle(Text(t('Jaa kuvana'))), bottom: samiBarBand),
+    appBar: LandscapeBar(title: BarTitle(Text(t('Jaa kuvana')))),
     body: SafeArea(
       child: Column(
         children: [
@@ -350,13 +351,13 @@ Future<void> shareProgram(BuildContext context, Program program) async {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.image_outlined),
+            leading: IconTile(Icons.image_outlined, blueText(ctx), size: 38),
             title: Text(t('Jaa kuvana')),
             subtitle: Text(t('Siisti kuva viikon päivistä ja liikkeistä (WhatsApp ym.)')),
             onTap: () => Navigator.pop(ctx, 'image'),
           ),
           ListTile(
-            leading: const Icon(Icons.description_outlined),
+            leading: IconTile(Icons.description_outlined, yellowText(ctx), size: 38),
             title: Text(t('Jaa ohjelmapohjana (.gmd)')),
             subtitle: Text(t('Vastaanottaja voi ottaa ohjelman käyttöön omassa Gievrassaan')),
             onTap: () => Navigator.pop(ctx, 'file'),

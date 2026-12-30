@@ -5,9 +5,11 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../theme.dart';
 import '../models.dart';
 import '../share_text.dart';
 import '../l10n.dart';
+import 'landscape.dart';
 import 'share_card.dart';
 import 'widgets.dart' show ScrollSafeArea;
 import '../picker_guard.dart';
@@ -22,19 +24,19 @@ Future<void> shareWorkout(BuildContext context, Workout w) async {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.image_outlined),
+            leading: IconTile(Icons.image_outlined, blueText(ctx), size: 38),
             title: Text(t('Jaa kuvana')),
             subtitle: Text(t('Siisti kuva treenistä (WhatsApp ym.)')),
             onTap: () => Navigator.pop(ctx, 'image'),
           ),
           ListTile(
-            leading: const Icon(Icons.chat_outlined),
+            leading: IconTile(Icons.chat_outlined, greenText(ctx), size: 38),
             title: Text(t('Jaa yhteenveto')),
             subtitle: Text(t('Liikkeet, parhaat sarjat, ennätykset ja fiilis tekstinä')),
             onTap: () => Navigator.pop(ctx, 'text'),
           ),
           ListTile(
-            leading: const Icon(Icons.description_outlined),
+            leading: IconTile(Icons.description_outlined, yellowText(ctx), size: 38),
             title: Text(t('Jaa .md-tiedosto')),
             subtitle: Text(t('Koko treeni tiedostona (aukeaa muistiinpanosovelluksissa)')),
             onTap: () => Navigator.pop(ctx, 'file'),

@@ -13,6 +13,18 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.8',
+    Icons.landscape_outlined,
+    'Uusi ulkoasu',
+    'Otsikoissa on tunturimaisema, ja tummassa teemassa näkyvät revontulet. Sivut, valikot ja ikkunat ovat nyt kortteja, joissa on värilliset kuvakkeet. Kielen, teeman ja tekstikoon valitset kuvista.',
+  ),
+  NewFeature(
+    '0.8',
+    Icons.directions_run,
+    'Uudet liikeanimaatiot',
+    'Kaikkien liikkeiden animaatiot on tarkistettu, ja monet on piirretty uudelleen. Osa liikkeistä näkyy nyt edestä. Avaa ohje liikkeen sivulla ?-painikkeesta.',
+  ),
+  NewFeature(
     '0.7.9.4',
     Icons.settings_backup_restore,
     'Sykevyön tiedot takaisin',

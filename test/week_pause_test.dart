@@ -88,7 +88,7 @@ void main() {
         .widgetList<Container>(find.byType(Container))
         .map((c) => c.decoration)
         .whereType<BoxDecoration>()
-        .where((d) => d.shape == BoxShape.circle && d.color != null)
+        .where((d) => d.color != null)
         .map((d) => d.color!.toARGB32())
         .toSet();
     expect(dots, contains(const Color(0xFFF28B82).withValues(alpha: .42).toARGB32()));

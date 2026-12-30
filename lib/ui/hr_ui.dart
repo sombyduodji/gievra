@@ -14,7 +14,9 @@ import '../hr_calc.dart';
 import '../models.dart';
 import '../l10n.dart';
 import '../theme.dart';
+import 'choice_cards.dart';
 import 'widgets.dart';
+import 'landscape.dart';
 
 /// Syke treenin aikana: "❤️ 142". Näkyy vain, kun sykevyö on valittu ja treeni kerää sykettä. Yhdistettäessä
 /// "…", ilman ihokontaktia tai tuoretta lukemaa "–".
@@ -101,7 +103,7 @@ class _HrScreenState extends State<HrScreen> {
     final cs = Theme.of(context).colorScheme;
     final sub = TextStyle(fontSize: 13, color: cs.onSurfaceVariant);
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Sykevyö'))), bottom: samiBarBand),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Sykevyö')))),
       body: ListenableBuilder(
         listenable: hr,
         builder: (context, _) {
@@ -109,12 +111,13 @@ class _HrScreenState extends State<HrScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
             children: [
-              Text(
+              EmptyCard(
+                Icons.monitor_heart_outlined,
+                redText(context),
                 t(
                   'Sykevyö tai -anturi Bluetoothilla (esim. Polar H10, Polar Verity Sense, Garmin HRM). Syke näkyy '
                   'treenin aikana, ja keskisyke ja maksimi tallentuvat treeniin.',
                 ),
-                style: sub,
               ),
               const SizedBox(height: 16),
               if (hr.address != null) ...[
@@ -156,100 +159,106 @@ class _HrScreenState extends State<HrScreen> {
                     ),
                   ),
                 ),
-                ListTile(
-                  key: const ValueKey('hrProfile'),
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.local_fire_department_outlined),
-                  title: Text(t('Kalorit sykkeestä')),
-                  subtitle: Text(_profileText(), style: sub),
-                  trailing: const Icon(Icons.edit_outlined),
-                  onTap: () async {
-                    await askHrProfile(context);
-                    if (mounted) setState(() {});
-                  },
-                ),
-                // Oma maksimisyke (jos tiedossa): alueet, käyrän asteikko ja kalorit.
-                ListTile(
-                  key: const ValueKey('maxHr'),
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.speed),
-                  title: Text(t('Maksimisyke')),
-                  subtitle: Text(
-                    settings.maxHr != null
-                        ? t('{0} · oma mittaus', [settings.maxHr!])
-                        : hrProfile() == null
-                        ? t('arvio iästä, kun syntymävuosi on annettu')
-                        : t('{0} · arvio iästä (208 − 0,7 × ikä)', [hrProfile()!.maxHr(DateTime.now())]),
-                    style: sub,
-                  ),
-                  trailing: const Icon(Icons.edit_outlined),
-                  onTap: () async {
-                    final v = await askNumber(
-                      context,
-                      t('Oma maksimisyke (0 = arvio iästä)'),
-                      (settings.maxHr ?? hrProfile()?.maxHr(DateTime.now()) ?? 185).toDouble(),
-                      decimals: false,
-                    );
-                    if (v == null) return;
-                    settings.setMaxHr(v < 120 ? null : v.round());
-                    if (mounted) setState(() {});
-                  },
-                ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: () => showZoneInfo(context),
-                    icon: const Icon(Icons.info_outline, size: 18),
-                    label: Text(t('Mitä sykealueet tarkoittavat?')),
-                  ),
-                ),
-                // Palautus sykkeen mukaan: ajastin odottaa sykkeen laskua palautumisrajan alle.
-                SwitchListTile(
-                  key: const ValueKey('restByHr'),
-                  contentPadding: EdgeInsets.zero,
-                  value: settings.restByHr,
-                  onChanged: (v) => setState(() => settings.setRestByHr(v)),
-                  title: Text(t('Palautus sykkeen mukaan')),
-                  subtitle: Text(
-                    t(
-                      'Sarjan jälkeen ajastin odottaa, kunnes syke laskee palautumisrajan alle, ja ilmoittaa '
-                      'silloin. Jos palautuminen kestää yli 5 min, saat muistutuksen. Ilman sykettä käytetään '
-                      'tavallisia palautusaikoja.',
+                const SizedBox(height: 10),
+                CardGroup(
+                  padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
+                  children: [
+                    ListTile(
+                      key: const ValueKey('hrProfile'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: IconTile(Icons.local_fire_department_outlined, yellowText(context), size: 38),
+                      title: Text(t('Kalorit sykkeestä')),
+                      subtitle: Text(_profileText(), style: sub),
+                      trailing: const Icon(Icons.edit_outlined),
+                      onTap: () async {
+                        await askHrProfile(context);
+                        if (mounted) setState(() {});
+                      },
                     ),
-                  ),
-                ),
-                // Palautuminen sarjojen välillä ja kalorien oma korjaus.
-                _Stepper(
-                  key: const ValueKey('hrRecoveryPct'),
-                  title: t('Palautunut sarjojen välillä'),
-                  value: settings.hrRecoveryPct,
-                  text: (v) {
-                    final m = hrProfile()?.maxHr(DateTime.now());
-                    return m == null
-                        ? t('alle {0} % maksimisykkeestä', [v])
-                        : t('alle {0} % maksimista ({1})', [v, (m * v / 100).round()]);
-                  },
-                  step: 5,
-                  min: 40,
-                  max: 80,
-                  onChanged: (v) => setState(() => settings.setHrRecovery(v)),
-                ),
-                _Stepper(
-                  key: const ValueKey('kcalAdjust'),
-                  title: t('Kalorien korjaus'),
-                  value: settings.kcalAdjustPct,
-                  text: (v) => v == 0 ? t('ei korjausta (tutkimuksen arvo)') : t('{0} %', [v > 0 ? '+$v' : '$v']),
-                  step: 1,
-                  min: -10,
-                  max: 10,
-                  onChanged: (v) => setState(() => settings.setKcalAdjust(v)),
-                ),
-                Text(
-                  t(
-                    'Korjaa vain, jos tiedät kulutuksesi paremmin (esim. laboratoriomittaus tai pitkä seuranta). '
-                    'Laskenta on yksilöllisesti noin ±15–20 % tarkka.',
-                  ),
-                  style: sub,
+                    // Oma maksimisyke (jos tiedossa): alueet, käyrän asteikko ja kalorit.
+                    ListTile(
+                      key: const ValueKey('maxHr'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: IconTile(Icons.speed, redText(context), size: 38),
+                      title: Text(t('Maksimisyke')),
+                      subtitle: Text(
+                        settings.maxHr != null
+                            ? t('{0} · oma mittaus', [settings.maxHr!])
+                            : hrProfile() == null
+                            ? t('arvio iästä, kun syntymävuosi on annettu')
+                            : t('{0} · arvio iästä (208 − 0,7 × ikä)', [hrProfile()!.maxHr(DateTime.now())]),
+                        style: sub,
+                      ),
+                      trailing: const Icon(Icons.edit_outlined),
+                      onTap: () async {
+                        final v = await askNumber(
+                          context,
+                          t('Oma maksimisyke (0 = arvio iästä)'),
+                          (settings.maxHr ?? hrProfile()?.maxHr(DateTime.now()) ?? 185).toDouble(),
+                          decimals: false,
+                        );
+                        if (v == null) return;
+                        settings.setMaxHr(v < 120 ? null : v.round());
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () => showZoneInfo(context),
+                        icon: const Icon(Icons.info_outline, size: 18),
+                        label: Text(t('Mitä sykealueet tarkoittavat?')),
+                      ),
+                    ),
+                    // Palautus sykkeen mukaan: ajastin odottaa sykkeen laskua palautumisrajan alle.
+                    SwitchListTile(
+                      key: const ValueKey('restByHr'),
+                      contentPadding: EdgeInsets.zero,
+                      value: settings.restByHr,
+                      onChanged: (v) => setState(() => settings.setRestByHr(v)),
+                      title: Text(t('Palautus sykkeen mukaan')),
+                      subtitle: Text(
+                        t(
+                          'Sarjan jälkeen ajastin odottaa, kunnes syke laskee palautumisrajan alle, ja ilmoittaa '
+                          'silloin. Jos palautuminen kestää yli 5 min, saat muistutuksen. Ilman sykettä käytetään '
+                          'tavallisia palautusaikoja.',
+                        ),
+                      ),
+                    ),
+                    // Palautuminen sarjojen välillä ja kalorien oma korjaus.
+                    _Stepper(
+                      key: const ValueKey('hrRecoveryPct'),
+                      title: t('Palautunut sarjojen välillä'),
+                      value: settings.hrRecoveryPct,
+                      text: (v) {
+                        final m = hrProfile()?.maxHr(DateTime.now());
+                        return m == null
+                            ? t('alle {0} % maksimisykkeestä', [v])
+                            : t('alle {0} % maksimista ({1})', [v, (m * v / 100).round()]);
+                      },
+                      step: 5,
+                      min: 40,
+                      max: 80,
+                      onChanged: (v) => setState(() => settings.setHrRecovery(v)),
+                    ),
+                    _Stepper(
+                      key: const ValueKey('kcalAdjust'),
+                      title: t('Kalorien korjaus'),
+                      value: settings.kcalAdjustPct,
+                      text: (v) => v == 0 ? t('ei korjausta (tutkimuksen arvo)') : t('{0} %', [v > 0 ? '+$v' : '$v']),
+                      step: 1,
+                      min: -10,
+                      max: 10,
+                      onChanged: (v) => setState(() => settings.setKcalAdjust(v)),
+                    ),
+                    Text(
+                      t(
+                        'Korjaa vain, jos tiedät kulutuksesi paremmin (esim. laboratoriomittaus tai pitkä seuranta). '
+                        'Laskenta on yksilöllisesti noin ±15–20 % tarkka.',
+                      ),
+                      style: sub,
+                    ),
+                  ],
                 ),
                 Align(
                   alignment: Alignment.centerRight,
@@ -301,17 +310,19 @@ class _HrScreenState extends State<HrScreen> {
                 SectionLabel(t('Löytyneet')),
                 if (hr.found.isEmpty) Text(t('Etsitään… Pue vyö ja kostuta elektrodit, jotta se herää.'), style: sub),
                 for (final d in hr.found.values.toList()..sort((a, b) => b.rssi.compareTo(a.rssi)))
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.monitor_heart_outlined),
-                    title: Text(d.name),
-                    subtitle: Text(d.address, style: sub),
-                    trailing: d.address == hr.address ? Icon(Icons.check, color: greenText(context)) : null,
-                    onTap: () async {
-                      await hr.choose(d);
-                      // Kaloreihin tarvittavat tiedot heti vyön käyttöönotossa (olemassa olevat ehdotetaan).
-                      if (hrProfile() == null && context.mounted) await askHrProfile(context);
-                    },
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      leading: IconTile(Icons.monitor_heart_outlined, redText(context), size: 38),
+                      title: Text(d.name),
+                      subtitle: Text(d.address, style: sub),
+                      trailing: d.address == hr.address ? Icon(Icons.check, color: greenText(context)) : null,
+                      onTap: () async {
+                        await hr.choose(d);
+                        // Kaloreihin tarvittavat tiedot heti vyön käyttöönotossa (olemassa olevat ehdotetaan).
+                        if (hrProfile() == null && context.mounted) await askHrProfile(context);
+                      },
+                    ),
                   ),
               ],
               const SizedBox(height: 20),
@@ -1521,7 +1532,9 @@ Future<void> showZoneInfo(BuildContext context) => showModalBottomSheet<void>(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -1531,7 +1544,6 @@ Future<void> showZoneInfo(BuildContext context) => showModalBottomSheet<void>(
                             style: TextStyle(fontWeight: FontWeight.w700, color: _zoneFg[i]),
                           ),
                         ),
-                        const SizedBox(width: 8),
                         Text(
                           m == null
                               ? '${50 + i * 10}–${60 + i * 10} %'

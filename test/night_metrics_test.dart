@@ -8,10 +8,14 @@ import 'package:treenipaivakirja/home_layout.dart';
 import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/sleep.dart';
+import 'package:treenipaivakirja/ui/landscape.dart';
 import 'package:treenipaivakirja/ui/home_extras_ui.dart';
 
 // Yöarvot-kortti (17.11.): tiedostomuoto, omaan tasoon vertailu tutkimusten rajoilla ja kortti. Keksityt arvot.
 void main() {
+  // Rivikortit avattuina: testit katsovat niiden sisältöä.
+  setUp(() => HomeRowCard.open.addAll(['streak', 'recovery']));
+  tearDown(HomeRowCard.open.clear);
   final today = DateTime(2026, 11, 18);
 
   Map<DateTime, NightMetrics> series(NightMetrics Function(int i) f, {int n = 40}) => {

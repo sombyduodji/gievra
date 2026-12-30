@@ -116,7 +116,7 @@ class ProgramView extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 6),
                   child: Text(
                     '${i.group}${d.items.where((x) => x.group == i.group).toList().indexOf(i) + 1}',
-                    style: TextStyle(fontWeight: FontWeight.w700, color: cs.primary),
+                    style: TextStyle(fontWeight: FontWeight.w700, color: redText(context)),
                   ),
                 ),
               Expanded(child: ExName(i.exercise)),
@@ -1098,7 +1098,7 @@ class DayCard extends StatelessWidget {
                             Text(trName(day.name), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
                           if (suggested) _badge(t('suositus'), const Color(0xFF3FBF7F)),
                           if (openToday)
-                            _badge(t('kesken'), cs.primary)
+                            _badge(t('kesken'), redText(context))
                           else if (doneToday)
                             _badge(t('tehty tänään ✓'), greenText(context))
                           else if (doneThisWeek)

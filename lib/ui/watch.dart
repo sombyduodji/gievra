@@ -7,6 +7,7 @@ import '../health_update.dart' show HcSnapshot;
 import '../models.dart';
 import '../sports.dart';
 import '../theme.dart';
+import 'landscape.dart';
 import 'health_sheet.dart';
 import 'hr_ui.dart' show askHrProfile;
 import 'widgets.dart';
@@ -252,7 +253,7 @@ class BeltRestoreRow extends StatelessWidget {
         child: ListTile(
           key: const ValueKey('beltRestore'),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          leading: Icon(Icons.settings_backup_restore, color: blueText(context)),
+          leading: IconTile(Icons.settings_backup_restore, blueText(context), size: 38),
           title: Text(t('Palauta sykevyön tiedot')),
           subtitle: Text(
             t('Vyö mittasi: {0}', [

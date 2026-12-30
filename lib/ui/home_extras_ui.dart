@@ -16,6 +16,7 @@ import '../program_edit.dart' show suggestDay;
 import '../sleep.dart';
 import '../theme.dart';
 import '../session_compare.dart' show fmtDuration;
+import 'landscape.dart';
 import 'recovery_card.dart' show RecoveryCard;
 import 'sleep_stages_ui.dart' show showSleepStagesSheet;
 import 'new_workout.dart' show askWarmupAndStart;
@@ -42,69 +43,68 @@ class StreakCard extends StatelessWidget {
         : whoStreak(store.workouts, DateTime.now(), pauses: settings.pauses);
     if (store.workouts.isEmpty) return const SizedBox.shrink();
     final open = s.weeks.last.$2 == WeekMark.open;
-    return Card(
+    final what = training
+        ? (s.current == 1
+              ? t('viikko treenitavoitteessa ({0} treeniä)', [target])
+              : t('viikkoa peräkkäin treenitavoitteessa ({0} treeniä)', [target]))
+        : s.current == 1
+        ? t('viikko WHO:n suositusten mukaan')
+        : t('viikkoa peräkkäin WHO:n suositusten mukaan');
+    final best = s.best > s.current ? ' · ${t('Paras {0}', [s.best])}' : '';
+    return HomeRowCard(
       key: const ValueKey('streakCard'),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(training ? t('Treeniputki') : t('Viikkoputki'), style: _title),
-            const SizedBox(height: 6),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text('${s.current}', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1)),
-                const SizedBox(width: 8),
+      id: 'streak',
+      icon: Icons.local_fire_department_outlined,
+      color: yellowText(context),
+      title: training ? t('Treeniputki') : t('Viikkoputki'),
+      summary: '${s.current} $what$best',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text('${s.current}', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(what, style: TextStyle(color: cs.onSurfaceVariant)),
+              ),
+              if (s.best > s.current)
+                Text(t('Paras {0}', [s.best]), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (final (mon, m) in s.weeks)
                 Expanded(
-                  child: Text(
-                    training
-                        ? (s.current == 1
-                              ? t('viikko treenitavoitteessa ({0} treeniä)', [target])
-                              : t('viikkoa peräkkäin treenitavoitteessa ({0} treeniä)', [target]))
-                        : s.current == 1
-                        ? t('viikko WHO:n suositusten mukaan')
-                        : t('viikkoa peräkkäin WHO:n suositusten mukaan'),
-                    style: TextStyle(color: cs.onSurfaceVariant),
-                  ),
-                ),
-                if (s.best > s.current)
-                  Text(t('Paras {0}', [s.best]), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                for (final (mon, m) in s.weeks)
-                  Expanded(
-                    child: Tooltip(
-                      message: '${t('Viikko')} ${isoWeek(mon)}',
-                      child: Column(
-                        children: [
-                          _Dot(mark: m),
-                          const SizedBox(height: 2),
-                          Text('${isoWeek(mon)}', style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
-                        ],
-                      ),
+                  child: Tooltip(
+                    message: '${t('Viikko')} ${isoWeek(mon)}',
+                    child: Column(
+                      children: [
+                        _Dot(mark: m),
+                        const SizedBox(height: 2),
+                        Text('${isoWeek(mon)}', style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
+                      ],
                     ),
                   ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              training
-                  ? (open
-                        ? t('Tämä viikko lasketaan, kun {0} treeniä on tehty. Tauot eivät katkaise putkea.', [target])
-                        : t('{0} treeniä viikossa (ohjelmasi mukaan). Tauot eivät katkaise putkea.', [target]))
-                  : open
-                  ? t(
-                      'Tämä viikko lasketaan, kun lihaskunto 2 päivänä ja 150 min reipasta liikuntaa täyttyvät. Tauot eivät katkaise putkea.',
-                    )
-                  : t('Lihaskunto 2 päivänä ja 150 min reipasta liikuntaa viikossa. Tauot eivät katkaise putkea.'),
-              style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-            ),
-          ],
-        ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            training
+                ? (open
+                      ? t('Tämä viikko lasketaan, kun {0} treeniä on tehty. Tauot eivät katkaise putkea.', [target])
+                      : t('{0} treeniä viikossa (ohjelmasi mukaan). Tauot eivät katkaise putkea.', [target]))
+                : open
+                ? t(
+                    'Tämä viikko lasketaan, kun lihaskunto 2 päivänä ja 150 min reipasta liikuntaa täyttyvät. Tauot eivät katkaise putkea.',
+                  )
+                : t('Lihaskunto 2 päivänä ja 150 min reipasta liikuntaa viikossa. Tauot eivät katkaise putkea.'),
+            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+          ),
+        ],
       ),
     );
   }

@@ -5,7 +5,7 @@ import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/ui/home.dart';
 import 'package:treenipaivakirja/ui/widgets.dart';
 
-// Etusivun yläpalkki (käyttäjä 18.11.): saamenkielinen tervehdys ilman nimeä, päivä saameksi ja suomeksi suluissa.
+// Etusivun yläpalkki (käyttäjä 18.11.): saamenkielinen tervehdys ilman nimeä, päivä saameksi ja sen alla suomeksi, maiseman päällä (30.12.).
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -32,9 +32,9 @@ void main() {
       expect(find.text(seGreeting(now)), findsOneWidget);
       expect(find.textContaining('Testi'), findsNothing, reason: 'nimi pois otsikosta');
       expect(find.text('${seWeekdays[now.weekday - 1]} ${now.day}.${now.month}.'), findsOneWidget);
-      expect(find.text('(${fiWeekdays[now.weekday - 1]})'), findsOneWidget);
+      expect(find.text(fiWeekdays[now.weekday - 1]), findsOneWidget);
       final a = tester.getTopLeft(find.text('${seWeekdays[now.weekday - 1]} ${now.day}.${now.month}.')).dx;
-      final b = tester.getTopLeft(find.text('(${fiWeekdays[now.weekday - 1]})')).dx;
+      final b = tester.getTopLeft(find.text(fiWeekdays[now.weekday - 1])).dx;
       expect(a, b, reason: 'suomi alkaa samasta kohdasta kuin saame');
       expect(tester.takeException(), isNull);
     });

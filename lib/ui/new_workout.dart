@@ -10,12 +10,14 @@ import '../models.dart';
 import '../program.dart';
 import '../theme.dart';
 import 'activity.dart';
+import 'choice_cards.dart';
 import 'program_screen.dart';
 import 'program_view.dart';
 import 'tap_guard.dart' show NavTapGuard;
 import 'widgets.dart';
 import 'workout.dart';
 import '../l10n.dart';
+import 'landscape.dart';
 
 /// Uusi treeni: päivämäärä ja lämmittely (tai ohitus).
 class NewWorkoutScreen extends StatefulWidget {
@@ -80,7 +82,7 @@ class _NewWorkoutScreenState extends State<NewWorkoutScreen> {
     final cs = Theme.of(context).colorScheme;
     final isToday = _date == dateOnly(DateTime.now());
     return Scaffold(
-      appBar: AppBar(
+      appBar: LandscapeBar(
         title: BarTitle(Text(widget.gymOnly && settings.trainMode == 'both' ? t('Uusi salitreeni') : t('Uusi treeni'))),
       ),
       body: ListenableBuilder(
@@ -90,13 +92,12 @@ class _NewWorkoutScreenState extends State<NewWorkoutScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
             children: [
-              const SamiBand(height: 4, pattern: false),
               SectionLabel(t('Päivämäärä')),
               Material(
                 color: cs.surfaceContainer,
                 borderRadius: BorderRadius.circular(14),
                 child: ListTile(
-                  leading: const Icon(Icons.calendar_today_rounded),
+                  leading: IconTile(Icons.calendar_today_rounded, blueText(context), size: 38),
                   title: Text('${isToday ? '${t('Tänään')}, ' : ''}${longDateYear(_date)}'),
                   trailing: const Icon(Icons.edit_calendar_rounded),
                   onTap: _pickDate,
@@ -104,40 +105,22 @@ class _NewWorkoutScreenState extends State<NewWorkoutScreen> {
               ),
               if (settings.sports && !widget.gymOnly) ...[
                 SectionLabel(t('Treenin tyyppi')),
-                Row(
-                  children: [
-                    Expanded(
-                      // Valittuna (tämä näkymä on salitreeni); liikunta avaa oman näkymänsä.
-                      child: FilledButton.tonalIcon(
-                        onPressed: () {},
-                        style: FilledButton.styleFrom(
-                          backgroundColor: Sami.yellow.withValues(alpha: .25),
-                          foregroundColor: cs.onSurface,
-                          side: const BorderSide(color: Sami.yellow, width: 2),
+                // Valittuna salitreeni (tämä näkymä); liikunta avaa oman näkymänsä.
+                ChoiceCards<bool>(
+                  value: true,
+                  onChanged: (_) => Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(
+                      builder: (_) => ActivityScreen(
+                        workout: Workout(
+                          date: _date,
+                          session: widget.newSession || store.onDay(_date).isNotEmpty ? store.nextSession(_date) : 1,
                         ),
-                        icon: const Text('💪', style: TextStyle(fontSize: 18)),
-                        label: Text(t('Salitreeni ✓')),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(
-                            builder: (_) => ActivityScreen(
-                              workout: Workout(
-                                date: _date,
-                                session: widget.newSession || store.onDay(_date).isNotEmpty
-                                    ? store.nextSession(_date)
-                                    : 1,
-                              ),
-                            ),
-                          ),
-                        ),
-                        icon: const Text('🏃', style: TextStyle(fontSize: 18)),
-                        label: Text(t('Liikunta tai laji')),
-                      ),
-                    ),
+                  ),
+                  choices: [
+                    Choice(true, t('Salitreeni'), IconArt([(Icons.fitness_center, redText(context))])),
+                    Choice(false, t('Liikunta tai laji'), IconArt([(Icons.directions_run, greenText(context))])),
                   ],
                 ),
               ],
@@ -187,7 +170,7 @@ class _NewWorkoutScreenState extends State<NewWorkoutScreen> {
                   margin: const EdgeInsets.only(top: 2, bottom: 8),
                   child: ListTile(
                     key: const ValueKey('freeWorkout'),
-                    leading: const Icon(Icons.add),
+                    leading: IconTile(Icons.add, redText(context), size: 38),
                     title: Text(t('Vapaa treeni')),
                     subtitle: Text(t('Valitse liikkeet itse, ilman ohjelmaa')),
                     trailing: const Icon(Icons.chevron_right),

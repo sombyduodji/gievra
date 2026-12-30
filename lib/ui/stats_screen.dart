@@ -19,6 +19,7 @@ import 'widgets.dart';
 import 'steps_ui.dart';
 import 'stats_tabs.dart';
 import '../l10n.dart';
+import 'landscape.dart';
 
 /// Edistyminen ja tilastot. [kind]: aloitusnäkymä 'all' (kaikki), 'gym' tai 'cardio'.
 class StatsScreen extends StatefulWidget {
@@ -374,7 +375,7 @@ class _StatsScreenState extends State<StatsScreen> {
             padding: const EdgeInsets.only(top: 12),
             child: Card(
               child: ListTile(
-                leading: const Text('🏃', style: TextStyle(fontSize: 26)),
+                leading: IconTile(Icons.directions_run, greenText(context), size: 38),
                 title: Text(t('Juoksun kehitys')),
                 subtitle: Text(t('Kilometrit, vauhti, ennätykset ja lenkkityypit'), style: sub),
                 trailing: const Icon(Icons.chevron_right),
@@ -697,6 +698,8 @@ class _StatsScreenState extends State<StatsScreen> {
     };
     final tabBar = TabBar(
       key: const ValueKey('statsTabs'),
+      labelColor: blueText(context),
+      indicatorColor: blueText(context),
       isScrollable: true,
       tabAlignment: TabAlignment.start,
       tabs: [for (final (label, _) in tabs) Tab(text: label)],
@@ -705,17 +708,7 @@ class _StatsScreenState extends State<StatsScreen> {
       length: tabs.length,
       initialIndex: initial,
       child: Scaffold(
-        appBar: AppBar(
-          title: BarTitle(Text(t('Tilastot'))),
-          // Saamen nauha otsikon alla kaikilla välilehdillä (ennen vain Kehityksessä), välilehdet sen alla.
-          bottom: PreferredSize(
-            preferredSize: Size.fromHeight(4 + tabBar.preferredSize.height),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [const SamiBand(height: 4, pattern: false), tabBar],
-            ),
-          ),
-        ),
+        appBar: LandscapeBar(bell: true, title: BarTitle(Text(t('Tilastot'))), bottom: tabBar),
         body: TabBarView(children: [for (final (_, body) in tabs) body]),
       ),
     );

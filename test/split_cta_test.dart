@@ -136,7 +136,7 @@ void main() {
         // Päivänäkymän painikkeet (etusivu jää reitin alle, joten viimeiset löydöt ovat päivänäkymän).
         final g = tester.getSize(find.byKey(const ValueKey('splitGym')).last).width;
         final a = tester.getSize(find.byKey(const ValueKey('splitActivity')).last).width;
-        expect((g - 14 - a).abs(), lessThan(1.5), reason: 'tasan 50/50 (vasemmassa palassa kärki 14 px)');
+        expect((g - a).abs(), lessThan(1.5), reason: 'tasan 50/50');
         checkPieces(tester, last: true);
         if (lang != 'se' && scale == 1.0) expectIcons(tester, emoji: '🚶', last: true);
         await tester.pumpWidget(const SizedBox());

@@ -40,13 +40,24 @@ class _MainShellState extends State<MainShell> {
     // Alapalkki luonnoksen mukaan (etusivu4): kuvake korostepillerissä, nimi ja saamenkielinen nimi pienenä alla
     // (fi/en-kielissä; saameksi vain saame). Nimet kielittäin: "Lisää" on käännöksissä verbi (Add, Lasit).
     const tabs = [
-      (Icons.home_outlined, Icons.home, 'Tänään', 'Today', 'Odne'),
-      (Icons.event_note_outlined, Icons.event_note, 'Ohjelma', 'Program', 'Prográmma'),
-      (Icons.insights_outlined, Icons.insights, 'Tilastot', 'Stats', 'Statistihkka'),
-      (Icons.more_horiz, Icons.more_horiz, 'Lisää', 'More', 'Eanet'),
+      (Icons.home_outlined, Icons.home, 'Tänään', 'Today', 'Odne', Sami.yellowDark, Sami.yellow),
+      (Icons.event_note_outlined, Icons.event_note, 'Ohjelma', 'Program', 'Prográmma', Sami.redDark, Sami.redLight),
+      (
+        Icons.bar_chart_rounded,
+        Icons.bar_chart_rounded,
+        'Tilastot',
+        'Stats',
+        'Statistihkka',
+        Sami.blue,
+        Sami.blueLight,
+      ),
+      (Icons.menu_rounded, Icons.menu_rounded, 'Lisää', 'More', 'Eanet', Color(0xFF475569), Color(0xFFC3CFE4)),
     ];
+    final dark = Theme.of(context).brightness == Brightness.dark;
     Widget tab(int i) {
-      final (icon, onIcon, fi, en, se) = tabs[i];
+      final (icon, onIcon, fi, en, se, light, night) = tabs[i];
+      // Jokaisella välilehdellä oma väri vaalealla laatalla, valittu täytettynä (uusi ilme 30.12.).
+      final color = dark ? night : light;
       final on = _index == i;
       final label = isSami ? se : (isEnglish ? en : fi);
       return Expanded(
@@ -66,13 +77,17 @@ class _MainShellState extends State<MainShell> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    width: 56,
-                    height: 30,
+                    width: 52,
+                    height: 31,
                     decoration: BoxDecoration(
-                      color: on ? Sami.red.withValues(alpha: .22) : null,
-                      borderRadius: BorderRadius.circular(15),
+                      color: on ? color : color.withValues(alpha: dark ? .16 : .11),
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(on ? onIcon : icon, size: 22, color: on ? cs.onSurface : cs.onSurfaceVariant),
+                    child: Icon(
+                      on ? onIcon : icon,
+                      size: 22,
+                      color: !on ? color : (dark ? const Color(0xFF14203A) : Colors.white),
+                    ),
                   ),
                   const SizedBox(height: 2),
                   FittedBox(
@@ -83,18 +98,14 @@ class _MainShellState extends State<MainShell> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: on ? FontWeight.w700 : FontWeight.w500,
-                        color: on ? cs.onSurface : cs.onSurfaceVariant,
+                        color: on ? color : cs.onSurfaceVariant,
                       ),
                     ),
                   ),
                   if (!isSami)
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text(
-                        se,
-                        maxLines: 1,
-                        style: TextStyle(fontSize: 9.5, color: cs.onSurfaceVariant.withValues(alpha: .8)),
-                      ),
+                      child: Text(se, maxLines: 1, style: TextStyle(fontSize: 9.5, color: cs.onSurfaceVariant)),
                     ),
                 ],
               ),

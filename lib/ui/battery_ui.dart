@@ -5,6 +5,7 @@ import '../app_state.dart';
 import '../battery.dart';
 import '../l10n.dart';
 import '../theme.dart';
+import 'landscape.dart';
 
 // Akunsäästön ohje: kerran päivityksen jälkeen ja aloituksessa (ehdotus), sitten Asetuksissa.
 
@@ -178,7 +179,11 @@ class BatterySettingsTile extends StatelessWidget {
       final ok = battery.exempt == true;
       return ListTile(
         key: const ValueKey('batteryTile'),
-        leading: Icon(ok ? Icons.battery_full : Icons.battery_alert),
+        leading: IconTile(
+          ok ? Icons.battery_full : Icons.battery_alert,
+          ok ? greenText(context) : yellowText(context),
+          size: 38,
+        ),
         title: Text(t('Toiminta taustalla')),
         subtitle: Text(ok ? t('Sallittu') : t('Rajoitettu: akunsäästö voi pysäyttää treenin')),
         trailing: const Icon(Icons.chevron_right),

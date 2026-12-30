@@ -35,6 +35,7 @@ import '../l10n.dart';
 import '../heart_rate.dart' show hr, applyHeartRate, HrStats, activeKcal, hrProfile, repairWalkKcal;
 import 'hr_ui.dart';
 import 'kcal_card.dart';
+import 'landscape.dart';
 
 /// Urheilu tai liikunta: laji, kesto, matka (kestävyyslajit), rasitus, fiilis ja muistiinpanot.
 class ActivityScreen extends StatefulWidget {
@@ -163,6 +164,12 @@ class _ActivityScreenState extends State<ActivityScreen> {
     _swStartPause();
   }
 
+  /// Aloita: vain käynnistys. Kaksi nopeaa napautusta ennen näkymän päivittymistä osuivat molemmat Aloita-painikkeeseen,
+  /// ja toinen jätti kellon tauolle ajassa 0:00 (Motorola 30.12.).
+  void _swBegin() {
+    if (_swStart == null) _swStartPause();
+  }
+
   /// Lopetus: aika kenttään (voi vielä muokata). [at]: Valmis-napautuksen hetki, ettei kysymyksiin
   /// vastaamiseen kulunut aika lisäänny treeniin.
   void _swStop([DateTime? at]) {
@@ -193,6 +200,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
   /// Pysäytetyn ajanoton jatkaminen näkyvästä kestosta (myös korjatusta).
   void _swResume() {
+    if (!_swDone) return; // tuplanapautus
     setState(() {
       _swAcc = Duration(seconds: _durSec);
       _swDone = false;
@@ -1214,7 +1222,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
               ] else ...[
                 FilledButton.icon(
                   style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-                  onPressed: _swStartPause,
+                  onPressed: _swBegin,
                   icon: const Icon(Icons.play_arrow),
                   label: Text(t('Aloita'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ),
@@ -1654,7 +1662,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                   ),
                 ),
               ),
-        appBar: AppBar(
+        appBar: LandscapeBar(
           title: BarTitle(Text(w.activity == null ? t('Liikunta') : sportName(w.activity!))),
           actions: [
             // Tallennettu liikunta: jakaminen ja poisto (kuten salitreenissä).
@@ -1662,8 +1670,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
               PopupMenuButton<String>(
                 onSelected: (v) => v == 'share' ? shareWorkout(context, w) : _delete(),
                 itemBuilder: (_) => [
-                  PopupMenuItem(value: 'share', child: Text(t('Jaa'))),
-                  PopupMenuItem(value: 'delete', child: Text(t('Poista liikunta'))),
+                  menuRow(context, 'share', Icons.share_outlined, t('Jaa')),
+                  menuRow(context, 'delete', Icons.delete_outline, t('Poista liikunta'), danger: true),
                 ],
               ),
             if (_locked) LockButton(onTap: _unlock),
@@ -1673,7 +1681,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
           children: _guard([
-            const SamiBand(height: 4, pattern: false),
             PauseReminder(day: w.date),
             if (w.activity == null) ...[
               SportPicker(

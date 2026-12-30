@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/main.dart';
+import 'package:treenipaivakirja/ui/choice_cards.dart';
 
 void main() {
   testWidgets('Asetukset näyttävät uuden valinnan heti (painon lisäys, teema)', (tester) async {
@@ -35,19 +36,19 @@ void main() {
 
     await group('Harjoittelu');
 
-    Set<T> selected<T>() => tester.widget<SegmentedButton<T>>(find.byType(SegmentedButton<T>)).selected;
-    expect(selected<double>(), {2.5});
-    await tester.tap(find.descendant(of: find.byType(SegmentedButton<double>), matching: find.text('5')));
+    T selected<T>() => tester.widget<ChoiceCards<T>>(find.byType(ChoiceCards<T>)).value;
+    expect(selected<double>(), 2.5);
+    await tester.tap(find.descendant(of: find.byType(ChoiceCards<double>), matching: find.text('5')));
     await tester.pumpAndSettle();
     expect(settings.weightStep, 5);
-    expect(selected<double>(), {5});
+    expect(selected<double>(), 5);
     await back();
     await group('Yleiset');
 
     await tester.tap(find.text('Tumma'));
     await tester.pumpAndSettle();
     expect(settings.themeMode, ThemeMode.dark);
-    expect(selected<ThemeMode>(), {ThemeMode.dark});
+    expect(selected<ThemeMode>(), ThemeMode.dark);
 
     await back();
     // Palautusajat: +15 s näkyy heti (const-lapsi kuuntelee itse).

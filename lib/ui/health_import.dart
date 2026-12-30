@@ -3,8 +3,6 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
 
-import '../theme.dart' show samiBarBand;
-
 import '../app_state.dart';
 import '../health.dart';
 import '../ongoing.dart';
@@ -14,6 +12,7 @@ import '../sports.dart';
 import 'activity.dart';
 import 'workout.dart';
 import 'widgets.dart';
+import 'landscape.dart';
 
 // Tehdyn liikunnan lisäys Health Connectista (asetus, oletus pois): päivän harjoitukset, joita ei vielä ole
 // Gievrassa. Harjoitus avautuu valmiiksi täytettynä liikuntasivuna, jonka käyttäjä tarkistaa ja tallentaa
@@ -343,7 +342,7 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
     final sub = TextStyle(fontSize: 13, color: cs.onSurfaceVariant);
     final today = dateOnly(DateTime.now());
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Lisää tehty liikunta'))), bottom: samiBarBand),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Lisää tehty liikunta')))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [

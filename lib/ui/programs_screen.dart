@@ -7,10 +7,12 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../l10n.dart';
 import '../program.dart';
+import 'choice_cards.dart';
 import 'program_template.dart';
-import '../theme.dart';
 import 'widgets.dart';
 import '../picker_guard.dart';
+import 'landscape.dart';
+import '../theme.dart';
 
 /// ☰ → Asetukset → Ohjelmat: tallennetut ohjelmat (ohjelmat/*.gmd). Käyttöönotto, nimeäminen, vienti,
 /// poisto ja tuonti. Treenit eivät muutu ohjelmaa vaihdettaessa.
@@ -125,7 +127,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
             child: Text(t('Tallenna nimellä')),
           );
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Ohjelmat')))),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Ohjelmat')))),
       body: FutureBuilder(
         future: _list,
         builder: (context, snap) {
@@ -133,28 +135,29 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
             children: [
-              const SamiBand(height: 4, pattern: false),
               SectionLabel(t('Käytössä')),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.check_circle_outline),
-                title: Text(cur?.displayTitle ?? t('Treenaat vapaasti')),
-                // Suurella tekstillä painike omalle rivilleen: otsikko ei rivity kolmelle riville sen vieressä
-                // (testikierros 16.11., saame).
-                subtitle: cur == null || !bigText(context)
-                    ? null
-                    : Align(alignment: AlignmentDirectional.centerStart, child: saveAs!),
-                trailing: cur == null || bigText(context) ? null : saveAs!,
+              CardGroup(
+                children: [
+                  ListTile(
+                    leading: IconTile(Icons.check_circle_outline, greenText(context), size: 38),
+                    title: Text(cur?.displayTitle ?? t('Treenaat vapaasti')),
+                    // Painike omalla rivillään: vieressä se katkaisi ohjelman nimen keskeltä sanaa (30.12.).
+                    subtitle: saveAs == null ? null : Align(alignment: AlignmentDirectional.centerStart, child: saveAs),
+                  ),
+                ],
               ),
               SectionLabel(t('Tallennetut ohjelmat')),
               if (list.isEmpty)
-                Text(
+                EmptyCard(
+                  Icons.event_note_outlined,
+                  redText(context),
                   t('Ei vielä tallennettuja ohjelmia. Kun vaihdat ohjelmaa, sovellus tarjoutuu tallentamaan nykyisen.'),
-                  style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
                 ),
               for (final (path, name, p) in list)
                 Card(
+                  margin: const EdgeInsets.only(bottom: 10),
                   child: ListTile(
+                    leading: IconTile(Icons.event_note_outlined, redText(context), size: 38),
                     title: Text(name),
                     subtitle: Text(p.kindTitle, style: const TextStyle(fontSize: 12)),
                     onTap: () async {
@@ -169,10 +172,10 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                         _ => _delete(path, name),
                       },
                       itemBuilder: (_) => [
-                        PopupMenuItem(value: 'use', child: Text(t('Ota käyttöön'))),
-                        PopupMenuItem(value: 'rename', child: Text(t('Nimeä'))),
-                        PopupMenuItem(value: 'export', child: Text(t('Vie pohjaksi (.gmd)'))),
-                        PopupMenuItem(value: 'delete', child: Text(t('Poista'))),
+                        menuRow(context, 'use', Icons.check_circle_outline, t('Ota käyttöön')),
+                        menuRow(context, 'rename', Icons.edit_outlined, t('Nimeä')),
+                        menuRow(context, 'export', Icons.file_upload_outlined, t('Vie pohjaksi (.gmd)')),
+                        menuRow(context, 'delete', Icons.delete_outline, t('Poista'), danger: true),
                       ],
                     ),
                   ),

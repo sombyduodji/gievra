@@ -14,6 +14,7 @@ import 'program_view.dart';
 import 'program_template.dart';
 import 'widgets.dart';
 import '../l10n.dart';
+import 'landscape.dart';
 
 /// Aloituskysely: tavoite, kokemus, päivät, kesto, vammat -> ohjelma. Ohitettavissa,
 /// ja sen voi tehdä uudelleen ☰-valikosta.
@@ -671,7 +672,7 @@ class _IntroScreenState extends State<IntroScreen> {
 
   Widget _scaffold(List<Widget> pages) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: LandscapeBar(
         title: BarTitle(Text(t('Ohjelma {0}/{1}', [_i + 1, _pages]))),
         automaticallyImplyLeading: !widget.firstRun,
         actions: [
@@ -691,7 +692,6 @@ class _IntroScreenState extends State<IntroScreen> {
       ),
       body: Column(
         children: [
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: SamiBand(height: 4, pattern: false)),
           Expanded(
             child: PageView(controller: _page, onPageChanged: (i) => setState(() => _i = i), children: pages),
           ),

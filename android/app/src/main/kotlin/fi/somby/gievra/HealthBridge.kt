@@ -198,7 +198,11 @@ object HealthBridge {
     private fun appLabel(context: Context, pkg: String): String =
         if (pkg.startsWith("com.android.healthconnect.phone")) "@phone" else appLabelOf(context, pkg)
 
-    private fun appLabelOf(context: Context, pkg: String): String = try {
+    // Rivinvaihto sovelluksen nimessä rikkoisi treenitiedoston otsakkeen (watch_source, steps_source; yötesti 30.12.).
+    private fun appLabelOf(context: Context, pkg: String): String =
+        rawLabelOf(context, pkg).replace(Regex("\\s+"), " ").trim().ifEmpty { pkg }
+
+    private fun rawLabelOf(context: Context, pkg: String): String = try {
         val pm = context.packageManager
         pm.getApplicationLabel(pm.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(0))).toString()
     } catch (e: Throwable) {

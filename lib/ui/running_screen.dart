@@ -5,8 +5,10 @@ import '../models.dart';
 import '../running.dart';
 import '../sports.dart';
 import '../theme.dart';
+import 'choice_cards.dart';
 import 'widgets.dart';
 import '../l10n.dart';
+import 'landscape.dart';
 
 /// Juoksun kehitys: oma näkymä, erillään salin ja kahvakuulan edistymisestä.
 class RunningScreen extends StatelessWidget {
@@ -14,7 +16,7 @@ class RunningScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: BarTitle(Text(t('Juoksun kehitys')))),
+    appBar: LandscapeBar(title: BarTitle(Text(t('Juoksun kehitys')))),
     body: ListenableBuilder(listenable: store, builder: (context, _) => _body(context)),
   );
 
@@ -27,14 +29,14 @@ class RunningScreen extends StatelessWidget {
       return ListView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
         children: [
-          const SamiBand(height: 4, pattern: false),
           const SizedBox(height: 24),
-          Text(
+          EmptyCard(
+            Icons.directions_run,
+            greenText(context),
             t(
               'Ei vielä juoksuja. Lisää juoksu tai hölkkä matkan ja ajan kanssa, niin näet täällä kilometrit, vauhdin '
               'kehityksen ja ennätykset.',
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       );
@@ -53,8 +55,8 @@ class RunningScreen extends StatelessWidget {
         decoration: BoxDecoration(color: cs.surfaceContainer, borderRadius: BorderRadius.circular(14)),
         child: Column(
           children: [
-            Text(v, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-            Text(l, style: sub, textAlign: TextAlign.center),
+            WordFit(v.replaceAll(' ', '\u00a0'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            WordFit(l, style: sub, textAlign: TextAlign.center),
           ],
         ),
       ),
@@ -63,16 +65,18 @@ class RunningScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
       children: [
-        const SamiBand(height: 4, pattern: false),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            tile('${km(thisWeek.km)} km', t('tällä viikolla')),
-            const SizedBox(width: 8),
-            tile('${km(monthKm)} km', t('tässä kuussa')),
-            const SizedBox(width: 8),
-            tile('${runs.length}', t('juoksua yhteensä')),
-          ],
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              tile('${km(thisWeek.km)} km', t('tällä viikolla')),
+              const SizedBox(width: 8),
+              tile('${km(monthKm)} km', t('tässä kuussa')),
+              const SizedBox(width: 8),
+              tile('${runs.length}', t('juoksua yhteensä')),
+            ],
+          ),
         ),
         SectionLabel(t('Kilometrit viikoittain')),
         _WeekBars(weeks: weeks),
@@ -112,35 +116,42 @@ class RunningScreen extends StatelessWidget {
         ),
         if (bests.isNotEmpty) ...[
           SectionLabel(t('Ennätykset')),
-          for (final b in bests)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              leading: const Text('🏆', style: TextStyle(fontSize: 20)),
-              title: Text('${distName(b.km)}  ${fmtDurationSec(b.sec)}'),
-              subtitle: Text(
-                '${fmtPace(b.run.paceSecPerKm!)} min/km · ${shortDateY(b.run.date)} · ${km(b.run.distanceKm!)} km',
-                style: sub,
-              ),
-            ),
+          CardGroup(
+            children: [
+              for (final b in bests)
+                ListTile(
+                  dense: true,
+                  leading: const Text('🏆', style: TextStyle(fontSize: 20)),
+                  title: Text('${distName(b.km)}  ${fmtDurationSec(b.sec)}'),
+                  subtitle: Text(
+                    '${fmtPace(b.run.paceSecPerKm!)} min/km · ${shortDateY(b.run.date)} · ${km(b.run.distanceKm!)} km',
+                    style: sub,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
           Text(t('Nopein keskivauhti vähintään yhtä pitkältä juoksulta, aika laskettuna matkalle.'), style: sub),
         ],
         SectionLabel(t('Viimeisimmät')),
-        for (final r in runs.take(8))
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            dense: true,
-            leading: Text(intensityOf(r.intensity)?.$3 ?? '🏃', style: const TextStyle(fontSize: 20)),
-            title: Text('${km(r.distanceKm!)} km · ${fmtDurationSec(r.durationSec!)} · ${r.pace}'),
-            subtitle: Text(
-              [
-                shortDate(r.date),
-                if (intensityOf(r.intensity) != null) t(intensityOf(r.intensity)!.$2),
-                if (r.hrAvg != null) '❤️ ${r.hrAvg}',
-              ].join(' · '),
-              style: sub,
-            ),
-          ),
+        CardGroup(
+          children: [
+            for (final r in runs.take(8))
+              ListTile(
+                dense: true,
+                leading: Text(intensityOf(r.intensity)?.$3 ?? '🏃', style: const TextStyle(fontSize: 20)),
+                title: Text('${km(r.distanceKm!)} km · ${fmtDurationSec(r.durationSec!)} · ${r.pace}'),
+                subtitle: Text(
+                  [
+                    shortDate(r.date),
+                    if (intensityOf(r.intensity) != null) t(intensityOf(r.intensity)!.$2),
+                    if (r.hrAvg != null) '❤️ ${r.hrAvg}',
+                  ].join(' · '),
+                  style: sub,
+                ),
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -169,7 +180,7 @@ class _WeekBars extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final maxKm = weeks.fold<double>(0, (a, w) => w.km > a ? w.km : a);
     return SizedBox(
-      height: 120,
+      height: 104 + MediaQuery.textScalerOf(context).scale(9) * 1.6,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -193,6 +204,7 @@ class _WeekBars extends StatelessWidget {
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
+                        textScaler: TextScaler.noScaling, // kapea sarake: suurennettu teksti kutistuisi eri kokoihin
                         numDate(w.start),
                         maxLines: 1,
                         softWrap: false,

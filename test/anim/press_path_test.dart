@@ -42,5 +42,5 @@ void main() {
 
 Offset _raw(Pose p) {
   Offset dir(double deg) => Offset(math.sin(deg * math.pi / 180), math.cos(deg * math.pi / 180));
-  return dir(p.arm) * .16 + dir(p.fore) * .15;
+  return dir(p.arm) * .16 * p.armLen + dir(p.fore) * .15;
 }

@@ -16,6 +16,7 @@ import '../models.dart';
 import '../theme.dart';
 import 'maps_screen.dart' show saveLastLocation;
 import 'widgets.dart' show BarTitle;
+import 'landscape.dart';
 
 /// Reitin tallennus GPS:llä: ensin signaalin haku, sitten aika, matka ja vauhti livenä. Palauttaa
 /// [RouteResult]in (tai null, jos tallennus hylättiin).
@@ -251,7 +252,7 @@ class _RecordScreenState extends State<RecordScreen> {
         rec.state == RecState.recording || rec.state == RecState.paused ? _leaveRunning() : _askStop();
       },
       child: Scaffold(
-        appBar: AppBar(title: BarTitle(Text('📍 ${sportName(widget.sport)}'))),
+        appBar: LandscapeBar(title: BarTitle(Text('📍 ${sportName(widget.sport)}'))),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
@@ -405,9 +406,8 @@ class _RecordScreenState extends State<RecordScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SamiBand(height: 4, pattern: false),
         const Spacer(),
-        Icon(Icons.satellite_alt_outlined, size: 72, color: cs.primary),
+        Icon(Icons.satellite_alt_outlined, size: 72, color: redText(context)),
         const SizedBox(height: 16),
         Text(
           rec.goodSignal ? t('GPS valmis') : t('Etsitään GPS-signaalia…'),
@@ -442,7 +442,6 @@ class _RecordScreenState extends State<RecordScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SamiBand(height: 4, pattern: false),
         const Spacer(),
         Text(
           t('Laita puhelin taskuun'),
@@ -535,7 +534,6 @@ class _RecordScreenState extends State<RecordScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SamiBand(height: 4, pattern: false),
         const SizedBox(height: 8),
         // Signaali ja syke (sykevyö) samalla rivillä.
         Center(child: _signal(cs)),

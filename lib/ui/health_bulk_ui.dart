@@ -8,6 +8,7 @@ import '../l10n.dart';
 import '../models.dart';
 import '../sports.dart';
 import 'widgets.dart';
+import 'landscape.dart';
 
 // Health Connectin joukkotuonti (Tuonti ja vienti, käyttäjä 21.11.): kaikki harjoitukset valitulta ajalta listana,
 // josta käyttäjä valitsee tuotavat. Ei kaksoiskappaleita: jo Gievrassa olevat joko ohitetaan tai, jos Health
@@ -561,7 +562,7 @@ class _HealthBulkImportScreenState extends State<HealthBulkImportScreen> with Wi
         if (!didPop && _s == _S.importing) setState(() => _cancel = true);
       },
       child: Scaffold(
-        appBar: AppBar(title: BarTitle(Text(t('Tuo Health Connectista')))),
+        appBar: LandscapeBar(title: BarTitle(Text(t('Tuo Health Connectista')))),
         body: body,
       ),
     );

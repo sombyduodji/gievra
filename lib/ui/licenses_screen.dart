@@ -6,6 +6,7 @@ import '../maps/elevation.dart' show elevAttribution, elevSourceText, copernicus
 import '../theme.dart';
 import 'widgets.dart';
 import '../l10n.dart';
+import 'landscape.dart';
 
 /// Avoimen lähdekoodin osat selkokielellä: mitä kukin tekee ja millä lisenssillä.
 /// Täydet lisenssitekstit Flutterin omalla sivulla (vaatimus: tekstit pitää näyttää sovelluksessa).
@@ -46,7 +47,7 @@ class LicensesScreen extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Avoin lähdekoodi'))), bottom: samiBarBand),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Avoin lähdekoodi')))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
         children: [
@@ -68,26 +69,31 @@ class LicensesScreen extends StatelessWidget {
             style: sub,
           ),
           SectionLabel(t('Osat ja mihin niitä käytetään')),
-          for (final (name, what, lic) in _parts)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                        Text(what, style: sub),
-                      ],
-                    ),
+          CardGroup(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            children: [
+              for (final (name, what, lic) in _parts)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                            Text(what, style: sub),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(lic, style: sub),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  Text(lic, style: sub),
-                ],
-              ),
-            ),
+                ),
+            ],
+          ),
           const SizedBox(height: 8),
           Text(
             t(
@@ -99,19 +105,45 @@ class LicensesScreen extends StatelessWidget {
           ),
           // Aineistojen lisenssit vaativat lähteen mainitsemisen (OSM: ODbL, Maanmittauslaitos: CC BY 4.0).
           SectionLabel(t('Kartta- ja korkeustiedot')),
-          for (final (name, what, lic) in [
-            ('© OpenStreetMap contributors', t('Karttapakettien tiedot (tiet, polut, paikat)'), 'ODbL 1.0'),
-            ('Protomaps basemap', t('Kartan tyyli (vaalea ja tumma)'), 'CC0'),
-            (
-              'Lipas, Jyväskylän yliopisto (lipas.fi)',
-              t('Suomen liikuntapaikat ja reitit: osa tiedoista, reitit yksinkertaistettu'),
-              'CC BY 4.0',
-            ),
-            (elevSourceText(elevAttribution), t('Nousut ja korkeusprofiili Suomessa'), 'CC BY 4.0'),
-            ('Copernicus DEM GLO-30', '$copernicusAttribution.', t('muualla')),
-          ])
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
+          CardGroup(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            children: [
+              for (final (name, what, lic) in [
+                ('© OpenStreetMap contributors', t('Karttapakettien tiedot (tiet, polut, paikat)'), 'ODbL 1.0'),
+                ('Protomaps basemap', t('Kartan tyyli (vaalea ja tumma)'), 'CC0'),
+                (
+                  'Lipas, Jyväskylän yliopisto (lipas.fi)',
+                  t('Suomen liikuntapaikat ja reitit: osa tiedoista, reitit yksinkertaistettu'),
+                  'CC BY 4.0',
+                ),
+                (elevSourceText(elevAttribution), t('Nousut ja korkeusprofiili Suomessa'), 'CC BY 4.0'),
+                ('Copernicus DEM GLO-30', '$copernicusAttribution.', t('muualla')),
+              ])
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                            Text(what, style: sub),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(lic, style: sub),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+          SectionLabel(t('Kuvat')),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -119,41 +151,22 @@ class LicensesScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                        Text(what, style: sub),
+                        const Text('Ryan Graves', style: TextStyle(fontWeight: FontWeight.w600)),
+                        Text(
+                          t(
+                            'Lihaskartan piirros. Muutettu: lihakset yhdistetty ryhmiksi, yksityiskohtia karsittu, '
+                            'alaselkä lisätty.',
+                          ),
+                          style: sub,
+                        ),
+                        Text('figma.com/community/file/1320468164820924031', style: sub),
                       ],
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(lic, style: sub),
+                  Text('CC BY 4.0', style: sub),
                 ],
               ),
-            ),
-          SectionLabel(t('Kuvat')),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Ryan Graves', style: TextStyle(fontWeight: FontWeight.w600)),
-                      Text(
-                        t(
-                          'Lihaskartan piirros. Muutettu: lihakset yhdistetty ryhmiksi, yksityiskohtia karsittu, '
-                          'alaselkä lisätty.',
-                        ),
-                        style: sub,
-                      ),
-                      Text('figma.com/community/file/1320468164820924031', style: sub),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text('CC BY 4.0', style: sub),
-              ],
             ),
           ),
           // Laskentakaavat (käyttäjä 17.11.: lähteet ja käyttöehdot tarkistettu; yhtälöt ja luvut eivät ole

@@ -10,7 +10,9 @@ import '../app_state.dart';
 import '../exercises.dart';
 import '../models.dart';
 import '../theme.dart';
+import 'choice_cards.dart';
 import 'finish_sheet.dart';
+import 'landscape.dart' show Landscape;
 import '../l10n.dart';
 import '../injuries.dart' show injuryStatus, injuryById, injuryShortName, knownInjuries;
 
@@ -497,48 +499,52 @@ class LanguagePicker extends StatelessWidget {
   // Kolme kieltä rinnakkain: lippu ja kielen oma nimi; valittu kehystetään keltaisella.
   Widget _build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        for (final (i, l) in uiLanguages.indexed) ...[
-          if (i > 0) const SizedBox(width: 8),
-          Expanded(
-            child: Material(
-              color: uiLang == l.code ? Sami.yellow.withValues(alpha: .16) : cs.surfaceContainer,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-                side: BorderSide(
-                  color: uiLang == l.code ? Sami.yellow : cs.outlineVariant,
-                  width: uiLang == l.code ? 2 : 1,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, l) in uiLanguages.indexed) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(
+              child: Material(
+                color: uiLang == l.code ? Sami.yellow.withValues(alpha: .16) : cs.surfaceContainer,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: BorderSide(
+                    color: uiLang == l.code ? Sami.yellow : cs.outlineVariant,
+                    width: uiLang == l.code ? 2 : 1,
+                  ),
                 ),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => _choose(context, l.code),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
-                  child: Column(
-                    children: [
-                      LangFlag(l.code, height: 22),
-                      const SizedBox(height: 8),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          l.name,
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: uiLang == l.code ? FontWeight.w700 : FontWeight.w500,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => _choose(context, l.code),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        LangFlag(l.code, height: 22),
+                        const SizedBox(height: 8),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            l.name,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: uiLang == l.code ? FontWeight.w700 : FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }
@@ -708,7 +714,10 @@ class WordFit extends StatelessWidget {
 class ExName extends StatelessWidget {
   final String name;
   final TextStyle? style;
-  const ExName(this.name, {super.key, this.style});
+
+  /// Toisen rivin väri; oletus on kortin harmaa, maiseman päällä palkin oma tekstiväri.
+  final Color? secondColor;
+  const ExName(this.name, {super.key, this.style, this.secondColor});
 
   @override
   Widget build(BuildContext context) {
@@ -720,7 +729,10 @@ class ExName extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         WordFit(exerciseDisplay(name), style: style),
-        Text('($second)', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        Text(
+          '($second)',
+          style: TextStyle(fontSize: 11, color: secondColor ?? Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       ],
     );
   }
@@ -735,8 +747,11 @@ class BarExName extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final second = effectiveNameMode == 'both' ? englishOf(name) : finnishBesideSami(name);
-    if (second == null || !(bigText(context) || isSami)) return BarTitle(ExName(name));
-    final small = TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant);
+    if (second == null || !(bigText(context) || isSami)) {
+      return BarTitle(ExName(name, secondColor: Landscape.ink(context)));
+    }
+    // Palkin tekstiväri: harmaa ei erottunut punaisen maiseman päältä (30.12.).
+    final small = TextStyle(fontSize: 11, color: Landscape.ink(context));
     return LayoutBuilder(
       builder: (context, box) {
         final painter = TextPainter(
@@ -769,67 +784,35 @@ class TextSizePicker extends StatelessWidget {
   const TextSizePicker({super.key, required this.value, required this.onChanged});
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<String>(
+  Widget build(BuildContext context) => ChoiceCards<String>(
     key: const ValueKey('textSize'),
-    showSelectedIcon: false,
-    // Kulmikkaampi muoto ja reilumpi reunus: suurella tekstillä pyöreät päädyt leikkasivat sanan (testikierros 16.11.:
-    // saame, fontti 1,3: "Stuoris" alareunasta, "Dábálaš" reunoissa kiinni).
-    style: const ButtonStyle(
-      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8, vertical: 10)),
-      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14)))),
-    ),
-    segments: [
+    value: value,
+    onChanged: onChanged,
+    choices: [
       for (final (v, l) in [('small', t('Pieni')), ('normal', t('Normaali')), ('large', t('Suuri'))])
-        ButtonSegment(
-          value: v,
-          label: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Näyte valitun koon suhteessa nykyiseen: sama kerroin kuin sovelluksessa.
-              Text(
-                'Aa',
-                style: TextStyle(
-                  fontSize: 16 * Settings.textSizes[v]! / settings.textFactor,
-                  fontWeight: FontWeight.w700,
-                  height: 1.1,
-                ),
-              ),
-              FittedBox(fit: BoxFit.scaleDown, child: Text(l, maxLines: 1)),
-            ],
-          ),
-        ),
+        Choice(v, l, TextSizeArt(v)),
     ],
-    selected: {value},
-    onSelectionChanged: (s) => onChanged(s.first),
   );
 }
 
 class TrainModePicker extends StatelessWidget {
   final String value;
   final ValueChanged<String> onChanged;
-  final bool icons; // kapeassa valikossa ilman kuvakkeita, jotta teksti mahtuu
-  const TrainModePicker({super.key, required this.value, required this.onChanged, this.icons = true});
+  const TrainModePicker({super.key, required this.value, required this.onChanged});
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<String>(
-    showSelectedIcon: false,
-    // Kapeassa valikossa vähemmän reunatilaa, jotta pitkä nimi (esim. saameksi Sávrivuohta) pienenee vähemmän.
-    style: icons ? null : const ButtonStyle(padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 4))),
-    segments: [
-      for (final (v, icon, l) in [
-        ('gym', Icons.fitness_center, t('Sali')),
-        ('cardio', Icons.directions_run, t('Liikunta')),
-        ('both', Icons.sync_alt, t('Molemmat')),
-      ])
-        ButtonSegment(
-          value: v,
-          icon: icons ? Icon(icon, size: 18) : null,
-          label: FittedBox(fit: BoxFit.scaleDown, child: Text(l, maxLines: 1)),
-        ),
-    ],
-    selected: {value},
-    onSelectionChanged: (s) => onChanged(s.first),
-  );
+  Widget build(BuildContext context) {
+    final gym = (Icons.fitness_center, redText(context)), move = (Icons.directions_run, greenText(context));
+    return ChoiceCards<String>(
+      value: value,
+      onChanged: onChanged,
+      choices: [
+        Choice('gym', t('Sali'), IconArt([gym])),
+        Choice('cardio', t('Liikunta'), IconArt([move])),
+        Choice('both', t('Molemmat'), IconArt([gym, move])),
+      ],
+    );
+  }
 }
 
 /// Valmiin (tallennetun) treenin lukutila: sisältöä voi vierittää ja lukea, mutta napautus kysyy ensin,
@@ -1008,21 +991,30 @@ class WordFitText extends StatelessWidget {
 
   /// Tyyli, jolla pisin sana mahtuu leveyteen [width].
   static TextStyle fitted(BuildContext context, String text, TextStyle style, double width) {
-    final st = DefaultTextStyle.of(context).style.merge(style);
+    var st = DefaultTextStyle.of(context).style.merge(style);
     if (!width.isFinite || width <= 0 || st.fontSize == null) return st;
-    var widest = 0.0;
-    for (final w in text.split(RegExp(r'\s+'))) {
-      if (w.isEmpty) continue;
-      final tp = TextPainter(
-        text: TextSpan(text: w, style: st),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-        maxLines: 1,
-      )..layout();
-      widest = math.max(widest, tp.width);
-      tp.dispose();
+    final words = [
+      for (final w in text.split(RegExp(r'\s+')))
+        if (w.isNotEmpty) w,
+    ];
+    // Android 14+ suurentaa pientä tekstiä enemmän kuin isoa, joten kerran pienennetty sana voi olla yhä liian leveä
+    // ("Molemma⏎t" tekstikoolla 2,0; 30.12.): mitataan uudelleen.
+    for (var i = 0; i < 5; i++) {
+      var widest = 0.0;
+      for (final w in words) {
+        final tp = TextPainter(
+          text: TextSpan(text: w, style: st),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        widest = math.max(widest, tp.width);
+        tp.dispose();
+      }
+      if (widest <= width) break;
+      st = st.copyWith(fontSize: st.fontSize! * width / widest * 0.98);
     }
-    return widest > width ? st.copyWith(fontSize: st.fontSize! * width / widest * 0.98) : st;
+    return st;
   }
 
   @override

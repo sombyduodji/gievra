@@ -4,12 +4,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:treenipaivakirja/app_state.dart';
 import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/models.dart';
+import 'package:treenipaivakirja/ui/landscape.dart';
 import 'package:treenipaivakirja/ui/home_extras_ui.dart';
 import 'package:treenipaivakirja/ui/tile_trend.dart';
 
 // Palautuminen-ruudun käyrä (käyttäjä 19.11., vaihtoehto C): jokainen ruutu avaa paneelin, jossa 30 päivää tai
 // 12 viikkoa; poikkeavassa ruudussa neuvo käyrän alla. Keksityt yösykkeet.
 void main() {
+  // Rivikortit avattuina: testit katsovat niiden sisältöä.
+  setUp(() => HomeRowCard.open.addAll(['streak', 'recovery']));
+  tearDown(HomeRowCard.open.clear);
   final now = dateOnly(DateTime.now());
   setUp(() {
     SharedPreferences.setMockInitialValues({});

@@ -412,7 +412,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
     await tester.pump(const Duration(milliseconds: 500));
     expect(
-      find.byWidgetPredicate((w) => w is CustomPaint && '${w.painter?.runtimeType}' == '_StepsRing'),
+      find.byWidgetPredicate((w) => w is CustomPaint && '${w.painter?.runtimeType}' == '_StepsFrame'),
       findsWidgets,
     );
     expect(tester.takeException(), isNull);
@@ -447,7 +447,8 @@ void main() {
     });
     await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(find.text('${today.day}').last);
+    // Tehdyn päivän laatassa on ✓ numeron tilalla (uusi ilme 30.12.).
+    await tester.tap(find.byIcon(Icons.check_rounded).last);
     await tester.pumpAndSettle();
     expect(find.textContaining(RegExp(r'^8.?123$')), findsOneWidget);
     expect(find.textContaining(RegExp('treenit \\(1\\)', caseSensitive: false)), findsOneWidget);
@@ -562,7 +563,8 @@ void main() {
     ];
     await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(find.text('${today.day}').last);
+    // Tehdyn päivän laatassa on ✓ numeron tilalla (uusi ilme 30.12.).
+    await tester.tap(find.byIcon(Icons.check_rounded).last);
     await tester.pumpAndSettle();
     final walk = tester.getTopLeft(find.text('8:00')).dy;
     final gym = tester.getTopLeft(find.text('17:00')).dy;

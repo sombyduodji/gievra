@@ -6,6 +6,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'app_state.dart';
 import 'drafts.dart';
+import 'exercises.dart';
 import 'gps_recorder.dart';
 import 'heart_rate.dart';
 import 'hr_calc.dart';
@@ -203,7 +204,7 @@ class Ongoing {
         final e = done.where((e) => e.name == rest.exercise).firstOrNull ?? done.lastOrNull;
         if (e != null) {
           final n = e.workSets.length;
-          m['line'] = '${e.name} · ${n == 1 ? t('1 sarja') : t('{0} sarjaa', [n])}';
+          m['line'] = '${exerciseDisplay(e.name)} · ${n == 1 ? t('1 sarja') : t('{0} sarjaa', [n])}';
         }
       }
       // Koko treeni tähän asti, kun liikkeitä on useampi (yhdellä liikkeellä rivi toistaisi edellisen).

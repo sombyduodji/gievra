@@ -10,10 +10,12 @@ import '../maps/elevation.dart' show copernicusAttribution, elevSourceText;
 import '../maps/map_store.dart';
 import '../models.dart';
 import '../theme.dart';
+import 'choice_cards.dart';
 import 'widgets.dart';
 import '../picker_guard.dart';
 import '../temp_cleanup.dart';
 import 'locate.dart';
+import 'landscape.dart';
 
 export 'locate.dart' show lastLocation, saveLastLocation;
 
@@ -429,24 +431,20 @@ class _MapsScreenState extends State<MapsScreen> {
     final c = store.catalog;
     final busy = store.downloads.isNotEmpty;
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Kartat')))),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Kartat')))),
       // Valinta näkyy heti; verkosta ladattava luettelo haetaan taustalla (ei odotusta tuontiin).
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 18), child: SamiBand(height: 4, pattern: false)),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 4),
             child: SegmentedButton<int>(
               showSelectedIcon: false,
               segments: [
-                ButtonSegment(
-                  value: 0,
-                  icon: const Icon(Icons.cloud_download_outlined),
-                  label: _oneLine(t('Verkosta')),
-                ),
-                ButtonSegment(value: 1, icon: const Icon(Icons.file_open_outlined), label: _oneLine(t('Tiedostosta'))),
-                ButtonSegment(value: 2, icon: const Icon(Icons.inventory_2_outlined), label: _oneLine(t('Ladatut'))),
+                // Ilman kuvakkeita: niiden kanssa "Tiedostosta" kutistui muita pienemmäksi (30.12., Samsung).
+                ButtonSegment(value: 0, label: _oneLine(t('Verkosta'))),
+                ButtonSegment(value: 1, label: _oneLine(t('Tiedostosta'))),
+                ButtonSegment(value: 2, label: _oneLine(t('Ladatut'))),
               ],
               selected: {_tab},
               onSelectionChanged: (v) {
@@ -780,46 +778,50 @@ class _MapsScreenState extends State<MapsScreen> {
           ),
         ],
         const SizedBox(height: 8),
-        if (_files.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Text(t('Ei ladattuja karttoja.'), textAlign: TextAlign.center, style: sub),
-          ),
-        for (final (f, size) in _files)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(
-              _outdated.any((x) => x.file == f) ? Icons.update : Icons.map_outlined,
-              color: _outdated.any((x) => x.file == f) ? Sami.yellow : null,
-            ),
-            title: Text(_fileLabel(f)),
-            subtitle: Text(
-              _outdated.any((x) => x.file == f)
-                  ? t('{0} · uudempi versio saatavilla', [fmtBytes(size)])
-                  : fmtBytes(size),
-              style: sub,
-            ),
-            trailing: TextButton(
-              onPressed: busy
-                  ? null
-                  : () async {
-                      await store.deleteFile(f);
-                      await _refreshInstalled();
-                    },
-              child: Text(t('Poista')),
-            ),
+        if (_files.isEmpty) EmptyCard(Icons.map_outlined, greenText(context), t('Ei ladattuja karttoja.')),
+        if (_files.isNotEmpty)
+          CardGroup(
+            children: [
+              for (final (f, size) in _files)
+                ListTile(
+                  leading: IconTile(
+                    _outdated.any((x) => x.file == f) ? Icons.update : Icons.map_outlined,
+                    _outdated.any((x) => x.file == f) ? yellowText(context) : greenText(context),
+                    size: 38,
+                  ),
+                  title: Text(_fileLabel(f)),
+                  subtitle: Text(
+                    _outdated.any((x) => x.file == f)
+                        ? t('{0} · uudempi versio saatavilla', [fmtBytes(size)])
+                        : fmtBytes(size),
+                    style: sub,
+                  ),
+                  trailing: TextButton(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            await store.deleteFile(f);
+                            await _refreshInstalled();
+                          },
+                    child: Text(t('Poista')),
+                  ),
+                ),
+            ],
           ),
         if (_files.isNotEmpty) ...[
           const SizedBox(height: 12),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            value: settings.mapGyms,
-            onChanged: (v) => setState(() => settings.setMapGyms(v)),
-            title: Text(t('Kuntosalit kartalla')),
-            subtitle: Text(
-              t('Kuntosalit ja ulkokuntosalit reittikartalla, kun lähennät. Napauta merkkiä, niin näet nimen.'),
-              style: sub,
-            ),
+          CardGroup(
+            children: [
+              SwitchListTile(
+                value: settings.mapGyms,
+                onChanged: (v) => setState(() => settings.setMapGyms(v)),
+                title: Text(t('Kuntosalit kartalla')),
+                subtitle: Text(
+                  t('Kuntosalit ja ulkokuntosalit reittikartalla, kun lähennät. Napauta merkkiä, niin näet nimen.'),
+                  style: sub,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
@@ -959,7 +961,7 @@ class _ImportProgressDialog extends StatelessWidget {
                       height: 64,
                       child: CircularProgressIndicator(strokeWidth: 5, backgroundColor: cs.surfaceContainerHighest),
                     ),
-                    Icon(Icons.shield_outlined, color: cs.primary, size: 28),
+                    Icon(Icons.shield_outlined, color: redText(context), size: 28),
                   ],
                 ),
               ),

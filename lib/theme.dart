@@ -106,12 +106,20 @@ ThemeData buildTheme(Brightness b) {
     secondaryContainer: dark ? const Color(0xFF3B3514) : const Color(0xFFFFEFB0),
     onSecondaryContainer: dark ? const Color(0xFFFFE680) : const Color(0xFF2A2400),
     onTertiary: Colors.white,
-    surface: dark ? const Color(0xFF0F1420) : const Color(0xFFF6F4EF),
-    onSurface: dark ? const Color(0xFFEEF1F7) : const Color(0xFF151A26),
-    onSurfaceVariant: dark ? const Color(0xFF8A94A8) : const Color(0xFF5D6677),
-    surfaceContainer: dark ? const Color(0xFF181F2E) : Colors.white,
-    surfaceContainerHigh: dark ? const Color(0xFF222B3D) : const Color(0xFFEAE7E0),
-    outlineVariant: dark ? const Color(0xFF263047) : const Color(0xFFDDD9D0),
+    surface: dark ? const Color(0xFF101A2C) : const Color(0xFFF6F7FB),
+    onSurface: dark ? const Color(0xFFEEF1F7) : const Color(0xFF14203A),
+    onSurfaceVariant: dark ? const Color(0xFFA9B7CF) : const Color(0xFF55637C),
+    surfaceContainerLow: dark ? const Color(0xFF152036) : const Color(0xFFEDF0F7),
+    surfaceContainer: dark ? const Color(0xFF1A2740) : Colors.white,
+    surfaceContainerHigh: dark ? const Color(0xFF24324D) : const Color(0xFFE6E9F1),
+    // Ilman tätä lajilaatat ja kytkimen ura saivat punaisesta johdetun vaaleanpunaisen (30.12.).
+    surfaceContainerHighest: dark ? const Color(0xFF2E3D5B) : const Color(0xFFDFE5F0),
+    // Viestipalkki ja kehykset: samaa sinisävyä kuin muu (oletus johdettu punaisesta).
+    inverseSurface: dark ? const Color(0xFFE6EAF2) : const Color(0xFF24324D),
+    onInverseSurface: dark ? const Color(0xFF14203A) : const Color(0xFFF1F4FA),
+    inversePrimary: dark ? Sami.redDark : Sami.redLight,
+    outline: dark ? const Color(0xFF7E8CA6) : const Color(0xFF6B7890),
+    outlineVariant: dark ? const Color(0xFF2F3F5E) : const Color(0xFFDDE2EC),
   );
   // Tekstinä käytettävä punainen (tekstipainikkeet, kehyspainikkeet, kentän otsikko, kalenterin tänään).
   final textRed = dark ? Sami.redLight : Sami.redDark;
@@ -131,8 +139,22 @@ ThemeData buildTheme(Brightness b) {
       ),
     ),
     datePickerTheme: DatePickerThemeData(
+      backgroundColor: scheme.surfaceContainer,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
       todayForegroundColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? scheme.onPrimary : textRed,
+      ),
+    ),
+    timePickerTheme: TimePickerThemeData(
+      backgroundColor: scheme.surfaceContainer,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      dialBackgroundColor: scheme.surfaceContainerLow,
+      hourMinuteColor: WidgetStateColor.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? scheme.secondaryContainer : scheme.surfaceContainerLow,
+      ),
+      hourMinuteTextColor: WidgetStateColor.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? scheme.onSecondaryContainer : scheme.onSurface,
       ),
     ),
     scaffoldBackgroundColor: scheme.surface,
@@ -149,6 +171,52 @@ ThemeData buildTheme(Brightness b) {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
+    // Ikkunat, valikot, viestit ja valinnat samaan ilmeeseen kuin kortit (30.12.).
+    dialogTheme: DialogThemeData(
+      backgroundColor: dark ? scheme.surfaceContainer : Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      titleTextStyle: TextStyle(fontSize: 20, height: 1.3, fontWeight: FontWeight.w800, color: scheme.onSurface),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: dark ? scheme.surfaceContainerHigh : Colors.white,
+      surfaceTintColor: Colors.transparent,
+      elevation: 6,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: scheme.surfaceContainerLow,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      insetPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: Sami.red,
+      foregroundColor: Colors.white,
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant, width: 1.2)),
+        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.secondaryContainer : scheme.surfaceContainer,
+        ),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      side: BorderSide(color: scheme.outlineVariant),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+    dividerTheme: DividerThemeData(color: scheme.outlineVariant),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -158,6 +226,7 @@ ThemeData buildTheme(Brightness b) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: textRed,
+        side: BorderSide(color: dark ? scheme.outlineVariant : const Color(0xFFC9D0DE), width: 1.3),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       ),

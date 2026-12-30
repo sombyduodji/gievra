@@ -88,6 +88,7 @@ class PmTilesFile {
   static var _leafEntries = 0;
   static const _maxLeafEntries = 150000; // noin 7 Mt
   Future<void> _lock = Future.value();
+  int _pending = 0; // jonossa tai kesken olevat luvut
 
   PmTilesFile._(this.path, this._raf);
 
@@ -100,12 +101,15 @@ class PmTilesFile {
   Future<Uint8List> _read(int off, int len) {
     // RandomAccessFile ei salli päällekkäisiä lukuja: jonoon.
     final c = Completer<Uint8List>();
+    _pending++;
     _lock = _lock.then((_) async {
       try {
         await _raf.setPosition(off);
         c.complete(await _raf.read(len));
       } catch (e, st) {
         c.completeError(e, st);
+      } finally {
+        _pending--;
       }
     });
     return c.future;
@@ -183,13 +187,18 @@ class PmTilesFile {
     return null;
   }
 
+  /// Sulkee tiedoston, kun jonossa olevat luvut ovat valmiit: kesken luvun sulkeminen heitti poikkeuksen, ja kartan
+  /// poisto tai päivitys jäi tekemättä, jos kartta oli juuri piirtymässä (yötesti 30.12.).
   Future<void> close() {
-    // Tiedoston alihakemistot pois välimuistista (esim. kartta poistettu tai päivitetty).
-    _leaves.removeWhere((k, v) {
-      final mine = k.startsWith('$path:');
-      if (mine) _leafEntries -= v.length;
-      return mine;
-    });
-    return _raf.close();
+    final done = _pending == 0 ? _raf.close() : _lock.then((_) => _raf.close());
+    // Tiedoston alihakemistot pois välimuistista (esim. kartta poistettu tai päivitetty). Vasta sulkemisen jälkeen:
+    // kesken ollut luku ehtisi muuten lisätä vanhan hakemiston takaisin.
+    return done.whenComplete(
+      () => _leaves.removeWhere((k, v) {
+        final mine = k.startsWith('$path:');
+        if (mine) _leafEntries -= v.length;
+        return mine;
+      }),
+    );
   }
 }

@@ -11,10 +11,12 @@ import '../running.dart';
 import '../session_compare.dart' show fmtDuration;
 import '../share_text.dart' show thousands;
 import '../theme.dart';
+import 'choice_cards.dart';
 import 'home.dart' show MonthCalendar, WorkoutRow, openWorkout;
 import 'program_view.dart' show WeeklyLoadCard;
 import 'running_screen.dart' show RunningScreen;
 import 'steps_ui.dart' show stepsTabAvailable;
+import 'landscape.dart';
 import 'widgets.dart';
 
 /// Tilastot › Viikko: valitun viikon treenit, määrät ja ohjelman kuorma kaikkine lihasosineen (←/→ vaihtaa viikkoa).
@@ -123,12 +125,16 @@ class _WeekStatsTabState extends State<WeekStatsTab> {
         ),
         SectionLabel(t('Treenit')),
         if (ws.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(_back == 0 ? t('Ei treenejä tällä viikolla.') : t('Ei treenejä.'), style: sub),
+          EmptyCard(
+            Icons.event_available_outlined,
+            redText(context),
+            _back == 0 ? t('Ei treenejä tällä viikolla.') : t('Ei treenejä.'),
           )
         else
-          for (final w in ws) WorkoutRow(w),
+          CardGroup(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            children: [for (final w in ws) WorkoutRow(w)],
+          ),
         if (settings.program != null && settings.trainMode != 'cardio') ...[
           const SizedBox(height: 14),
           WeeklyLoadCard(

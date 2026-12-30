@@ -6,6 +6,7 @@ import '../injuries.dart';
 import '../theme.dart';
 import 'widgets.dart';
 import '../l10n.dart';
+import 'landscape.dart';
 
 /// Vammatila: valitse alueet. [picker] = palauttaa valinnan (aloituskysely), muuten tallentaa asetuksiin.
 class InjuryScreen extends StatefulWidget {
@@ -71,14 +72,13 @@ class _InjuryScreenState extends State<InjuryScreen> {
         if (!didPop) _confirmLeave();
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: LandscapeBar(
           title: BarTitle(Text(t('Vammatila'))),
           actions: [TextButton(onPressed: _save, child: Text(widget.picker ? t('Valmis') : t('Tallenna')))],
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
           children: [
-            const SamiBand(height: 4, pattern: false),
             const SizedBox(height: 12),
             LangNotice(
               settings.healthLang == 'se'
@@ -105,19 +105,33 @@ class _InjuryScreenState extends State<InjuryScreen> {
               ),
             ),
             // Oma avain jokaiselle: ilman sitä avattu kohta sulkeutui, kun se vieritettiin pois näkyvistä (yötesti 29.12.).
-            ExpansionTile(
-              key: const PageStorageKey('injuryRedFlags'),
-              tilePadding: EdgeInsets.zero,
-              leading: const Icon(Icons.warning_amber, color: Sami.red),
-              title: Text(t('Punaiset liput: milloin lääkäriin')),
-              children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Rules(injuryRedFlags))],
+            CardGroup(
+              margin: const EdgeInsets.only(top: 10),
+              padding: EdgeInsets.zero,
+              children: [
+                ExpansionTile(
+                  key: const PageStorageKey('injuryRedFlags'),
+                  shape: const Border(),
+                  childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
+                  leading: IconTile(Icons.warning_amber, redText(context), size: 38),
+                  title: Text(t('Punaiset liput: milloin lääkäriin')),
+                  children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Rules(injuryRedFlags))],
+                ),
+              ],
             ),
-            ExpansionTile(
-              key: const PageStorageKey('injuryPainScale'),
-              tilePadding: EdgeInsets.zero,
-              leading: const Icon(Icons.speed),
-              title: Text(t('Kipuasteikko ja paluu kuormaan')),
-              children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Rules(injuryGeneralRules))],
+            CardGroup(
+              margin: const EdgeInsets.only(top: 10),
+              padding: EdgeInsets.zero,
+              children: [
+                ExpansionTile(
+                  key: const PageStorageKey('injuryPainScale'),
+                  shape: const Border(),
+                  childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
+                  leading: IconTile(Icons.speed, blueText(context), size: 38),
+                  title: Text(t('Kipuasteikko ja paluu kuormaan')),
+                  children: [Padding(padding: const EdgeInsets.only(bottom: 8), child: _Rules(injuryGeneralRules))],
+                ),
+              ],
             ),
             SectionLabel(t('Missä vaiva on?')),
             for (final r in injuryRegions)

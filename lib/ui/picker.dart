@@ -9,6 +9,7 @@ import '../l10n.dart';
 import 'exercise_guide.dart';
 import 'suggest_exercise.dart';
 import 'widgets.dart';
+import 'landscape.dart';
 
 /// Liikkeen valinta: haku, kategoriat ja omat liikkeet. Palauttaa liikkeen nimen.
 class ExercisePickerScreen extends StatefulWidget {
@@ -188,10 +189,7 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
     }
     final big = MediaQuery.textScalerOf(context).scale(14) >= 21;
     return Scaffold(
-      appBar: AppBar(
-        title: BarTitle(Text(t('Valitse liike'))),
-        bottom: const PreferredSize(preferredSize: Size.fromHeight(4), child: SamiBand(height: 4, pattern: false)),
-      ),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Valitse liike')))),
       body: Column(
         children: [
           Padding(
@@ -233,52 +231,60 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
             child: ListView(
               padding: const EdgeInsets.only(bottom: 32),
               children: [
-                for (final (cat, n) in items)
-                  ListTile(
-                    leading: Container(
-                      width: 10,
-                      height: 10,
-                      decoration: BoxDecoration(color: groupColor(bodyGroupOf(n)), shape: BoxShape.circle),
-                    ),
-                    title: ExName(n),
-                    // Suurella tekstillä kategoria nimen alle: oikealla se kavensi nimeä niin, että nimi katkesi
-                    // sanan keskeltä ("Takakyykk-y"; Samsung, puhelin 1,3 + Suuri, 16.11. ilta).
-                    subtitle: big
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                if (items.isNotEmpty)
+                  CardGroup(
+                    margin: const EdgeInsets.fromLTRB(18, 4, 18, 4),
+                    children: [
+                      for (final (cat, n) in items)
+                        ListTile(
+                          leading: Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(color: groupColor(bodyGroupOf(n)), shape: BoxShape.circle),
+                          ),
+                          title: ExName(n),
+                          // Suurella tekstillä kategoria nimen alle: oikealla se kavensi nimeä niin, että nimi katkesi
+                          // sanan keskeltä ("Takakyykk-y"; Samsung, puhelin 1,3 + Suuri, 16.11. ilta).
+                          subtitle: big
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    ?_injuryLine(n, cs),
+                                    Text(t(cat), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
+                                  ],
+                                )
+                              : _injuryLine(n, cs),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              ?_injuryLine(n, cs),
-                              Text(t(cat), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
+                              if (!big) Text(t(cat), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
+                              // Oma liike: ehdota Gievraan (käyttäjä 16.11.; treenin jälkeen kysytään vain kerran).
+                              if (settings.customExercises.contains(n))
+                                IconButton(
+                                  tooltip: t('Ehdota Gievraan: {0}', [n]),
+                                  visualDensity: VisualDensity.compact,
+                                  icon: Icon(Icons.lightbulb_outline, color: cs.onSurfaceVariant),
+                                  onPressed: () => suggestExercises(context, [n]),
+                                ),
+                              // Ohje ja animaatio ennen valintaa (käyttäjä 16.11.).
+                              if (hasExerciseGuide(n))
+                                IconButton(
+                                  tooltip: t('Näin teet: {0}', [exerciseLabel(n)]),
+                                  visualDensity: VisualDensity.compact,
+                                  icon: Icon(Icons.play_circle_outline, color: cs.onSurfaceVariant),
+                                  onPressed: () async {
+                                    if (await showExerciseGuide(context, n) && context.mounted) {
+                                      Navigator.pop(context, n);
+                                    }
+                                  },
+                                ),
                             ],
-                          )
-                        : _injuryLine(n, cs),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (!big) Text(t(cat), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
-                        // Oma liike: ehdota Gievraan (käyttäjä 16.11.; treenin jälkeen kysytään vain kerran).
-                        if (settings.customExercises.contains(n))
-                          IconButton(
-                            tooltip: t('Ehdota Gievraan: {0}', [n]),
-                            visualDensity: VisualDensity.compact,
-                            icon: Icon(Icons.lightbulb_outline, color: cs.onSurfaceVariant),
-                            onPressed: () => suggestExercises(context, [n]),
                           ),
-                        // Ohje ja animaatio ennen valintaa (käyttäjä 16.11.).
-                        if (hasExerciseGuide(n))
-                          IconButton(
-                            tooltip: t('Näin teet: {0}', [exerciseLabel(n)]),
-                            visualDensity: VisualDensity.compact,
-                            icon: Icon(Icons.play_circle_outline, color: cs.onSurfaceVariant),
-                            onPressed: () async {
-                              if (await showExerciseGuide(context, n) && context.mounted) Navigator.pop(context, n);
-                            },
-                          ),
-                      ],
-                    ),
-                    onTap: () => Navigator.pop(context, n),
-                    // Oma liike: pitkä painallus poistaa sen luettelosta (käyttäjä 16.11.: poistoa ei ollut).
-                    onLongPress: settings.customExercises.contains(n) ? () => _deleteOwn(n) : null,
+                          onTap: () => Navigator.pop(context, n),
+                          // Oma liike: pitkä painallus poistaa sen luettelosta (käyttäjä 16.11.: poistoa ei ollut).
+                          onLongPress: settings.customExercises.contains(n) ? () => _deleteOwn(n) : null,
+                        ),
+                    ],
                   ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
@@ -291,7 +297,7 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
                     child: ListTile(
                       key: const ValueKey('createOwn'),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      leading: Icon(Icons.add, color: yellowText(context)),
+                      leading: IconTile(Icons.add, greenText(context), size: 38),
                       title: Text(
                         _q.isEmpty ? t('Luo oma liike') : t('Luo oma liike "{0}"', [_q]),
                         style: TextStyle(color: yellowText(context), fontWeight: FontWeight.w600),

@@ -77,7 +77,7 @@ void main() {
       // Edellinen kerta ja ehdotus samassa kortissa; Näin teet ei vie tilaa ylhäällä.
       expect(find.byKey(const ValueKey('lastRow')), findsOneWidget);
       expect(find.textContaining('Työsarjat', findRichText: true), findsOneWidget);
-      expect(find.text('Näin teet'), findsNothing);
+      expect(find.text('NÄIN TEET'), findsNothing);
       // Paino ja toistot samalla rivillä.
       final w = tester.getCenter(find.text('PAINO'));
       final r = tester.getCenter(find.text('TOISTOT'));
@@ -92,7 +92,7 @@ void main() {
       for (var k = 0; k < 6; k++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('Näin teet'), findsOneWidget);
+      expect(find.text('NÄIN TEET'), findsOneWidget);
       await tester.tap(find.widgetWithText(ChoiceChip, 'Sekunnit'));
       for (var k = 0; k < 6; k++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -111,6 +111,8 @@ void main() {
   testWidgets('Ei Tallenna vastaamatta -painiketta; tallentamaton sarja: ilmoitus ennen liikkeen valmistumista', (
     tester,
   ) async {
+    SetLoggerScreen.repeatGuard = Duration.zero;
+    addTearDown(() => SetLoggerScreen.repeatGuard = const Duration(milliseconds: 600));
     await tall(tester);
     final e = await logger(tester, 'Penkkipunnerrus');
     expect(find.text('Tallenna vastaamatta'), findsNothing);
@@ -143,7 +145,7 @@ void main() {
   });
 
   testWidgets(
-    'Sarjakortti: tallennus kortissa, Merkitse liike valmiiksi vasta tehtyjen sarjojen alla (käyttäjä 15.11.)',
+    'Tallennus alareunassa (uusi ilme 30.12.), Merkitse liike valmiiksi vasta tehtyjen sarjojen alla (käyttäjä 15.11.)',
     (tester) async {
       await tall(tester);
       await logger(
@@ -154,19 +156,48 @@ void main() {
       final card = find.byKey(const ValueKey('setCard'));
       expect(find.descendant(of: card, matching: find.text('Sarja 4')), findsOneWidget);
       expect(
-        find.descendant(of: card, matching: find.text('Muutama')),
+        find.descendant(of: find.byKey(const ValueKey('saveBar')), matching: find.text('Muutama')),
         findsOneWidget,
-        reason: 'tallennus kortissa',
+        reason: 'tallennus alareunassa',
       );
       expect(find.descendant(of: card, matching: find.text('Merkitse liike valmiiksi')), findsNothing);
       expect(find.text('TEHDYT SARJAT · 3'), findsOneWidget);
       final done = tester.getRect(find.byKey(const ValueKey('markDone')));
       final lastSet = tester.getRect(find.text('Sarja 3'));
-      final save = tester.getRect(find.text('Muutama'));
+      final save = tester.getRect(find.byKey(const ValueKey('saveBar')));
       expect(done.top, greaterThan(lastSet.bottom), reason: 'viimeisen sarjan alla');
-      expect(done.top - save.bottom, greaterThan(150), reason: 'kaukana tallennuspainikkeista');
+      expect(save.top - done.bottom, greaterThan(70), reason: 'kaukana tallennuspainikkeista');
     },
   );
+
+  testWidgets('Viimeisen sarjan tuplanapautus ei merkitse liikettä valmiiksi eikä tallenna kahdesti', (tester) async {
+    await tall(tester);
+    final e = ExerciseEntry('Penkkipunnerrus', [SetEntry(60, 8), SetEntry(60, 8)]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SetLoggerScreen(
+          date: DateTime(2026, 11, 12),
+          entry: e,
+          onChanged: () async {},
+          target: Target(3, 6, 10, '1–2', 120, ''),
+        ),
+      ),
+    );
+    await tester.pump();
+    final at = tester.getCenter(find.text('Muutama'));
+    await tester.tapAt(at);
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(e.sets, hasLength(3));
+    expect(find.byKey(const ValueKey('exerciseDone')), findsOneWidget);
+    // Toinen napautus osuu samaan kohtaan, johon "Liike valmis" juuri tuli.
+    await tester.tapAt(at);
+    await tester.tap(find.byKey(const ValueKey('exerciseDone')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(SetLoggerScreen), findsOneWidget, reason: 'näkymä ei sulkeudu');
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(e.sets, hasLength(3));
+    rest.stop();
+  });
 
   testWidgets('Suuri teksti: paino- ja toistoruutu samankorkuiset, luvut samalla tasolla (käyttäjä 15.11.)', (
     tester,
@@ -434,6 +465,35 @@ void main() {
     await tester.tap(find.widgetWithText(CheckboxListTile, 'Leuanveto'));
     await tester.pump();
     await tester.tap(find.text('Yhdistä (2)'));
+    await tester.pump();
+    await tester.tap(find.text('Valmis'));
+    await tester.pumpAndSettle();
+    expect(w.supersets, [
+      ['Pystypunnerrus', 'Leuanveto'],
+    ]);
+    expect(find.text('Supersarja A'), findsOneWidget);
+    expect(find.text('A1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Supersarjan valinta säilyy, kun painaa Valmis ilman Yhdistä-painiketta', (tester) async {
+    await tall(tester);
+    final w = Workout(
+      date: DateTime(2026, 11, 12),
+      title: 'Veto',
+      exercises: [
+        ExerciseEntry('Leuanveto', [SetEntry(0, 8)]),
+        ExerciseEntry('Pystypunnerrus', [SetEntry(40, 8)]),
+      ],
+    );
+    await tester.pumpWidget(MaterialApp(home: WorkoutScreen(workout: w)));
+    await tester.pump();
+    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supersarjat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(CheckboxListTile, 'Pystypunnerrus'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(CheckboxListTile, 'Leuanveto'));
     await tester.pump();
     await tester.tap(find.text('Valmis'));
     await tester.pumpAndSettle();

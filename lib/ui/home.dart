@@ -43,6 +43,7 @@ import 'run_bands.dart';
 import 'running_bar.dart';
 import 'start_panels.dart';
 import 'recovery_card.dart' show RecoveryHelpSection;
+import 'landscape.dart';
 import 'home_extras_ui.dart';
 import '../home_extras.dart' show nightHr;
 import '../sleep.dart' show SleepNight, sleepData;
@@ -51,6 +52,7 @@ import 'shell.dart' show MainShell;
 import 'body_screen.dart';
 import 'bug_report.dart';
 import 'new_workout.dart';
+import 'choice_cards.dart';
 import 'widgets.dart';
 import 'workout.dart';
 import '../l10n.dart';
@@ -178,7 +180,7 @@ class _DayPagerState extends State<_DayPager> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: BarTitle(Text(_day == _today ? t('Tänään') : longDateYear(_day))), bottom: samiBarBand),
+    appBar: LandscapeBar(title: BarTitle(Text(_day == _today ? t('Tänään') : longDateYear(_day)))),
     body: PageView.builder(
       controller: _pages,
       itemCount: _origin + _ahead + 1,
@@ -291,7 +293,7 @@ class _DayScreen extends StatelessWidget {
                     ),
                     trailing: Text(
                       t('Muokkaa'),
-                      style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
+                      style: TextStyle(fontSize: 14, color: redText(context), fontWeight: FontWeight.w600),
                     ),
                     onTap: () => showPauseDialog(context, edit: pz),
                   ),
@@ -300,18 +302,18 @@ class _DayScreen extends StatelessWidget {
             const SizedBox(height: 14),
             Row(
               children: [
-                tile(Icons.event_available, Sami.red, '${ws.length}', t('treeniä')),
+                tile(Icons.event_available, redText(context), '${ws.length}', t('treeniä')),
                 const SizedBox(width: 8),
-                tile(Icons.timer_outlined, Sami.blue, minutes == 0 ? '–' : fmtDuration(minutes), t('aika')),
+                tile(Icons.timer_outlined, yellowText(context), minutes == 0 ? '–' : fmtDuration(minutes), t('aika')),
                 if (km > 0) ...[
                   const SizedBox(width: 8),
-                  tile(Icons.straighten, Sami.green, fmtNum((km * 10).round() / 10), 'km'),
+                  tile(Icons.straighten, greenText(context), fmtNum((km * 10).round() / 10), 'km'),
                 ],
                 if (stepsTabAvailable) ...[
                   const SizedBox(width: 8),
                   tile(
                     Icons.directions_walk,
-                    cs.primary,
+                    blueText(context),
                     steps == null ? '–' : thousands(steps),
                     t('askelta'),
                     onTap: steps == null ? null : () => showStepsDay(context, day),
@@ -339,14 +341,8 @@ class _DayScreen extends StatelessWidget {
             SectionLabel(ws.isEmpty ? t('Treenit') : t('Treenit ({0})', [ws.length])),
             if (ws.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Row(
-                  children: [
-                    Icon(Icons.self_improvement, color: cs.onSurfaceVariant),
-                    const SizedBox(width: 10),
-                    Expanded(child: Text(t('Ei treenejä tälle päivälle.'), style: sub)),
-                  ],
-                ),
+                padding: const EdgeInsets.only(bottom: 6),
+                child: EmptyCard(Icons.self_improvement, blueText(context), t('Ei treenejä tälle päivälle.')),
               ),
             for (final w in ws)
               Card(
@@ -434,7 +430,7 @@ class _DayScreen extends StatelessWidget {
                                   color: cs.primary.withValues(alpha: .12),
                                   borderRadius: BorderRadius.circular(99),
                                 ),
-                                child: Text(t('kesken'), style: TextStyle(fontSize: 12, color: cs.primary)),
+                                child: Text(t('kesken'), style: TextStyle(fontSize: 12, color: redText(context))),
                               ),
                       ],
                     ),
@@ -445,24 +441,46 @@ class _DayScreen extends StatelessWidget {
             if (!day.isAfter(today) && HealthImportButton.visible) _DayHealthRow(day: day),
             if (!day.isAfter(today)) ...[
               const SizedBox(height: 8),
-              // Molemmat: sama nuolipari kuin etusivulla, tasan 50/50 (lisätään tälle päivälle, ei suositusta).
+              // Molemmat: samat painikkeet kuin etusivulla (lisätään tälle päivälle, ei suositusta).
               // Keskeneräinen salitreeni tälle päivälle: Jatka kuten etusivulla (ennen "Sali" aloitti uuden, yötesti 15.11.).
               if (settings.trainMode == 'both')
                 Builder(
                   builder: (context) {
                     final open = ws.where((x) => x.activity == null && x.minutes == null && x.feeling == null).toList();
-                    return _SplitCta(
-                      even: true,
-                      gymWide: true,
-                      gymOpen: open.isNotEmpty,
-                      activityIcon: _lastSportIcon(),
-                      gymSemantics: open.isEmpty ? t('Aloita salitreeni') : t('Jatka treeniä'),
-                      onGym: () => open.isEmpty
-                          ? _startNew(context, day, gymOnly: true)
-                          : open.length == 1
-                          ? _open(context, day, open.single)
-                          : _chooseSession(context, day, open),
-                      onActivity: () => _newActivity(context),
+                    return MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: 1.5,
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: StartTile(
+                                key: const ValueKey('splitGym'),
+                                gym: true,
+                                icon: open.isEmpty ? Icons.fitness_center_rounded : Icons.play_arrow_rounded,
+                                title: open.isEmpty ? t('Sali') : t('Jatka'),
+                                semantics: open.isEmpty ? t('Aloita salitreeni') : t('Jatka treeniä'),
+                                onTap: () => open.isEmpty
+                                    ? _startNew(context, day, gymOnly: true)
+                                    : open.length == 1
+                                    ? _open(context, day, open.single)
+                                    : _chooseSession(context, day, open),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: StartTile(
+                                key: const ValueKey('splitActivity'),
+                                gym: false,
+                                emoji: _lastSportIcon(),
+                                title: t('Liikunta'),
+                                semantics: t('Aloita liikunta'),
+                                onTap: () => _newActivity(context),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     );
                   },
                 )
@@ -530,7 +548,9 @@ Future<void> _chooseSession(BuildContext context, DateTime d, List<Workout> ws) 
           ),
           for (final w in ws)
             ListTile(
-              leading: Text(w.activity != null ? '🏃' : '💪', style: const TextStyle(fontSize: 22)),
+              leading: w.activity != null
+                  ? IconTile(Icons.directions_run, greenText(ctx), size: 38)
+                  : IconTile(Icons.fitness_center, redText(ctx), size: 38),
               title: Text(w.activity != null ? sportName(w.activity!) : trName(w.title)),
               subtitle: Text(
                 [
@@ -543,7 +563,7 @@ Future<void> _chooseSession(BuildContext context, DateTime d, List<Workout> ws) 
               onTap: () => Navigator.pop(ctx, w),
             ),
           ListTile(
-            leading: const Icon(Icons.add),
+            leading: IconTile(Icons.add, yellowText(ctx), size: 38),
             title: Text(t('Lisää uusi treeni tälle päivälle')),
             onTap: () => Navigator.pop(ctx, 'new'),
           ),
@@ -730,239 +750,184 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         final now = DateTime.now();
         final today = dateOnly(now);
         return Scaffold(
-          appBar: AppBar(
-            // Pelkkä saamenkielinen tervehdys ilman nimeä, hieman pienempänä (käyttäjä 18.11.), jotta päiväys
-            // mahtuu viereen; pienenee tarvittaessa (suuri teksti).
-            title: FittedBox(
-              key: const ValueKey('homeGreeting'),
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(seGreeting(now), style: const TextStyle(fontSize: 20)),
-            ),
-            // Matalampi palkki: viiva lähemmäs tervehdystä; suurella tekstillä korkeampi, ettei teksti leikkaudu.
-            toolbarHeight: (MediaQuery.textScalerOf(context).scale(22) + 22).clamp(44.0, 80.0),
-            // Ohut saamen viiva heti tervehdyksen alla (käyttäjä 16.11.: tiiviimpi, tekstit ja viiva ennallaan).
-            bottom: const PreferredSize(
-              preferredSize: Size.fromHeight(8),
-              child: Padding(padding: EdgeInsets.fromLTRB(18, 0, 18, 4), child: SamiBand(height: 4, pattern: false)),
-            ),
-            actions: [
-              // Päivä saameksi ja sen alla suomeksi (englanninkielisessä käyttöliittymässä englanniksi) suluissa,
-              // vasemmalta tasattuna (käyttäjä 18.11.). Enintään 1,3-kertaisena: 2-kertaisella fontilla päiväys vei
-              // tilan tervehdykseltä.
-              Center(
-                child: ConstrainedBox(
-                  // Kapealla näytöllä suurella fontilla päiväys pienenee eikä vie tervehdyksen tilaa (360 dp, 2,0).
-                  constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .42),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: MediaQuery.withClampedTextScaling(
-                      maxScaleFactor: 1.3,
-                      // TalkBack (20.11.): yksi selkeä päiväys ("perjantai 20. marraskuuta"); ennen sulkeissa oleva
-                      // viikonpäivä luettiin ensin ja saamenkielinen sen jälkeen.
-                      child: Semantics(
-                        label: longDate(now),
-                        excludeSemantics: true,
+          body: _HomeFrame(
+            refresh: RefreshIndicator(
+              // Alas vetäminen: treenit, askeleet ja Health Connect (ennen vain treenit).
+              onRefresh: () async {
+                await store.reload();
+                if (stepsTabAvailable) await dailySteps.refresh();
+                await HealthImportButton.refresh();
+                await NightHrData.refresh(force: true);
+                if (sleepData.enabled) await sleepData.refresh(force: true);
+              },
+              child: ListView(
+                padding: const EdgeInsets.only(bottom: 32),
+                children: [
+                  _HomeHeader(now: now),
+                  for (final w in <Widget>[
+                    // Vammatila ja tauko näkyvät heti ylhäällä, kun ne ovat päällä.
+                    if (knownInjuries(settings.injuries).isNotEmpty) _InjuryBanner(),
+                    if (settings.activePause != null) _PauseBanner(),
+                    if (settings.activePause == null && settings.upcomingPause != null) _UpcomingPauseBanner(),
+                    // Treenitiedostot, joita ei voitu lukea: ennen ne puuttuivat historiasta ilman selitystä.
+                    if (store.unreadable.isNotEmpty) _UnreadableBanner(),
+                    // Päivityksen jälkeinen automaattinen varmuuskopio: edistyminen ja mahdollinen virhe.
+                    if (autoBackup.running)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
                         child: Column(
-                          key: const ValueKey('homeDate'),
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              '${seWeekdays[now.weekday - 1]} ${now.day}.${now.month}.',
-                              style: TextStyle(fontSize: 13.5, height: 1.2, color: cs.onSurface.withValues(alpha: .85)),
+                              t('Varmuuskopioidaan treenit päivityksen jälkeen…'),
+                              style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                             ),
-                            // Saamenkielisessä käyttöliittymässä ei suomenkielistä päivää suluissa (käyttäjä 20.11.).
-                            if (!isSami)
-                              Text(
-                                '(${(isEnglish ? enWeekdays : fiWeekdays)[now.weekday - 1]})',
-                                style: TextStyle(fontSize: 13, height: 1.2, color: cs.onSurfaceVariant),
+                            const SizedBox(height: 6),
+                            const LinearProgressIndicator(),
+                          ],
+                        ),
+                      )
+                    else if (autoBackup.error != null)
+                      _ModeBanner(
+                        color: Sami.red,
+                        emoji: '⚠️',
+                        title: autoBackup.error!,
+                        detail: t(
+                          'Yritetään uudelleen seuraavalla käynnistyksellä. Tee varmuuskopio itse: Lisää → Varmuuskopio.',
+                        ),
+                        onTap: () => autoBackup.dismissError(),
+                      ),
+                    // Kahden käsipainon vanhat painot: tarkistus kerran (yhteensä vai käsipainoa kohden).
+                    if (store.workouts.any((w) => w.dumbbellReview))
+                      _ModeBanner(
+                        key: const ValueKey('dumbbellReviewBanner'),
+                        color: Sami.yellow,
+                        emoji: '🏋️',
+                        title: t('Tarkista käsipainojen painot'),
+                        detail: t(
+                          'Kahden käsipainon liikkeet kirjataan nyt yhteispainona. Tarkista kerran, olivatko vanhat painot '
+                          'yhteensä vai käsipainoa kohden.',
+                        ),
+                        onTap: () =>
+                            Navigator.of(context)
+                                .push(MaterialPageRoute<void>(builder: (_) => const DumbbellReviewScreen())),
+                      ),
+                    // Kuvakaappauksia varten demo ilman ilmoitusta: --dart-define=SCREENSHOT=true
+                    if (isDemo && !const bool.fromEnvironment('SCREENSHOT'))
+                      Container(
+                        margin: const EdgeInsets.only(top: 12),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Sami.blue.withValues(alpha: .14),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              t(
+                                '🧪 Demo selaimessa: esimerkkitreenit, mitään ei tallenneta. Kokeile treenin kirjausta, '
+                                'tilastoja ja ohjelman tekoa (Ohjelma → Tee uusi ohjelma → Tallenna pohja). '
+                                'Oikea sovellus tallentaa treenit .md-tiedostoina omaan kansioosi.',
                               ),
+                              style: const TextStyle(fontSize: 13),
+                            ),
+                            const SizedBox(height: 10),
+                            // Ohjelmatyökalu suoraan: kysymykset, ehdotus, muokkaus ja .gmd-pohjan lataus.
+                            FilledButton.icon(
+                              // Ohjelmanäkymä alle: kyselyn jälkeen näkyy ohjelma ja Tallenna pohja -painike.
+                              onPressed: () {
+                                final nav = Navigator.of(context);
+                                nav.push(MaterialPageRoute(builder: (_) => const ProgramScreen()));
+                                nav.push(MaterialPageRoute(builder: (_) => const IntroScreen()));
+                              },
+                              icon: const Icon(Icons.edit_calendar_outlined),
+                              label: Text(t('Tee oma treeniohjelma')),
+                            ),
                           ],
                         ),
                       ),
-                    ),
-                  ),
-                ),
-              ),
-              IconButton(
-                key: const ValueKey('homeHelpButton'),
-                tooltip: t('Ohje'),
-                icon: const Icon(Icons.help_outline),
-                onPressed: () => showHomeHelp(context),
-              ),
-            ],
-          ),
-          body: RefreshIndicator(
-            // Alas vetäminen: treenit, askeleet ja Health Connect (ennen vain treenit).
-            onRefresh: () async {
-              await store.reload();
-              if (stepsTabAvailable) await dailySteps.refresh();
-              await HealthImportButton.refresh();
-              await NightHrData.refresh(force: true);
-              if (sleepData.enabled) await sleepData.refresh(force: true);
-            },
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(18, 2, 18, 32),
-              children: [
-                // Vammatila ja tauko näkyvät heti ylhäällä, kun ne ovat päällä.
-                if (knownInjuries(settings.injuries).isNotEmpty) _InjuryBanner(),
-                if (settings.activePause != null) _PauseBanner(),
-                if (settings.activePause == null && settings.upcomingPause != null) _UpcomingPauseBanner(),
-                // Treenitiedostot, joita ei voitu lukea: ennen ne puuttuivat historiasta ilman selitystä.
-                if (store.unreadable.isNotEmpty) _UnreadableBanner(),
-                // Päivityksen jälkeinen automaattinen varmuuskopio: edistyminen ja mahdollinen virhe.
-                if (autoBackup.running)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          t('Varmuuskopioidaan treenit päivityksen jälkeen…'),
-                          style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                    // Rivi vamma- tai taukokortin alle: aloituksella ja Jatka-kortilla ei ole omaa ylämarginaalia.
+                    if (knownInjuries(settings.injuries).isNotEmpty ||
+                        settings.activePause != null ||
+                        settings.upcomingPause != null ||
+                        store.unreadable.isNotEmpty)
+                      const SizedBox(height: 11),
+                    // Treeni käynnissä (liikunta taustalla tai keskeneräinen salitreeni): yksi Jatka-kortti aloitusten tilalla
+                    // (käyttäjä 17.11.); aloitukset palaavat, kun treeni on valmis.
+                    if (RunningBar.active(now)) ...[
+                      const RunningBar(big: true),
+                      if (HealthImportButton.visible) HealthImportButton(),
+                    ] else ...[
+                      // Aloitus (käyttäjä 17.11., ui-test): jaettu Sali | Liikunta -painike avaa paneelin etusivun päälle.
+                      StartSplitButton(), // ei const: päivittyy treenien ja asetusten mukana
+                      if (HealthImportButton.visible) HealthImportButton(),
+                      if (store.error != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(store.error!, style: TextStyle(color: cs.error)),
                         ),
-                        const SizedBox(height: 6),
-                        const LinearProgressIndicator(),
-                      ],
-                    ),
-                  )
-                else if (autoBackup.error != null)
-                  _ModeBanner(
-                    color: Sami.red,
-                    emoji: '⚠️',
-                    title: autoBackup.error!,
-                    detail: t(
-                      'Yritetään uudelleen seuraavalla käynnistyksellä. Tee varmuuskopio itse: Lisää → Varmuuskopio.',
-                    ),
-                    onTap: () => autoBackup.dismissError(),
-                  ),
-                // Kahden käsipainon vanhat painot: tarkistus kerran (yhteensä vai käsipainoa kohden).
-                if (store.workouts.any((w) => w.dumbbellReview))
-                  _ModeBanner(
-                    key: const ValueKey('dumbbellReviewBanner'),
-                    color: Sami.yellow,
-                    emoji: '🏋️',
-                    title: t('Tarkista käsipainojen painot'),
-                    detail: t(
-                      'Kahden käsipainon liikkeet kirjataan nyt yhteispainona. Tarkista kerran, olivatko vanhat painot '
-                      'yhteensä vai käsipainoa kohden.',
-                    ),
-                    onTap: () =>
-                        Navigator.of(context)
-                            .push(MaterialPageRoute<void>(builder: (_) => const DumbbellReviewScreen())),
-                  ),
-                // Kuvakaappauksia varten demo ilman ilmoitusta: --dart-define=SCREENSHOT=true
-                if (isDemo && !const bool.fromEnvironment('SCREENSHOT'))
-                  Container(
-                    margin: const EdgeInsets.only(top: 12),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Sami.blue.withValues(alpha: .14),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          t(
-                            '🧪 Demo selaimessa: esimerkkitreenit, mitään ei tallenneta. Kokeile treenin kirjausta, '
-                            'tilastoja ja ohjelman tekoa (Ohjelma → Tee uusi ohjelma → Tallenna pohja). '
-                            'Oikea sovellus tallentaa treenit .md-tiedostoina omaan kansioosi.',
+                    ],
+                    const MorningWeightCard(),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        // Päivän askeleet päivittyvät kalenteriin ilman koko etusivun uudelleenrakennusta.
+                        child: ListenableBuilder(
+                          listenable: dailySteps,
+                          // Jaksokortti (käyttäjä 17.11.): Viikko | Kuukausi, ‹ jakso ›, renkaat ja kalenteri.
+                          builder: (context, _) => PeriodCard(
+                            monthView: _monthView,
+                            month: _month,
+                            weekOf: addDays(today, 7 * _weekShift),
+                            onMode: (m) => setState(() {
+                              _monthView = m;
+                              _month = DateTime(now.year, now.month);
+                              _weekShift = 0;
+                            }),
+                            onShift: (n) => setState(() {
+                              if (_monthView) {
+                                _month = DateTime(_month.year, _month.month + n);
+                              } else {
+                                _weekShift += n;
+                              }
+                            }),
+                            calendar: MonthCalendar(
+                              month: _month,
+                              week: !_monthView,
+                              home: true,
+                              weekOf: addDays(today, 7 * _weekShift),
+                              onShift: (n) => setState(() => _month = DateTime(_month.year, _month.month + n)),
+                            ),
                           ),
-                          style: const TextStyle(fontSize: 13),
                         ),
-                        const SizedBox(height: 10),
-                        // Ohjelmatyökalu suoraan: kysymykset, ehdotus, muokkaus ja .gmd-pohjan lataus.
-                        FilledButton.icon(
-                          // Ohjelmanäkymä alle: kyselyn jälkeen näkyy ohjelma ja Tallenna pohja -painike.
-                          onPressed: () {
-                            final nav = Navigator.of(context);
-                            nav.push(MaterialPageRoute(builder: (_) => const ProgramScreen()));
-                            nav.push(MaterialPageRoute(builder: (_) => const IntroScreen()));
-                          },
-                          icon: const Icon(Icons.edit_calendar_outlined),
-                          label: Text(t('Tee oma treeniohjelma')),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                // Treeni käynnissä (liikunta taustalla tai keskeneräinen salitreeni): yksi Jatka-kortti aloitusten tilalla
-                // (käyttäjä 17.11.); aloitukset palaavat, kun treeni on valmis.
-                if (RunningBar.active(now)) ...[
-                  const SizedBox(height: 14),
-                  const RunningBar(big: true),
-                  if (HealthImportButton.visible) HealthImportButton(),
-                ] else ...[
-                  // Aloitus (käyttäjä 17.11., ui-test): jaettu Sali | Liikunta -painike avaa paneelin etusivun päälle.
-                  const SizedBox(height: 14),
-                  StartSplitButton(), // ei const: päivittyy treenien ja asetusten mukana
-                  if (HealthImportButton.visible) HealthImportButton(),
-                  if (store.error != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(store.error!, style: TextStyle(color: cs.error)),
-                    ),
+                    // Valittavat kortit asetusten järjestyksessä (Asetukset → Etusivu; käyttäjä 17.11.).
+                    for (final id in settings.homeOrder)
+                      if (settings.homeCardOn(id))
+                        switch (id) {
+                          'goals' => GoalsCard(
+                            monthView: _monthView,
+                            month: _month,
+                            weekOf: addDays(today, 7 * _weekShift),
+                          ),
+                          'recent' => store.workouts.isNotEmpty ? _Recent() : const SizedBox.shrink(),
+                          'strength' => _InsightsCard(strength: true), // ei const: lukee treenit ja asetukset
+                          'running' => _InsightsCard(strength: false),
+                          'weight' => const WeightTodayCard(),
+                          'next' => NextDayCard(), // ei const: lukee ohjelman ja treenit
+                          'streak' => StreakCard(), // ei const: lukee treenit ja tauot
+                          'recovery' => const NightHrCard(),
+                          'sleep' => SleepCard(), // ei const: lukee unitiedot ja asetukset
+                          // Yöarvot näkyvät Palautuminen-kortissa (käyttäjä 18.11.), eivät omana korttinaan.
+                          'night' => const SizedBox.shrink(),
+                          _ => const SizedBox.shrink(),
+                        },
+                  ])
+                    Padding(padding: const EdgeInsets.symmetric(horizontal: 14), child: w),
                 ],
-                const MorningWeightCard(),
-                const SizedBox(height: 14),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    // Päivän askeleet päivittyvät kalenteriin ilman koko etusivun uudelleenrakennusta.
-                    child: ListenableBuilder(
-                      listenable: dailySteps,
-                      // Jaksokortti (käyttäjä 17.11.): Viikko | Kuukausi, ‹ jakso ›, renkaat ja kalenteri.
-                      builder: (context, _) => PeriodCard(
-                        monthView: _monthView,
-                        month: _month,
-                        weekOf: addDays(today, 7 * _weekShift),
-                        onMode: (m) => setState(() {
-                          _monthView = m;
-                          _month = DateTime(now.year, now.month);
-                          _weekShift = 0;
-                        }),
-                        onShift: (n) => setState(() {
-                          if (_monthView) {
-                            _month = DateTime(_month.year, _month.month + n);
-                          } else {
-                            _weekShift += n;
-                          }
-                        }),
-                        calendar: MonthCalendar(
-                          month: _month,
-                          week: !_monthView,
-                          home: true,
-                          weekOf: addDays(today, 7 * _weekShift),
-                          onShift: (n) => setState(() => _month = DateTime(_month.year, _month.month + n)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                // Valittavat kortit asetusten järjestyksessä (Asetukset → Etusivu; käyttäjä 17.11.).
-                for (final id in settings.homeOrder)
-                  if (settings.homeCardOn(id))
-                    switch (id) {
-                      'goals' => GoalsCard(
-                        monthView: _monthView,
-                        month: _month,
-                        weekOf: addDays(today, 7 * _weekShift),
-                      ),
-                      'recent' => store.workouts.isNotEmpty ? _Recent() : const SizedBox.shrink(),
-                      'strength' => _InsightsCard(strength: true), // ei const: lukee treenit ja asetukset
-                      'running' => _InsightsCard(strength: false),
-                      'weight' => const WeightTodayCard(),
-                      'next' => NextDayCard(), // ei const: lukee ohjelman ja treenit
-                      'streak' => StreakCard(), // ei const: lukee treenit ja tauot
-                      'recovery' => const NightHrCard(),
-                      'sleep' => SleepCard(), // ei const: lukee unitiedot ja asetukset
-                      // Yöarvot näkyvät Palautuminen-kortissa (käyttäjä 18.11.), eivät omana korttinaan.
-                      'night' => const SizedBox.shrink(),
-                      _ => const SizedBox.shrink(),
-                    },
-              ],
+              ),
             ),
           ),
         );
@@ -971,201 +936,102 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 }
 
-/// Molemmat-tilan painikkeet rinnakkain, jaettuna keskeltä nuolina (mockup 7 B, käyttäjän valinta 14.11.): vasemmalla
-/// punainen Sali kärjellä, oikealla vihreä Liikunta lovella. Käytetympi puoli on leveämpi (60/40, [_gymFirst]).
-/// Tekstiä ei katkaista millään kielellä tai tekstikoolla: jos pienemmän puolen sana ei mahdu, jako siirtyy kohti
-/// 50/50; vasta sitten otsikko pienenee (FittedBox). Alarivi (ohjelman päivä, viimeisin liikunta) jää pois, jos se
-/// ei mahdu. Ruudunlukija lukee koko toiminnon ("Aloita salitreeni").
-class _SplitCta extends StatelessWidget {
-  final bool gymWide, gymOpen;
+/// Etusivun kehys (uusi ilme 30.12.): kortit irti toisistaan, tilapalkin kuvakkeet maiseman mukaan, ja kun maisema on
+/// vieritetty pois, tilapalkin alla sivun väri, ettei sisältö mene kellon alle.
+class _HomeFrame extends StatelessWidget {
+  final Widget refresh;
+  const _HomeFrame({required this.refresh});
 
-  /// Tasan 50/50 (päivänäkymä: lisätään tietylle päivälle, kumpikaan ei ole suositus).
-  final bool even;
-
-  /// Viimeksi tehdyn liikuntalajin emoji Liikunta-puolelle (käyttäjä 15.11.: ei Viimeksi-alariviä, laji näkyy
-  /// heti seuraavassa vaiheessa). Ei liikuntaa vielä: yleinen juoksija.
-  final String activityIcon;
-  final String gymSemantics;
-  final VoidCallback onGym, onActivity;
-  const _SplitCta({
-    required this.gymWide,
-    required this.gymOpen,
-    required this.activityIcon,
-    required this.gymSemantics,
-    required this.onGym,
-    required this.onActivity,
-    this.even = false,
-  });
-
-  static const gap = 6.0, arrow = 14.0, radius = 18.0, iconSize = 22.0, iconGap = 8.0;
-
-  /// Kuvake jää pois, jos otsikko ei mahtuisi sen kanssa vähintään tähän kokoon (ennen pienennystä jako siirtyy).
-  static const minScaleWithIcon = .85;
-
-  // Kummallakin puolella kuvake ja otsikko keskellä, ei alarivejä: otsikot ovat aina samalla korkeudella
-  // (käyttäjä 15.11.: Sali ja Liikunta olivat eri korkeudella, kun vain toisella oli alarivi).
-  // Sali: valkoinen käsipaino (kesken: ▶). Liikunta: viimeksi tehdyn lajin emoji.
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, c) {
-      final scaler = MediaQuery.textScalerOf(context);
-      const wideStyle = TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w700, height: 1.15);
-      const narrowStyle = TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700, height: 1.15);
-      const evenStyle = TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700, height: 1.15);
-      const emojiStyle = TextStyle(fontSize: 20, height: 1);
-      // Teeman fontilla (DefaultTextStyle): ilman sitä mittaus käytti oletusfonttia, joka voi olla eri kuin näytöllä.
-      final base = DefaultTextStyle.of(context).style;
-      Size measure(String s, TextStyle st, {TextScaler? sc}) => (TextPainter(
-        text: TextSpan(text: s, style: base.merge(st)),
-        textDirection: TextDirection.ltr,
-        textScaler: sc ?? scaler,
-      )..layout()).size;
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(cardTheme: theme.cardTheme.copyWith(margin: const EdgeInsets.only(top: 11))),
+      child: LandscapeScroll(child: refresh),
+    );
+  }
+}
 
-      final w = c.maxWidth;
-      final gymTitle = gymOpen ? t('Jatka') : t('Sali');
-      final actTitle = t('Liikunta');
-      TextStyle styleOf(bool isGym) => even ? evenStyle : (isGym == gymWide ? wideStyle : narrowStyle);
-      // Kuvakkeet eivät kasva tekstikoon mukana (kuten muutkin kuvakkeet).
-      final actIconW = measure(activityIcon, emojiStyle, sc: TextScaler.noScaling).width;
-      double iconW(bool isGym) => (isGym ? iconSize : actIconW) + iconGap;
-      double titleW(bool isGym) => measure(isGym ? gymTitle : actTitle, styleOf(isGym)).width;
-      // Sisällön tila: kärki/lovi ja reunukset pois.
-      double room(double width) => width - arrow - 20;
+/// Etusivun maisema: saamenkielinen tervehdys, päivä saameksi ja sen alla käyttöliittymän kielellä, ohje kulmassa.
+class _HomeHeader extends StatelessWidget {
+  final DateTime now;
+  const _HomeHeader({required this.now});
 
-      var wide = ((w - gap) * (even ? .5 : .6)).roundToDouble();
-      var narrow = w - gap - wide;
-      // Pienemmän puolen sana (kuvakkeineen) ei mahdu: jako siirtyy kohti 50/50 ennen kuin mitään pienennetään.
-      if (!even) {
-        final need = titleW(!gymWide) + iconW(!gymWide);
-        if (need > room(narrow)) {
-          final shift = math.min(need - room(narrow), (w - gap) / 2 - narrow);
-          narrow += shift;
-          wide -= shift;
-        }
-      }
-      final gymW = gymWide ? wide : narrow, actW = gymWide ? narrow : wide;
-      bool showIcon(bool isGym) => titleW(isGym) * minScaleWithIcon + iconW(isGym) <= room(isGym ? gymW : actW);
-      final titleH = measure('Åg', styleOf(true)).height;
-      final h = math.max(64.0, 20 + titleH);
-
-      Widget content({required bool isGym}) {
-        final icon = !showIcon(isGym)
-            ? null
-            : isGym
-            ? Icon(
-                gymOpen ? Icons.play_arrow_rounded : Icons.fitness_center_rounded,
-                color: Colors.white,
-                size: iconSize,
-              )
-            : Text(activityIcon, style: emojiStyle, textScaler: TextScaler.noScaling);
-        return Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
+  @override
+  Widget build(BuildContext context) {
+    final ink = Landscape.ink(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return LandscapeHeader(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (icon != null) ...[icon, const SizedBox(width: iconGap)],
-                Text(isGym ? gymTitle : actTitle, maxLines: 1, style: styleOf(isGym)),
-              ],
-            ),
-          ),
-        );
-      }
-
-      Widget piece({required bool isGym, required double width}) {
-        final colors = isGym ? const [Sami.red, Color(0xFFA3170D)] : const [Color(0xFF00843D), Color(0xFF00692F)];
-        final pad = isGym
-            ? const EdgeInsets.fromLTRB(12, 10, arrow + 8, 10)
-            : const EdgeInsets.fromLTRB(arrow + 8, 10, 12, 10);
-        return Semantics(
-          button: true,
-          label: isGym ? gymSemantics : t('Aloita liikunta'),
-          // excludeSemantics pudottaa lapsen napautustoiminnon: ilman omaa onTapia TalkBack ei voinut painaa.
-          onTap: isGym ? onGym : onActivity,
-          excludeSemantics: true,
-          child: ClipPath(
-            clipper: _ArrowClip(point: isGym),
-            child: Material(
-              color: Colors.transparent,
-              child: Ink(
-                decoration: BoxDecoration(gradient: LinearGradient(colors: colors)),
-                child: InkWell(
-                  key: ValueKey(isGym ? 'splitGym' : 'splitActivity'),
-                  onTap: isGym ? onGym : onActivity,
-                  child: SizedBox(
-                    width: width,
-                    height: h,
-                    child: Padding(
-                      padding: pad,
-                      child: content(isGym: isGym),
+                // Pienenee tarvittaessa (suuri teksti, kapea näyttö), ei rivity.
+                FittedBox(
+                  key: const ValueKey('homeGreeting'),
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    seGreeting(now),
+                    style: TextStyle(fontSize: 28, height: 1.25, fontWeight: FontWeight.w800, color: ink),
+                  ),
+                ),
+                // TalkBack (20.11.): yksi selkeä päiväys ("perjantai 20. marraskuuta").
+                MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.5,
+                  child: Semantics(
+                    label: longDate(now),
+                    excludeSemantics: true,
+                    child: Column(
+                      key: const ValueKey('homeDate'),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${seWeekdays[now.weekday - 1]} ${now.day}.${now.month}.',
+                          style: TextStyle(fontSize: 15.5, height: 1.3, fontWeight: FontWeight.w700, color: ink),
+                        ),
+                        // Saamenkielisessä käyttöliittymässä ei suomenkielistä päivää (käyttäjä 20.11.).
+                        if (!isSami)
+                          Text(
+                            (isEnglish ? enWeekdays : fiWeekdays)[now.weekday - 1],
+                            style: TextStyle(fontSize: 13.5, height: 1.3, color: ink),
+                          ),
+                      ],
                     ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 8),
+                const TitleStripe(),
+              ],
             ),
           ),
-        );
-      }
-
-      // Kärki menee loven kohdalle: vasen pala on kärjen verran leveämpi, oikea alkaa [gap] kärjen jälkeen.
-      return SizedBox(
-        height: h,
-        child: Stack(
-          children: [
-            Positioned(left: 0, top: 0, bottom: 0, child: piece(isGym: true, width: gymW + arrow)),
-            Positioned(
-              left: gymW + gap,
-              top: 0,
-              bottom: 0,
-              child: piece(isGym: false, width: actW),
+          const SizedBox(width: 8),
+          IconButton(
+            key: const ValueKey('homeHelpButton'),
+            tooltip: t('Ohje'),
+            style: IconButton.styleFrom(
+              minimumSize: const Size(48, 48),
+              backgroundColor: Colors.white.withValues(alpha: dark ? .16 : .85),
+              foregroundColor: ink,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             ),
-          ],
-        ),
-      );
-    },
-  );
+            icon: const Icon(Icons.question_mark_rounded, size: 21),
+            onPressed: () => showHomeHelp(context),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Viimeksi tehdyn liikuntalajin emoji (Sali/Liikunta-parin Liikunta-puolelle).
 String _lastSportIcon() {
   final last = latestWorkouts(store.workouts.where((w) => w.activity != null).toList(), 1).firstOrNull;
   return sportOf(last?.activity)?.icon ?? '🏃';
-}
-
-/// Vasen pala: pyöristetty vasen reuna ja kärki oikealla. Oikea pala: lovi vasemmalla, pyöristetty oikea reuna.
-class _ArrowClip extends CustomClipper<Path> {
-  final bool point;
-  const _ArrowClip({required this.point});
-
-  @override
-  Path getClip(Size s) {
-    const r = _SplitCta.radius, a = _SplitCta.arrow;
-    final p = Path();
-    if (point) {
-      p
-        ..moveTo(r, 0)
-        ..lineTo(s.width - a, 0)
-        ..lineTo(s.width, s.height / 2)
-        ..lineTo(s.width - a, s.height)
-        ..lineTo(r, s.height)
-        ..quadraticBezierTo(0, s.height, 0, s.height - r)
-        ..lineTo(0, r)
-        ..quadraticBezierTo(0, 0, r, 0);
-    } else {
-      p
-        ..moveTo(0, 0)
-        ..lineTo(s.width - r, 0)
-        ..quadraticBezierTo(s.width, 0, s.width, r)
-        ..lineTo(s.width, s.height - r)
-        ..quadraticBezierTo(s.width, s.height, s.width - r, s.height)
-        ..lineTo(0, s.height)
-        ..lineTo(a, s.height / 2);
-    }
-    return p..close();
-  }
-
-  @override
-  bool shouldReclip(_ArrowClip old) => old.point != point;
 }
 
 /// Urheilun ja liikunnan väri kalenterissa.
@@ -1292,7 +1158,7 @@ class MonthCalendar extends StatelessWidget {
                   day: d.day,
                   date: d,
                   isToday: d == today,
-                  yellowToday: home,
+                  check: home,
                   workout: byDate[d]?.first,
                   dots: byDate[d] == null ? const [] : {for (final w in byDate[d]!) ..._dots(w)}.toList(),
                   steps: stepsTabAvailable ? dailySteps.at(d) : null,
@@ -1384,7 +1250,6 @@ class MonthCalendar extends StatelessWidget {
           day: d,
           date: DateTime(month.year, month.month, d),
           isToday: DateTime(month.year, month.month, d) == today,
-          yellowToday: home,
           workout: byDay[d]?.first,
           dots: byDay[d] == null ? const [] : {for (final w in byDay[d]!) ..._dots(w)}.toList(),
           steps: stepsTabAvailable ? dailySteps.at(DateTime(month.year, month.month, d)) : null,
@@ -1450,6 +1315,7 @@ class MonthCalendar extends StatelessWidget {
         else
           const SizedBox(height: 8),
         GridView.count(
+          padding: EdgeInsets.zero,
           crossAxisCount: 7,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -1463,8 +1329,8 @@ class MonthCalendar extends StatelessWidget {
           runSpacing: 4,
           children: [
             for (final (c, l) in [
-              (Sami.redLight, t('Sali')),
-              if (settings.sports) (Sami.greenLight, t('Liikunta')),
+              (Sami.red, t('Sali')),
+              if (settings.sports) (Sami.green, t('Liikunta')),
               if (!home) (Sami.yellow, t('Ennätys')),
               // Tauot: nauhan väri syyn mukaan (sama kuin päivissä), vain tallennettujen taukojen syyt. Ennen
               // selite oli yksi sininen "Tauko", vaikka nauhat ovat korallinpunainen/keltainen/violetti (yötesti 1.12.).
@@ -1476,16 +1342,17 @@ class MonthCalendar extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Ruutu kuten päivissä; ennätys on pieni piste päivän alla.
                   Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                    width: c == Sami.yellow ? 7 : 11,
+                    height: c == Sami.yellow ? 7 : 11,
+                    decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(c == Sami.yellow ? 4 : 3)),
                   ),
                   const SizedBox(width: 4),
                   Text(l, style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
                 ],
               ),
-            // Askelrengas päivän ympärillä: täysi = 10 000 askelta.
+            // Askelten kehä ruudun ympärillä: täysi = askeltavoite.
             if (stepsTabAvailable)
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -1493,7 +1360,7 @@ class MonthCalendar extends StatelessWidget {
                   SizedBox(
                     width: 12,
                     height: 12,
-                    child: CustomPaint(painter: _StepsRing(.7, _DayCell.stepsColor, width: 2)),
+                    child: CustomPaint(painter: _StepsFrame(.7, _DayCell.stepsColor, radius: 3)),
                   ),
                   const SizedBox(width: 4),
                   // Kapeassa kortissa teksti rivittyy (etusivun kuukausi: ylivuoto 26 px, tarkistus 17.11.).
@@ -1548,13 +1415,13 @@ class _DayCell extends StatelessWidget {
   /// Nauha jatkuu vasemmalle / oikealle naapuripäivään (sama tauko samalla rivillä).
   final bool joinLeft, joinRight;
 
-  /// Etusivu: tänään keltaisella lihavoidulla numerolla, ei keltaista kehää.
-  final bool yellowToday;
+  /// Etusivun viikko: tehty päivä merkillä ✓ numeron sijaan.
+  final bool check;
   const _DayCell({
+    this.check = false,
     required this.day,
     required this.date,
     required this.isToday,
-    this.yellowToday = false,
     this.workout,
     required this.dots,
     this.onTap,
@@ -1575,38 +1442,63 @@ class _DayCell extends StatelessWidget {
   static const stepsColor = stepsGoalColor;
   static int get stepsFull => stepsGoal;
 
-  @override
-  Widget build(BuildContext context) {
+  /// Etusivun päivä laattana (uusi ilme 30.12.): punainen = sali, vihreä = liikunta, molemmat puoliksi, tänään
+  /// keltaisella. Askelten kehä täyttyy laatan ympärillä. Viikossa tehty päivä merkillä ✓ (viikonpäivä on yllä).
+  Widget _tile(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ring = SizedBox(
-      width: 30,
-      height: 30,
-      child: CustomPaint(
-        painter: _StepsRing(((steps ?? 0) / stepsFull).clamp(0.0, 1.0), stepsColor, width: 3),
-        // Suuri järjestelmän fontti: kaksinumeroinen päivä pienenee renkaan sisään (ennen "10" → "1").
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(4),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                '$day',
-                maxLines: 1,
-                softWrap: false,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isToday ? (yellowToday ? FontWeight.w900 : FontWeight.w700) : FontWeight.w400,
-                  // Keltainen numero ei erotu keltaiselta lomanauhalta: silloin tavallinen väri, lihavoitu.
-                  color: isToday && yellowToday && (pause == null || pause!.sick)
-                      ? yellowText(context)
-                      : (onTap == null ? cs.onSurfaceVariant : cs.onSurface),
+    final gym = dots.contains(Sami.redLight), act = dots.contains(Sami.greenLight);
+    final done = gym || act;
+    final fill = done ? [if (gym) Sami.red, if (act) Sami.green] : [if (isToday) Sami.yellow];
+    final fg = done
+        ? Colors.white
+        : isToday
+        ? Colors.black
+        : (onTap == null ? cs.onSurfaceVariant : cs.onSurface);
+    return CustomPaint(
+      painter: _StepsFrame(steps == null ? null : (steps! / stepsFull).clamp(0.0, 1.0), stepsColor),
+      child: Container(
+        width: 26,
+        height: 26,
+        margin: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: fill.length == 1 ? fill.single : (fill.isEmpty && pause == null ? cs.surfaceContainerHigh : null),
+          gradient: fill.length == 2
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [fill[0], fill[0], fill[1], fill[1]],
+                  stops: const [0, .5, .5, 1],
+                )
+              : null,
+          // Tehty tänään: keltainen reuna, jotta tämä päivä erottuu.
+          border: done && isToday ? Border.all(color: Sami.yellow, width: 2) : null,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        alignment: Alignment.center,
+        child: done && check
+            ? const Icon(Icons.check_rounded, size: 17, color: Colors.white)
+            : Padding(
+                padding: const EdgeInsets.all(3),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '$day',
+                    maxLines: 1,
+                    softWrap: false,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: done || isToday ? FontWeight.w800 : FontWeight.w400,
+                      color: fg,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-        ),
       ),
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     // "perjantai 20. marraskuuta, tänään: salitreeni, liikunta, 5 200 askelta".
     final what = [
       if (dots.contains(Sami.redLight)) t('Salitreeni'),
@@ -1635,17 +1527,7 @@ class _DayCell extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Tänään: keltainen kehä askelrenkaan ympärillä (luonnos viikko-askeleet B).
-                Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: isToday && !yellowToday
-                      ? BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Sami.yellow, width: 2),
-                        )
-                      : null,
-                  child: ring,
-                ),
+                _tile(context),
                 // Enintään renkaan levyinen: kuvake ja kolme pistettä pienenevät yhdessä, nauha pysyy paikallaan.
                 SizedBox(
                   width: 34,
@@ -1669,12 +1551,13 @@ class _DayCell extends StatelessWidget {
                               ),
                             ),
                           ),
-                        for (final c in dots)
+                        // Ennätys: piste ruudun alla (tilastojen kalenteri).
+                        if (dots.contains(Sami.yellow))
                           Container(
                             width: 6,
                             height: 6,
                             margin: const EdgeInsets.fromLTRB(1, 3, 1, 0),
-                            decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                            decoration: const BoxDecoration(color: Sami.yellow, shape: BoxShape.circle),
                           ),
                       ],
                     ),
@@ -1783,6 +1666,47 @@ void explainActivityMinutes(BuildContext context, WeekActivity a) => showModalBo
     ),
   ),
 );
+
+/// Askelten kehä etusivun päivälaatan ympärillä: alkaa ylhäältä keskeltä ja täyttyy myötäpäivään.
+class _StepsFrame extends CustomPainter {
+  final double? v;
+  final Color color;
+  final double radius;
+  const _StepsFrame(this.v, this.color, {this.radius = 10});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (v == null) return;
+    final r = Radius.circular(radius);
+    final b = (Offset.zero & size).deflate(1.25);
+    final p = Path()
+      ..moveTo(b.center.dx, b.top)
+      ..lineTo(b.right - r.x, b.top)
+      ..arcToPoint(Offset(b.right, b.top + r.x), radius: r)
+      ..lineTo(b.right, b.bottom - r.x)
+      ..arcToPoint(Offset(b.right - r.x, b.bottom), radius: r)
+      ..lineTo(b.left + r.x, b.bottom)
+      ..arcToPoint(Offset(b.left, b.bottom - r.x), radius: r)
+      ..lineTo(b.left, b.top + r.x)
+      ..arcToPoint(Offset(b.left + r.x, b.top), radius: r)
+      ..close();
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = radius < 10 ? 2 : 2.5;
+    canvas.drawPath(p, paint..color = color.withValues(alpha: .18));
+    if (v! <= 0) return;
+    final m = p.computeMetrics().first;
+    canvas.drawPath(
+      m.extractPath(0, m.length * v!),
+      paint
+        ..color = color
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _StepsFrame old) => old.v != v || old.color != color;
+}
 
 /// Askelrengas: vaalea kehä ja sen päällä täytetty osuus ylhäältä myötäpäivään.
 class _StepsRing extends CustomPainter {
@@ -2553,7 +2477,6 @@ class _MorningWeightCardState extends State<MorningWeightCard> {
     listenable: settings,
     builder: (context, _) {
       if (!MorningWeightCard.visible()) return const SizedBox.shrink();
-      final cs = Theme.of(context).colorScheme;
       final prev = settings.body.sorted.lastOrNull;
       return Padding(
         padding: const EdgeInsets.only(top: 14),
@@ -2566,7 +2489,7 @@ class _MorningWeightCardState extends State<MorningWeightCard> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.monitor_weight_outlined, size: 20, color: cs.primary),
+                    Icon(Icons.monitor_weight_outlined, size: 20, color: redText(context)),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Semantics(
@@ -2803,20 +2726,21 @@ void showHomeHelp(BuildContext context) => showModalBottomSheet<void>(
     final streak = settings.homeCardOn('streak') && store.workouts.isNotEmpty;
     final recovery = settings.homeCardOn('recovery') && nightHr(nightHrNights(), DateTime.now()) != null;
     final sleep = settings.homeCardOn('sleep');
-    Widget dot(Color c, {bool hollow = false}) => Container(
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: hollow ? null : c,
-        border: hollow ? Border.all(color: c, width: 2) : null,
-      ),
-    );
+    // Samat laatat kuin kalenterissa (30.12.: ohjeessa olivat vielä vanhan ilmeen ympyrät).
+    Widget day({List<Color> dots = const [], bool today = false, bool check = false, int? steps}) => _DayCell(
+      day: 17,
+      date: DateTime.now(),
+      isToday: today,
+      check: check,
+      dots: dots,
+      steps: steps,
+      onTap: () {},
+    )._tile(ctx);
     Widget mark(Widget w, String text) => Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Row(
         children: [
-          SizedBox(width: 26, child: Center(child: w)),
+          SizedBox(width: 34, child: Center(child: w)),
           const SizedBox(width: 8),
           Expanded(child: Text(text, style: sub)),
         ],
@@ -2864,24 +2788,38 @@ void showHomeHelp(BuildContext context) => showModalBottomSheet<void>(
                 t('Oma tavoitteesi keltaisella renkaana tässä rivissä.'),
               ),
             sec(t('Päivät')),
+            mark(day(), t('Ei treenejä tälle päivälle.')),
+            mark(day(dots: const [Sami.redLight], check: true), t('Salitreeni tehty')),
+            mark(day(dots: const [Sami.greenLight], check: true), t('Liikuntaa tehty')),
+            mark(
+              day(dots: const [Sami.redLight, Sami.greenLight], check: true),
+              '${t('Salitreeni')} + ${t('Liikunta').toLowerCase()}',
+            ),
+            mark(day(today: true), t('Tänään keltaisella · napauta päivää nähdäksesi sen treenit')),
+            mark(
+              day(dots: const [Sami.redLight], today: true, check: true),
+              '${t('Tänään')} · ${t('Salitreeni tehty').toLowerCase()}',
+            ),
             if (steps)
               mark(
-                SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CustomPaint(painter: _StepsRing(.7, _DayCell.stepsColor, width: 3)),
-                ),
+                day(steps: (stepsGoal * .7).round()),
                 t('Kehä täyttyy päivän askelista; täysi = {0} askelta.', [thousands(stepsGoal)]),
               ),
-            mark(dot(redText(ctx)), t('Salitreeni tehty')),
-            mark(dot(greenText(ctx)), t('Liikuntaa tehty')),
-            mark(
-              Text(
-                '17',
-                style: TextStyle(fontWeight: FontWeight.w900, color: yellowText(ctx)),
+            for (final (c, emoji, name) in [
+              (_DayCell.holidayBand, '🏖', t('Loma')),
+              (_DayCell.sickBand, '🤒', t('Sairastauko')),
+              (_DayCell.injuryBand, '🩹', t('Vammatauko')),
+            ])
+              mark(
+                Container(
+                  width: 34,
+                  height: 22,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: c.withValues(alpha: .42), borderRadius: BorderRadius.circular(11)),
+                  child: Text(emoji, textScaler: TextScaler.noScaling, style: const TextStyle(fontSize: 13)),
+                ),
+                name,
               ),
-              t('Tänään keltaisella · napauta päivää nähdäksesi sen treenit'),
-            ),
             sec(
               t('Omat tavoitteet ja kortit'),
               t(
@@ -3056,7 +2994,7 @@ class _DaySleepRowState extends State<_DaySleepRow> {
             child: ListTile(
               key: const ValueKey('daySleepRow'),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              leading: Icon(Icons.bedtime_outlined, color: blueText(context)),
+              leading: IconTile(Icons.bedtime_outlined, blueText(context), size: 38),
               title: Text(
                 t('Uni {0}', [fmtDuration(n.asleep.inMinutes)]),
                 style: const TextStyle(fontWeight: FontWeight.w600),

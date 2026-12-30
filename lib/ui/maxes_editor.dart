@@ -5,9 +5,9 @@ import '../exercises.dart';
 import '../insights.dart';
 import '../l10n.dart';
 import '../models.dart';
-import '../theme.dart';
 import 'picker.dart';
 import 'widgets.dart';
+import 'landscape.dart';
 
 /// Ennätykset (arvioidut 1 toiston maksimit) muokattavana listana: napautus muuttaa, ✕ poistaa, "Lisää ennätys".
 /// Käytössä ohjelmakyselyssä ja Muokkaa ennätyksiä -näkymässä. [maxes] muuttuu paikallaan; [onChanged] piirtää.
@@ -179,7 +179,7 @@ class _MaxesScreenState extends State<MaxesScreen> {
         if (!didPop) _maybePop();
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: LandscapeBar(
           title: BarTitle(Text(t('Ennätykset'))),
           actions: [
             Padding(
@@ -191,7 +191,6 @@ class _MaxesScreenState extends State<MaxesScreen> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
           children: [
-            const SamiBand(height: 4, pattern: false),
             const SizedBox(height: 12),
             Text(
               t(

@@ -73,6 +73,18 @@ void main() {
     await f.close();
   });
 
+  test('Sulkeminen kesken laattojen lukemisen odottaa lukuja (yötesti 30.12.)', () async {
+    final f = await PmTilesFile.open('test/fixtures/kartta-testi.pmtiles');
+    final (x, y) = tileXY(68.905, 27.015, 13);
+    final reads = [for (var i = 0; i < 50; i++) f.tile(13, x, y)];
+    await Future<void>.delayed(Duration.zero); // ensimmäinen luku käynnissä
+    await f.close(); // ennen: FileSystemException, "An async operation is currently pending"
+    for (final r in reads) {
+      expect(await r, isNotNull);
+    }
+    await expectLater(f.tile(13, x, y), throwsA(isA<FileSystemException>()));
+  });
+
   test('Luettelo: kunta pisteessä ja kunnat säteen sisällä', () {
     final c = MapCatalog.fromJson(catalogJson());
     expect(c.packAt(60.1, 25.2)?.id, 'etela');
@@ -579,6 +591,25 @@ void main() {
       expect(r.imported, ['testi.pmtiles']);
       expect(r.unverified, isEmpty);
       expect(File(file).existsSync(), isTrue);
+    });
+
+    test('Kartan poisto, kun kartta on juuri piirtymässä: tiedosto poistuu (yötesti 30.12.)', () async {
+      final maps = Directory('${tmp.path}/kartat')..createSync();
+      final pm = File('test/fixtures/kartta-testi.pmtiles').readAsBytesSync();
+      final file = '${tmp.path}/testi.pmtiles';
+      File(file).writeAsBytesSync(pm);
+      final store = MapStore.instance
+        ..dirOverride = maps
+        ..catalog = MapCatalog.fromJson(catalogFor(pm));
+      await store.importFiles([file]);
+      final open = (await store.openFiles()).single;
+      final (x, y) = tileXY(68.905, 27.015, 13);
+      final reads = [for (var i = 0; i < 50; i++) open.tile(13, x, y)];
+      await Future<void>.delayed(Duration.zero); // ensimmäinen luku käynnissä
+      await store.deleteFile('testi.pmtiles');
+      expect(File('${maps.path}/testi.pmtiles').existsSync(), isFalse);
+      expect(store.installed, isEmpty);
+      expect((await Future.wait(reads)).every((b) => b != null), isTrue);
     });
 
     test('Vanhempi versio tunnistetaan: luettelon aiemmat tarkisteet ja laitteen muistamat', () async {

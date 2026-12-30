@@ -18,10 +18,11 @@ import '../heart_rate.dart' show hr;
 import '../l10n.dart';
 import '../maps/map_store.dart';
 import '../models.dart' show isoDate;
-import '../theme.dart';
 import 'widgets.dart';
 import '../picker_guard.dart';
 import '../temp_cleanup.dart';
+import 'landscape.dart';
+import '../theme.dart';
 
 /// ☰ → Ilmoita ongelmasta: ongelman tyyppi, kuvaus ja liitteet (treenitiedostot, asetukset, kuvakaappaukset).
 /// Androidilla avautuu sähköpostisovellus valmiilla vastaanottajalla, aiheella ja liitteillä; muualla jakovalikko.
@@ -456,7 +457,7 @@ class _BugReportScreenState extends State<BugReportScreen> {
     final own = _files.where((a) => !health.contains(a) && !workouts.contains(a) && !setup.contains(a)).toList();
     final chosen = _files.where((a) => a.on).length;
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Ilmoita ongelmasta')))),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Ilmoita ongelmasta')))),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
@@ -484,7 +485,6 @@ class _BugReportScreenState extends State<BugReportScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
-          const SamiBand(height: 4, pattern: false),
           SectionLabel(t('Mikä ei toimi?')),
           Wrap(
             spacing: 6,
@@ -509,7 +509,7 @@ class _BugReportScreenState extends State<BugReportScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.lightbulb_outline, size: 18, color: cs.primary),
+                  Icon(Icons.lightbulb_outline, size: 18, color: redText(context)),
                   const SizedBox(width: 8),
                   Expanded(child: Text(_hint!, style: const TextStyle(fontSize: 13))),
                 ],

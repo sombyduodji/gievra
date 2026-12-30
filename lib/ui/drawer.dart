@@ -1,8 +1,8 @@
 import '../sleep.dart' show sleepData;
 
 import 'dart:io';
-import 'dart:math' as math;
 
+import 'choice_cards.dart';
 import 'maps_screen.dart';
 import 'places_screen.dart';
 import 'licenses_screen.dart';
@@ -47,6 +47,7 @@ import 'hr_ui.dart';
 import 'home_settings.dart';
 import '../maps/elevation.dart' show copernicusAttribution;
 import '../picker_guard.dart';
+import 'landscape.dart';
 
 Future<void> _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
@@ -109,6 +110,7 @@ class MoreScreen extends StatelessWidget {
       final maps = places && mapsInMenu(settings.trainMode);
       final tiles = [
         _MoreTile(
+          tone: redText(context),
           icon: Icons.healing,
           title: t('Vammatila'),
           subtitle: switch (injuries) {
@@ -120,6 +122,7 @@ class MoreScreen extends StatelessWidget {
           onTap: () => push(builder: (_) => InjuryScreen(initial: settings.injuries)),
         ),
         _MoreTile(
+          tone: blueText(context),
           icon: pause == null ? Icons.bedtime_outlined : Icons.play_circle_outline,
           title: pause == null ? t('Tauko') : t('Lopeta tauko'),
           subtitle: pause == null
@@ -134,6 +137,7 @@ class MoreScreen extends StatelessWidget {
         ),
         if (maps)
           _MoreTile(
+            tone: greenText(context),
             icon: Icons.map_outlined,
             title: t('Kartat'),
             subtitle: t('Lataa ja hallitse'),
@@ -142,6 +146,7 @@ class MoreScreen extends StatelessWidget {
         // Ohjelmapohjan (.gmd) tuonti: Tuo tiedosto, sekä Ohjelma ja tavoitteet. Ei selainversiossa.
         if (!isDemo)
           _MoreTile(
+            tone: yellowText(context),
             icon: Icons.import_export,
             title: t('Varmuuskopio'),
             subtitle: t('Tuonti ja vienti'),
@@ -149,20 +154,19 @@ class MoreScreen extends StatelessWidget {
           ),
       ];
       final perRow = bigText(context) ? 1 : 2;
-      Widget row(IconData icon, String title, VoidCallback onTap, {String? subtitle, Key? key}) => ListTile(
+      Widget row(IconData icon, Color tone, String title, VoidCallback onTap, {String? subtitle, Key? key}) => ListTile(
         key: key,
-        leading: Icon(icon),
+        leading: IconTile(icon, tone, size: 38),
         title: Text(title),
         subtitle: subtitle == null ? null : Text(subtitle, style: sub),
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       );
       return Scaffold(
-        appBar: AppBar(title: BarTitle(Text(isSami ? 'Eanet' : (isEnglish ? 'More' : 'Lisää')))),
+        appBar: LandscapeBar(bell: true, title: BarTitle(Text(isSami ? 'Eanet' : (isEnglish ? 'More' : 'Lisää')))),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
           children: [
-            const SamiBand(height: 4, pattern: false),
             const SizedBox(height: 14),
             if (places) ...[
               _PlacesCard(onTap: () => push(builder: (_) => const PlacesScreen())),
@@ -189,11 +193,17 @@ class MoreScreen extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
-                  row(Icons.settings_outlined, t('Asetukset'), () => push(builder: (_) => const SettingsScreen())),
+                  row(
+                    Icons.settings_outlined,
+                    cs.onSurfaceVariant,
+                    t('Asetukset'),
+                    () => push(builder: (_) => const SettingsScreen()),
+                  ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   // Ongelmailmoitus suoraan Lisää-välilehdellä (luonnos valilehdet).
                   row(
                     Icons.bug_report_outlined,
+                    redText(context),
                     t('Ilmoita ongelmasta'),
                     () => push(builder: (_) => const BugReportScreen()),
                     key: const ValueKey('moreReport'),
@@ -203,6 +213,7 @@ class MoreScreen extends StatelessWidget {
                     future: _packageInfo,
                     builder: (context, snap) => row(
                       Icons.info_outline,
+                      blueText(context),
                       t('Tietoa, palaute ja tuki'),
                       () => push(builder: (_) => const AboutScreen()),
                       subtitle: snap.hasData ? t('Versio {0}', [snap.data!.version]) : null,
@@ -238,8 +249,10 @@ class _MoreTile extends StatelessWidget {
   final IconData icon;
   final String title, subtitle;
   final bool active;
+  final Color tone;
   final VoidCallback onTap;
   const _MoreTile({
+    required this.tone,
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -266,13 +279,10 @@ class _MoreTile extends StatelessWidget {
                   Wrap(
                     spacing: 8,
                     crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Icon(icon, size: 26, color: cs.onSurfaceVariant),
-                      if (active) const ActiveBadge(),
-                    ],
+                    children: [IconTile(icon, tone, size: 38), if (active) const ActiveBadge()],
                   ),
                   const SizedBox(height: 8),
-                  Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  WordFit(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                   Text(subtitle, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
                 ],
               ),
@@ -308,7 +318,7 @@ class _PlacesCard extends StatelessWidget {
               ),
             ),
             ListTile(
-              title: Text(t('Liikuntapaikat'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              title: WordFit(t('Liikuntapaikat'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               subtitle: Text(
                 t('Salit, kentät, rannat ja laavut lähellä'),
                 style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
@@ -442,22 +452,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final groups = [
       (
         SettingsGroup.general,
-        Icons.person_outline,
+        Icons.person_outline, blueText(context),
         // Englanniksi liikkeiden nimet ovat aina englanniksi, eikä valintaa näytetä.
         isEnglish ? t('Kieli, teema') : t('Kieli, teema, liikkeiden nimet'),
       ),
-      (SettingsGroup.home, Icons.home_outlined, t('Omat tavoitteet ja kortit, järjestys')),
-      (SettingsGroup.training, Icons.fitness_center, t('Mitä treenaat, painon lisäys, lämmittely, vinkit ja kevennys')),
-      (SettingsGroup.rest, Icons.timer_outlined, t('Ääni, palautusajat ja ilmoitus')),
-      (SettingsGroup.body, Icons.monitor_heart_outlined, t('Kehonpaino, sykemittari, Health Connect')),
+      (SettingsGroup.home, Icons.home_outlined, yellowText(context), t('Omat tavoitteet ja kortit, järjestys')),
+      (
+        SettingsGroup.training,
+        Icons.fitness_center,
+        redText(context),
+        t('Mitä treenaat, painon lisäys, lämmittely, vinkit ja kevennys'),
+      ),
+      (SettingsGroup.rest, Icons.timer_outlined, greenText(context), t('Ääni, palautusajat ja ilmoitus')),
+      (
+        SettingsGroup.body,
+        Icons.monitor_heart_outlined,
+        redText(context),
+        t('Kehonpaino, sykemittari, Health Connect'),
+      ),
       // Selainversiossa ei omaa treenikansiota.
-      if (!isDemo) (SettingsGroup.storage, Icons.folder_outlined, t('Treenikansio (.md)')),
+      if (!isDemo) (SettingsGroup.storage, Icons.folder_outlined, blueText(context), t('Treenikansio (.md)')),
     ];
     return Scaffold(
-      appBar: AppBar(
-        title: BarTitle(Text(t('Asetukset'))),
-        bottom: const PreferredSize(preferredSize: Size.fromHeight(4), child: SamiBand(height: 4, pattern: false)),
-      ),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Asetukset')))),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
@@ -482,22 +499,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: const EdgeInsets.all(16),
                 child: Text(t('Ei osumia.'), style: sub),
               ),
-            for (final (g, k) in hits)
-              ListTile(
-                leading: const Icon(Icons.subdirectory_arrow_right),
-                title: Text(t(k)),
-                subtitle: Text(SettingsScreen.title(g), style: sub),
-                onTap: () => _open(g),
+            if (hits.isNotEmpty)
+              CardGroup(
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                children: [
+                  for (final (g, k) in hits)
+                    for (final (_, icon, tone, _) in groups.where((x) => x.$1 == g))
+                      ListTile(
+                        leading: IconTile(icon, tone, size: 38),
+                        title: Text(t(k)),
+                        subtitle: Text(SettingsScreen.title(g), style: sub),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _open(g),
+                      ),
+                ],
               ),
           ] else
-            for (final (g, icon, text) in groups)
-              ListTile(
-                leading: Icon(icon),
-                title: Text(SettingsScreen.title(g)),
-                subtitle: Text(text, style: sub),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => _open(g),
+            Card(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  for (final (g, icon, tone, text) in groups)
+                    ListTile(
+                      leading: IconTile(icon, tone, size: 38),
+                      title: Text(SettingsScreen.title(g)),
+                      subtitle: Text(text, style: sub),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _open(g),
+                    ),
+                ],
               ),
+            ),
         ],
       ),
     );
@@ -514,7 +547,7 @@ class AboutScreen extends StatelessWidget {
     final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
     void push({required WidgetBuilder builder}) => Navigator.of(context).push(MaterialPageRoute(builder: builder));
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Tietoa, palaute ja tuki'))), bottom: samiBarBand),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Tietoa, palaute ja tuki')))),
       body: FutureBuilder(
         future: _packageInfo,
         builder: (context, snap) {
@@ -543,44 +576,57 @@ class AboutScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              ListTile(
-                leading: const Icon(Icons.info_outline),
-                title: Text(t('Tietoa')),
-                onTap: () => showAbout(context),
+              CardGroup(
+                margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+                children: [
+                  ListTile(
+                    leading: IconTile(Icons.info_outline, blueText(context), size: 38),
+                    title: Text(t('Tietoa')),
+                    onTap: () => showAbout(context),
+                  ),
+                  // Uusimman version uudet ominaisuudet uudelleen luettaviksi.
+                  if (latestFeatures(AutoBackup.shortVersion(version)).isNotEmpty)
+                    ListTile(
+                      leading: IconTile(Icons.new_releases_outlined, yellowText(context), size: 38),
+                      title: Text(t('Uutta tässä versiossa')),
+                      onTap: () {
+                        final v = AutoBackup.shortVersion(version);
+                        showWhatsNew(context, latestFeatures(v), latestFeatures(v).first.version);
+                      },
+                    ),
+                  ListTile(
+                    leading: IconTile(Icons.code, cs.onSurfaceVariant, size: 38),
+                    title: Text(t('Avoin lähdekoodi ja lisenssit')),
+                    onTap: () => push(builder: (_) => LicensesScreen(version: version)),
+                  ),
+                ],
               ),
-              // Uusimman version uudet ominaisuudet uudelleen luettaviksi.
-              if (latestFeatures(AutoBackup.shortVersion(version)).isNotEmpty)
-                ListTile(
-                  leading: const Icon(Icons.new_releases_outlined),
-                  title: Text(t('Uutta tässä versiossa')),
-                  onTap: () {
-                    final v = AutoBackup.shortVersion(version);
-                    showWhatsNew(context, latestFeatures(v), latestFeatures(v).first.version);
-                  },
-                ),
-              ListTile(
-                leading: const Icon(Icons.code),
-                title: Text(t('Avoin lähdekoodi ja lisenssit')),
-                onTap: () => push(builder: (_) => LicensesScreen(version: version)),
+              CardGroup(
+                margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+                children: [
+                  ListTile(
+                    leading: IconTile(Icons.mail_outline, greenText(context), size: 38),
+                    title: Text(t('Lähetä palautetta')),
+                    onTap: () => showFeedback(context),
+                  ),
+                  if (!isDemo)
+                    ListTile(
+                      leading: IconTile(Icons.bug_report_outlined, redText(context), size: 38),
+                      title: Text(t('Ilmoita ongelmasta')),
+                      subtitle: Text(t('Tallennus, tuonti, vienti… liitteineen'), style: sub),
+                      onTap: () => push(builder: (_) => const BugReportScreen()),
+                    ),
+                ],
               ),
-              const Divider(indent: 18, endIndent: 18),
-              ListTile(
-                leading: const Icon(Icons.mail_outline),
-                title: Text(t('Lähetä palautetta')),
-                onTap: () => showFeedback(context),
-              ),
-              if (!isDemo)
-                ListTile(
-                  leading: const Icon(Icons.bug_report_outlined),
-                  title: Text(t('Ilmoita ongelmasta')),
-                  subtitle: Text(t('Tallennus, tuonti, vienti… liitteineen'), style: sub),
-                  onTap: () => push(builder: (_) => const BugReportScreen()),
-                ),
-              const Divider(indent: 18, endIndent: 18),
-              ListTile(
-                leading: const Icon(Icons.favorite_outline, color: Sami.red),
-                title: Text(t('Osallistu ja tue')),
-                onTap: () => showSupport(context),
+              CardGroup(
+                margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+                children: [
+                  ListTile(
+                    leading: IconTile(Icons.favorite_outline, redText(context), size: 38),
+                    title: Text(t('Osallistu ja tue')),
+                    onTap: () => showSupport(context),
+                  ),
+                ],
               ),
             ],
           );
@@ -718,7 +764,7 @@ class _AutoBackupsState extends State<_AutoBackups> {
           ),
         for (final (f, size) in _files)
           ListTile(
-            leading: const Icon(Icons.folder_zip_outlined),
+            leading: IconTile(Icons.folder_zip_outlined, greenText(context), size: 38),
             // Päivä ja kellonaika otsikkona, versio ja koko alarivillä (koko koontinimi rivittyi kolmelle riville).
             // Yhdelle riville (saameksi rivittyi kolmen painikkeen vieressä): pienennetään tarvittaessa.
             title: FittedBox(
@@ -765,7 +811,7 @@ class _AutoBackupsState extends State<_AutoBackups> {
 Future<void> openSettingsGroup(BuildContext context, SettingsGroup g) => Navigator.of(context).push(
   MaterialPageRoute(
     builder: (_) => Scaffold(
-      appBar: AppBar(title: BarTitle(Text(SettingsScreen.title(g))), bottom: samiBarBand),
+      appBar: LandscapeBar(title: BarTitle(Text(SettingsScreen.title(g)))),
       body: ListView(padding: const EdgeInsets.only(top: 8, bottom: 24), children: [_SettingsSection(g)]),
     ),
   ),
@@ -835,532 +881,475 @@ class _SettingsSection extends StatelessWidget {
   Widget _build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (group == SettingsGroup.general) ...[
-            const Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 6), child: Text('Kieli · Giella')),
-            const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: LanguagePicker()),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-              child: Semantics(header: true, child: Text(t('Teema'))),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SegmentedButton<ThemeMode>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(
-                    value: ThemeMode.system,
-                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Auto'), maxLines: 1)),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.dark,
-                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Tumma'), maxLines: 1)),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.light,
-                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Vaalea'), maxLines: 1)),
-                  ),
-                ],
-                selected: {settings.themeMode},
-                onSelectionChanged: (s) => settings.setTheme(s.first),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-              child: Semantics(header: true, child: Text(t('Tekstin koko'))),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: TextSizePicker(value: settings.textSize, onChanged: settings.setTextSize),
-            ),
-            // Saamenkielisessä käyttöliittymässä vammatilan ohjeet ja liikevinkit saameksi, suomeksi tai englanniksi.
-            if (isSami) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-                child: Text(t('Vammatilan ohjeet ja liikevinkit')),
-              ),
+    return Card(
+      margin: const EdgeInsets.fromLTRB(14, 4, 14, 8),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (group == SettingsGroup.general) ...[
+              SettingHead(Icons.language, redText(context), 'Kieli · Giella'),
+              const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: LanguagePicker()),
+              SettingHead(Icons.palette_outlined, blueText(context), t('Teema')),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: [
-                    const ButtonSegment(
-                      value: 'se',
-                      label: FittedBox(fit: BoxFit.scaleDown, child: Text('Sámegiella', maxLines: 1)),
-                    ),
-                    ButtonSegment(
-                      value: 'fi',
-                      label: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Suomi'), maxLines: 1)),
-                    ),
-                    const ButtonSegment(
-                      value: 'en',
-                      label: FittedBox(fit: BoxFit.scaleDown, child: Text('English', maxLines: 1)),
-                    ),
+                child: ChoiceCards<ThemeMode>(
+                  value: settings.themeMode,
+                  onChanged: settings.setTheme,
+                  artHeight: 62,
+                  choices: [
+                    Choice(ThemeMode.system, t('Auto'), const ThemeArt(ThemeMode.system)),
+                    Choice(ThemeMode.light, t('Vaalea'), const ThemeArt(ThemeMode.light)),
+                    Choice(ThemeMode.dark, t('Tumma'), const ThemeArt(ThemeMode.dark)),
                   ],
-                  selected: {settings.healthLang},
-                  onSelectionChanged: (s) => settings.setHealthLang(s.first),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: Text(
-                  t(
-                    'Saamenkieliset ohjeet ja vinkit on tarkistettu vain kielityökaluilla, ei natiivipuhujalla. Voit pitää ne myös suomeksi tai englanniksi.',
-                  ),
-                  style: sub,
-                ),
-              ),
-            ],
-            // Englanninkielisessä käyttöliittymässä nimet ovat aina englanniksi: valintaa ei tarvita.
-            if (!isEnglish) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-                child: Semantics(header: true, child: Text(t('Liikkeiden nimet'))),
-              ),
+              SettingHead(Icons.format_size, greenText(context), t('Tekstin koko')),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: 'fi',
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(isSami ? 'Sámegiella' : t('Suomi'), maxLines: 1),
-                      ),
-                    ),
-                    const ButtonSegment(
-                      value: 'en',
-                      label: FittedBox(fit: BoxFit.scaleDown, child: Text('English', maxLines: 1)),
-                    ),
-                    ButtonSegment(
-                      value: 'both',
-                      label: FittedBox(fit: BoxFit.scaleDown, child: Text(t('Molemmat'), maxLines: 1)),
-                    ),
-                  ],
-                  selected: {settings.moveNames},
-                  onSelectionChanged: (s) => settings.setMoveNames(s.first),
-                ),
+                child: TextSizePicker(value: settings.textSize, onChanged: settings.setTextSize),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: Text(
-                  t(
-                    'Liikkeiden ja lajien nimet. Haku löytää ne aina molemmilla kielillä, ja tiedostoihin nimet tallentuvat suomeksi.',
-                  ),
-                  style: sub,
-                ),
-              ),
-            ],
-            // Akunsäästö: saako Gievra toimia taustalla (treeni ei pysähdy näytön sammuessa).
-            if (BatteryHelp.supported) const BatterySettingsTile(),
-          ],
-          if (group == SettingsGroup.home) HomeLayoutSettings(), // ei const: asetukset muuttuvat
-          if (group == SettingsGroup.training) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-              child: Semantics(header: true, child: Text(t('Mitä treenaat?'))),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: TrainModePicker(
-                value: settings.trainMode,
-                icons: false,
-                onChanged: (v) => _changeMode(context, v),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
-              child: Text(
-                t(
-                  'Sali: salitreenit ja ohjelma. Liikunta: juoksu, pyöräily, hiihto ja muut lajit. Molemmat: '
-                  'etusivulla valinta Sali / Liikunta.',
-                ),
-                style: sub,
-              ),
-            ),
-            if (settings.trainMode != 'gym') ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-                child: Semantics(header: true, child: Text(t('Uinnin vauhti'))),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SegmentedButton<bool>(
-                  key: const ValueKey('swimPace'),
-                  showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment(value: false, label: Text('min/km')),
-                    ButtonSegment(value: true, label: Text('min/100 m')),
-                  ],
-                  selected: {settings.swimPer100m},
-                  onSelectionChanged: (s) => settings.setSwimPer100(s.first),
-                ),
-              ),
-            ],
-            Padding(padding: EdgeInsets.fromLTRB(16, 14, 16, 6), child: Text(t('Painon lisäys (kg)'))),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SegmentedButton<double>(
-                showSelectedIcon: false,
-                segments: [
-                  const ButtonSegment(value: 1, label: Text('1')),
-                  ButtonSegment(value: 1.25, label: Text(fmtNum(1.25))),
-                  ButtonSegment(value: 2.5, label: Text(fmtNum(2.5))),
-                  const ButtonSegment(value: 5, label: Text('5')),
-                ],
-                selected: {settings.weightStep},
-                onSelectionChanged: (s) => settings.setWeightStep(s.first),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.fitness_center),
-              title: Text(t('Levyt ja tanko')),
-              subtitle: Text(
-                [
-                  t('Levylaskuri: {0} · tanko {1} kg', [
-                    settings.plates.map(fmtNum).join(', '),
-                    fmtNum(settings.barKg),
-                  ]),
-                  settings.hexBarKg == null
-                      ? t('hex bar: ei asetettu')
-                      : t('hex bar {0} kg', [fmtNum(settings.hexBarKg!)]),
-                ].join(' · '),
-                style: sub,
-              ),
-              onTap: () => showPlateSheet(context),
-            ),
-            const SizedBox(height: 8),
-            ListTile(
-              title: Text(t('Lämmittelylaitteet')),
-              subtitle: Text(settings.equipment.map((e) => t(e.name)).join(', '), style: sub),
-              trailing: TextButton(
-                onPressed: () => settings.setEquipment([...Settings.defaultEquipment]),
-                child: Text(t('Palauta')),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-              child: Text(t('Laitteita voi lisätä ja poistaa uuden treenin Muokkaa-napista.'), style: sub),
-            ),
-            // Painoehdotus salitreenissä (käyttäjä 25.11.): koko ehdotus, vain edellisen kerran paras sarja tai pois.
-            Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 2), child: Text(t('Painoehdotus'))),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-              child: Text(switch (settings.suggestMode) {
-                'best' => t('Sarjan kirjauksessa näkyy paras sarja 6 viikon ajalta ja ohjelman tavoite.'),
-                'off' => t('Sarjan kirjauksessa ei näy tietokorttia; paino alkaa edellisen kerran parhaasta sarjasta.'),
-                _ => t('Tavoite, ehdotettu työsarja ja edellisen kerran paras sarja.'),
-              }, style: sub),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SegmentedButton<String>(
-                key: const ValueKey('suggestMode'),
-                showSelectedIcon: false,
-                // Rivitys vain sanojen välistä: suurella tekstillä "Suggest⏎ion" katkesi keskeltä sanaa (yötesti
-                // 26.11. Samsung). Jos nimi ei mahdu riville, se jaetaan kahdelle riville välilyönnistä ("Buoremus⏎
-                // 6 vahkus", käyttäjä 26.11.); yksittäinen liian pitkä sana pienenee.
-                segments: [
-                  for (final (v, l) in [('suggest', t('Ehdotus')), ('best', t('Paras 6 vk')), ('off', t('Pois'))])
-                    ButtonSegment(
-                      value: v,
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          segmentLines(context, l, (MediaQuery.sizeOf(context).width - 32) / 3 - 26),
-                          textAlign: TextAlign.center,
-                          softWrap: false,
-                        ),
-                      ),
-                    ),
-                ],
-                selected: {settings.suggestMode},
-                onSelectionChanged: (v) => settings.setSuggestMode(v.first),
-              ),
-            ),
-            const SizedBox(height: 8),
-            SwitchListTile(
-              title: Text(t('Vinkit ja edistyminen')),
-              subtitle: Text(t('Edistyminen etusivulla ja kevennysviikon ehdotukset.'), style: sub),
-              value: settings.tips,
-              onChanged: settings.setTips,
-            ),
-            if (settings.tips) ...[
-              Padding(padding: EdgeInsets.fromLTRB(16, 4, 16, 6), child: Text(t('Ehdota kevennystä (viikon välein)'))),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SegmentedButton<int>(
-                  showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment(value: 4, label: Text('4')),
-                    ButtonSegment(value: 5, label: Text('5')),
-                    ButtonSegment(value: 6, label: Text('6')),
-                    ButtonSegment(value: 8, label: Text('8')),
-                  ],
-                  selected: {settings.deloadEvery},
-                  onSelectionChanged: (s) => settings.setDeloadEvery(s.first),
-                ),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ],
-          if (group == SettingsGroup.rest) ...[
-            SwitchListTile(
-              title: Text(t('Palautusajastin')),
-              subtitle: Text(
-                t(
-                  'Sarjan tallennus käynnistää palautuksen: raskaissa ja lähellä maksimia pidempi, kevennysviikolla lyhyempi. Ohjelman liikkeillä ohjelman tauko.',
-                ),
-                style: sub,
-              ),
-              value: settings.restTimer,
-              onChanged: (v) async {
-                settings.setRestTimer(v);
-                // Ilmoitus näkyy ja soi myös näytön ollessa pois päältä tai toisessa sovelluksessa.
-                if (v && RestTimer.native) {
-                  RestTimer.notificationsOk = (await Permission.notification.request()).isGranted;
-                }
-              },
-            ),
-            // Kahden kiellon jälkeen Android ei enää kysy ilmoituslupaa: kerrotaan se tässä (yötesti 20.11., käyttäjä).
-            if (RestTimer.native && !isDemo && (settings.restTimer || settings.ongoingNote))
-              const NotificationsBlockedTile(),
-            if (settings.restTimer && !isDemo) ...[
-              // Kuuntele-painike otsikkoriville: neljä ääntä saa koko leveyden (saameksi "Doarggistus"
-              // kutistui kapealla puhelimella lukukelvottomaksi).
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 4, 0),
-                child: Row(
-                  children: [
-                    Expanded(child: Text(t('Ilmoitusääni'), style: sub)),
-                    IconButton(
-                      tooltip: t('Kuuntele'),
-                      visualDensity: VisualDensity.compact,
-                      onPressed: RestTimer.preview,
-                      icon: const Icon(Icons.volume_up_outlined),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  expandedInsets: EdgeInsets.zero,
-                  style: const ButtonStyle(
-                    padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 4)),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  segments: [
-                    for (final (v, l) in [
-                      ('pling', 'Pling'),
-                      ('boop', 'Boop'),
-                      ('chime', t('Kello')),
-                      ('none', t('Värinä')),
-                    ])
-                      ButtonSegment(
-                        value: v,
-                        label: FittedBox(fit: BoxFit.scaleDown, child: Text(l, maxLines: 1)),
-                      ),
-                  ],
-                  selected: {settings.restSound},
-                  onSelectionChanged: (s) {
-                    settings.setRestSound(s.first);
-                    RestTimer.preview();
-                  },
-                ),
-              ),
-              const SizedBox(height: 8),
-              const _RestTimes(),
-            ],
-            if (!isDemo && Platform.isAndroid)
-              SwitchListTile(
-                title: Text(t('Ilmoitus käynnissä olevasta treenistä')),
-                subtitle: Text(
-                  t('Pudotusvalikossa näkyy esim. "Salitreeni käynnissä" ja kulunut aika, kunnes treeni on valmis.'),
-                  style: sub,
-                ),
-                value: settings.ongoingNote,
-                onChanged: settings.setOngoingNote,
-              ),
-          ],
-          if (group == SettingsGroup.body) ...[
-            _cap(context, t('Keho')),
-            // Syntymävuosi ja sukupuoli ensimmäisenä (käyttäjä 16.11.): tarkempi maksimisyke ja kalorit.
-            MergeSemantics(
-              child: ListTile(
-                key: const ValueKey('birthSexSettings'),
-                leading: const Icon(Icons.cake_outlined),
-                title: Text(t('Syntymävuosi ja sukupuoli')),
-                subtitle: Text(
-                  settings.birthYear == null
-                      ? t('Valinnainen: tarkempi maksimisyke ja kalorit')
-                      : [
-                          '${settings.birthYear}',
-                          if (settings.sex != null) settings.sex == 'mies' ? t('mies') : t('nainen'),
-                        ].join(' · '),
-                  style: sub,
-                ),
-                trailing: const Icon(Icons.edit_outlined),
-                onTap: () => askHrProfile(context),
-              ),
-            ),
-            SwitchListTile(
-              title: Text(t('Kehonpainon seuranta')),
-              subtitle: Text(
-                t('Aamupaino kysytään etusivulla kerran päivässä. Painon kehitys ja painoindeksi tilastoissa.'),
-                style: sub,
-              ),
-              value: settings.bodyTracker,
-              onChanged: settings.setBodyTracker,
-            ),
-            // Etusivun painokortti vain Asetukset → Etusivu -sivulla muiden korttien kanssa (käyttäjä 18.11.).
-            if (settings.bodyTracker)
-              ListTile(
-                leading: const Icon(Icons.monitor_weight_outlined),
-                title: Text(t('Paino ja pituus')),
-                subtitle: Text(
-                  settings.body.isEmpty
-                      ? t('Lisää punnitus ja pituus')
-                      : [
-                          if (settings.body.sorted.lastOrNull case final last?) '${fmtNum(last.$2)} kg',
-                          if (settings.body.heightCm != null) '${settings.body.heightCm} cm',
-                        ].join(' · '),
-                  style: sub,
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BodyScreen())),
-              ),
-            _cap(context, t('Syke')),
-            SwitchListTile(
-              title: Text(t('Sykemittari ja älykello')),
-              subtitle: Text(
-                t('Kirjaa kellosta kesto, kalorit sekä keski- ja maksimisyke treeneihin ja liikuntaan.'),
-                style: sub,
-              ),
-              value: settings.watch,
-              onChanged: settings.setWatch,
-            ),
-            // Omat tiedot sykkeeseen: myös ilman sykevyötä (kellon syke Health Connectista, käyttäjä 15.11.).
-            // Oma semanttinen solmu kuten sykevyörivillä: muuten ruudunlukija luki rivin koko sivun alueena
-            // (testikierros 15.11.: rivin alue [0,286][1080,2595]).
-            MergeSemantics(
-              child: ListTile(
-                key: const ValueKey('hrProfileSettings'),
-                leading: const Icon(Icons.favorite_border),
-                title: Text(t('Sykealueet ja kalorit')),
-                subtitle: Text(hrProfileSummary(), style: sub),
-                trailing: const Icon(Icons.edit_outlined),
-                onTap: () => askHrProfile(context), // osio kuuntelee asetuksia: rivi päivittyy tallennuksesta
-              ),
-            ),
-            // Sykevyö Bluetoothilla (Android): syke treenin aikana, keskisyke ja maksimi treeniin.
-            if (hr.available)
-              ListenableBuilder(
-                listenable: hr,
-                // Oma semanttinen solmu: muuten TalkBack luki rivin koko listan alueena (viereiset kytkimet sen sisällä).
-                builder: (context, _) => MergeSemantics(
-                  key: const ValueKey('hrTile'),
-                  child: ListTile(
-                    leading: const Icon(Icons.monitor_heart_outlined),
-                    title: Text(t('Sykevyö')),
-                    subtitle: Text(
-                      hr.name ?? t('Polar H10, Verity Sense, Garmin HRM ym. Bluetoothilla: syke treenin aikana.'),
-                      style: sub,
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HrScreen())),
+              // Saamenkielisessä käyttöliittymässä vammatilan ohjeet ja liikevinkit saameksi, suomeksi tai englanniksi.
+              if (isSami) ...[
+                SettingHead(Icons.healing_outlined, redText(context), t('Vammatilan ohjeet ja liikevinkit')),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ChoiceCards<String>(
+                    value: settings.healthLang,
+                    onChanged: settings.setHealthLang,
+                    artHeight: 28,
+                    choices: [
+                      const Choice('se', 'Sámegiella', FlagArt(['se'])),
+                      Choice('fi', t('Suomi'), const FlagArt(['fi'])),
+                      const Choice('en', 'English', FlagArt(['en'])),
+                    ],
                   ),
                 ),
-              ),
-            // Päivän askeleet Health Connectista (Android; oletus pois): etusivun kortti ja tilastojen välilehti.
-            if (stepsSupported)
-              SwitchListTile(
-                title: Text(t('Päivän askeleet')),
-                subtitle: Text(
-                  t(
-                    'Askeleet päivittäin Health Connectista (esim. puhelin ja Oura) ilman päällekkäisyyksiä: etusivulla '
-                    'ja tilastoissa. Vain luku; treeneihin ei kosketa.',
-                  ),
-                  style: sub,
-                ),
-                value: settings.dailySteps,
-                onChanged: (v) async {
-                  settings.setDailySteps(v);
-                  if (!v) return;
-                  // Vain askelten lukulupa (ei harjoituksia, sykettä eikä kaloreita).
-                  await dailySteps.requestPermission();
-                },
-              ),
-            // Vanhemmat askeleet historialuvalla (kun Health Connect tukee sitä).
-            if (stepsSupported && settings.dailySteps) StepsHistoryTile(),
-            // Tehdyn liikunnan lisäys Health Connectista etusivun painikkeesta (Android, kestävyyslajit; oletus pois).
-            if (!isDemo && Platform.isAndroid && settings.sports)
-              SwitchListTile(
-                title: Text(t('Lisää tehty liikunta Health Connectista')),
-                subtitle: Text(
-                  t(
-                    'Etusivulle painike, josta kellon tai muun sovelluksen Health Connectiin tallentama liikunta '
-                    'lisätään Gievraan: laji, aika, matka, syke, kalorit ja askeleet.',
-                  ),
-                  style: sub,
-                ),
-                value: settings.hcImport,
-                // Lupa heti päälle kytkettäessä kuten askeleissa ja unessa (testi 18.11.: uusi käyttäjä ei saanut
-                // lupakyselyä lainkaan, koska tarkistus ilman lupaa palauttaa tyhjän eikä painiketta näytetty).
-                onChanged: (v) async {
-                  settings.setHcImport(v);
-                  if (!v) return;
-                  final ok =
-                      await HealthConnect.status() == 'available' &&
-                      await HealthConnect.request(import: true).catchError((_) => false);
-                  if (!ok && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          t(
-                            'Liikunnan lisäys tarvitsee luvan lukea harjoitukset Health Connectista. Voit antaa sen myöhemmin.',
-                          ),
-                        ),
-                      ),
-                    );
-                  }
-                  HealthImportButton.refresh();
-                },
-              ),
-          ],
-          if (group == SettingsGroup.storage) ...[
-            if (!isDemo)
-              FutureBuilder(
-                future: _rootDir(),
-                builder: (context, snap) => ListTile(
-                  title: Text(t('Treenikansio (.md)')),
-                  subtitle: Text(
-                    '${snap.data?.path ?? ''}\n${t('Valitse esim. Nextcloud-, Seafile-, ownCloud- tai Drive-synkattu kansio.')}',
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                  child: Text(
+                    t(
+                      'Saamenkieliset ohjeet ja vinkit on tarkistettu vain kielityökaluilla, ei natiivipuhujalla. Voit pitää ne myös suomeksi tai englanniksi.',
+                    ),
                     style: sub,
                   ),
-                  isThreeLine: true,
-                  trailing: const Icon(Icons.folder_open),
-                  onTap: () => _pickFolder(context),
+                ),
+              ],
+              // Englanninkielisessä käyttöliittymässä nimet ovat aina englanniksi: valintaa ei tarvita.
+              if (!isEnglish) ...[
+                SettingHead(Icons.translate, yellowText(context), t('Liikkeiden nimet')),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ChoiceCards<String>(
+                    key: const ValueKey('moveNames'),
+                    value: settings.moveNames,
+                    onChanged: settings.setMoveNames,
+                    choices: [
+                      Choice('fi', isSami ? 'Sámegiella' : t('Suomi'), FlagArt([isSami ? 'se' : 'fi'])),
+                      const Choice('en', 'English', FlagArt(['en'])),
+                      Choice('both', t('Molemmat'), FlagArt([isSami ? 'se' : 'fi', 'en'])),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                  child: Text(
+                    t(
+                      'Liikkeiden ja lajien nimet. Haku löytää ne aina molemmilla kielillä, ja tiedostoihin nimet tallentuvat suomeksi.',
+                    ),
+                    style: sub,
+                  ),
+                ),
+              ],
+              // Akunsäästö: saako Gievra toimia taustalla (treeni ei pysähdy näytön sammuessa).
+              if (BatteryHelp.supported) const BatterySettingsTile(),
+            ],
+            if (group == SettingsGroup.home) HomeLayoutSettings(), // ei const: asetukset muuttuvat
+            if (group == SettingsGroup.training) ...[
+              SettingHead(Icons.flag_outlined, redText(context), t('Mitä treenaat?')),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: TrainModePicker(value: settings.trainMode, onChanged: (v) => _changeMode(context, v)),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+                child: Text(
+                  t(
+                    'Sali: salitreenit ja ohjelma. Liikunta: juoksu, pyöräily, hiihto ja muut lajit. Molemmat: '
+                    'etusivulla valinta Sali / Liikunta.',
+                  ),
+                  style: sub,
                 ),
               ),
-            if (settings.folder != null && !isDemo)
+              if (settings.trainMode != 'gym') ...[
+                SettingHead(Icons.pool, blueText(context), t('Uinnin vauhti')),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ChoiceCards<bool>(
+                    key: const ValueKey('swimPace'),
+                    value: settings.swimPer100m,
+                    onChanged: settings.setSwimPer100,
+                    choices: [
+                      Choice(false, 'min/km', IconArt([(Icons.straighten, blueText(context))])),
+                      Choice(true, 'min/100 m', IconArt([(Icons.pool, blueText(context))])),
+                    ],
+                  ),
+                ),
+              ],
+              SettingHead(Icons.add_circle_outline, greenText(context), t('Painon lisäys (kg)')),
               Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: TextButton(onPressed: () => changeFolder(context, null), child: Text(t('Palauta oletuskansio'))),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: ChoiceCards<double>(
+                  value: settings.weightStep,
+                  onChanged: settings.setWeightStep,
+                  choices: [
+                    const Choice(1, '1', PlateArt(22, Color(0xFF00843D))),
+                    Choice(1.25, fmtNum(1.25), const PlateArt(26, Color(0xFFE0A800))),
+                    Choice(2.5, fmtNum(2.5), const PlateArt(32, Sami.blue)),
+                    const Choice(5, '5', PlateArt(40, Sami.red)),
+                  ],
+                ),
               ),
-            // Sovelluksen omat kopiot: oletuskansio (Android/data) ei näy puhelimen tiedostonhallinnassa, joten
-            // tallennus ja jakaminen tästä.
-            if (!isDemo) _AutoBackups(),
+              const SizedBox(height: 8),
+              ListTile(
+                leading: IconTile(Icons.fitness_center, redText(context), size: 38),
+                title: RowTitle(t('Levyt ja tanko')),
+                subtitle: Text(
+                  [
+                    t('Levylaskuri: {0} · tanko {1} kg', [
+                      settings.plates.map(fmtNum).join(', '),
+                      fmtNum(settings.barKg),
+                    ]),
+                    settings.hexBarKg == null
+                        ? t('hex bar: ei asetettu')
+                        : t('hex bar {0} kg', [fmtNum(settings.hexBarKg!)]),
+                  ].join(' · '),
+                  style: sub,
+                ),
+                onTap: () => showPlateSheet(context),
+              ),
+              const SizedBox(height: 8),
+              ListTile(
+                leading: IconTile(Icons.directions_bike, greenText(context), size: 38),
+                title: RowTitle(t('Lämmittelylaitteet')),
+                subtitle: Text(settings.equipment.map((e) => t(e.name)).join(', '), style: sub),
+                trailing: TextButton(
+                  onPressed: () => settings.setEquipment([...Settings.defaultEquipment]),
+                  child: Text(t('Palauta')),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                child: Text(t('Laitteita voi lisätä ja poistaa uuden treenin Muokkaa-napista.'), style: sub),
+              ),
+              // Painoehdotus salitreenissä (käyttäjä 25.11.): koko ehdotus, vain edellisen kerran paras sarja tai pois.
+              SettingHead(Icons.auto_awesome, yellowText(context), t('Painoehdotus')),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                child: Text(switch (settings.suggestMode) {
+                  'best' => t('Sarjan kirjauksessa näkyy paras sarja 6 viikon ajalta ja ohjelman tavoite.'),
+                  'off' => t(
+                    'Sarjan kirjauksessa ei näy tietokorttia; paino alkaa edellisen kerran parhaasta sarjasta.',
+                  ),
+                  _ => t('Tavoite, ehdotettu työsarja ja edellisen kerran paras sarja.'),
+                }, style: sub),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: ChoiceCards<String>(
+                  key: const ValueKey('suggestMode'),
+                  value: settings.suggestMode,
+                  onChanged: settings.setSuggestMode,
+                  choices: [
+                    for (final (v, l, icon) in [
+                      ('suggest', t('Ehdotus'), (Icons.auto_awesome, yellowText(context))),
+                      ('best', t('Paras 6 vk'), (Icons.emoji_events_outlined, redText(context))),
+                      ('off', t('Pois'), (Icons.visibility_off_outlined, cs.onSurfaceVariant)),
+                    ])
+                      Choice(v, l, IconArt([icon])),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              SwitchListTile(
+                secondary: bigText(context) ? null : IconTile(Icons.lightbulb_outline, yellowText(context), size: 38),
+                title: RowTitle(t('Vinkit ja edistyminen')),
+                subtitle: Text(t('Edistyminen etusivulla ja kevennysviikon ehdotukset.'), style: sub),
+                value: settings.tips,
+                onChanged: settings.setTips,
+              ),
+              if (settings.tips) ...[
+                SettingHead(Icons.trending_down, greenText(context), t('Ehdota kevennystä (viikon välein)')),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ChoiceCards<int>(
+                    value: settings.deloadEvery,
+                    onChanged: settings.setDeloadEvery,
+                    choices: [
+                      for (final n in const [4, 5, 6, 8]) Choice(n, '$n', WeeksArt(n)),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+            ],
+            if (group == SettingsGroup.rest) ...[
+              SwitchListTile(
+                secondary: bigText(context) ? null : IconTile(Icons.timer_outlined, blueText(context), size: 38),
+                title: RowTitle(t('Palautusajastin')),
+                subtitle: Text(
+                  t(
+                    'Sarjan tallennus käynnistää palautuksen: raskaissa ja lähellä maksimia pidempi, kevennysviikolla lyhyempi. Ohjelman liikkeillä ohjelman tauko.',
+                  ),
+                  style: sub,
+                ),
+                value: settings.restTimer,
+                onChanged: (v) async {
+                  settings.setRestTimer(v);
+                  // Ilmoitus näkyy ja soi myös näytön ollessa pois päältä tai toisessa sovelluksessa.
+                  if (v && RestTimer.native) {
+                    RestTimer.notificationsOk = (await Permission.notification.request()).isGranted;
+                  }
+                },
+              ),
+              // Kahden kiellon jälkeen Android ei enää kysy ilmoituslupaa: kerrotaan se tässä (yötesti 20.11., käyttäjä).
+              if (RestTimer.native && !isDemo && (settings.restTimer || settings.ongoingNote))
+                const NotificationsBlockedTile(),
+              if (settings.restTimer && !isDemo) ...[
+                // Kuuntele-painike otsikkoriville: neljä ääntä saa koko leveyden (saameksi "Doarggistus"
+                // kutistui kapealla puhelimella lukukelvottomaksi).
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 4, 0),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(t('Ilmoitusääni'), style: sub)),
+                      IconButton(
+                        tooltip: t('Kuuntele'),
+                        visualDensity: VisualDensity.compact,
+                        onPressed: RestTimer.preview,
+                        icon: const Icon(Icons.volume_up_outlined),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ChoiceCards<String>(
+                    value: settings.restSound,
+                    onChanged: (v) {
+                      settings.setRestSound(v);
+                      RestTimer.preview();
+                    },
+                    choices: [
+                      for (final (v, l, icon) in [
+                        ('pling', 'Pling', (Icons.music_note, blueText(context))),
+                        ('boop', 'Boop', (Icons.graphic_eq, greenText(context))),
+                        ('chime', t('Kello'), (Icons.notifications_active_outlined, yellowText(context))),
+                        ('none', t('Värinä'), (Icons.vibration, cs.onSurfaceVariant)),
+                      ])
+                        Choice(v, l, IconArt([icon])),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const _RestTimes(),
+              ],
+              if (!isDemo && Platform.isAndroid)
+                SwitchListTile(
+                  secondary: bigText(context)
+                      ? null
+                      : IconTile(Icons.notifications_outlined, redText(context), size: 38),
+                  title: RowTitle(t('Ilmoitus käynnissä olevasta treenistä')),
+                  subtitle: Text(
+                    t('Pudotusvalikossa näkyy esim. "Salitreeni käynnissä" ja kulunut aika, kunnes treeni on valmis.'),
+                    style: sub,
+                  ),
+                  value: settings.ongoingNote,
+                  onChanged: settings.setOngoingNote,
+                ),
+            ],
+            if (group == SettingsGroup.body) ...[
+              _cap(context, t('Keho')),
+              // Syntymävuosi ja sukupuoli ensimmäisenä (käyttäjä 16.11.): tarkempi maksimisyke ja kalorit.
+              MergeSemantics(
+                child: ListTile(
+                  key: const ValueKey('birthSexSettings'),
+                  leading: IconTile(Icons.cake_outlined, yellowText(context), size: 38),
+                  title: RowTitle(t('Syntymävuosi ja sukupuoli')),
+                  subtitle: Text(
+                    settings.birthYear == null
+                        ? t('Valinnainen: tarkempi maksimisyke ja kalorit')
+                        : [
+                            '${settings.birthYear}',
+                            if (settings.sex != null) settings.sex == 'mies' ? t('mies') : t('nainen'),
+                          ].join(' · '),
+                    style: sub,
+                  ),
+                  trailing: const Icon(Icons.edit_outlined),
+                  onTap: () => askHrProfile(context),
+                ),
+              ),
+              SwitchListTile(
+                secondary: bigText(context)
+                    ? null
+                    : IconTile(Icons.monitor_weight_outlined, blueText(context), size: 38),
+                title: RowTitle(t('Kehonpainon seuranta')),
+                subtitle: Text(
+                  t('Aamupaino kysytään etusivulla kerran päivässä. Painon kehitys ja painoindeksi tilastoissa.'),
+                  style: sub,
+                ),
+                value: settings.bodyTracker,
+                onChanged: settings.setBodyTracker,
+              ),
+              // Etusivun painokortti vain Asetukset → Etusivu -sivulla muiden korttien kanssa (käyttäjä 18.11.).
+              if (settings.bodyTracker)
+                ListTile(
+                  leading: IconTile(Icons.monitor_weight_outlined, blueText(context), size: 38),
+                  title: RowTitle(t('Paino ja pituus')),
+                  subtitle: Text(
+                    settings.body.isEmpty
+                        ? t('Lisää punnitus ja pituus')
+                        : [
+                            if (settings.body.sorted.lastOrNull case final last?) '${fmtNum(last.$2)} kg',
+                            if (settings.body.heightCm != null) '${settings.body.heightCm} cm',
+                          ].join(' · '),
+                    style: sub,
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BodyScreen())),
+                ),
+              _cap(context, t('Syke')),
+              SwitchListTile(
+                secondary: bigText(context) ? null : IconTile(Icons.watch_outlined, greenText(context), size: 38),
+                title: RowTitle(t('Sykemittari ja älykello')),
+                subtitle: Text(
+                  t('Kirjaa kellosta kesto, kalorit sekä keski- ja maksimisyke treeneihin ja liikuntaan.'),
+                  style: sub,
+                ),
+                value: settings.watch,
+                onChanged: settings.setWatch,
+              ),
+              // Omat tiedot sykkeeseen: myös ilman sykevyötä (kellon syke Health Connectista, käyttäjä 15.11.).
+              // Oma semanttinen solmu kuten sykevyörivillä: muuten ruudunlukija luki rivin koko sivun alueena
+              // (testikierros 15.11.: rivin alue [0,286][1080,2595]).
+              MergeSemantics(
+                child: ListTile(
+                  key: const ValueKey('hrProfileSettings'),
+                  leading: IconTile(Icons.favorite_border, redText(context), size: 38),
+                  title: RowTitle(t('Sykealueet ja kalorit')),
+                  subtitle: Text(hrProfileSummary(), style: sub),
+                  trailing: const Icon(Icons.edit_outlined),
+                  onTap: () => askHrProfile(context), // osio kuuntelee asetuksia: rivi päivittyy tallennuksesta
+                ),
+              ),
+              // Sykevyö Bluetoothilla (Android): syke treenin aikana, keskisyke ja maksimi treeniin.
+              if (hr.available)
+                ListenableBuilder(
+                  listenable: hr,
+                  // Oma semanttinen solmu: muuten TalkBack luki rivin koko listan alueena (viereiset kytkimet sen sisällä).
+                  builder: (context, _) => MergeSemantics(
+                    key: const ValueKey('hrTile'),
+                    child: ListTile(
+                      leading: IconTile(Icons.monitor_heart_outlined, redText(context), size: 38),
+                      title: RowTitle(t('Sykevyö')),
+                      subtitle: Text(
+                        hr.name ?? t('Polar H10, Verity Sense, Garmin HRM ym. Bluetoothilla: syke treenin aikana.'),
+                        style: sub,
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HrScreen())),
+                    ),
+                  ),
+                ),
+              // Päivän askeleet Health Connectista (Android; oletus pois): etusivun kortti ja tilastojen välilehti.
+              if (stepsSupported)
+                SwitchListTile(
+                  secondary: bigText(context) ? null : IconTile(Icons.directions_walk, blueText(context), size: 38),
+                  title: RowTitle(t('Päivän askeleet')),
+                  subtitle: Text(
+                    t(
+                      'Askeleet päivittäin Health Connectista (esim. puhelin ja Oura) ilman päällekkäisyyksiä: etusivulla '
+                      'ja tilastoissa. Vain luku; treeneihin ei kosketa.',
+                    ),
+                    style: sub,
+                  ),
+                  value: settings.dailySteps,
+                  onChanged: (v) async {
+                    settings.setDailySteps(v);
+                    if (!v) return;
+                    // Vain askelten lukulupa (ei harjoituksia, sykettä eikä kaloreita).
+                    await dailySteps.requestPermission();
+                  },
+                ),
+              // Vanhemmat askeleet historialuvalla (kun Health Connect tukee sitä).
+              if (stepsSupported && settings.dailySteps) StepsHistoryTile(),
+              // Tehdyn liikunnan lisäys Health Connectista etusivun painikkeesta (Android, kestävyyslajit; oletus pois).
+              if (!isDemo && Platform.isAndroid && settings.sports)
+                SwitchListTile(
+                  secondary: bigText(context) ? null : IconTile(Icons.sync, greenText(context), size: 38),
+                  title: RowTitle(t('Lisää tehty liikunta Health Connectista')),
+                  subtitle: Text(
+                    t(
+                      'Etusivulle painike, josta kellon tai muun sovelluksen Health Connectiin tallentama liikunta '
+                      'lisätään Gievraan: laji, aika, matka, syke, kalorit ja askeleet.',
+                    ),
+                    style: sub,
+                  ),
+                  value: settings.hcImport,
+                  // Lupa heti päälle kytkettäessä kuten askeleissa ja unessa (testi 18.11.: uusi käyttäjä ei saanut
+                  // lupakyselyä lainkaan, koska tarkistus ilman lupaa palauttaa tyhjän eikä painiketta näytetty).
+                  onChanged: (v) async {
+                    settings.setHcImport(v);
+                    if (!v) return;
+                    final ok =
+                        await HealthConnect.status() == 'available' &&
+                        await HealthConnect.request(import: true).catchError((_) => false);
+                    if (!ok && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            t(
+                              'Liikunnan lisäys tarvitsee luvan lukea harjoitukset Health Connectista. Voit antaa sen myöhemmin.',
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    HealthImportButton.refresh();
+                  },
+                ),
+            ],
+            if (group == SettingsGroup.storage) ...[
+              if (!isDemo)
+                FutureBuilder(
+                  future: _rootDir(),
+                  builder: (context, snap) => ListTile(
+                    title: RowTitle(t('Treenikansio (.md)')),
+                    subtitle: Text(
+                      '${snap.data?.path ?? ''}\n${t('Valitse esim. Nextcloud-, Seafile-, ownCloud- tai Drive-synkattu kansio.')}',
+                      style: sub,
+                    ),
+                    isThreeLine: true,
+                    trailing: const Icon(Icons.folder_open),
+                    onTap: () => _pickFolder(context),
+                  ),
+                ),
+              if (settings.folder != null && !isDemo)
+                Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: TextButton(
+                    onPressed: () => changeFolder(context, null),
+                    child: Text(t('Palauta oletuskansio')),
+                  ),
+                ),
+              // Sovelluksen omat kopiot: oletuskansio (Android/data) ei näy puhelimen tiedostonhallinnassa, joten
+              // tallennus ja jakaminen tästä.
+              if (!isDemo) _AutoBackups(),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -1858,7 +1847,7 @@ Future<void> showPauseDialog(BuildContext context, {Pause? edit}) async {
                         key: ValueKey('pause_$v'),
                         color: reason == v
                             ? Sami.yellow.withValues(alpha: .22)
-                            : Theme.of(ctx).colorScheme.surfaceContainerHighest,
+                            : Theme.of(ctx).colorScheme.surfaceContainerHigh,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                           side: BorderSide(color: reason == v ? yellowText(ctx) : Colors.transparent, width: 1.5),
@@ -1895,7 +1884,7 @@ Future<void> showPauseDialog(BuildContext context, {Pause? edit}) async {
               const SizedBox(height: 12),
               // Päivät kahtena samanlaisena rivinä yhdessä kehyksessä: nimi vasemmalla, päivä oikealla.
               Material(
-                color: Theme.of(ctx).colorScheme.surfaceContainerHighest,
+                color: Theme.of(ctx).colorScheme.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(14),
                 clipBehavior: Clip.antiAlias,
                 child: Column(
@@ -2231,7 +2220,7 @@ class _NotificationsBlockedTileState extends State<NotificationsBlockedTile> wit
     final cs = Theme.of(context).colorScheme;
     return ListTile(
       key: const ValueKey('notificationsBlocked'),
-      leading: Icon(Icons.notifications_off_outlined, color: cs.error),
+      leading: IconTile(Icons.notifications_off_outlined, cs.error, size: 38),
       title: Text(t('Ilmoitukset estetty')),
       subtitle: Text(
         t(
@@ -2242,28 +2231,4 @@ class _NotificationsBlockedTileState extends State<NotificationsBlockedTile> wit
       onTap: _fix,
     );
   }
-}
-
-/// Valintapainikkeen nimi: yhdellä rivillä, jos mahtuu [width]:iin, muuten kahdella rivillä välilyönnin kohdalta,
-/// joka tasaa rivit parhaiten (ei koskaan keskeltä sanaa).
-String segmentLines(BuildContext context, String label, double width) {
-  final style = Theme.of(context).textTheme.labelLarge;
-  final scaler = MediaQuery.textScalerOf(context);
-  double w(String s) => (TextPainter(
-    text: TextSpan(text: s, style: style),
-    textDirection: TextDirection.ltr,
-    textScaler: scaler,
-  )..layout()).width;
-  if (!label.contains(' ') || w(label) <= width) return label;
-  var best = label;
-  var bestW = double.infinity;
-  for (var i = label.indexOf(' '); i >= 0; i = label.indexOf(' ', i + 1)) {
-    final a = label.substring(0, i), b = label.substring(i + 1);
-    final m = math.max(w(a), w(b));
-    if (m < bestW) {
-      bestW = m;
-      best = '$a\n$b';
-    }
-  }
-  return best;
 }

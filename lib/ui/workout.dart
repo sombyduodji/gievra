@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../rest.dart';
+import 'choice_cards.dart';
 import 'orientation_lock.dart';
 import '../app_state.dart';
 import '../injuries.dart' show injuryAdjusted;
@@ -40,6 +41,7 @@ import '../gps_filter.dart' show TrackPoint;
 import '../heart_rate.dart' show hr, applyHeartRate, activeKcal, hrProfile;
 import '../l10n.dart';
 import '../time_zone.dart';
+import 'landscape.dart';
 
 /// Käynnissä oleva / muokattava treeni. Tallentuu automaattisesti jokaisen muutoksen jälkeen.
 class WorkoutScreen extends StatefulWidget {
@@ -683,12 +685,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
           children: [
             Row(
               children: [
-                Icon(Icons.link, size: 18, color: cs.primary),
+                Icon(Icons.link, size: 18, color: redText(context)),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     g.length > 2 ? t('Kiertoharjoittelu {0}', [label]) : t('Supersarja {0}', [label]),
-                    style: TextStyle(fontWeight: FontWeight.w700, color: cs.primary),
+                    style: TextStyle(fontWeight: FontWeight.w700, color: redText(context)),
                   ),
                 ),
                 Text(
@@ -744,7 +746,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                             if (finished)
                               Icon(Icons.check_circle, color: greenText(context), size: 20)
                             else if (next)
-                              Text(t('seuraava ›'), style: TextStyle(fontSize: 12, color: cs.primary)),
+                              Text(t('seuraava ›'), style: TextStyle(fontSize: 12, color: redText(context))),
                           ],
                         ),
                       ),
@@ -786,22 +788,26 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             ),
             if (group == null)
               ListTile(
-                leading: const Icon(Icons.link),
+                leading: IconTile(Icons.link, blueText(context), size: 38),
                 title: Text(t('Lisää supersarjaan')),
                 onTap: () => Navigator.pop(ctx, 'superset'),
               )
             else
               ListTile(
-                leading: const Icon(Icons.link_off),
+                leading: IconTile(Icons.link_off, yellowText(context), size: 38),
                 title: Text(t('Pura supersarja')),
                 onTap: () => Navigator.pop(ctx, 'unlink'),
               ),
             ListTile(
-              leading: Icon(Icons.delete_outline, color: Theme.of(ctx).colorScheme.error),
+              leading: IconTile(Icons.delete_outline, redText(context), size: 38),
               title: Text(t('Poista tästä treenistä'), style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
               onTap: () => Navigator.pop(ctx, 'delete'),
             ),
-            ListTile(leading: const Icon(Icons.close), title: Text(t('Peruuta')), onTap: () => Navigator.pop(ctx)),
+            ListTile(
+              leading: IconTile(Icons.close, Theme.of(ctx).colorScheme.onSurfaceVariant, size: 38),
+              title: Text(t('Peruuta')),
+              onTap: () => Navigator.pop(ctx),
+            ),
           ],
         ),
       ),
@@ -927,7 +933,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                   for (final g in w.supersets)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.link),
+                      leading: IconTile(Icons.link, blueText(context), size: 38),
                       title: Text(g.map(exerciseLabel).join(' → ')),
                       trailing: IconButton(
                         tooltip: t('Pura supersarja'),
@@ -956,7 +962,14 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
               ),
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t('Valmis'))),
+              TextButton(
+                onPressed: () {
+                  // Valitut talteen myös ilman Yhdistä-painiketta: ennen valinta katosi hiljaa (30.12.).
+                  if (picked.length >= 2) w.supersets.add([...picked]);
+                  Navigator.pop(ctx);
+                },
+                child: Text(t('Valmis')),
+              ),
               if (picked.length >= 2)
                 FilledButton(
                   onPressed: () => set(() {
@@ -1028,7 +1041,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                   ),
               ],
             ),
-      appBar: AppBar(
+      appBar: LandscapeBar(
+        tint: Sami.red,
         // Otsikko ja päivärivi: suurella tekstillä (Asetukset → Tekstin koko) korkeampi palkki.
         toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight).clamp(kToolbarHeight, 80),
         title: GestureDetector(
@@ -1046,7 +1060,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                       : _live && _elapsed != null
                       ? ' · ⏱ ${fmtDuration(_elapsed!)}'
                       : ''}',
-                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Landscape.ink(context)),
                 ),
               ),
             ],
@@ -1062,12 +1076,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
               _ => _deleteWorkout(),
             },
             itemBuilder: (_) => [
-              PopupMenuItem(value: 'share', child: Text(t('Jaa'))),
-              PopupMenuItem(value: 'rename', child: Text(t('Nimeä treeni'))),
-              PopupMenuItem(value: 'superset', child: Text(t('Supersarjat'))),
+              menuRow(context, 'share', Icons.share_outlined, t('Jaa')),
+              menuRow(context, 'rename', Icons.edit_outlined, t('Nimeä treeni')),
+              menuRow(context, 'superset', Icons.link, t('Supersarjat')),
               // Kellon tiedot päällä: kesto muutetaan Kellon tiedot -ruudusta (sama arvo).
-              if (!settings.watch) PopupMenuItem(value: 'duration', child: Text(t('Muokkaa kestoa'))),
-              PopupMenuItem(value: 'delete', child: Text(t('Poista treeni'))),
+              if (!settings.watch) menuRow(context, 'duration', Icons.timer_outlined, t('Muokkaa kestoa')),
+              menuRow(context, 'delete', Icons.delete_outline, t('Poista treeni'), danger: true),
             ],
           ),
           // Valmis-painike vain listan lopussa (vihreä "Treeni valmis!"), ei yläpalkissa.
@@ -1077,7 +1091,6 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
         children: _guard([
-          const SamiBand(height: 4, pattern: false),
           PauseReminder(day: w.date),
           const InjuryReminder(),
           // Sykevyö: iso syke, alue ja minikäyrä treenin ajan.
@@ -1110,12 +1123,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             ),
           if (done.isEmpty && widget.planDay == null)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 48),
-              child: Text(
-                t('Ei vielä liikkeitä.'),
-                textAlign: TextAlign.center,
-                style: TextStyle(color: cs.onSurfaceVariant),
-              ),
+              padding: const EdgeInsets.only(top: 12),
+              child: EmptyCard(Icons.fitness_center, redText(context), t('Ei vielä liikkeitä.')),
             ),
           ..._items(done, cs),
           // Liikkeen lisäys listan perässä (alareuna on Treeni valmis -painikkeelle).
@@ -1360,10 +1369,7 @@ class _SavedScreenState extends State<SavedScreen> {
     final shown = _showAllMoves ? moves : moves.take(3).toList();
     final name = gym ? trName(w.title) : sportName(w.activity!);
     return Scaffold(
-      appBar: AppBar(
-        title: BarTitle(Text(t('Treeni valmis!'))),
-        bottom: const PreferredSize(preferredSize: Size.fromHeight(4), child: SamiBand(height: 4, pattern: false)),
-      ),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Treeni valmis!')))),
       bottomNavigationBar: SafeArea(
         top: false,
         child: Padding(
@@ -1718,7 +1724,7 @@ class _SavedScreenState extends State<SavedScreen> {
     ].join(' · ');
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: LandscapeBar(
         title: BarTitle(
           Text(
             widget.history
@@ -1726,8 +1732,6 @@ class _SavedScreenState extends State<SavedScreen> {
                 : t('Treeni valmis!'),
           ),
         ),
-        // Ohut saamen nauha otsikon alla kuten muissa näkymissä (ennen paksu siksak sisällön alussa).
-        bottom: const PreferredSize(preferredSize: Size.fromHeight(4), child: SamiBand(height: 4, pattern: false)),
       ),
       // Toiminnot alareunassa: pienet linkit ja yksi pääpainike.
       bottomNavigationBar: SafeArea(
@@ -1877,7 +1881,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   child: ListTile(
                     key: const ValueKey('fetchWatch'),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    leading: Icon(Icons.favorite_border, color: yellowText(context)),
+                    leading: IconTile(Icons.favorite_border, redText(context), size: 38),
                     title: Text(t('Hae kellon tiedot')),
                     subtitle: Text(t('Kalorit ja syke Health Connectista tai käsin'), style: sub),
                     trailing: Icon(Icons.chevron_right, color: yellowText(context)),
@@ -1978,7 +1982,7 @@ class _SavedScreenState extends State<SavedScreen> {
                     : null,
                 trailing: Text(
                   feel == null ? t('Valitse') : t('Muuta'),
-                  style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
+                  style: TextStyle(color: redText(context), fontWeight: FontWeight.w600),
                 ),
                 onTap: _changeFeeling,
               ),
@@ -1993,7 +1997,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 child: ListTile(
                   key: const ValueKey('summaryNotes'),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  leading: Icon(Icons.notes, color: cs.onSurfaceVariant),
+                  leading: IconTile(Icons.notes, blueText(context), size: 38),
                   title: Text(t('Muistiinpanot'), style: sub),
                   subtitle: Text(
                     workout.notes.trim(),
@@ -2044,7 +2048,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   child: ListTile(
                     key: const ValueKey('fetchWatch'),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    leading: Icon(Icons.favorite_border, color: yellowText(context)),
+                    leading: IconTile(Icons.favorite_border, redText(context), size: 38),
                     title: Text(t('Hae kellon tiedot')),
                     subtitle: Text(t('Kalorit ja syke Health Connectista tai käsin'), style: sub),
                     trailing: Icon(Icons.chevron_right, color: yellowText(context)),
@@ -2093,7 +2097,7 @@ class _SavedScreenState extends State<SavedScreen> {
                     : null,
                 trailing: Text(
                   feel == null ? t('Valitse') : t('Muuta'),
-                  style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
+                  style: TextStyle(color: redText(context), fontWeight: FontWeight.w600),
                 ),
                 onTap: _changeFeeling,
               ),

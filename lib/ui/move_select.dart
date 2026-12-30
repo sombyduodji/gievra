@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../exercises.dart';
 import '../program.dart';
 import '../program_edit.dart';
-import '../theme.dart';
 import '../l10n.dart';
 import 'widgets.dart';
+import 'landscape.dart';
 
 /// Liikkeiden monivalinta ohjelman pohjaksi: haku, kategoriat, valitut ylhäällä.
 class MoveSelectScreen extends StatefulWidget {
@@ -25,14 +25,13 @@ class _MoveSelectScreenState extends State<MoveSelectScreen> {
     final cs = Theme.of(context).colorScheme;
     final cats = allExercises();
     return Scaffold(
-      appBar: AppBar(
+      appBar: LandscapeBar(
         title: BarTitle(Text(t('Valitse liikkeet ({0})', [_sel.length]))),
         actions: [TextButton(onPressed: () => Navigator.pop(context, _sel), child: Text(t('Valmis')))],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: [
-          const SamiBand(height: 4, pattern: false),
           const SizedBox(height: 10),
           Text(
             t(
@@ -96,15 +95,21 @@ class _MoveSelectScreenState extends State<MoveSelectScreen> {
                   style: TextStyle(fontSize: 12, letterSpacing: .6, color: cs.onSurfaceVariant),
                 ),
               ),
-              for (final x in c.value.where((x) => matchesSearch(x, _q)))
-                CheckboxListTile(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  value: _sel.contains(x),
-                  title: ExName(x),
-                  subtitle: slotOf(x).isEmpty ? null : Text(slotName(slotOf(x)), style: const TextStyle(fontSize: 11)),
-                  onChanged: (v) => setState(() => v == true ? _sel.add(x) : _sel.remove(x)),
-                ),
+              CardGroup(
+                children: [
+                  for (final x in c.value.where((x) => matchesSearch(x, _q)))
+                    CheckboxListTile(
+                      dense: true,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                      value: _sel.contains(x),
+                      title: ExName(x),
+                      subtitle: slotOf(x).isEmpty
+                          ? null
+                          : Text(slotName(slotOf(x)), style: const TextStyle(fontSize: 11)),
+                      onChanged: (v) => setState(() => v == true ? _sel.add(x) : _sel.remove(x)),
+                    ),
+                ],
+              ),
             ],
         ],
       ),

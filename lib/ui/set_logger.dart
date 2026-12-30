@@ -11,9 +11,6 @@ import '../progression.dart';
 import '../injuries.dart';
 import '../program.dart';
 import '../exercises.dart';
-import '../anim/cue_lang.dart';
-import '../anim/figure.dart';
-import '../anim/motions.dart';
 import '../theme.dart';
 import 'widgets.dart';
 import '../l10n.dart';
@@ -23,6 +20,8 @@ import 'plate_sheet.dart';
 import 'hr_ui.dart' show HrLiveStrip;
 import 'percent_sheet.dart';
 import '../plates.dart';
+import 'exercise_guide.dart';
+import 'landscape.dart';
 
 /// Sarjojen kirjaus yhdelle liikkeelle.
 class SetLoggerScreen extends StatefulWidget {
@@ -149,6 +148,8 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
   /// kirjaukseen: sarja tallennetaan vastaamalla, jäikö varaa.
   Future<void> _markDone() async {
     if (rest.justClosed) return; // palkki sulkeutui juuri sormen alta
+    // Viimeisen sarjan tuplanapautus: "Liike valmis" tulee tallennuspainikkeiden paikalle.
+    if (_lastSave != null && DateTime.now().difference(_lastSave!).abs() < SetLoggerScreen.repeatGuard) return;
     if (_edited || e.sets.isEmpty) {
       // OK palaa kirjaukseen; "Merkitse silti" ei jätä umpikujaa (esim. vahingossa painettu + ja −).
       final anyway = await showDialog<bool>(
@@ -355,62 +356,16 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     showDragHandle: true,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setSheet) {
-        final cs = Theme.of(ctx).colorScheme;
-        final sub = TextStyle(fontSize: 11, color: cs.onSurfaceVariant);
-        final motion = exerciseMotions[e.name];
-        final cues = cuesFor(e.name);
+        final guide = hasExerciseGuide(e.name);
         return DraggableScrollableSheet(
           expand: false,
-          initialChildSize: motion != null || cues.isNotEmpty ? .75 : .35,
+          initialChildSize: guide ? .75 : .35,
           maxChildSize: .95,
           builder: (_, scroll) => ListView(
             controller: scroll,
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
             children: [
-              if (motion != null || cues.isNotEmpty) ...[
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(t('Näin teet'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                    ),
-                    // Joustava: suurella tekstillä (2,0) rivi ylitti reunan 26 px (yötesti 22.11.).
-                    Flexible(
-                      child: Text(t('Kokeellinen ohje'), style: sub, textAlign: TextAlign.end),
-                    ),
-                  ],
-                ),
-                if (motion != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Center(child: FigureAnimation(motion: motion, size: 200)),
-                  ),
-                if (cues.isNotEmpty)
-                  LangNotice(
-                    t('Saamenkieliset vinkit on tarkistettu vain kielityökaluilla, ei natiivipuhujalla.'),
-                    show: isSami && healthTextLang == 'se',
-                  ),
-                for (final c in cues)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('•  ', style: TextStyle(color: yellowText(ctx))),
-                        Expanded(child: Text(c, style: const TextStyle(fontSize: 13))),
-                      ],
-                    ),
-                  ),
-                const SizedBox(height: 10),
-                Text(
-                  t(
-                    '⚠️ Kokeellinen: animaatio ja vinkit ovat suuntaa antavia eikä niitä ole vielä tarkistanut '
-                    'ammattilainen. Varmista oikea tekniikka valmentajalta tai fysioterapeutilta ennen kuin '
-                    'nostat raskaita painoja. Jos ohje näyttää oudolta, kerro siitä: Lisää → Ilmoita ongelmasta.',
-                  ),
-                  style: sub,
-                ),
-                const Divider(height: 28),
-              ],
+              if (guide) ...[ExerciseGuideContent(e.name), const Divider(height: 28)],
               Text(
                 t('Miten {0} mitataan?', [exerciseLabel(e.name)]),
                 style: const TextStyle(fontWeight: FontWeight.w700),
@@ -685,13 +640,13 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
 
   /// Yksi napautus tallentaa sarjan ja vastauksen "jäikö varaa" (null = ei merkitty).
   Future<void> _saveSet([int? rir, bool warmup = false]) async {
-    _extra = false; // lisäsarjan kortti sulkeutuu tallennuksen jälkeen
     if (rest.justClosed) return; // palkki sulkeutui juuri sormen alta
     // Vahinkotuplanapautus (hikinen sormi, napautus kahteen kertaan) ei tallenna samaa sarjaa kahdesti.
     final now = DateTime.now();
     if (_lastSave != null && now.difference(_lastSave!).abs() < SetLoggerScreen.repeatGuard) return;
     _lastSave = now;
     setState(() {
+      _extra = false; // lisäsarjan kortti sulkeutuu tallennuksen jälkeen
       _edited = false;
       _kgEdited = false;
       if (warmup) {
@@ -839,6 +794,62 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     );
   }
 
+  /// Tallennuspainikkeet näytön alareunassa peukalon ulottuvilla (uusi ilme 30.12.); matalalla näytöllä (vaaka, jaettu
+  /// näyttö) kortissa, jottei alapalkki vie kirjauksen tilaa.
+  bool get _saveBelow => MediaQuery.sizeOf(context).height >= 560;
+
+  List<Widget> _saveButtons(ColorScheme cs) => [
+    if (_kind == amrapSet)
+      FilledButton(
+        style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 18)),
+        onPressed: () => _saveSet(0),
+        child: Text(t('Tallenna AMRAP-sarja'), style: const TextStyle(fontSize: 15)),
+      )
+    else ...[
+      // Tallennus = vastaus kysymykseen "jäikö varaa?". Yksi napautus, ei kirjoittamista.
+      Text(
+        t('Tallenna sarja – {0}{1}', [
+          reserveWords(_m).question[0].toLowerCase(),
+          reserveWords(_m).question.substring(1),
+        ]),
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+      ),
+      const SizedBox(height: 6),
+      // Samankorkuiset painikkeet myös, kun yksi teksti pienenee (IntrinsicHeight + stretch).
+      IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (v, label) in reserveWords(_m).answers) ...[
+              if (v != 0) const SizedBox(width: 8),
+              Expanded(
+                // Suuri järjestelmän fontti: teksti pienenee yhdelle riville keskelle, painikkeet pysyvät
+                // samankorkuisina (ennen "Ii veaháge" rivittyi vasempaan reunaan ja painike kasvoi).
+                child: FilledButton(
+                  style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8)),
+                  onPressed: () => _saveSet(v),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      // TalkBack (20.11.): "Tallenna sarja: Ei yhtään" (ennen pelkkä "Ei yhtään").
+                      semanticsLabel: t('Tallenna sarja: {0}', [label]),
+                      maxLines: 1,
+                      softWrap: false,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 15),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ],
+  ];
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -846,7 +857,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     return Scaffold(
       // Palautusajastin kiinteänä alapalkkina: ei siirrä painikkeita sormen alta. Kun suunnitellut sarjat on tehty,
       // alimpana läpinäkyvä vihreä "✓ Liike valmis" (vain tämä liike; treeni jatkuu).
-      bottomNavigationBar: _allDone
+      bottomNavigationBar: _allDone && !(_extra && _saveBelow)
           ? Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -891,8 +902,35 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
                 ),
               ],
             )
-          : const RestBanner(),
-      appBar: AppBar(
+          : !_saveBelow
+          ? const RestBanner()
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                MediaQuery.removePadding(context: context, removeBottom: true, child: const RestBanner()),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: cs.surfaceContainerLow,
+                    border: Border(top: BorderSide(color: cs.outlineVariant.withValues(alpha: .6))),
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      key: const ValueKey('saveBar'),
+                      padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: _saveButtons(cs),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+      appBar: LandscapeBar(
+        tint: Sami.red,
         title: BarExName(e.name),
         actions: [
           // Prosenttilaskuri painoliikkeissä (napautus valitsee painon).
@@ -910,9 +948,9 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
+        // Alhaalla väliä: Merkitse liike valmiiksi ei jää kiinni tallennuspainikkeisiin (ei vahinkonapautusta).
+        padding: EdgeInsets.fromLTRB(18, 0, 18, _saveBelow ? 88 : 32),
         children: [
-          const SamiBand(height: 4, pattern: false),
           // Sykevyö: syke ja alue myös sarjan aikana.
           const HrLiveStrip(),
           const SizedBox(height: 12),
@@ -929,7 +967,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
                   children: [
                     TextSpan(
                       text: g.length > 2 ? t('Kiertoharjoittelu: ') : t('Supersarja: '),
-                      style: TextStyle(fontWeight: FontWeight.w700, color: cs.primary),
+                      style: TextStyle(fontWeight: FontWeight.w700, color: redText(context)),
                     ),
                     for (var i = 0; i < g.length; i++) ...[
                       if (i > 0) const TextSpan(text: ' → '),
@@ -973,7 +1011,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
           // Ohjelma ei muutu; valinta koskee vain tätä treeniä.
           if (_inj.flagged && e.workSets.isEmpty)
             Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.symmetric(vertical: 8),
               child: Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -1136,69 +1174,19 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
                         ),
                       const SizedBox(height: 12),
                     ],
-                    if (_kind == amrapSet)
-                      FilledButton(
-                        style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 18)),
-                        onPressed: () => _saveSet(0),
-                        child: Text(t('Tallenna AMRAP-sarja'), style: const TextStyle(fontSize: 15)),
-                      )
-                    else ...[
-                      // Oma lämmittely (käyttäjä 17.11.: uudessa liikkeessä ei ole valmista lämmittelyä, ja kolme
-                      // kevyttä sarjaa täytti tavoitteen): näkyy, kunnes liikkeen ensimmäinen työsarja on tehty.
-                      if (_manualWarmup) ...[
-                        OutlinedButton.icon(
-                          key: const ValueKey('saveWarmupSet'),
-                          style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
-                          onPressed: () => _saveSet(null, true),
-                          icon: const Icon(Icons.local_fire_department_outlined, size: 20),
-                          label: Text(t('Tallenna lämmittelysarjana')),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
-                      // Tallennus = vastaus kysymykseen "jäikö varaa?". Yksi napautus, ei kirjoittamista.
-                      Text(
-                        t('Tallenna sarja – {0}{1}', [
-                          reserveWords(_m).question[0].toLowerCase(),
-                          reserveWords(_m).question.substring(1),
-                        ]),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+                    // Oma lämmittely (käyttäjä 17.11.: uudessa liikkeessä ei ole valmista lämmittelyä, ja kolme
+                    // kevyttä sarjaa täytti tavoitteen): näkyy, kunnes liikkeen ensimmäinen työsarja on tehty.
+                    if (_manualWarmup && _kind != amrapSet) ...[
+                      OutlinedButton.icon(
+                        key: const ValueKey('saveWarmupSet'),
+                        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
+                        onPressed: () => _saveSet(null, true),
+                        icon: const Icon(Icons.local_fire_department_outlined, size: 20),
+                        label: Text(t('Tallenna lämmittelysarjana')),
                       ),
-                      const SizedBox(height: 6),
-                      // Samankorkuiset painikkeet myös, kun yksi teksti pienenee (IntrinsicHeight + stretch).
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (final (v, label) in reserveWords(_m).answers) ...[
-                              if (v != 0) const SizedBox(width: 8),
-                              Expanded(
-                                // Suuri järjestelmän fontti: teksti pienenee yhdelle riville keskelle, painikkeet pysyvät
-                                // samankorkuisina (ennen "Ii veaháge" rivittyi vasempaan reunaan ja painike kasvoi).
-                                child: FilledButton(
-                                  style: FilledButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
-                                  ),
-                                  onPressed: () => _saveSet(v),
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      label,
-                                      // TalkBack (20.11.): "Tallenna sarja: Ei yhtään" (ennen pelkkä "Ei yhtään").
-                                      semanticsLabel: t('Tallenna sarja: {0}', [label]),
-                                      maxLines: 1,
-                                      softWrap: false,
-                                      textAlign: TextAlign.center,
-                                      style: const TextStyle(fontSize: 15),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
+                      if (!_saveBelow) const SizedBox(height: 12),
                     ],
+                    if (!_saveBelow) ..._saveButtons(cs),
                   ],
                 ],
               ),
@@ -1306,7 +1294,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
               ),
             ),
           // Ennen suunniteltujen sarjojen loppua: aina näkyvä Merkitse liike valmiiksi (lopetus 1–2 sarjan jälkeenkin).
-          if (!_allDone) ...[
+          if (!_allDone || (_extra && _saveBelow)) ...[
             const SizedBox(height: 14),
             // Ohuempi reunapainike listan lopussa: löytyy viimeisen sarjan jälkeen, mutta ei osu vahingossa.
             OutlinedButton.icon(

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:treenipaivakirja/app_state.dart';
+import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/models.dart';
 import 'package:treenipaivakirja/ongoing.dart';
 import 'package:treenipaivakirja/rest.dart';
@@ -90,6 +91,13 @@ void main() {
     expect(l['line'], '3,24 km · 6:10 /km');
     expect(l.containsKey('line2'), isFalse);
     Ongoing.gpsLine = null;
+  });
+
+  test('Elävä ilmoitus: liikkeen nimi valitulla kielellä (ennen aina suomeksi, 30.12.)', () {
+    final old = nameMode;
+    addTearDown(() => nameMode = old);
+    nameMode = 'en';
+    expect(Ongoing.live([gym()], now)['line'], 'Barbell Squat · 1 sarja');
   });
 
   test('Elävä ilmoitus: palautus käynnissä, sitten "tauko ohi" kunnes seuraava sarja alkaa', () {

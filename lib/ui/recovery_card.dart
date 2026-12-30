@@ -9,6 +9,7 @@ import '../recovery.dart';
 import '../session_compare.dart' show fmtDuration;
 import '../sleep.dart';
 import '../theme.dart';
+import 'landscape.dart';
 import 'home_extras_ui.dart' show NightHrData, NightMetricsCard, hrvHint, nightHrNights;
 import 'sleep_stages_ui.dart';
 import 'tile_trend.dart';
@@ -135,7 +136,7 @@ class RecoveryTilesSettings extends StatelessWidget {
   static Future<void> open(BuildContext context) => Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => Scaffold(
-        appBar: AppBar(title: Text(t('Palautumisen ruudut'))),
+        appBar: LandscapeBar(title: Text(t('Palautumisen ruudut'))),
         body: const RecoveryTilesSettings(),
       ),
     ),
@@ -223,6 +224,7 @@ class RecoveryCard extends StatelessWidget {
         if (!settings.homeCardOn('night')) return const SizedBox.shrink();
         return _shell(
           context,
+          tiles,
           Text(
             sleepData.loading
                 ? t('Haetaan yöarvoja Health Connectista…')
@@ -236,6 +238,7 @@ class RecoveryCard extends StatelessWidget {
           .length;
       return _shell(
         context,
+        tiles,
         LayoutBuilder(
           builder: (context, c) {
             final w = (c.maxWidth - 8) / 2;
@@ -257,25 +260,24 @@ class RecoveryCard extends StatelessWidget {
     },
   );
 
-  Widget _shell(BuildContext context, Widget body) => Card(
-    key: const ValueKey('nightHrCard'),
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 4, 14), // oikealla ruutujen oma reunus
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 10, bottom: 8),
-            child: Semantics(
-              header: true,
-              child: Text(t('Palautuminen'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-            ),
-          ),
-          Padding(padding: const EdgeInsets.only(right: 12), child: body),
-        ],
-      ),
-    ),
-  );
+  /// Suljettuna rivillä kaksi ensimmäistä arvoa, ja ⚠, jos jokin ruutu poikkeaa tavallisesta.
+  Widget _shell(BuildContext context, List<RecTile> tiles, Widget body) {
+    final states = tiles.map((x) => x.state).toSet();
+    return HomeRowCard(
+      key: const ValueKey('nightHrCard'),
+      id: 'recovery',
+      icon: Icons.favorite_border,
+      color: redText(context),
+      title: t('Palautuminen'),
+      summary: tiles.take(2).map((x) => '${x.label} ${x.value}').join(' · '),
+      warn: states.contains(TileState.red)
+          ? redText(context)
+          : states.contains(TileState.yellow)
+          ? yellowText(context)
+          : null,
+      child: body,
+    );
+  }
 }
 
 class _Tile extends StatelessWidget {

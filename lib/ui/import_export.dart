@@ -29,6 +29,7 @@ import 'widgets.dart';
 import '../l10n.dart';
 import '../picker_guard.dart';
 import '../temp_cleanup.dart';
+import 'landscape.dart';
 
 /// Tuonti muista sovelluksista ja oma varmuuskopio (zip .md-tiedostoista).
 class ImportExportScreen extends StatefulWidget {
@@ -688,30 +689,30 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    Widget tile(IconData i, String t, String s, VoidCallback f) => Padding(
+    Widget tile(IconData i, Color tone, String t, String s, VoidCallback f) => Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Card(
         child: ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          leading: Icon(i),
-          title: Text(t),
+          leading: IconTile(i, tone, size: 38),
+          title: Text(t, style: const TextStyle(fontWeight: FontWeight.w600)),
           subtitle: Text(s, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
           onTap: _busy ? null : f,
         ),
       ),
     );
     return Scaffold(
-      appBar: AppBar(title: BarTitle(Text(t('Tuonti, vienti ja varmuuskopio')))),
+      appBar: LandscapeBar(title: BarTitle(Text(t('Tuonti, vienti ja varmuuskopio')))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
         children: [
-          const SamiBand(height: 4, pattern: false),
           // Aina paikallaan (tyhjänä, kun ei käynnissä): listaan lisätty rivi siirtäisi painikkeita, jolloin
           // napautuksen korostus välähtäisi väärässä painikkeessa.
           SizedBox(height: 4, child: _busy ? const LinearProgressIndicator() : null),
           SectionLabel(t('Tuo')),
           tile(
             Icons.file_open_outlined,
+            blueText(context),
             t('Tuo tiedosto'),
             t(
               'Sovellus tunnistaa tiedoston itse: FitNotes (.fitnotes, FitNotes: Asetukset → Varmuuskopio), '
@@ -723,6 +724,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
           if (HealthImportButton.available)
             tile(
               Icons.monitor_heart_outlined,
+              redText(context),
               t('Tuo Health Connectista'),
               t(
                 'Kaikki kellon tai muun sovelluksen Health Connectiin tallentamat harjoitukset kerralla, esim. '
@@ -733,6 +735,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
           SectionLabel(t('Gievran varmuuskopio')),
           tile(
             Icons.archive_outlined,
+            greenText(context),
             t('Vie varmuuskopio (.zip)'),
             t(
               'Kaikki treenit, reitit (.gpx), asetukset, ohjelma, punnitukset, askeleet, uni ja yöarvot sekä tallennetut ohjelmat '
@@ -742,6 +745,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
           ),
           tile(
             Icons.unarchive_outlined,
+            greenText(context),
             t('Palauta varmuuskopiosta (.zip)'),
             t('Tuo treenit zipistä. Olemassa olevia päiviä ei ylikirjoiteta.'),
             _importZip,
@@ -749,12 +753,14 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
           SectionLabel(t('Vie')),
           tile(
             Icons.table_chart_outlined,
+            yellowText(context),
             t('Vie luettavaksi tai taulukkoon (CSV)'),
             t('Valitse, mitä jaetaan ja miltä ajalta. Käyttöliittymän kielellä; ei varmuuskopio.'),
             _exportCsv,
           ),
           tile(
             Icons.science_outlined,
+            yellowText(context),
             t('FitNotes (.fitnotes) – kokeellinen'),
             t('Jos haluat palata FitNotesiin. Palautetaan FitNotesin varmuuskopiotoiminnolla.'),
             _exportFitnotes,

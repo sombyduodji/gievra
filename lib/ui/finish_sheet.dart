@@ -190,7 +190,7 @@ class _FinishSheetState extends State<FinishSheet> {
     ];
     Widget tile(Widget value, String label, {VoidCallback? onTap, bool dashed = false, Key? key}) => Material(
       key: key,
-      color: dashed ? Colors.transparent : cs.surfaceContainerHigh,
+      color: dashed ? Colors.transparent : cs.surfaceContainer,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: dashed ? BorderSide(color: cs.outline, width: 1.5) : BorderSide.none,
@@ -323,7 +323,7 @@ class _FinishSheetState extends State<FinishSheet> {
   }) {
     final cs = Theme.of(context).colorScheme;
     return Material(
-      color: on ? onBg : cs.surfaceContainerHighest,
+      color: on ? onBg : cs.surfaceContainer,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: on ? accent : Colors.transparent, width: 1.5),
@@ -465,7 +465,7 @@ class EffortScale extends StatelessWidget {
                   // Valitsematon harmaana (vain teksti värillinen): ennen kolme värillistä laattaa näyttivät valituilta,
                   // vaikka mitään ei ollut valittu (käyttäjä 14.11.).
                   decoration: BoxDecoration(
-                    color: on ? strong : Theme.of(context).colorScheme.surfaceContainerHighest,
+                    color: on ? strong : Theme.of(context).colorScheme.surfaceContainer,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: on
                         ? const [BoxShadow(color: Color(0x40000000), blurRadius: 14, offset: Offset(0, 6))]
@@ -545,7 +545,7 @@ class FaceRow extends StatelessWidget {
                           shape: BoxShape.circle,
                           color: value == v
                               ? (dark ? const Color(0xFF3A3214) : const Color(0xFFFFF4C2))
-                              : cs.surfaceContainerHighest,
+                              : cs.surfaceContainer,
                           border: value == v ? Border.all(color: Sami.yellow, width: 3) : null,
                         ),
                         child: FittedBox(

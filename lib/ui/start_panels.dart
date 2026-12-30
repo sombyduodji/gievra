@@ -21,6 +21,7 @@ import '../sports.dart';
 import '../theme.dart';
 import '../weekly_activity.dart';
 import 'activity.dart';
+import 'choice_cards.dart';
 import 'finish_sheet.dart' show FaceRow, showHeavySheet;
 import 'hr_ui.dart' show HrEffortRow;
 import 'health_import.dart';
@@ -103,72 +104,41 @@ class StartSplitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final mode = settings.trainMode;
     final gym = mode != 'cardio', act = mode != 'gym';
-    // Vihjeteksti (seuraava päivä / viimeksi tehty laji) pois (käyttäjä 18.11.): paneeli näyttää ne jo valmiiksi
-    // valittuina, ja saameksi isolla fontilla vihje katkesi kesken sanan.
+    // Alarivillä seuraava päivä ja viimeksi tehty laji (etusivu A, käyttäjä 30.12.). Isolla fontilla vain nimi: vihje
+    // katkesi kesken sanan (18.11.).
+    final p = settings.program;
+    final big = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final day = big || p == null || p.plan.isEmpty || settings.activePause != null
+        ? null
+        : suggestDay(p, store.workouts, DateTime.now()).$1.uiName;
     final last = recentSports(store.workouts, 1).firstOrNull;
-    Widget half(String key, Color color, String icon, String title, VoidCallback onTap, BorderRadius r) => Expanded(
-      child: Semantics(
-        button: true,
-        label: title,
-        // excludeSemantics pudottaa lapsen napautustoiminnon: ilman omaa onTapia TalkBack ei voinut painaa.
+    Widget half(String key, bool isGym, IconData icon, String title, String? sub, VoidCallback onTap) => Expanded(
+      child: StartTile(
+        key: ValueKey(key),
+        gym: isGym,
+        icon: icon,
+        title: title,
+        sub: sub,
+        semantics: sub == null ? title : '$title, $sub',
         onTap: onTap,
-        excludeSemantics: true,
-        child: Material(
-          key: ValueKey(key),
-          color: color,
-          borderRadius: r,
-          child: InkWell(
-            borderRadius: r,
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
-              child: Row(
-                children: [
-                  Text(icon, style: const TextStyle(fontSize: 26)),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       ),
     );
-    const r = Radius.circular(18);
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.5,
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (gym)
-              half(
-                'homeStartGym',
-                _gymRed,
-                '🏋️',
-                t('Sali'),
-                () => showGymPanel(context),
-                act ? const BorderRadius.horizontal(left: r) : const BorderRadius.all(r),
-              ),
-            if (gym && act) const SizedBox(width: 3),
+            if (gym) half('homeStartGym', true, Icons.fitness_center, t('Sali'), day, () => showGymPanel(context)),
+            if (gym && act) const SizedBox(width: 10),
             if (act)
               half(
                 'homeStartActivity',
-                _actGreen,
-                sportOf(last?.$1)?.icon ?? '🚶',
+                false,
+                Icons.directions_run,
                 t('Liikunta'),
+                big || last == null ? null : sportName(last.$1),
                 () => showActivityPanel(context),
-                gym ? const BorderRadius.horizontal(right: r) : const BorderRadius.all(r),
               ),
           ],
         ),
@@ -328,10 +298,14 @@ class PeriodCard extends StatelessWidget {
         button: true,
         child: Material(
           key: key,
-          color: on ? cs.surfaceContainerHighest : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
+          color: !on
+              ? Colors.transparent
+              : Theme.of(context).brightness == Brightness.dark
+              ? const Color(0xFF3A4B6D)
+              : cs.surfaceContainer,
+          borderRadius: BorderRadius.circular(11),
           child: InkWell(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(11),
             onTap: tap,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 7),
@@ -354,19 +328,14 @@ class PeriodCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 260),
-            child: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(21)),
-              child: Row(
-                children: [
-                  seg(t('Viikko'), !monthView, () => onMode(false), const ValueKey('periodWeek')),
-                  seg(t('Kuukausi'), monthView, () => onMode(true), const ValueKey('periodMonth')),
-                ],
-              ),
-            ),
+        Container(
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(color: cs.surfaceContainerHigh, borderRadius: BorderRadius.circular(14)),
+          child: Row(
+            children: [
+              seg(t('Viikko'), !monthView, () => onMode(false), const ValueKey('periodWeek')),
+              seg(t('Kuukausi'), monthView, () => onMode(true), const ValueKey('periodMonth')),
+            ],
           ),
         ),
         const SizedBox(height: 4),
@@ -449,8 +418,8 @@ class RingTile extends StatelessWidget {
       child: Column(
         children: [
           SizedBox(
-            width: 66,
-            height: 66,
+            width: 76,
+            height: 76,
             child: CustomPaint(
               painter: _Ring(v, color, color.withValues(alpha: .18)),
               child: Center(
@@ -679,7 +648,7 @@ class _SportTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Material(
-      color: cs.surfaceContainerHighest,
+      color: cs.surfaceContainer,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -728,7 +697,7 @@ class _Row extends StatelessWidget {
       padding: const EdgeInsets.only(top: 6),
       child: Material(
         key: rowKey,
-        color: cs.surfaceContainerHighest,
+        color: cs.surfaceContainer,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
           side: border == null ? BorderSide.none : BorderSide(color: border!, width: 1.5),
@@ -1028,7 +997,7 @@ class _SuggestCard extends StatelessWidget {
       margin: const EdgeInsets.only(top: 6),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
+        color: cs.surfaceContainer,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _gymRed, width: 1.5),
       ),
@@ -1127,7 +1096,7 @@ Future<void> showActivityPanel(BuildContext context) async {
       Widget tile(String v, String l) => Expanded(
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: cs.surfaceContainer, borderRadius: BorderRadius.circular(12)),
           child: Column(
             children: [
               FittedBox(
@@ -1251,7 +1220,7 @@ Future<void> showActivityPanel(BuildContext context) async {
         padding: const EdgeInsets.only(top: 8),
         child: Material(
           key: ValueKey('panelMode_$mode'),
-          color: cs.surfaceContainerHighest,
+          color: cs.surfaceContainer,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
             side: mode == last ? BorderSide(color: greenText(ctx), width: 1.5) : BorderSide.none,

@@ -10,12 +10,15 @@ import '../running.dart' show runBandLabel;
 import '../share_text.dart' show thousands;
 import '../sleep.dart' show sleepData, sleepFirstDays;
 import '../sports.dart';
+import 'choice_cards.dart';
 import 'home_extras_ui.dart' show NightHrData;
 import 'recovery_card.dart' show RecoveryTilesSettings, recoveryTileName;
 import 'run_bands.dart';
 import 'start_panels.dart' show goalLabel;
 import 'tap_guard.dart' show NavTapGuard;
-import 'widgets.dart' show selectedText;
+import 'widgets.dart' show bigText, selectedText;
+import '../theme.dart';
+import 'landscape.dart';
 
 /// Asetukset → Etusivu (käyttäjä 17.11.): omat tavoitteet (0–3) ja valittavat kortit järjestyksessä. Aloitus,
 /// WHO-renkaat ja kalenteri ovat aina näkyvissä.
@@ -89,7 +92,7 @@ class HomeLayoutSettings extends StatelessWidget {
         // Askeltavoite (käyttäjä 17.11.): WHO-rivin askelrengas, kalenterin päivärenkaat ja askelkuvaaja.
         ListTile(
           key: const ValueKey('stepsGoalTile'),
-          leading: const Icon(Icons.directions_walk),
+          leading: IconTile(Icons.directions_walk, blueText(context), size: 38),
           title: Text(t('Askeltavoite')),
           subtitle: Text(t('{0} askelta päivässä', [thousands(settings.stepsGoal)]), style: sub),
           trailing: const Icon(Icons.edit_outlined),
@@ -98,9 +101,11 @@ class HomeLayoutSettings extends StatelessWidget {
             if (v != null) settings.setStepsGoal(v);
           },
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-          child: Semantics(header: true, child: Text(t('Omat tavoitteet'))),
+        SettingHead(
+          Icons.flag_outlined,
+          yellowText(context),
+          t('Omat tavoitteet'),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
@@ -126,7 +131,14 @@ class HomeLayoutSettings extends StatelessWidget {
                         index: i,
                         child: const Padding(padding: EdgeInsets.all(12), child: Icon(Icons.drag_indicator)),
                       )
-                    : Padding(padding: const EdgeInsets.all(12), child: Icon(_goalIcon(g.kind))),
+                    : Padding(
+                        padding: const EdgeInsets.only(left: 12),
+                        child: IconTile(
+                          _goalIcon(g.kind),
+                          g.kind == 'gym' ? redText(context) : greenText(context),
+                          size: 38,
+                        ),
+                      ),
                 title: Text(
                   g.kind == 'pace'
                       ? t('Juoksuvauhdin kehitys')
@@ -153,7 +165,7 @@ class HomeLayoutSettings extends StatelessWidget {
         if (goals.length < 3)
           ListTile(
             key: const ValueKey('goalAdd'),
-            leading: const Icon(Icons.add),
+            leading: IconTile(Icons.add, greenText(context), size: 38),
             title: Text(t('Lisää tavoite')),
             onTap: () async {
               final v = await editGoal(context, null);
@@ -161,9 +173,11 @@ class HomeLayoutSettings extends StatelessWidget {
             },
           ),
         const Divider(height: 24),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-          child: Semantics(header: true, child: Text(t('Kortit'))),
+        SettingHead(
+          Icons.dashboard_customize_outlined,
+          blueText(context),
+          t('Kortit'),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
@@ -184,9 +198,20 @@ class HomeLayoutSettings extends StatelessWidget {
               ListTile(
                 key: ValueKey('homeCard_$id'),
                 contentPadding: const EdgeInsets.only(left: 4, right: 16),
-                leading: ReorderableDragStartListener(
-                  index: i,
-                  child: const Padding(padding: EdgeInsets.all(12), child: Icon(Icons.drag_indicator)),
+                horizontalTitleGap: 12,
+                leading: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ReorderableDragStartListener(
+                      index: i,
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                        child: Icon(Icons.drag_indicator),
+                      ),
+                    ),
+                    // Suurella tekstillä tila nimelle.
+                    if (!bigText(context)) _cardIcon(context, id),
+                  ],
                 ),
                 title: Text(cardTitle(id)),
                 subtitle: Text(cardSub(id), style: sub),
@@ -265,7 +290,7 @@ class HomeLayoutSettings extends StatelessWidget {
               final cur = sleepData.currentApp;
               return ListTile(
                 key: const ValueKey('sleepSource'),
-                leading: const Icon(Icons.watch_outlined),
+                leading: IconTile(Icons.watch_outlined, blueText(context), size: 38),
                 title: Text(t('Unen lähde')),
                 subtitle: Text(
                   settings.sleepApp ?? (cur == null ? t('Automaattinen') : t('Automaattinen ({0})', [cur])),
@@ -283,7 +308,7 @@ class HomeLayoutSettings extends StatelessWidget {
             listenable: sleepData,
             builder: (context, _) => ListTile(
               key: const ValueKey('sleepHistory'),
-              leading: const Icon(Icons.history),
+              leading: IconTile(Icons.history, blueText(context), size: 38),
               title: Text(t('Hae vanhempi unihistoria')),
               subtitle: Text(
                 t(
@@ -454,6 +479,22 @@ Future<void> _setNight(BuildContext context, bool on) async {
   await sleepData.refresh(force: true, from: addDays(dateOnly(DateTime.now()), -(sleepFirstDays - 1)));
 }
 
+/// Kortin kuvake asetuksissa (sama kuin etusivun riveillä).
+Widget _cardIcon(BuildContext context, String id) {
+  final (icon, color) = switch (id) {
+    'next' => (Icons.event_note_outlined, redText(context)),
+    'goals' => (Icons.flag_outlined, yellowText(context)),
+    'streak' => (Icons.local_fire_department_outlined, yellowText(context)),
+    'recovery' => (Icons.favorite_border, redText(context)),
+    'sleep' => (Icons.bedtime_outlined, blueText(context)),
+    'recent' => (Icons.history, blueText(context)),
+    'strength' => (Icons.fitness_center, redText(context)),
+    'running' => (Icons.directions_run, greenText(context)),
+    _ => (Icons.monitor_weight_outlined, blueText(context)),
+  };
+  return IconTile(icon, color, size: 34);
+}
+
 IconData _goalIcon(String kind) => switch (kind) {
   'gym' => Icons.fitness_center,
   'km' => Icons.straighten,
@@ -511,6 +552,9 @@ Future<Goal?> editGoal(BuildContext context, Goal? old) {
                           dense: true,
                           value: k,
                           title: Text(label),
+                          secondary: bigText(context)
+                              ? null
+                              : IconTile(_goalIcon(k), k == 'gym' ? redText(context) : greenText(context), size: 32),
                         ),
                     ],
                   ),
