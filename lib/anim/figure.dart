@@ -557,7 +557,8 @@ class FigurePainter extends CustomPainter {
   bool shouldRepaint(covariant FigurePainter old) => old.t != t || old.m != m || old.body != body;
 }
 
-/// Toistuva animaatio: alku -> loppu -> alku, pehmeä kiihdytys.
+/// Toistuva animaatio: alku -> loppu -> alku, pehmeä kiihdytys. Kun puhelimen "Poista animaatiot" on päällä, alku ja
+/// loppu näkyvät vierekkäin paikallaan.
 class FigureAnimation extends StatefulWidget {
   final Motion motion;
   final double size;
@@ -570,7 +571,19 @@ class _FigureAnimationState extends State<FigureAnimation> with SingleTickerProv
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: Duration(milliseconds: (widget.motion.seconds * 1000).round()),
-  )..repeat(reverse: true);
+  );
+  bool _still = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = MediaQuery.disableAnimationsOf(context);
+    if (_still) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
 
   @override
   void dispose() {
@@ -581,20 +594,32 @@ class _FigureAnimationState extends State<FigureAnimation> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    Widget figure(double t) => CustomPaint(
+      painter: FigurePainter(
+        widget.motion,
+        t,
+        body: cs.onSurface,
+        faint: cs.onSurfaceVariant,
+        floor: cs.outlineVariant,
+      ),
+    );
+    if (_still) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final t in [0.0, 1.0])
+            Flexible(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: widget.size, maxHeight: widget.size),
+                child: AspectRatio(aspectRatio: 1, child: figure(t)),
+              ),
+            ),
+        ],
+      );
+    }
     return SizedBox.square(
       dimension: widget.size,
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (_, _) => CustomPaint(
-          painter: FigurePainter(
-            widget.motion,
-            Curves.easeInOut.transform(_c.value),
-            body: cs.onSurface,
-            faint: cs.onSurfaceVariant,
-            floor: cs.outlineVariant,
-          ),
-        ),
-      ),
+      child: AnimatedBuilder(animation: _c, builder: (_, _) => figure(Curves.easeInOut.transform(_c.value))),
     );
   }
 }

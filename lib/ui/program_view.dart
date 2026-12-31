@@ -914,32 +914,37 @@ class _ItemSheetState extends State<_ItemSheet> {
             ],
           ),
           const SizedBox(height: 18),
-          Row(
+          // Kapealla näytöllä suurella tekstillä Poista omalle rivilleen: ennen se kutistui olemattomaksi (yötesti 31.12.).
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Flexible(
-                child: TextButton.icon(
-                  onPressed: () {
-                    widget.day.items.remove(it);
-                    Navigator.pop(context, true);
-                  },
-                  icon: Icon(Icons.delete_outline, color: cs.error),
-                  label: Text(t('Poista'), style: TextStyle(color: cs.error)),
-                ),
+              TextButton.icon(
+                onPressed: () {
+                  widget.day.items.remove(it);
+                  Navigator.pop(context, true);
+                },
+                icon: Icon(Icons.delete_outline, color: cs.error),
+                label: Text(t('Poista'), style: TextStyle(color: cs.error)),
               ),
-              const Spacer(),
-              // Järjestys ilman vetämistä (ruudunlukija, tarkka siirto): ylös / alas päivän sisällä.
-              IconButton(
-                tooltip: t('Siirrä ylös'),
-                onPressed: widget.day.items.indexOf(it) > 0 ? () => _move(-1) : null,
-                icon: const Icon(Icons.arrow_upward),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Järjestys ilman vetämistä (ruudunlukija, tarkka siirto): ylös / alas päivän sisällä.
+                  IconButton(
+                    tooltip: t('Siirrä ylös'),
+                    onPressed: widget.day.items.indexOf(it) > 0 ? () => _move(-1) : null,
+                    icon: const Icon(Icons.arrow_upward),
+                  ),
+                  IconButton(
+                    tooltip: t('Siirrä alas'),
+                    onPressed: widget.day.items.indexOf(it) < widget.day.items.length - 1 ? () => _move(1) : null,
+                    icon: const Icon(Icons.arrow_downward),
+                  ),
+                  const SizedBox(width: 4),
+                  FilledButton(onPressed: () => Navigator.pop(context, _changed), child: Text(t('Valmis'))),
+                ],
               ),
-              IconButton(
-                tooltip: t('Siirrä alas'),
-                onPressed: widget.day.items.indexOf(it) < widget.day.items.length - 1 ? () => _move(1) : null,
-                icon: const Icon(Icons.arrow_downward),
-              ),
-              const SizedBox(width: 4),
-              FilledButton(onPressed: () => Navigator.pop(context, _changed), child: Text(t('Valmis'))),
             ],
           ),
         ],

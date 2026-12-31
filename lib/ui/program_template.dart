@@ -18,6 +18,7 @@ Future<void> exportTemplate(BuildContext context, Program p) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
+      scrollable: true, // suuri teksti ja näppäimistö (yötesti 31.12.)
       title: Text(t('Tallenna ohjelmapohja')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -180,6 +181,7 @@ Future<bool> askSaveCurrent(BuildContext context) async {
   final r = await showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
+      scrollable: true, // suuri teksti ja näppäimistö (yötesti 31.12.)
       title: Text(t('Tallennetaanko nykyinen ohjelma?')),
       content: Column(
         mainAxisSize: MainAxisSize.min,

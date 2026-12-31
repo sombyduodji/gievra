@@ -22,7 +22,7 @@ const whatsNew = <NewFeature>[
     '0.8',
     Icons.directions_run,
     'Uudet liikeanimaatiot',
-    'Kaikkien liikkeiden animaatiot on tarkistettu, ja monet on piirretty uudelleen. Osa liikkeistä näkyy nyt edestä. Avaa ohje liikkeen sivulla ?-painikkeesta.',
+    'Monen liikkeen animaatio on piirretty uudelleen, ja osa liikkeistä näkyy nyt edestä. Animaatiot ovat suuntaa antavia, eikä ammattilainen ole vielä tarkistanut niitä. Avaa ohje liikkeen sivulla ?-painikkeesta.',
   ),
   NewFeature(
     '0.7.9.4',

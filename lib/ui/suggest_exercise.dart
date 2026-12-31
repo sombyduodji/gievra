@@ -39,6 +39,7 @@ Future<void> maybeSuggestOwnExercises(BuildContext context, Workout w) async {
   final go = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
+      scrollable: true, // suuri teksti ja näppäimistö (yötesti 31.12.)
       title: Text(t('Ehdotetaanko liikettä Gievraan?')),
       content: Column(
         mainAxisSize: MainAxisSize.min,

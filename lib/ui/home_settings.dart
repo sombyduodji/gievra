@@ -643,6 +643,8 @@ Future<int?> editStepsGoal(BuildContext context, int current) {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, set) => AlertDialog(
         title: Text(t('Askeltavoite')),
+        // Vierii: suurella tekstillä ja näppäimistö auki sisältö ylitti ikkunan (yötesti 31.12.).
+        scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

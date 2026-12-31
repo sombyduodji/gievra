@@ -2310,6 +2310,7 @@ class _DurationDialogState extends State<_DurationDialog> {
     String end(TimeOfDay s, int m) =>
         fmtClock(TimeOfDay.fromDateTime(DateTime(2000, 1, 1, s.hour, s.minute).add(Duration(minutes: m))));
     return AlertDialog(
+      scrollable: true, // suuri teksti ja näppäimistö (yötesti 31.12.)
       title: Text(t('Muokkaa kestoa')),
       content: Column(
         mainAxisSize: MainAxisSize.min,

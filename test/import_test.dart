@@ -59,6 +59,27 @@ void main() {
     }
   });
 
+  test('FitNotes: laskettu sarake tai virtuaalitaulu luettavassa taulussa hylätään (CVE-2026-162442)', () async {
+    // Satoja ketjutettuja laskettuja sarakkeita: pelkkä SELECT date voi kaataa SQLiten 3.55.0 prosessia myöten.
+    final chain = [
+      'c0 TEXT',
+      for (var i = 1; i <= 900; i++) '${i == 900 ? 'date' : 'c$i'} AS (abs(c${i - 1})) VIRTUAL',
+    ];
+    for (final (name, sql) in [
+      ('training_log', 'CREATE TABLE training_log(_id INTEGER PRIMARY KEY, ${chain.join(', ')})'),
+      ('Exercise', 'CREATE TABLE Exercise(_id INTEGER PRIMARY KEY, n TEXT, name TEXT AS (lower(n)) STORED)'),
+      ('Measurement', 'CREATE VIRTUAL TABLE Measurement USING fts5(name)'),
+    ]) {
+      final path = makeFitnotesDb(tmp);
+      final db = sqlite3.open(path);
+      db.execute('DROP TABLE $name');
+      db.execute(sql);
+      db.close();
+      await expectLater(readFitnotes(path), throwsFormatException, reason: name);
+      File(path).deleteSync();
+    }
+  });
+
   test('FitNotes: liikkeet suomeksi, ennätykset, kehonpaino, kardio muistiinpanoihin', () async {
     final r = await readFitnotes(makeFitnotesDb(tmp));
     expect(r.workouts.length, 2);

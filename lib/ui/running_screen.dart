@@ -192,7 +192,16 @@ class _WeekBars extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     if (w.km > 0)
-                      Text(fmtNum(w.km.roundToDouble()), style: TextStyle(fontSize: 9, color: cs.onSurfaceVariant)),
+                      // Yhdellä rivillä: suurella tekstillä "13" jakautui kahdelle riville ja ylitti kaavion (yötesti 31.12.).
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          fmtNum(w.km.roundToDouble()),
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(fontSize: 9, color: cs.onSurfaceVariant),
+                        ),
+                      ),
                     Container(
                       height: maxKm <= 0 ? 2 : (w.km / maxKm * 86).clamp(2, 86),
                       decoration: BoxDecoration(

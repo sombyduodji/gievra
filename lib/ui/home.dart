@@ -2260,6 +2260,7 @@ class _PauseBanner extends StatelessWidget {
       onTap: () => showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
+          scrollable: true, // suuri teksti ja näppäimistö (yötesti 31.12.)
           title: Text(title),
           content: Column(
             mainAxisSize: MainAxisSize.min,

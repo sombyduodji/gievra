@@ -37,6 +37,29 @@ void main() {
     );
   }
 
+  for (final (width, scale) in [(320.0, 1.3), (390.0, 1.0)]) {
+    testWidgets('Liikkeen ikkunan Poista mahtuu ja toimii: ${width.round()} dp, teksti $scale', (tester) async {
+      final p = program();
+      await pump(tester, p, () {});
+      await tester.scrollUntilVisible(find.text('Penkkipunnerrus'), 300, scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text('Penkkipunnerrus').first);
+      await tester.pumpAndSettle();
+      // Ikkuna auki: näyttö kapeaksi ja teksti suureksi.
+      tester.view.physicalSize = Size(width, 3000);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpAndSettle();
+      final remove = find.text('Poista');
+      await tester.scrollUntilVisible(remove, 300, scrollable: find.byType(Scrollable).last);
+      // Koko sana yhdellä rivillä.
+      expect(tester.getSize(remove).width, greaterThan(80 * scale));
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(names(p), isNot(contains('Penkkipunnerrus')));
+    });
+  }
+
   testWidgets('Siirrä alas ja ylös liikkeen ikkunasta', (tester) async {
     final p = program();
     var n = 0;

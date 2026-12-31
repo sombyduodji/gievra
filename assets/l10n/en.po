@@ -399,7 +399,7 @@ msgstr "meters"
 msgid "Voimanosto"
 msgstr "Powerlifting"
 
-#: lib/exercises.dart:818 lib/program.dart:353 lib/ui/program_view.dart:1005 lib/program.dart:499 …
+#: lib/exercises.dart:818 lib/program.dart:353 lib/ui/program_view.dart:1010 lib/program.dart:499 …
 msgid "Jalat"
 msgstr "Legs"
 
@@ -423,7 +423,7 @@ msgstr "Arms"
 msgid "Keskivartalo"
 msgstr "Core"
 
-#: lib/exercises.dart:824 lib/ui/home.dart:2597 lib/ui/home_settings.dart:38 lib/ui/stats_screen.dart:1026 …
+#: lib/exercises.dart:824 lib/ui/home.dart:2598 lib/ui/home_settings.dart:38 lib/ui/stats_screen.dart:1026 …
 msgid "Kehonpaino"
 msgstr "Bodyweight"
 
@@ -435,7 +435,7 @@ msgstr "Kettlebell"
 msgid "Kardio"
 msgstr "Cardio"
 
-#: lib/exercises.dart:827 lib/program.dart:348 lib/ui/program_view.dart:1006 lib/program.dart:361 …
+#: lib/exercises.dart:827 lib/program.dart:348 lib/ui/program_view.dart:1011 lib/program.dart:361 …
 msgid "Koko keho"
 msgstr "Full body"
 
@@ -1769,19 +1769,19 @@ msgstr "Foundation with one kettlebell"
 msgid "Heilautus, ylösnousu ja perusliikkeet, sopii aloittajalle"
 msgstr "Swing, get-up and basic exercises, suitable for beginners"
 
-#: lib/program.dart:349 lib/ui/program_view.dart:1001 lib/program.dart:421 lib/program.dart:443 …
+#: lib/program.dart:349 lib/ui/program_view.dart:1006 lib/program.dart:421 lib/program.dart:443 …
 msgid "Ylävartalo"
 msgstr "Upper body"
 
-#: lib/program.dart:350 lib/ui/program_view.dart:1002 lib/program.dart:432 lib/program.dart:454 …
+#: lib/program.dart:350 lib/ui/program_view.dart:1007 lib/program.dart:432 lib/program.dart:454 …
 msgid "Alavartalo"
 msgstr "Lower body"
 
-#: lib/program.dart:351 lib/ui/program_view.dart:1003 lib/program.dart:479 lib/program.dart:512 …
+#: lib/program.dart:351 lib/ui/program_view.dart:1008 lib/program.dart:479 lib/program.dart:512 …
 msgid "Työntö"
 msgstr "Push"
 
-#: lib/program.dart:352 lib/ui/program_view.dart:1004 lib/program.dart:489 lib/program.dart:522 …
+#: lib/program.dart:352 lib/ui/program_view.dart:1009 lib/program.dart:489 lib/program.dart:522 …
 msgid "Veto"
 msgstr "Pull"
 
@@ -2706,7 +2706,7 @@ msgstr "Saturday"
 msgid "Sunnuntain"
 msgstr "Sunday"
 
-#: lib/ui/activity.dart:240 lib/ui/workout.dart:2333 lib/ui/workout.dart:2338
+#: lib/ui/activity.dart:240 lib/ui/workout.dart:2334 lib/ui/workout.dart:2339
 msgid "Aloitusaika"
 msgstr "Start time"
 
@@ -2904,7 +2904,7 @@ msgstr "Stopwatch"
 msgid "Lopeta ajanotto ensin."
 msgstr "Stop timing first."
 
-#: lib/ui/activity.dart:1129 lib/ui/workout.dart:2336
+#: lib/ui/activity.dart:1129 lib/ui/workout.dart:2337
 msgid "ei tiedossa"
 msgstr "not known"
 
@@ -2946,7 +2946,7 @@ msgstr "Start"
 msgid "Aloitus- ja loppuaika tallentuvat; voit korjata ne lopuksi."
 msgstr "Start and end times are saved; you can correct them at the end."
 
-#: lib/ui/activity.dart:1268 lib/ui/new_workout.dart:287 lib/ui/workout.dart:2325
+#: lib/ui/activity.dart:1268 lib/ui/new_workout.dart:287 lib/ui/workout.dart:2326
 msgid "Kesto (min)"
 msgstr "Duration (min)"
 
@@ -3151,7 +3151,7 @@ msgstr ""
 msgid "Anna pituus 100–250 cm."
 msgstr "Enter a height of 100–250 cm."
 
-#: lib/ui/body_screen.dart:32 lib/ui/home.dart:2463 lib/ui/onboarding.dart:295
+#: lib/ui/body_screen.dart:32 lib/ui/home.dart:2464 lib/ui/onboarding.dart:295
 msgid "Anna paino 20–400 kg."
 msgstr "Enter a weight of 20–400 kg."
 
@@ -3165,7 +3165,7 @@ msgstr "Weight"
 
 #. {0} = fmtNum(previous.$2)
 #. {1} = shortDate(previous.$1)
-#: lib/ui/body_screen.dart:53 lib/ui/home.dart:2523
+#: lib/ui/body_screen.dart:53 lib/ui/home.dart:2524
 msgid "Edellinen {0} kg ({1})"
 msgstr "Previous {0} kg ({1})"
 
@@ -3600,7 +3600,7 @@ msgstr "1 area selected"
 msgid "{0} aluetta valittuna"
 msgstr "{0} areas selected"
 
-#: lib/ui/drawer.dart:127 lib/ui/home.dart:2310
+#: lib/ui/drawer.dart:127 lib/ui/home.dart:2311
 msgid "Lopeta tauko"
 msgstr "End break"
 
@@ -3669,7 +3669,7 @@ msgstr "Gyms, courts, beaches and shelters nearby"
 msgid "Yleiset"
 msgstr "General"
 
-#: lib/ui/drawer.dart:428 lib/ui/home.dart:2756
+#: lib/ui/drawer.dart:428 lib/ui/home.dart:2757
 msgid "Etusivu"
 msgstr "Home"
 
@@ -3726,7 +3726,7 @@ msgid "Ei osumia."
 msgstr "No matches."
 
 #. {0} = AppInfo.author
-#: lib/ui/drawer.dart:569 lib/ui/program_template.dart:105
+#: lib/ui/drawer.dart:569 lib/ui/program_template.dart:106
 msgid "Tekijä: {0}"
 msgstr "Author: {0}"
 
@@ -4264,7 +4264,7 @@ msgstr ""
 msgid "Lisenssit"
 msgstr "Licenses"
 
-#: lib/ui/drawer.dart:1522 lib/ui/drawer.dart:1581 lib/ui/drawer.dart:1671 lib/ui/home.dart:2385 …
+#: lib/ui/drawer.dart:1522 lib/ui/drawer.dart:1581 lib/ui/drawer.dart:1671 lib/ui/home.dart:2386 …
 msgid "Sulje"
 msgstr "Close"
 
@@ -4292,7 +4292,7 @@ msgstr "Copy"
 msgid "Gievra-palaute"
 msgstr "Gievra feedback"
 
-#: lib/ui/drawer.dart:1577 lib/ui/suggest_exercise.dart:103
+#: lib/ui/drawer.dart:1577 lib/ui/suggest_exercise.dart:104
 msgid "Avaa sähköposti"
 msgstr "Open email"
 
@@ -4438,7 +4438,7 @@ msgstr ""
 "break, including today's workouts. Delete the break if you added it "
 "by mistake."
 
-#: lib/ui/drawer.dart:1697 lib/ui/drawer.dart:1985 lib/ui/home.dart:2303
+#: lib/ui/drawer.dart:1697 lib/ui/drawer.dart:1985 lib/ui/home.dart:2304
 msgid "Poista tauko"
 msgstr "Delete break"
 
@@ -4466,7 +4466,7 @@ msgstr "The break covers the same days. These breaks will be removed:"
 msgid "lopetan itse"
 msgstr "I'll end it myself"
 
-#: lib/ui/drawer.dart:1753 lib/ui/program_template.dart:242
+#: lib/ui/drawer.dart:1753 lib/ui/program_template.dart:244
 msgid "Korvaa"
 msgstr "Replace"
 
@@ -4871,7 +4871,7 @@ msgstr "heart rate curve"
 msgid "aloitusaika"
 msgstr "start time"
 
-#: lib/ui/health_bulk_ui.dart:277 lib/ui/health_import.dart:315 lib/ui/home.dart:1504 lib/ui/home.dart:2796 …
+#: lib/ui/health_bulk_ui.dart:277 lib/ui/health_import.dart:315 lib/ui/home.dart:1504 lib/ui/home.dart:2797 …
 msgid "Salitreeni"
 msgstr "Gym workout"
 
@@ -4930,12 +4930,12 @@ msgstr "Allow older history"
 msgid "Avaa Health Connect"
 msgstr "Open Health Connect"
 
-#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:132 lib/ui/home.dart:2892
+#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:132 lib/ui/home.dart:2893
 msgid "1 uusi harjoitus"
 msgstr "1 new workout"
 
 #. {0} = adds.length
-#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:133 lib/ui/home.dart:2892
+#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:133 lib/ui/home.dart:2893
 msgid "{0} uutta harjoitusta"
 msgstr "{0} new workouts"
 
@@ -5300,7 +5300,7 @@ msgstr "Replace with watch data"
 msgid "Pidä nykyiset"
 msgstr "Keep current"
 
-#: lib/ui/health_sheet.dart:315 lib/ui/new_workout.dart:273 lib/ui/picker.dart:125 lib/ui/program_template.dart:145 …
+#: lib/ui/health_sheet.dart:315 lib/ui/new_workout.dart:273 lib/ui/picker.dart:125 lib/ui/program_template.dart:146 …
 msgid "Lisää"
 msgstr "Add"
 
@@ -5317,19 +5317,19 @@ msgstr "Health Connect"
 msgid "Harjoitus"
 msgstr "Exercise session"
 
-#: lib/ui/home.dart:183 lib/ui/home.dart:1511 lib/ui/home.dart:2801 lib/ui/new_workout.dart:101 …
+#: lib/ui/home.dart:183 lib/ui/home.dart:1511 lib/ui/home.dart:2802 lib/ui/new_workout.dart:101 …
 msgid "Tänään"
 msgstr "Today"
 
-#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2811
+#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2812
 msgid "Vammatauko"
 msgstr "Injury break"
 
-#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2810
+#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2811
 msgid "Sairastauko"
 msgstr "Sick break"
 
-#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2809
+#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2810
 msgid "Loma"
 msgstr "Vacation"
 
@@ -5359,11 +5359,11 @@ msgstr "Workouts"
 msgid "Treenit ({0})"
 msgstr "Workouts ({0})"
 
-#: lib/ui/home.dart:345 lib/ui/home.dart:2791
+#: lib/ui/home.dart:345 lib/ui/home.dart:2792
 msgid "Ei treenejä tälle päivälle."
 msgstr "No workouts for this day."
 
-#: lib/ui/home.dart:433 lib/ui/new_workout.dart:416 lib/ui/program_view.dart:1101 lib/ui/workout.dart:535
+#: lib/ui/home.dart:433 lib/ui/new_workout.dart:416 lib/ui/program_view.dart:1106 lib/ui/workout.dart:535
 msgid "kesken"
 msgstr "in progress"
 
@@ -5686,7 +5686,7 @@ msgstr "{0}–{1} · day {2}"
 
 #. {0} = shortDate(p.start)
 #. {1} = p.days
-#: lib/ui/home.dart:2270
+#: lib/ui/home.dart:2271
 msgid ""
 "Tauko alkoi {0} ({1} pv). Kun palaat, sovellus ehdottaa kevyempiä "
 "kuormia ja vähemmän sarjoja noin kahden viikon ajan."
@@ -5695,33 +5695,33 @@ msgstr ""
 "loads and fewer sets for about two weeks."
 
 #. {0} = shortDate(p.end!)
-#: lib/ui/home.dart:2278
+#: lib/ui/home.dart:2279
 msgid "Päättyy itsestään {0} jälkeen."
 msgstr "Ends by itself after {0}."
 
-#: lib/ui/home.dart:2283
+#: lib/ui/home.dart:2284
 msgid "Älä treenaa kuumeisena tai jos koko kroppa on kipeä."
 msgstr "Don't train with a fever or if your whole body aches."
 
-#: lib/ui/home.dart:2329
+#: lib/ui/home.dart:2330
 msgid "Tauko tulossa"
 msgstr "Break coming up"
 
 #. {0} = shortDate(p.start)
-#: lib/ui/home.dart:2330
+#: lib/ui/home.dart:2331
 msgid "alkaa {0}"
 msgstr "starts {0}"
 
 #. {0} = [for (final e in files.entries) '${e.key} (${e.value})'].join('; ')
-#: lib/ui/home.dart:2350 lib/ui/home.dart:2424 lib/ui/import_export.dart:552 lib/ui/import_export.dart:663
+#: lib/ui/home.dart:2351 lib/ui/home.dart:2425 lib/ui/import_export.dart:552 lib/ui/import_export.dart:663
 msgid "Treenitiedostoja ei voitu lukea: {0}"
 msgstr "Could not read workout files: {0}"
 
-#: lib/ui/home.dart:2361
+#: lib/ui/home.dart:2362
 msgid "Treenitiedostoja ei voitu lukea"
 msgstr "Could not read workout files"
 
-#: lib/ui/home.dart:2369
+#: lib/ui/home.dart:2370
 msgid ""
 "Näitä treenejä ei näytetä historiassa. Tiedosto voi olla vaurioitunut "
 "tai tallennettu toisella merkistöllä (esim. muokattu Windowsin "
@@ -5731,44 +5731,44 @@ msgstr ""
 "or saved in a different character encoding (e.g. edited in Windows "
 "Notepad). The files are not deleted."
 
-#: lib/ui/home.dart:2392 lib/ui/import_export.dart:563
+#: lib/ui/home.dart:2393 lib/ui/import_export.dart:563
 msgid "Lähetä ongelmaraportti"
 msgstr "Report a problem"
 
-#: lib/ui/home.dart:2403
+#: lib/ui/home.dart:2404
 msgid "Tiedostoja ei voitu korjata. Lähetä ne ongelmaraporttina."
 msgstr "The files could not be fixed. Send them in a problem report."
 
 #. {0} = fixed
-#: lib/ui/home.dart:2405
+#: lib/ui/home.dart:2406
 msgid "Korjattu {0}. Alkuperäiset ovat tallessa .bak-päätteellä."
 msgstr "Fixed {0}. The originals are kept with the .bak extension."
 
 #. {0} = fixed
 #. {1} = store.unreadable.length
-#: lib/ui/home.dart:2406
+#: lib/ui/home.dart:2407
 msgid ""
 "Korjattu {0}, jäljellä {1}. Alkuperäiset ovat tallessa "
 ".bak-päätteellä."
 msgstr "Fixed {0}, {1} left. The originals are kept with the .bak extension."
 
-#: lib/ui/home.dart:2414
+#: lib/ui/home.dart:2415
 msgid "Yritä korjata"
 msgstr "Try to fix"
 
-#: lib/ui/home.dart:2497 lib/ui/home.dart:2605
+#: lib/ui/home.dart:2498 lib/ui/home.dart:2606
 msgid "Aamupaino"
 msgstr "Morning weight"
 
-#: lib/ui/home.dart:2550
+#: lib/ui/home.dart:2551
 msgid "Ei tänään"
 msgstr "Not today"
 
-#: lib/ui/home.dart:2611
+#: lib/ui/home.dart:2612
 msgid "Merkitse ›"
 msgstr "Log ›"
 
-#: lib/ui/home.dart:2616
+#: lib/ui/home.dart:2617
 msgid "Ei vielä punnituksia."
 msgstr "No weigh-ins yet."
 
@@ -5777,15 +5777,15 @@ msgstr "No weigh-ins yet."
                                   : change < 0
                                   ? '−'
                                   : '±'}${fmtNum(double.parse(change.abs().toStringAsFixed(1)))}'
-#: lib/ui/home.dart:2629
+#: lib/ui/home.dart:2630
 msgid "{0} kg / 30 pv"
 msgstr "{0} kg / 30 days"
 
-#: lib/ui/home.dart:2758
+#: lib/ui/home.dart:2759
 msgid "Sali ja Liikunta"
 msgstr "Gym and Activity"
 
-#: lib/ui/home.dart:2760
+#: lib/ui/home.dart:2761
 msgid ""
 "Sali avaa ohjelmasi päivät (ehdotus ylimpänä) ja vapaan treenin; "
 "Liikunta avaa viimeksi käyttämäsi lajit ja sitten kirjaustavan (GPS, "
@@ -5797,19 +5797,19 @@ msgstr ""
 "stopwatch or already done). Swipe down or press Back to close the "
 "panel."
 
-#: lib/ui/home.dart:2764
+#: lib/ui/home.dart:2765
 msgid "Kellon harjoitukset Health Connectista näkyvät paneelin ylälaidassa."
 msgstr "Watch workouts from Health Connect appear at the top of the panel."
 
-#: lib/ui/home.dart:2766
+#: lib/ui/home.dart:2767
 msgid "Viikko ja kuukausi"
 msgstr "Week and month"
 
-#: lib/ui/home.dart:2766
+#: lib/ui/home.dart:2767
 msgid "Valitse Viikko tai Kuukausi; ‹ › vaihtaa jaksoa."
 msgstr "Choose Week or Month; ‹ › changes the period."
 
-#: lib/ui/home.dart:2769
+#: lib/ui/home.dart:2770
 msgid ""
 "Lihaskuntopäivät: tavoitteena ohjelmasi päivät viikossa, ilman "
 "ohjelmaa WHO:n vähimmäismäärä 2."
@@ -5817,7 +5817,7 @@ msgstr ""
 "Strength days: the goal is your program's days per week; without a "
 "program, the WHO minimum of 2."
 
-#: lib/ui/home.dart:2774
+#: lib/ui/home.dart:2775
 msgid ""
 "Reipas liikunta: WHO suosittaa 150 min viikossa; kova minuutti "
 "lasketaan kahdesti. Hidas kävely näkyy kokonaisminuuteissa. Napauta "
@@ -5828,7 +5828,7 @@ msgstr ""
 "to see how it is counted."
 
 #. {0} = thousands(stepsGoal)
-#: lib/ui/home.dart:2781
+#: lib/ui/home.dart:2782
 msgid ""
 "Askeleet: viikossa tämän päivän, kuukaudessa keskiarvo päivää kohden; "
 "tavoite {0}."
@@ -5836,36 +5836,36 @@ msgstr ""
 "Steps: today's in the week view, the daily average in the month view; "
 "goal {0}."
 
-#: lib/ui/home.dart:2788
+#: lib/ui/home.dart:2789
 msgid "Oma tavoitteesi keltaisella renkaana tässä rivissä."
 msgstr "Your own goal as a yellow ring in this row."
 
-#: lib/ui/home.dart:2790
+#: lib/ui/home.dart:2791
 msgid "Päivät"
 msgstr "Days"
 
-#: lib/ui/home.dart:2792 lib/ui/home.dart:2801
+#: lib/ui/home.dart:2793 lib/ui/home.dart:2802
 msgid "Salitreeni tehty"
 msgstr "Gym workout done"
 
-#: lib/ui/home.dart:2793
+#: lib/ui/home.dart:2794
 msgid "Liikuntaa tehty"
 msgstr "Activity done"
 
-#: lib/ui/home.dart:2798
+#: lib/ui/home.dart:2799
 msgid "Tänään keltaisella · napauta päivää nähdäksesi sen treenit"
 msgstr "Today in yellow · tap a day to see its workouts"
 
 #. {0} = thousands(stepsGoal)
-#: lib/ui/home.dart:2806
+#: lib/ui/home.dart:2807
 msgid "Kehä täyttyy päivän askelista; täysi = {0} askelta."
 msgstr "The outline fills with the day's steps; full = {0} steps."
 
-#: lib/ui/home.dart:2824 lib/whats_new.dart:276
+#: lib/ui/home.dart:2825 lib/whats_new.dart:276
 msgid "Omat tavoitteet ja kortit"
 msgstr "Your goals and cards"
 
-#: lib/ui/home.dart:2826
+#: lib/ui/home.dart:2827
 msgid ""
 "Asetukset → Etusivu: enintään 3 omaa tavoitetta, askeltavoite ja "
 "kortit päälle, pois ja järjestykseen."
@@ -5873,11 +5873,11 @@ msgstr ""
 "Settings → Home page: up to 3 goals of your own, the steps goal, and "
 "cards on, off and in order."
 
-#: lib/ui/home.dart:2831 lib/ui/home_extras_ui.dart:59 lib/ui/home_settings.dart:31
+#: lib/ui/home.dart:2832 lib/ui/home_extras_ui.dart:59 lib/ui/home_settings.dart:31
 msgid "Viikkoputki"
 msgstr "Week streak"
 
-#: lib/ui/home.dart:2833
+#: lib/ui/home.dart:2834
 msgid ""
 "Montako viikkoa peräkkäin molemmat WHO:n suositukset täyttyivät "
 "(lihaskunto 2 päivänä ja 150 min reipasta liikuntaa). Vihreä = "
@@ -5891,11 +5891,11 @@ msgstr ""
 "at least 4 days) doesn't end the streak. The current week counts once "
 "it is met."
 
-#: lib/ui/home.dart:2842 lib/ui/home_extras_ui.dart:539 lib/ui/home_settings.dart:33 lib/ui/recovery_card.dart:90 …
+#: lib/ui/home.dart:2843 lib/ui/home_extras_ui.dart:539 lib/ui/home_settings.dart:33 lib/ui/recovery_card.dart:90 …
 msgid "Uni"
 msgstr "Sleep"
 
-#: lib/ui/home.dart:2844
+#: lib/ui/home.dart:2845
 msgid ""
 "Valinnainen kortti (Asetukset → Etusivu, oletus pois): yöunet Health "
 "Connectista, esim. Ouralta. Viime yön uni ilman valveillaoloa, 7 yön "
@@ -5923,11 +5923,11 @@ msgstr ""
 "Settings → Home page → Sleep source). Nights are saved in the uni.md "
 "file and included in backups."
 
-#: lib/ui/home.dart:2856
+#: lib/ui/home.dart:2857
 msgid "Askeleet ja Health Connect"
 msgstr "Steps and Health Connect"
 
-#: lib/ui/home.dart:2858
+#: lib/ui/home.dart:2859
 msgid ""
 "Askeleet ja kellon harjoitukset tulevat Health Connectista. Ne "
 "päivittyvät, kun avaat sovelluksen, ja 15 minuutin välein sen ollessa "
@@ -5937,25 +5937,25 @@ msgstr ""
 "you open the app and every 15 minutes while it is open. Pull the home "
 "screen down to update now."
 
-#: lib/ui/home.dart:2940
+#: lib/ui/home.dart:2941
 msgid "Yön lähde"
 msgstr "Source for this night"
 
-#: lib/ui/home.dart:2945
+#: lib/ui/home.dart:2946
 msgid "Vain tämä yö; oletuslähde: Asetukset → Etusivu → Unen lähde."
 msgstr "This night only; default source: Settings → Home page → Sleep source."
 
-#: lib/ui/home.dart:2987
+#: lib/ui/home.dart:2988
 msgid "Vaihda lähde"
 msgstr "Change source"
 
 #. {0} = fmtDuration(n.asleep.inMinutes)
-#: lib/ui/home.dart:2999
+#: lib/ui/home.dart:3000
 msgid "Uni {0}"
 msgstr "Sleep {0}"
 
 #. {0} = n.app
-#: lib/ui/home.dart:3008
+#: lib/ui/home.dart:3009
 msgid "{0} (valittu)"
 msgstr "{0} (chosen)"
 
@@ -6558,17 +6558,17 @@ msgstr "In the month view: goal × days / 7."
 msgid "Anna luku 1–{0}."
 msgstr "Enter a number from 1 to {0}."
 
-#: lib/ui/home_settings.dart:656
+#: lib/ui/home_settings.dart:658
 msgid "Askelta päivässä"
 msgstr "Steps a day"
 
-#: lib/ui/home_settings.dart:658
+#: lib/ui/home_settings.dart:660
 msgid "Terveyshyöty tasaantuu noin 6 000–10 000 askeleessa päivässä."
 msgstr "The health benefit levels off at about 6,000–10,000 steps a day."
 
 #. {0} = thousands(1000)
 #. {1} = thousands(50000)
-#: lib/ui/home_settings.dart:680
+#: lib/ui/home_settings.dart:682
 msgid "Anna askelmäärä {0}–{1}."
 msgstr "Enter {0}–{1} steps."
 
@@ -8788,7 +8788,7 @@ msgstr "Suggestion: {0} ({1}). Exercise not done in half a year: start lighter"
 msgid "Lisää ennätys"
 msgstr "Add record"
 
-#: lib/ui/maxes_editor.dart:161 lib/ui/program_template.dart:204
+#: lib/ui/maxes_editor.dart:161 lib/ui/program_template.dart:206
 msgid "Älä tallenna"
 msgstr "Don't save"
 
@@ -8979,7 +8979,7 @@ msgstr "Skip warm-up"
 msgid "ehdotus"
 msgstr "suggested"
 
-#: lib/ui/new_workout.dart:418 lib/ui/program_view.dart:1103
+#: lib/ui/new_workout.dart:418 lib/ui/program_view.dart:1108
 msgid "tehty tänään ✓"
 msgstr "done today ✓"
 
@@ -9177,7 +9177,7 @@ msgstr "Choose the main ones. They show in the weekly volume."
 msgid "Muut lihakset…"
 msgstr "Other muscles…"
 
-#: lib/ui/picker.dart:108 lib/ui/suggest_exercise.dart:118
+#: lib/ui/picker.dart:108 lib/ui/suggest_exercise.dart:119
 msgid "Mitataan"
 msgstr "Measured in"
 
@@ -9565,11 +9565,11 @@ msgstr "Import template"
 msgid "Lopeta ohjelma – treenaan vapaasti"
 msgstr "End program – train freely"
 
-#: lib/ui/program_template.dart:21 lib/ui/program_template.dart:57 lib/ui/programs_screen.dart:89
+#: lib/ui/program_template.dart:22 lib/ui/program_template.dart:58 lib/ui/programs_screen.dart:89
 msgid "Tallenna ohjelmapohja"
 msgstr "Save program template"
 
-#: lib/ui/program_template.dart:28
+#: lib/ui/program_template.dart:29
 msgid ""
 "Ohjelmapohja (.gmd) on tavallinen tekstitiedosto, jonka voi lähettää "
 "toiselle. Siinä ovat päivät, liikkeet, sarjat ja toistot, ei "
@@ -9579,28 +9579,28 @@ msgstr ""
 "someone else. It contains the days, exercises, sets and reps, but no "
 "maxes, workouts or start date."
 
-#: lib/ui/program_template.dart:36 lib/ui/program_template.dart:198 lib/ui/programs_screen.dart:62
+#: lib/ui/program_template.dart:37 lib/ui/program_template.dart:200 lib/ui/programs_screen.dart:62
 msgid "Ohjelman nimi"
 msgstr "Program name"
 
-#: lib/ui/program_template.dart:40
+#: lib/ui/program_template.dart:41
 msgid "Tekijä (vapaaehtoinen)"
 msgstr "Author (optional)"
 
-#: lib/ui/program_template.dart:63
+#: lib/ui/program_template.dart:64
 msgid "Ohjelmapohja tallennettu."
 msgstr "Program template saved."
 
-#: lib/ui/program_template.dart:78
+#: lib/ui/program_template.dart:79
 msgid "Valitse ohjelmapohja (.gmd)"
 msgstr "Choose program template (.gmd)"
 
-#: lib/ui/program_template.dart:91
+#: lib/ui/program_template.dart:92
 msgid "Tiedosto ei ole Gievran ohjelmapohja."
 msgstr "The file is not a Gievra program template."
 
 #. {0} = p.goal
-#: lib/ui/program_template.dart:113
+#: lib/ui/program_template.dart:114
 msgid ""
 "Tuntematon tavoite \"{0}\". Ohjelma toimii, mutta viikon kuorman "
 "suositukset lasketaan yleiskunnon mukaan. Tavoitteen voi vaihtaa "
@@ -9610,39 +9610,39 @@ msgstr ""
 "recommendations use general fitness. To change the goal, create a new "
 "program."
 
-#: lib/ui/program_template.dart:124 lib/ui/program_view.dart:128 lib/ui/share_card.dart:198
+#: lib/ui/program_template.dart:125 lib/ui/program_view.dart:128 lib/ui/share_card.dart:198
 msgid "raskas, viikon mukaan"
 msgstr "heavy, by week"
 
-#: lib/ui/program_template.dart:125 lib/ui/program_view.dart:129 lib/ui/share_card.dart:199
+#: lib/ui/program_template.dart:126 lib/ui/program_view.dart:129 lib/ui/share_card.dart:199
 msgid "volyymi, viikon mukaan"
 msgstr "volume, by week"
 
-#: lib/ui/program_template.dart:134
+#: lib/ui/program_template.dart:135
 msgid "Pohja lisätään tallennettuihin ohjelmiin."
 msgstr "The template will be added to saved programs."
 
-#: lib/ui/program_template.dart:136
+#: lib/ui/program_template.dart:137
 msgid "Ohjelma otetaan käyttöön tänään."
 msgstr "The program starts today."
 
-#: lib/ui/program_template.dart:137
+#: lib/ui/program_template.dart:138
 msgid "Nykyinen ohjelma korvataan tällä. Arvioidut maksimit säilyvät."
 msgstr "This will replace your current program. Estimated maxes are kept."
 
-#: lib/ui/program_template.dart:145 lib/ui/programs_screen.dart:175
+#: lib/ui/program_template.dart:146 lib/ui/programs_screen.dart:175
 msgid "Ota käyttöön"
 msgstr "Use program"
 
-#: lib/ui/program_template.dart:161
+#: lib/ui/program_template.dart:162
 msgid "Ohjelmapohja otettu käyttöön."
 msgstr "Program template now in use."
 
-#: lib/ui/program_template.dart:183
+#: lib/ui/program_template.dart:185
 msgid "Tallennetaanko nykyinen ohjelma?"
 msgstr "Save the current program?"
 
-#: lib/ui/program_template.dart:190
+#: lib/ui/program_template.dart:192
 msgid ""
 "Voit vaihtaa siihen myöhemmin takaisin: Ohjelma → Tallennetut "
 "ohjelmat. Treenisi säilyvät joka tapauksessa."
@@ -9650,18 +9650,18 @@ msgstr ""
 "You can switch back to it later: Program → Saved programs. Your "
 "workouts are kept either way."
 
-#: lib/ui/program_template.dart:235
+#: lib/ui/program_template.dart:237
 msgid "Korvataanko ohjelma?"
 msgstr "Replace program?"
 
 #. {0} = name.trim()
-#: lib/ui/program_template.dart:236
+#: lib/ui/program_template.dart:238
 msgid "Nimellä ”{0}” on jo tallennettu ohjelma. Se korvataan tällä."
 msgstr ""
 "A saved program named “{0}” already exists. It will be replaced with "
 "this one."
 
-#: lib/ui/program_template.dart:271
+#: lib/ui/program_template.dart:273
 msgid "Ohjelma vaihdettu. Treenisi säilyivät."
 msgstr "Program changed. Your workouts were kept."
 
@@ -9903,73 +9903,73 @@ msgstr ""
 "Exercises with the same letter are done in turn, resting only after "
 "the round. 3 or more = circuit."
 
-#: lib/ui/program_view.dart:932
+#: lib/ui/program_view.dart:935
 msgid "Siirrä ylös"
 msgstr "Move up"
 
-#: lib/ui/program_view.dart:937
+#: lib/ui/program_view.dart:940
 msgid "Siirrä alas"
 msgstr "Move down"
 
-#: lib/ui/program_view.dart:979
+#: lib/ui/program_view.dart:984
 msgid "Vaihda"
 msgstr "Swap"
 
-#: lib/ui/program_view.dart:979
+#: lib/ui/program_view.dart:984
 msgid "Vaihda silti"
 msgstr "Swap anyway"
 
-#: lib/ui/program_view.dart:994
+#: lib/ui/program_view.dart:999
 msgid "Maanantai"
 msgstr "Monday"
 
-#: lib/ui/program_view.dart:995
+#: lib/ui/program_view.dart:1000
 msgid "Tiistai"
 msgstr "Tuesday"
 
-#: lib/ui/program_view.dart:996
+#: lib/ui/program_view.dart:1001
 msgid "Keskiviikko"
 msgstr "Wednesday"
 
-#: lib/ui/program_view.dart:997
+#: lib/ui/program_view.dart:1002
 msgid "Torstai"
 msgstr "Thursday"
 
-#: lib/ui/program_view.dart:998
+#: lib/ui/program_view.dart:1003
 msgid "Perjantai"
 msgstr "Friday"
 
-#: lib/ui/program_view.dart:999
+#: lib/ui/program_view.dart:1004
 msgid "Lauantai"
 msgstr "Saturday"
 
-#: lib/ui/program_view.dart:1000
+#: lib/ui/program_view.dart:1005
 msgid "Sunnuntai"
 msgstr "Sunday"
 
 #. {0} = base
-#: lib/ui/program_view.dart:1013
+#: lib/ui/program_view.dart:1018
 msgid "Nimeä: {0}"
 msgstr "Rename: {0}"
 
 #. {0} = base
-#: lib/ui/program_view.dart:1022
+#: lib/ui/program_view.dart:1027
 msgid "Tyhjä = {0}"
 msgstr "Empty = {0}"
 
-#: lib/ui/program_view.dart:1035
+#: lib/ui/program_view.dart:1040
 msgid "Oletusnimi"
 msgstr "Default name"
 
-#: lib/ui/program_view.dart:1099
+#: lib/ui/program_view.dart:1104
 msgid "suositus"
 msgstr "recommendation"
 
-#: lib/ui/program_view.dart:1105
+#: lib/ui/program_view.dart:1110
 msgid "tehty tällä viikolla ✓"
 msgstr "done this week ✓"
 
-#: lib/ui/program_view.dart:1122 lib/ui/programs_screen.dart:176
+#: lib/ui/program_view.dart:1127 lib/ui/programs_screen.dart:176
 msgid "Nimeä"
 msgstr "Rename"
 
@@ -11962,12 +11962,12 @@ msgstr ""
 "days from before access was granted. This asks for access to older "
 "data and reads steps from the last two years."
 
-#: lib/ui/suggest_exercise.dart:42
+#: lib/ui/suggest_exercise.dart:43
 msgid "Ehdotetaanko liikettä Gievraan?"
 msgstr "Suggest the exercise to Gievra?"
 
 #. {0} = ask.join(', ')
-#: lib/ui/suggest_exercise.dart:49
+#: lib/ui/suggest_exercise.dart:50
 msgid ""
 "Lisäsit oman liikkeen: {0}. Jos se puuttuu Gievrasta, voit ehdottaa "
 "sitä kehittäjälle. Valmiina liikkeenä siihen tulisi liikeohje, "
@@ -11978,7 +11978,7 @@ msgstr ""
 "guide, an animation and weight suggestions, and your workouts would "
 "move over to it."
 
-#: lib/ui/suggest_exercise.dart:56
+#: lib/ui/suggest_exercise.dart:57
 msgid ""
 "Kysytään vain kerran. Voit ehdottaa myöhemmin liikevalitsimesta (omat "
 "liikkeet, 💡)."
@@ -11986,27 +11986,27 @@ msgstr ""
 "Asked only once. You can suggest it later from the exercise picker "
 "(your own exercises, 💡)."
 
-#: lib/ui/suggest_exercise.dart:62
+#: lib/ui/suggest_exercise.dart:63
 msgid "Ei kiitos"
 msgstr "No thanks"
 
-#: lib/ui/suggest_exercise.dart:63
+#: lib/ui/suggest_exercise.dart:64
 msgid "Ehdota"
 msgstr "Suggest"
 
-#: lib/ui/suggest_exercise.dart:77
+#: lib/ui/suggest_exercise.dart:78
 msgid "Ehdota liikettä Gievraan"
 msgstr "Suggest an exercise to Gievra"
 
-#: lib/ui/suggest_exercise.dart:85
+#: lib/ui/suggest_exercise.dart:86
 msgid "Miten liike tehdään? (valinnainen)"
 msgstr "How is it done? (optional)"
 
-#: lib/ui/suggest_exercise.dart:92
+#: lib/ui/suggest_exercise.dart:93
 msgid "Esim. välineet, asento, mihin se tuntuu"
 msgstr "E.g. equipment, position, where you feel it"
 
-#: lib/ui/suggest_exercise.dart:96
+#: lib/ui/suggest_exercise.dart:97
 msgid ""
 "Sähköpostisovellus avautuu valmiilla viestillä. Mukana vain liikkeen "
 "tiedot, ei treenejäsi."
@@ -12014,23 +12014,23 @@ msgstr ""
 "Your email app opens with a prepared message. Only the exercise "
 "details are included, not your workouts."
 
-#: lib/ui/suggest_exercise.dart:111
+#: lib/ui/suggest_exercise.dart:112
 msgid "liike-ehdotus"
 msgstr "exercise suggestion"
 
-#: lib/ui/suggest_exercise.dart:113
+#: lib/ui/suggest_exercise.dart:114
 msgid "Liike-ehdotus [exercise]"
 msgstr "Exercise suggestion [exercise]"
 
-#: lib/ui/suggest_exercise.dart:116
+#: lib/ui/suggest_exercise.dart:117
 msgid "Nimi"
 msgstr "Name"
 
-#: lib/ui/suggest_exercise.dart:117
+#: lib/ui/suggest_exercise.dart:118
 msgid "Kategoria"
 msgstr "Category"
 
-#: lib/ui/suggest_exercise.dart:120
+#: lib/ui/suggest_exercise.dart:121
 msgid "Lihakset"
 msgstr "Muscles"
 
@@ -12194,7 +12194,7 @@ msgstr "Choose a date"
 
 #. {0} = fmtNum(min)
 #. {1} = fmtNum(max)
-#: lib/ui/widgets.dart:312 lib/ui/workout.dart:2326
+#: lib/ui/widgets.dart:312 lib/ui/workout.dart:2327
 msgid "Sallittu {0}–{1}"
 msgstr "Allowed {0}–{1}"
 
@@ -12411,7 +12411,7 @@ msgstr "duration {0}"
 msgid "Nimeä treeni"
 msgstr "Rename workout"
 
-#: lib/ui/workout.dart:1083 lib/ui/workout.dart:2313
+#: lib/ui/workout.dart:1083 lib/ui/workout.dart:2314
 msgid "Muokkaa kestoa"
 msgstr "Edit duration"
 
@@ -12584,7 +12584,7 @@ msgid "juoksu"
 msgstr "run"
 
 #. {0} = end(_start!, m)
-#: lib/ui/workout.dart:2346
+#: lib/ui/workout.dart:2347
 msgid "Päättyi klo {0}"
 msgstr "Ended at {0}"
 
@@ -12608,13 +12608,15 @@ msgstr "New exercise animations"
 
 #: lib/whats_new.dart:25
 msgid ""
-"Kaikkien liikkeiden animaatiot on tarkistettu, ja monet on piirretty "
-"uudelleen. Osa liikkeistä näkyy nyt edestä. Avaa ohje liikkeen "
-"sivulla ?-painikkeesta."
+"Monen liikkeen animaatio on piirretty uudelleen, ja osa liikkeistä "
+"näkyy nyt edestä. Animaatiot ovat suuntaa antavia, eikä ammattilainen "
+"ole vielä tarkistanut niitä. Avaa ohje liikkeen sivulla "
+"?-painikkeesta."
 msgstr ""
-"All exercise animations have been checked, and many have been "
-"redrawn. Some exercises are now shown from the front. Open the guide "
-"with the ? button on the exercise page."
+"Many exercise animations have been redrawn, and some exercises are "
+"now shown from the front. The animations are only a rough guide and "
+"have not been checked by a professional yet. Open the guide with the "
+"? button on the exercise page."
 
 #: lib/whats_new.dart:30
 msgid "Sykevyön tiedot takaisin"

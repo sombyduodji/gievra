@@ -399,7 +399,7 @@ msgstr "mehterat"
 msgid "Voimanosto"
 msgstr "Fápmolokten"
 
-#: lib/exercises.dart:818 lib/program.dart:353 lib/ui/program_view.dart:1005 lib/program.dart:499 …
+#: lib/exercises.dart:818 lib/program.dart:353 lib/ui/program_view.dart:1010 lib/program.dart:499 …
 msgid "Jalat"
 msgstr "Juolggit"
 
@@ -423,7 +423,7 @@ msgstr "Gieđat"
 msgid "Keskivartalo"
 msgstr "Gaskarumaš"
 
-#: lib/exercises.dart:824 lib/ui/home.dart:2597 lib/ui/home_settings.dart:38 lib/ui/stats_screen.dart:1026 …
+#: lib/exercises.dart:824 lib/ui/home.dart:2598 lib/ui/home_settings.dart:38 lib/ui/stats_screen.dart:1026 …
 msgid "Kehonpaino"
 msgstr "Rumašdeaddu"
 
@@ -435,7 +435,7 @@ msgstr "Kettlebell"
 msgid "Kardio"
 msgstr "Sávrivuohta"
 
-#: lib/exercises.dart:827 lib/program.dart:348 lib/ui/program_view.dart:1006 lib/program.dart:361 …
+#: lib/exercises.dart:827 lib/program.dart:348 lib/ui/program_view.dart:1011 lib/program.dart:361 …
 msgid "Koko keho"
 msgstr "Olles rumaš"
 
@@ -1790,19 +1790,19 @@ msgstr "Vuođđu ovttain kettlebellain"
 msgid "Heilautus, ylösnousu ja perusliikkeet, sopii aloittajalle"
 msgstr "Šlivgen, čuožžileapmi ja vuođđohárjehusat, heive álggaheaddjái"
 
-#: lib/program.dart:349 lib/ui/program_view.dart:1001 lib/program.dart:421 lib/program.dart:443 …
+#: lib/program.dart:349 lib/ui/program_view.dart:1006 lib/program.dart:421 lib/program.dart:443 …
 msgid "Ylävartalo"
 msgstr "Bajitoassi"
 
-#: lib/program.dart:350 lib/ui/program_view.dart:1002 lib/program.dart:432 lib/program.dart:454 …
+#: lib/program.dart:350 lib/ui/program_view.dart:1007 lib/program.dart:432 lib/program.dart:454 …
 msgid "Alavartalo"
 msgstr "Vuolleoassi"
 
-#: lib/program.dart:351 lib/ui/program_view.dart:1003 lib/program.dart:479 lib/program.dart:512 …
+#: lib/program.dart:351 lib/ui/program_view.dart:1008 lib/program.dart:479 lib/program.dart:512 …
 msgid "Työntö"
 msgstr "Bággen"
 
-#: lib/program.dart:352 lib/ui/program_view.dart:1004 lib/program.dart:489 lib/program.dart:522 …
+#: lib/program.dart:352 lib/ui/program_view.dart:1009 lib/program.dart:489 lib/program.dart:522 …
 msgid "Veto"
 msgstr "Geassin"
 
@@ -2733,7 +2733,7 @@ msgstr "Lávvardaga"
 msgid "Sunnuntain"
 msgstr "Sotnabeaivvi"
 
-#: lib/ui/activity.dart:240 lib/ui/workout.dart:2333 lib/ui/workout.dart:2338
+#: lib/ui/activity.dart:240 lib/ui/workout.dart:2334 lib/ui/workout.dart:2339
 msgid "Aloitusaika"
 msgstr "Álgoáigi"
 
@@ -2931,7 +2931,7 @@ msgstr "Áigemihtideapmi"
 msgid "Lopeta ajanotto ensin."
 msgstr "Loahpat áigemihtideami vuos."
 
-#: lib/ui/activity.dart:1129 lib/ui/workout.dart:2336
+#: lib/ui/activity.dart:1129 lib/ui/workout.dart:2337
 msgid "ei tiedossa"
 msgstr "ii dihtosis"
 
@@ -2973,7 +2973,7 @@ msgstr "Álgge"
 msgid "Aloitus- ja loppuaika tallentuvat; voit korjata ne lopuksi."
 msgstr "Álgo- ja loahppaáigi vurkejuvvojit; sáhtát divvut daid loahpas."
 
-#: lib/ui/activity.dart:1268 lib/ui/new_workout.dart:287 lib/ui/workout.dart:2325
+#: lib/ui/activity.dart:1268 lib/ui/new_workout.dart:287 lib/ui/workout.dart:2326
 msgid "Kesto (min)"
 msgstr "Áigi (min)"
 
@@ -3185,7 +3185,7 @@ msgstr ""
 msgid "Anna pituus 100–250 cm."
 msgstr "Čális guhkkodaga 100–250 cm."
 
-#: lib/ui/body_screen.dart:32 lib/ui/home.dart:2463 lib/ui/onboarding.dart:295
+#: lib/ui/body_screen.dart:32 lib/ui/home.dart:2464 lib/ui/onboarding.dart:295
 msgid "Anna paino 20–400 kg."
 msgstr "Čális deattu 20–400 kg."
 
@@ -3199,7 +3199,7 @@ msgstr "Deaddu"
 
 #. {0} = fmtNum(previous.$2)
 #. {1} = shortDate(previous.$1)
-#: lib/ui/body_screen.dart:53 lib/ui/home.dart:2523
+#: lib/ui/body_screen.dart:53 lib/ui/home.dart:2524
 msgid "Edellinen {0} kg ({1})"
 msgstr "Ovddit {0} kg ({1})"
 
@@ -3636,7 +3636,7 @@ msgstr "1 guovlu válljejuvvon"
 msgid "{0} aluetta valittuna"
 msgstr "{0} guovllu válljejuvvon"
 
-#: lib/ui/drawer.dart:127 lib/ui/home.dart:2310
+#: lib/ui/drawer.dart:127 lib/ui/home.dart:2311
 msgid "Lopeta tauko"
 msgstr "Loahpat bottu"
 
@@ -3705,7 +3705,7 @@ msgstr "Sálat, šiljut, gáttit ja lávut lahka"
 msgid "Yleiset"
 msgstr "Oppalaš"
 
-#: lib/ui/drawer.dart:428 lib/ui/home.dart:2756
+#: lib/ui/drawer.dart:428 lib/ui/home.dart:2757
 msgid "Etusivu"
 msgstr "Ovdasiidu"
 
@@ -3764,7 +3764,7 @@ msgid "Ei osumia."
 msgstr "Ii gávdnon mihkkege."
 
 #. {0} = AppInfo.author
-#: lib/ui/drawer.dart:569 lib/ui/program_template.dart:105
+#: lib/ui/drawer.dart:569 lib/ui/program_template.dart:106
 msgid "Tekijä: {0}"
 msgstr "Ráhkadeaddji: {0}"
 
@@ -4308,7 +4308,7 @@ msgstr ""
 msgid "Lisenssit"
 msgstr "Liseanssat"
 
-#: lib/ui/drawer.dart:1522 lib/ui/drawer.dart:1581 lib/ui/drawer.dart:1671 lib/ui/home.dart:2385 …
+#: lib/ui/drawer.dart:1522 lib/ui/drawer.dart:1581 lib/ui/drawer.dart:1671 lib/ui/home.dart:2386 …
 msgid "Sulje"
 msgstr "Gidde"
 
@@ -4338,7 +4338,7 @@ msgstr "Máŋge"
 msgid "Gievra-palaute"
 msgstr "Gievra-máhcahat"
 
-#: lib/ui/drawer.dart:1577 lib/ui/suggest_exercise.dart:103
+#: lib/ui/drawer.dart:1577 lib/ui/suggest_exercise.dart:104
 msgid "Avaa sähköposti"
 msgstr "Raba e-poasta"
 
@@ -4484,7 +4484,7 @@ msgstr ""
 "maiddái dán beaivvi hárjehallamat. Sihko bottu, jus lasihit dan "
 "boasttuvuođas."
 
-#: lib/ui/drawer.dart:1697 lib/ui/drawer.dart:1985 lib/ui/home.dart:2303
+#: lib/ui/drawer.dart:1697 lib/ui/drawer.dart:1985 lib/ui/home.dart:2304
 msgid "Poista tauko"
 msgstr "Sihko bottu"
 
@@ -4512,7 +4512,7 @@ msgstr "Boddu lea seamma beivviid. Dát bottut sihkkojuvvojit:"
 msgid "lopetan itse"
 msgstr "loahpahan ieš"
 
-#: lib/ui/drawer.dart:1753 lib/ui/program_template.dart:242
+#: lib/ui/drawer.dart:1753 lib/ui/program_template.dart:244
 msgid "Korvaa"
 msgstr "Lonut"
 
@@ -4919,7 +4919,7 @@ msgstr "pulsagovus"
 msgid "aloitusaika"
 msgstr "álgoáigi"
 
-#: lib/ui/health_bulk_ui.dart:277 lib/ui/health_import.dart:315 lib/ui/home.dart:1504 lib/ui/home.dart:2796 …
+#: lib/ui/health_bulk_ui.dart:277 lib/ui/health_import.dart:315 lib/ui/home.dart:1504 lib/ui/home.dart:2797 …
 msgid "Salitreeni"
 msgstr "Sállahárjehallan"
 
@@ -4978,12 +4978,12 @@ msgstr "Divtte boarráset historjjá"
 msgid "Avaa Health Connect"
 msgstr "Raba Health Connect"
 
-#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:132 lib/ui/home.dart:2892
+#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:132 lib/ui/home.dart:2893
 msgid "1 uusi harjoitus"
 msgstr "1 ođđa hárjehallan"
 
 #. {0} = adds.length
-#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:133 lib/ui/home.dart:2892
+#: lib/ui/health_bulk_ui.dart:391 lib/ui/health_import.dart:133 lib/ui/home.dart:2893
 msgid "{0} uutta harjoitusta"
 msgstr "{0} ođđa hárjehallama"
 
@@ -5348,7 +5348,7 @@ msgstr "Lonut diimmu dieđuiguin"
 msgid "Pidä nykyiset"
 msgstr "Doala dálá dieđuid"
 
-#: lib/ui/health_sheet.dart:315 lib/ui/new_workout.dart:273 lib/ui/picker.dart:125 lib/ui/program_template.dart:145 …
+#: lib/ui/health_sheet.dart:315 lib/ui/new_workout.dart:273 lib/ui/picker.dart:125 lib/ui/program_template.dart:146 …
 msgid "Lisää"
 msgstr "Lasit"
 
@@ -5365,19 +5365,19 @@ msgstr "Health Connect"
 msgid "Harjoitus"
 msgstr "Hárjehus"
 
-#: lib/ui/home.dart:183 lib/ui/home.dart:1511 lib/ui/home.dart:2801 lib/ui/new_workout.dart:101 …
+#: lib/ui/home.dart:183 lib/ui/home.dart:1511 lib/ui/home.dart:2802 lib/ui/new_workout.dart:101 …
 msgid "Tänään"
 msgstr "Odne"
 
-#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2811
+#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2812
 msgid "Vammatauko"
 msgstr "Roasmmohuvvanboddu"
 
-#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2810
+#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2811
 msgid "Sairastauko"
 msgstr "Buohcanboddu"
 
-#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2809
+#: lib/ui/home.dart:286 lib/ui/home.dart:1439 lib/ui/home.dart:2810
 msgid "Loma"
 msgstr "Luopmu"
 
@@ -5407,11 +5407,11 @@ msgstr "Hárjehallamat"
 msgid "Treenit ({0})"
 msgstr "Hárjehallamat ({0})"
 
-#: lib/ui/home.dart:345 lib/ui/home.dart:2791
+#: lib/ui/home.dart:345 lib/ui/home.dart:2792
 msgid "Ei treenejä tälle päivälle."
 msgstr "Eai hárjehallamat dán beaivái."
 
-#: lib/ui/home.dart:433 lib/ui/new_workout.dart:416 lib/ui/program_view.dart:1101 lib/ui/workout.dart:535
+#: lib/ui/home.dart:433 lib/ui/new_workout.dart:416 lib/ui/program_view.dart:1106 lib/ui/workout.dart:535
 msgid "kesken"
 msgstr "bealle"
 
@@ -5740,7 +5740,7 @@ msgstr "{0}–{1} · {2}. beaivi"
 
 #. {0} = shortDate(p.start)
 #. {1} = p.days
-#: lib/ui/home.dart:2270
+#: lib/ui/home.dart:2271
 msgid ""
 "Tauko alkoi {0} ({1} pv). Kun palaat, sovellus ehdottaa kevyempiä "
 "kuormia ja vähemmän sarjoja noin kahden viikon ajan."
@@ -5749,33 +5749,33 @@ msgstr ""
 "noađi ja unnit ráidduid sullii guokte vahku."
 
 #. {0} = shortDate(p.end!)
-#: lib/ui/home.dart:2278
+#: lib/ui/home.dart:2279
 msgid "Päättyy itsestään {0} jälkeen."
 msgstr "Nohká ieš {0} maŋŋel."
 
-#: lib/ui/home.dart:2283
+#: lib/ui/home.dart:2284
 msgid "Älä treenaa kuumeisena tai jos koko kroppa on kipeä."
 msgstr "Ale hárjehala go dus lea feber dahje jos olles rumaš bávččaga."
 
-#: lib/ui/home.dart:2329
+#: lib/ui/home.dart:2330
 msgid "Tauko tulossa"
 msgstr "Boddu boahtimin"
 
 #. {0} = shortDate(p.start)
-#: lib/ui/home.dart:2330
+#: lib/ui/home.dart:2331
 msgid "alkaa {0}"
 msgstr "álgá {0}"
 
 #. {0} = [for (final e in files.entries) '${e.key} (${e.value})'].join('; ')
-#: lib/ui/home.dart:2350 lib/ui/home.dart:2424 lib/ui/import_export.dart:552 lib/ui/import_export.dart:663
+#: lib/ui/home.dart:2351 lib/ui/home.dart:2425 lib/ui/import_export.dart:552 lib/ui/import_export.dart:663
 msgid "Treenitiedostoja ei voitu lukea: {0}"
 msgstr "Hárjehallanfiillaid ii sáhttán lohkat: {0}"
 
-#: lib/ui/home.dart:2361
+#: lib/ui/home.dart:2362
 msgid "Treenitiedostoja ei voitu lukea"
 msgstr "Hárjehallanfiillaid ii sáhttán lohkat"
 
-#: lib/ui/home.dart:2369
+#: lib/ui/home.dart:2370
 msgid ""
 "Näitä treenejä ei näytetä historiassa. Tiedosto voi olla vaurioitunut "
 "tai tallennettu toisella merkistöllä (esim. muokattu Windowsin "
@@ -5785,22 +5785,22 @@ msgstr ""
 "billašuvvan dahje vurkejuvvon eará mearkavuogádagain (omd. "
 "rievdaduvvon Windowsa Notepad-prográmmain). Fiillat eai sihkkojuvvo."
 
-#: lib/ui/home.dart:2392 lib/ui/import_export.dart:563
+#: lib/ui/home.dart:2393 lib/ui/import_export.dart:563
 msgid "Lähetä ongelmaraportti"
 msgstr "Dieđit váttisvuođas"
 
-#: lib/ui/home.dart:2403
+#: lib/ui/home.dart:2404
 msgid "Tiedostoja ei voitu korjata. Lähetä ne ongelmaraporttina."
 msgstr "Fiillaid ii sáhttán divvut. Dieđit váttisvuođas ja sádde daid."
 
 #. {0} = fixed
-#: lib/ui/home.dart:2405
+#: lib/ui/home.dart:2406
 msgid "Korjattu {0}. Alkuperäiset ovat tallessa .bak-päätteellä."
 msgstr "Divvojuvvon: {0}. Álgoveršuvnnat leat vurkejuvvon .bak-fiillaide."
 
 #. {0} = fixed
 #. {1} = store.unreadable.length
-#: lib/ui/home.dart:2406
+#: lib/ui/home.dart:2407
 msgid ""
 "Korjattu {0}, jäljellä {1}. Alkuperäiset ovat tallessa "
 ".bak-päätteellä."
@@ -5808,23 +5808,23 @@ msgstr ""
 "Divvojuvvon: {0}, báhcán: {1}. Álgoveršuvnnat leat vurkejuvvon "
 ".bak-fiillaide."
 
-#: lib/ui/home.dart:2414
+#: lib/ui/home.dart:2415
 msgid "Yritä korjata"
 msgstr "Geahččal divvut"
 
-#: lib/ui/home.dart:2497 lib/ui/home.dart:2605
+#: lib/ui/home.dart:2498 lib/ui/home.dart:2606
 msgid "Aamupaino"
 msgstr "Iđitdeaddu"
 
-#: lib/ui/home.dart:2550
+#: lib/ui/home.dart:2551
 msgid "Ei tänään"
 msgstr "Ii odne"
 
-#: lib/ui/home.dart:2611
+#: lib/ui/home.dart:2612
 msgid "Merkitse ›"
 msgstr "Čále ›"
 
-#: lib/ui/home.dart:2616
+#: lib/ui/home.dart:2617
 msgid "Ei vielä punnituksia."
 msgstr "Eai vel deaddomihtideamit."
 
@@ -5833,15 +5833,15 @@ msgstr "Eai vel deaddomihtideamit."
                                   : change < 0
                                   ? '−'
                                   : '±'}${fmtNum(double.parse(change.abs().toStringAsFixed(1)))}'
-#: lib/ui/home.dart:2629
+#: lib/ui/home.dart:2630
 msgid "{0} kg / 30 pv"
 msgstr "{0} kg / 30 b."
 
-#: lib/ui/home.dart:2758
+#: lib/ui/home.dart:2759
 msgid "Sali ja Liikunta"
 msgstr "Sálla ja Lihkadeapmi"
 
-#: lib/ui/home.dart:2760
+#: lib/ui/home.dart:2761
 msgid ""
 "Sali avaa ohjelmasi päivät (ehdotus ylimpänä) ja vapaan treenin; "
 "Liikunta avaa viimeksi käyttämäsi lajit ja sitten kirjaustavan (GPS, "
@@ -5853,19 +5853,19 @@ msgstr ""
 "čálihanvuogi (GPS, áigemihtideapmi dahje juo dahkkon). Panela gidde "
 "go geasát dan vulos dahje Máhcat-boaluin."
 
-#: lib/ui/home.dart:2764
+#: lib/ui/home.dart:2765
 msgid "Kellon harjoitukset Health Connectista näkyvät paneelin ylälaidassa."
 msgstr "Diimmu hárjehallamat Health Connectas leat bajábealde."
 
-#: lib/ui/home.dart:2766
+#: lib/ui/home.dart:2767
 msgid "Viikko ja kuukausi"
 msgstr "Vahkku ja mánnu"
 
-#: lib/ui/home.dart:2766
+#: lib/ui/home.dart:2767
 msgid "Valitse Viikko tai Kuukausi; ‹ › vaihtaa jaksoa."
 msgstr "Vállje Vahkku dahje Mánnu; ‹ › molsu áigodaga."
 
-#: lib/ui/home.dart:2769
+#: lib/ui/home.dart:2770
 msgid ""
 "Lihaskuntopäivät: tavoitteena ohjelmasi päivät viikossa, ilman "
 "ohjelmaa WHO:n vähimmäismäärä 2."
@@ -5873,7 +5873,7 @@ msgstr ""
 "Deahkkefápmobeaivvit: ulbmil lea du prográmma beaivvit vahkus, "
 "prográmma haga WHO unnimus mearri 2."
 
-#: lib/ui/home.dart:2774
+#: lib/ui/home.dart:2775
 msgid ""
 "Reipas liikunta: WHO suosittaa 150 min viikossa; kova minuutti "
 "lasketaan kahdesti. Hidas kävely näkyy kokonaisminuuteissa. Napauta "
@@ -5884,42 +5884,42 @@ msgstr ""
 "gierddu oaidnin dihte rehkenastinvuogi."
 
 #. {0} = thousands(stepsGoal)
-#: lib/ui/home.dart:2781
+#: lib/ui/home.dart:2782
 msgid ""
 "Askeleet: viikossa tämän päivän, kuukaudessa keskiarvo päivää kohden; "
 "tavoite {0}."
 msgstr "Lávkkit: vahkus odne, mánus gaskamearri beaivvis; ulbmil {0}."
 
-#: lib/ui/home.dart:2788
+#: lib/ui/home.dart:2789
 msgid "Oma tavoitteesi keltaisella renkaana tässä rivissä."
 msgstr "Iežat ulbmil fiskes gierdun dán ráiddus."
 
-#: lib/ui/home.dart:2790
+#: lib/ui/home.dart:2791
 msgid "Päivät"
 msgstr "Beaivvit"
 
-#: lib/ui/home.dart:2792 lib/ui/home.dart:2801
+#: lib/ui/home.dart:2793 lib/ui/home.dart:2802
 msgid "Salitreeni tehty"
 msgstr "Sállahárjehallan dahkkon"
 
-#: lib/ui/home.dart:2793
+#: lib/ui/home.dart:2794
 msgid "Liikuntaa tehty"
 msgstr "Lihkadeapmi dahkkon"
 
-#: lib/ui/home.dart:2798
+#: lib/ui/home.dart:2799
 msgid "Tänään keltaisella · napauta päivää nähdäksesi sen treenit"
 msgstr "Odne fiskadin · coahkkal beaivvi oaidnin dihte dan hárjehallamiid"
 
 #. {0} = thousands(stepsGoal)
-#: lib/ui/home.dart:2806
+#: lib/ui/home.dart:2807
 msgid "Kehä täyttyy päivän askelista; täysi = {0} askelta."
 msgstr "Gierdu dievvá beaivvi lávkkiin; dievva = {0} lávkki."
 
-#: lib/ui/home.dart:2824 lib/whats_new.dart:276
+#: lib/ui/home.dart:2825 lib/whats_new.dart:276
 msgid "Omat tavoitteet ja kortit"
 msgstr "Iežat ulbmilat ja kárttat"
 
-#: lib/ui/home.dart:2826
+#: lib/ui/home.dart:2827
 msgid ""
 "Asetukset → Etusivu: enintään 3 omaa tavoitetta, askeltavoite ja "
 "kortit päälle, pois ja järjestykseen."
@@ -5927,11 +5927,11 @@ msgstr ""
 "Ásahusat → Ovdasiidu: eanemusat 3 iežat ulbmila, lávkeulbmil ja "
 "kárttat alde, eret ja ortnegii."
 
-#: lib/ui/home.dart:2831 lib/ui/home_extras_ui.dart:59 lib/ui/home_settings.dart:31
+#: lib/ui/home.dart:2832 lib/ui/home_extras_ui.dart:59 lib/ui/home_settings.dart:31
 msgid "Viikkoputki"
 msgstr "Vahkkoráidu"
 
-#: lib/ui/home.dart:2833
+#: lib/ui/home.dart:2834
 msgid ""
 "Montako viikkoa peräkkäin molemmat WHO:n suositukset täyttyivät "
 "(lihaskunto 2 päivänä ja 150 min reipasta liikuntaa). Vihreä = "
@@ -5945,11 +5945,11 @@ msgstr ""
 "roasmmohuvvan unnimusat 4 beaivvi) ii botke ráiddu. Dát vahkku "
 "rehkenastojuvvo, go dat devdo."
 
-#: lib/ui/home.dart:2842 lib/ui/home_extras_ui.dart:539 lib/ui/home_settings.dart:33 lib/ui/recovery_card.dart:90 …
+#: lib/ui/home.dart:2843 lib/ui/home_extras_ui.dart:539 lib/ui/home_settings.dart:33 lib/ui/recovery_card.dart:90 …
 msgid "Uni"
 msgstr "Oađđin"
 
-#: lib/ui/home.dart:2844
+#: lib/ui/home.dart:2845
 msgid ""
 "Valinnainen kortti (Asetukset → Etusivu, oletus pois): yöunet Health "
 "Connectista, esim. Ouralta. Viime yön uni ilman valveillaoloa, 7 yön "
@@ -5978,11 +5978,11 @@ msgstr ""
 "gáldu). Ijat vurkejuvvojit uni.md-fiilii ja leat mielde "
 "sihkkarvurkemiin."
 
-#: lib/ui/home.dart:2856
+#: lib/ui/home.dart:2857
 msgid "Askeleet ja Health Connect"
 msgstr "Lávkkit ja Health Connect"
 
-#: lib/ui/home.dart:2858
+#: lib/ui/home.dart:2859
 msgid ""
 "Askeleet ja kellon harjoitukset tulevat Health Connectista. Ne "
 "päivittyvät, kun avaat sovelluksen, ja 15 minuutin välein sen ollessa "
@@ -5992,25 +5992,25 @@ msgstr ""
 "Dat ođasmuvvet go rahpat prográmma, ja 15 minuhta gaskkaid go dat lea "
 "rabas. Geasut ovdasiiddu vulos ođasmahttin dihte dakkaviđe."
 
-#: lib/ui/home.dart:2940
+#: lib/ui/home.dart:2941
 msgid "Yön lähde"
 msgstr "Ija gáldu"
 
-#: lib/ui/home.dart:2945
+#: lib/ui/home.dart:2946
 msgid "Vain tämä yö; oletuslähde: Asetukset → Etusivu → Unen lähde."
 msgstr "Dušše dát idja; álgoárvogáldu: Ásahusat → Ovdasiidu → Oađđima gáldu."
 
-#: lib/ui/home.dart:2987
+#: lib/ui/home.dart:2988
 msgid "Vaihda lähde"
 msgstr "Molsso gáldu"
 
 #. {0} = fmtDuration(n.asleep.inMinutes)
-#: lib/ui/home.dart:2999
+#: lib/ui/home.dart:3000
 msgid "Uni {0}"
 msgstr "Oađđin {0}"
 
 #. {0} = n.app
-#: lib/ui/home.dart:3008
+#: lib/ui/home.dart:3009
 msgid "{0} (valittu)"
 msgstr "{0} (válljejuvvon)"
 
@@ -6611,17 +6611,17 @@ msgstr "Mánnooidnosis: ulbmil × beaivvit / 7."
 msgid "Anna luku 1–{0}."
 msgstr "Čális logu 1–{0}."
 
-#: lib/ui/home_settings.dart:656
+#: lib/ui/home_settings.dart:658
 msgid "Askelta päivässä"
 msgstr "Lávkki beaivvis"
 
-#: lib/ui/home_settings.dart:658
+#: lib/ui/home_settings.dart:660
 msgid "Terveyshyöty tasaantuu noin 6 000–10 000 askeleessa päivässä."
 msgstr "Dearvvašvuođaávki dássána sullii 6 000–10 000 lávkkis beaivvis."
 
 #. {0} = thousands(1000)
 #. {1} = thousands(50000)
-#: lib/ui/home_settings.dart:680
+#: lib/ui/home_settings.dart:682
 msgid "Anna askelmäärä {0}–{1}."
 msgstr "Čális lávkkiid {0}–{1}."
 
@@ -8879,7 +8879,7 @@ msgstr ""
 msgid "Lisää ennätys"
 msgstr "Lasit rekorda"
 
-#: lib/ui/maxes_editor.dart:161 lib/ui/program_template.dart:204
+#: lib/ui/maxes_editor.dart:161 lib/ui/program_template.dart:206
 msgid "Älä tallenna"
 msgstr "Ale vurke"
 
@@ -9070,7 +9070,7 @@ msgstr "Njuikes liegganeami"
 msgid "ehdotus"
 msgstr "evttohus"
 
-#: lib/ui/new_workout.dart:418 lib/ui/program_view.dart:1103
+#: lib/ui/new_workout.dart:418 lib/ui/program_view.dart:1108
 msgid "tehty tänään ✓"
 msgstr "dahkkon odne ✓"
 
@@ -9267,7 +9267,7 @@ msgstr "Vállje dehálamos deahkit. Oidnojit vahku noađis."
 msgid "Muut lihakset…"
 msgstr "Eará deahkit…"
 
-#: lib/ui/picker.dart:108 lib/ui/suggest_exercise.dart:118
+#: lib/ui/picker.dart:108 lib/ui/suggest_exercise.dart:119
 msgid "Mitataan"
 msgstr "Mihtiduvvo"
 
@@ -9654,11 +9654,11 @@ msgstr "Viečča vuođu"
 msgid "Lopeta ohjelma – treenaan vapaasti"
 msgstr "Loahpat prográmma – hárjehalan friddja"
 
-#: lib/ui/program_template.dart:21 lib/ui/program_template.dart:57 lib/ui/programs_screen.dart:89
+#: lib/ui/program_template.dart:22 lib/ui/program_template.dart:58 lib/ui/programs_screen.dart:89
 msgid "Tallenna ohjelmapohja"
 msgstr "Vurke prográmmavuođu"
 
-#: lib/ui/program_template.dart:28
+#: lib/ui/program_template.dart:29
 msgid ""
 "Ohjelmapohja (.gmd) on tavallinen tekstitiedosto, jonka voi lähettää "
 "toiselle. Siinä ovat päivät, liikkeet, sarjat ja toistot, ei "
@@ -9668,28 +9668,28 @@ msgstr ""
 "earáide. Das leat beaivvit, hárjehusat, ráiddut ja geardduheamit, eai "
 "eanemus deattut, hárjehallamat iige álgobeaivi."
 
-#: lib/ui/program_template.dart:36 lib/ui/program_template.dart:198 lib/ui/programs_screen.dart:62
+#: lib/ui/program_template.dart:37 lib/ui/program_template.dart:200 lib/ui/programs_screen.dart:62
 msgid "Ohjelman nimi"
 msgstr "Prográmma namma"
 
-#: lib/ui/program_template.dart:40
+#: lib/ui/program_template.dart:41
 msgid "Tekijä (vapaaehtoinen)"
 msgstr "Ráhkadeaddji (eaktodáhtolaš)"
 
-#: lib/ui/program_template.dart:63
+#: lib/ui/program_template.dart:64
 msgid "Ohjelmapohja tallennettu."
 msgstr "Prográmmavuođđu vurkejuvvon."
 
-#: lib/ui/program_template.dart:78
+#: lib/ui/program_template.dart:79
 msgid "Valitse ohjelmapohja (.gmd)"
 msgstr "Vállje prográmmavuođu (.gmd)"
 
-#: lib/ui/program_template.dart:91
+#: lib/ui/program_template.dart:92
 msgid "Tiedosto ei ole Gievran ohjelmapohja."
 msgstr "Fiila ii leat Gievra prográmmavuođđu."
 
 #. {0} = p.goal
-#: lib/ui/program_template.dart:113
+#: lib/ui/program_template.dart:114
 msgid ""
 "Tuntematon tavoite \"{0}\". Ohjelma toimii, mutta viikon kuorman "
 "suositukset lasketaan yleiskunnon mukaan. Tavoitteen voi vaihtaa "
@@ -9699,41 +9699,41 @@ msgstr ""
 "rehkenastojuvvojit dábálaš ulbmila mielde. Ulbmila sáhttá molsut "
 "ráhkadettiin ođđa prográmma."
 
-#: lib/ui/program_template.dart:124 lib/ui/program_view.dart:128 lib/ui/share_card.dart:198
+#: lib/ui/program_template.dart:125 lib/ui/program_view.dart:128 lib/ui/share_card.dart:198
 msgid "raskas, viikon mukaan"
 msgstr "lossat, vahku mielde"
 
-#: lib/ui/program_template.dart:125 lib/ui/program_view.dart:129 lib/ui/share_card.dart:199
+#: lib/ui/program_template.dart:126 lib/ui/program_view.dart:129 lib/ui/share_card.dart:199
 msgid "volyymi, viikon mukaan"
 msgstr "voluma, vahku mielde"
 
-#: lib/ui/program_template.dart:134
+#: lib/ui/program_template.dart:135
 msgid "Pohja lisätään tallennettuihin ohjelmiin."
 msgstr "Vuođđu lasihuvvo vurkejuvvon prográmmaide."
 
-#: lib/ui/program_template.dart:136
+#: lib/ui/program_template.dart:137
 msgid "Ohjelma otetaan käyttöön tänään."
 msgstr "Prográmma váldojuvvo atnui odne."
 
-#: lib/ui/program_template.dart:137
+#: lib/ui/program_template.dart:138
 msgid "Nykyinen ohjelma korvataan tällä. Arvioidut maksimit säilyvät."
 msgstr ""
 "Dálá prográmma buhttejuvvo dáinna. Árvvoštallon eanemus deattut "
 "bissot."
 
-#: lib/ui/program_template.dart:145 lib/ui/programs_screen.dart:175
+#: lib/ui/program_template.dart:146 lib/ui/programs_screen.dart:175
 msgid "Ota käyttöön"
 msgstr "Váldde atnui"
 
-#: lib/ui/program_template.dart:161
+#: lib/ui/program_template.dart:162
 msgid "Ohjelmapohja otettu käyttöön."
 msgstr "Prográmmavuođđu váldon atnui."
 
-#: lib/ui/program_template.dart:183
+#: lib/ui/program_template.dart:185
 msgid "Tallennetaanko nykyinen ohjelma?"
 msgstr "Vurkejuvvogo dálá prográmma?"
 
-#: lib/ui/program_template.dart:190
+#: lib/ui/program_template.dart:192
 msgid ""
 "Voit vaihtaa siihen myöhemmin takaisin: Ohjelma → Tallennetut "
 "ohjelmat. Treenisi säilyvät joka tapauksessa."
@@ -9741,16 +9741,16 @@ msgstr ""
 "Sáhtát molsut dasa maŋŋelaš ruovttoluotta: Prográmma → Vurkejuvvon "
 "prográmmat. Du hárjehallamat bissot goit."
 
-#: lib/ui/program_template.dart:235
+#: lib/ui/program_template.dart:237
 msgid "Korvataanko ohjelma?"
 msgstr "Lonuhuvvogo prográmma?"
 
 #. {0} = name.trim()
-#: lib/ui/program_template.dart:236
+#: lib/ui/program_template.dart:238
 msgid "Nimellä ”{0}” on jo tallennettu ohjelma. Se korvataan tällä."
 msgstr "Namain ”{0}” lea juo vurkejuvvon prográmma. Dat lonuhuvvo dáinna."
 
-#: lib/ui/program_template.dart:271
+#: lib/ui/program_template.dart:273
 msgid "Ohjelma vaihdettu. Treenisi säilyivät."
 msgstr "Prográmma molsojuvvon. Du hárjehallamat bisso."
 
@@ -9993,73 +9993,73 @@ msgstr ""
 "Seamma bustáva hárjehusat dahkkojuvvojit vuorrováldima, boddu easkka "
 "vuoru maŋŋá. 3 dahje eanet = vuorrohárjehallan."
 
-#: lib/ui/program_view.dart:932
+#: lib/ui/program_view.dart:935
 msgid "Siirrä ylös"
 msgstr "Sirdde bajás"
 
-#: lib/ui/program_view.dart:937
+#: lib/ui/program_view.dart:940
 msgid "Siirrä alas"
 msgstr "Sirdde vulos"
 
-#: lib/ui/program_view.dart:979
+#: lib/ui/program_view.dart:984
 msgid "Vaihda"
 msgstr "Molsso"
 
-#: lib/ui/program_view.dart:979
+#: lib/ui/program_view.dart:984
 msgid "Vaihda silti"
 msgstr "Molsso goit"
 
-#: lib/ui/program_view.dart:994
+#: lib/ui/program_view.dart:999
 msgid "Maanantai"
 msgstr "Vuossárga"
 
-#: lib/ui/program_view.dart:995
+#: lib/ui/program_view.dart:1000
 msgid "Tiistai"
 msgstr "Maŋŋebárga"
 
-#: lib/ui/program_view.dart:996
+#: lib/ui/program_view.dart:1001
 msgid "Keskiviikko"
 msgstr "Gaskavahkku"
 
-#: lib/ui/program_view.dart:997
+#: lib/ui/program_view.dart:1002
 msgid "Torstai"
 msgstr "Duorastat"
 
-#: lib/ui/program_view.dart:998
+#: lib/ui/program_view.dart:1003
 msgid "Perjantai"
 msgstr "Bearjadat"
 
-#: lib/ui/program_view.dart:999
+#: lib/ui/program_view.dart:1004
 msgid "Lauantai"
 msgstr "Lávvardat"
 
-#: lib/ui/program_view.dart:1000
+#: lib/ui/program_view.dart:1005
 msgid "Sunnuntai"
 msgstr "Sotnabeaivi"
 
 #. {0} = base
-#: lib/ui/program_view.dart:1013
+#: lib/ui/program_view.dart:1018
 msgid "Nimeä: {0}"
 msgstr "Rievdat nama: {0}"
 
 #. {0} = base
-#: lib/ui/program_view.dart:1022
+#: lib/ui/program_view.dart:1027
 msgid "Tyhjä = {0}"
 msgstr "Guorus = {0}"
 
-#: lib/ui/program_view.dart:1035
+#: lib/ui/program_view.dart:1040
 msgid "Oletusnimi"
 msgstr "Álgonamma"
 
-#: lib/ui/program_view.dart:1099
+#: lib/ui/program_view.dart:1104
 msgid "suositus"
 msgstr "árvalus"
 
-#: lib/ui/program_view.dart:1105
+#: lib/ui/program_view.dart:1110
 msgid "tehty tällä viikolla ✓"
 msgstr "dahkkon dán vahkus ✓"
 
-#: lib/ui/program_view.dart:1122 lib/ui/programs_screen.dart:176
+#: lib/ui/program_view.dart:1127 lib/ui/programs_screen.dart:176
 msgid "Nimeä"
 msgstr "Rievdat nama"
 
@@ -12064,12 +12064,12 @@ msgstr ""
 "ovdal go lohpi addojuvvo. Dát bivdá lobi boarrásut dieđuide ja viežžá "
 "lávkkiid guovtti jagi áigodagas."
 
-#: lib/ui/suggest_exercise.dart:42
+#: lib/ui/suggest_exercise.dart:43
 msgid "Ehdotetaanko liikettä Gievraan?"
 msgstr "Evttotgo hárjehusa Gievrai?"
 
 #. {0} = ask.join(', ')
-#: lib/ui/suggest_exercise.dart:49
+#: lib/ui/suggest_exercise.dart:50
 msgid ""
 "Lisäsit oman liikkeen: {0}. Jos se puuttuu Gievrasta, voit ehdottaa "
 "sitä kehittäjälle. Valmiina liikkeenä siihen tulisi liikeohje, "
@@ -12080,7 +12080,7 @@ msgstr ""
 "hárjehusrávvagat, animašuvdna ja deaddoevttohusat, ja du "
 "hárjehallamat sirdojuvvošedje dasa."
 
-#: lib/ui/suggest_exercise.dart:56
+#: lib/ui/suggest_exercise.dart:57
 msgid ""
 "Kysytään vain kerran. Voit ehdottaa myöhemmin liikevalitsimesta (omat "
 "liikkeet, 💡)."
@@ -12088,27 +12088,27 @@ msgstr ""
 "Jearrat dušše oktii. Sáhtát evttohit maŋŋelis hárjehusválljejeaddjis "
 "(iežat hárjehusat, 💡)."
 
-#: lib/ui/suggest_exercise.dart:62
+#: lib/ui/suggest_exercise.dart:63
 msgid "Ei kiitos"
 msgstr "Ii giitu"
 
-#: lib/ui/suggest_exercise.dart:63
+#: lib/ui/suggest_exercise.dart:64
 msgid "Ehdota"
 msgstr "Evttot"
 
-#: lib/ui/suggest_exercise.dart:77
+#: lib/ui/suggest_exercise.dart:78
 msgid "Ehdota liikettä Gievraan"
 msgstr "Evttot hárjehusa Gievrai"
 
-#: lib/ui/suggest_exercise.dart:85
+#: lib/ui/suggest_exercise.dart:86
 msgid "Miten liike tehdään? (valinnainen)"
 msgstr "Makkár láhkai hárjehus dahkko? (eaktodáhtolaš)"
 
-#: lib/ui/suggest_exercise.dart:92
+#: lib/ui/suggest_exercise.dart:93
 msgid "Esim. välineet, asento, mihin se tuntuu"
 msgstr "Omd. reaiddut, sajádat, gos dat dovdo"
 
-#: lib/ui/suggest_exercise.dart:96
+#: lib/ui/suggest_exercise.dart:97
 msgid ""
 "Sähköpostisovellus avautuu valmiilla viestillä. Mukana vain liikkeen "
 "tiedot, ei treenejäsi."
@@ -12116,23 +12116,23 @@ msgstr ""
 "E-poasta rahpasa gárvves dieđuin. Mielde leat dušše hárjehusa dieđut, "
 "eai du hárjehallamat."
 
-#: lib/ui/suggest_exercise.dart:111
+#: lib/ui/suggest_exercise.dart:112
 msgid "liike-ehdotus"
 msgstr "hárjehusevttohus"
 
-#: lib/ui/suggest_exercise.dart:113
+#: lib/ui/suggest_exercise.dart:114
 msgid "Liike-ehdotus [exercise]"
 msgstr "Hárjehusevttohus [exercise]"
 
-#: lib/ui/suggest_exercise.dart:116
+#: lib/ui/suggest_exercise.dart:117
 msgid "Nimi"
 msgstr "Namma"
 
-#: lib/ui/suggest_exercise.dart:117
+#: lib/ui/suggest_exercise.dart:118
 msgid "Kategoria"
 msgstr "Kategoriija"
 
-#: lib/ui/suggest_exercise.dart:120
+#: lib/ui/suggest_exercise.dart:121
 msgid "Lihakset"
 msgstr "Deahkit"
 
@@ -12298,7 +12298,7 @@ msgstr "Vállje beaivvi"
 
 #. {0} = fmtNum(min)
 #. {1} = fmtNum(max)
-#: lib/ui/widgets.dart:312 lib/ui/workout.dart:2326
+#: lib/ui/widgets.dart:312 lib/ui/workout.dart:2327
 msgid "Sallittu {0}–{1}"
 msgstr "Lobálaš {0}–{1}"
 
@@ -12519,7 +12519,7 @@ msgstr "áigi {0}"
 msgid "Nimeä treeni"
 msgstr "Rievdat hárjehallama nama"
 
-#: lib/ui/workout.dart:1083 lib/ui/workout.dart:2313
+#: lib/ui/workout.dart:1083 lib/ui/workout.dart:2314
 msgid "Muokkaa kestoa"
 msgstr "Rievdat áiggi"
 
@@ -12695,7 +12695,7 @@ msgid "juoksu"
 msgstr "viehkan"
 
 #. {0} = end(_start!, m)
-#: lib/ui/workout.dart:2346
+#: lib/ui/workout.dart:2347
 msgid "Päättyi klo {0}"
 msgstr "Nogai diibmu {0}"
 
@@ -12720,12 +12720,14 @@ msgstr "Ođđa lihkadusanimašuvnnat"
 
 #: lib/whats_new.dart:25
 msgid ""
-"Kaikkien liikkeiden animaatiot on tarkistettu, ja monet on piirretty "
-"uudelleen. Osa liikkeistä näkyy nyt edestä. Avaa ohje liikkeen "
-"sivulla ?-painikkeesta."
+"Monen liikkeen animaatio on piirretty uudelleen, ja osa liikkeistä "
+"näkyy nyt edestä. Animaatiot ovat suuntaa antavia, eikä ammattilainen "
+"ole vielä tarkistanut niitä. Avaa ohje liikkeen sivulla "
+"?-painikkeesta."
 msgstr ""
-"Buot lihkadusaid animašuvnnat leat dárkkistuvvon, ja oallugat leat "
-"sárgojuvvon ođđasit. Muhtun lihkadusat oidnojit dál ovddabealde. Raba "
+"Máŋgga lihkadusa animašuvdna lea sárgojuvvon ođđasit, ja muhtun "
+"lihkadusat oidnojit dál ovddabealde. Animašuvnnat leat dušše "
+"bagadallamin, eaige fágaolbmot leat vel dárkkistan daid. Raba "
 "rávvagiid lihkadusa siiddus ?-boaluin."
 
 #: lib/whats_new.dart:30
