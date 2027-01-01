@@ -289,6 +289,12 @@ class DailySteps extends ChangeNotifier {
       }
       needsPermission = false;
       final got = await (src ?? HealthConnect.dailySteps)(start, end);
+      // Ensimmäinen päivä, jolta Health Connectissa on askeleita. Sitä aiempi nolla voi tarkoittaa, ettei Health Connect
+      // tunne päivää (uusi puhelin ja palautettu varmuuskopio), ei että askeleet olisi poistettu sieltä.
+      DateTime? firstData;
+      for (final e in got.entries) {
+        if (e.value.$1 > 0 && (firstData == null || e.key.isBefore(firstData))) firstData = e.key;
+      }
       var changed = false;
       for (var d = start; !d.isAfter(end); d = addDays(d, 1)) {
         var r = got[d];
@@ -297,14 +303,22 @@ class DailySteps extends ChangeNotifier {
         // Liikuntojen (esim. kävelymatto) puuttuvat askeleet mukaan.
         final hadAdded = added.containsKey(d);
         final before = _composed(d);
+        // Nolla ei todista mitään: ei askeleita tältä eikä aiemmilta päiviltä, eikä niitä ole nähty tässä istunnossa.
+        final unknown = noData && (firstData == null || d.isBefore(firstData)) && (hcTotal[d] ?? 0) <= 0;
         final fixed = await _withActivities(d, r?.$1 ?? 0, r?.$2 ?? const []);
         if (fixed.$1 != (r?.$1 ?? 0)) r = fixed;
         final n = r?.$1 ?? 0;
         // Ei askeleita: tallennettu luku poistetaan vain viimeisiltä päiviltä (esim. vahingossa tallentunut ja
         // Health Connectista poistettu). Vanhempia ei: Health Connect antaa yleensä vain noin 30 päivää ennen
         // luvan antamista, ja vanhemmat päivät voivat tulla nollina, vaikka ne on tallennettu aiemmin.
-        // Myös päivä, jonka luku tuli vain nyt poistetusta liikunnasta.
+        // Myös päivä, jonka luku tuli vain nyt poistetusta liikunnasta. Päivää, jota Health Connect ei ehkä tunne, ei
+        // poisteta (ennen uusi puhelin pyyhki varmuuskopiosta palautetut viimeiset 7 päivää, löytyi 1.1.2027).
         if (n <= 0) {
+          final fromActivity = hadAdded && days[d] == before;
+          if (unknown && !fromActivity) {
+            hcTotal.remove(d);
+            continue;
+          }
           if (recent && (r != null || hadAdded) && days.containsKey(d)) {
             days.remove(d);
             apps.remove(d);
@@ -312,9 +326,9 @@ class DailySteps extends ChangeNotifier {
           }
           continue;
         }
-        // Vanha päivä, jolta Health Connectissa ei ole mitään (esim. uusi puhelin ja palautettu varmuuskopio): pelkkä
+        // Vanha tai tuntematon päivä, jolta Health Connectissa ei ole mitään (esim. uusi puhelin ja palautettu varmuuskopio): pelkkä
         // liikunta ei korvaa tallennettua suurempaa lukua, ellei sekin ollut pelkkä liikunta (yötesti 29.12.).
-        if (noData && !recent && (days[d] ?? 0) > n && days[d] != before) {
+        if (noData && (!recent || unknown) && (days[d] ?? 0) > n && days[d] != before) {
           hcTotal.remove(d);
           added.remove(d);
           continue;

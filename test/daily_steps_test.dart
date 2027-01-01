@@ -284,6 +284,70 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  group('Uusi puhelin ja palautettu varmuuskopio: viimeiset 7 päivää säilyvät', () {
+    Future<Map<DateTime, (int, List<String>)>> Function(DateTime, DateTime) source(Map<DateTime, int> v) =>
+        (a, b) async => {
+          for (var d = a; !d.isAfter(b); d = addDays(d, 1)) d: (v[d] ?? 0, v[d] == null ? <String>[] : ['Oura']),
+        };
+    DateTime ago(int n) => addDays(today, -n);
+    final saved = {for (var i = 0; i < 7; i++) ago(i): 8000 + i};
+
+    setUp(() => dailySteps.days.addAll(saved));
+
+    test('Health Connect tyhjä: mikään ei katoa, eikä tiedosto muutu', () async {
+      await File('${dir.path}/$stepsFileName').writeAsString(stepsToMarkdown(dailySteps.days, dailySteps.apps));
+      final file = File('${dir.path}/$stepsFileName').readAsStringSync();
+      dailySteps.debugSource = source({});
+      for (var i = 0; i < 3; i++) {
+        await dailySteps.refresh();
+        expect(dailySteps.days, saved, reason: 'haku ${i + 1}');
+      }
+      expect(File('${dir.path}/$stepsFileName').readAsStringSync(), file);
+    });
+
+    test('Puhelin on laskenut vasta tämän päivän: aiemmat säilyvät, myöhempi synkronointi korvaa', () async {
+      dailySteps.debugSource = source({today: 500});
+      await dailySteps.refresh();
+      expect(dailySteps.days, {...saved, today: 500});
+      dailySteps.debugSource = source({today: 900, ago(1): 9100, ago(2): 7000});
+      await dailySteps.refresh();
+      expect(dailySteps.days, {...saved, today: 900, ago(1): 9100, ago(2): 7000});
+    });
+
+    test('Poistettu Health Connectista: päivä poistuu yhä', () async {
+      // Aiemmalta päivältä on tietoja, joten nolla tarkoittaa poistoa.
+      dailySteps.debugSource = source({...saved}..remove(ago(2)));
+      await dailySteps.refresh();
+      expect(dailySteps.days, {...saved}..remove(ago(2)));
+      // Aikaisin päivä, jonka askeleet nähtiin tässä istunnossa.
+      dailySteps.debugSource = source({...saved}..remove(ago(6)));
+      await dailySteps.refresh();
+      expect(dailySteps.at(ago(6)), isNull);
+    });
+
+    test('Tuotu liikunta ei korvaa palautettua suurempaa lukua; poistettu liikunta vie oman lukunsa', () async {
+      Workout walk(DateTime d) => Workout(date: d, title: 'Kävely')
+        ..activity = 'Kävely'
+        ..started = d
+        ..seconds = 1800
+        ..steps = 3000
+        ..healthSource = 'WalkingPad';
+      dailySteps.debugSource = source({});
+      dailySteps.debugRange = (s, e) async => 0;
+      dailySteps.days.remove(ago(4));
+      store.workouts = [walk(ago(3)), walk(ago(4))];
+      for (var i = 0; i < 2; i++) {
+        await dailySteps.refresh();
+        expect(dailySteps.at(ago(3)), 8003);
+        expect(dailySteps.at(ago(4)), 3000);
+      }
+      store.workouts = [];
+      await dailySteps.refresh();
+      expect(dailySteps.at(ago(3)), 8003);
+      expect(dailySteps.at(ago(4)), isNull);
+    });
+  });
+
   test('Kävelymaton askeleet: puuttuvat lisätään, jo mukana olevia ei tuplata', () async {
     // Puhelin on tärkeysjärjestyksessä ylempänä eikä liiku maton päällä: koonnissa vain 1746.
     final walk = Workout(date: today, title: 'Kävely')
