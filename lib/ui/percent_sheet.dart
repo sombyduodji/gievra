@@ -5,6 +5,9 @@ import '../l10n.dart';
 import '../models.dart';
 import '../progression.dart';
 import '../rest.dart';
+import '../theme.dart';
+import 'choice_cards.dart';
+import 'landscape.dart';
 import 'widgets.dart';
 
 // Prosenttilaskuri: painot prosentteina arvioidusta maksimista (e1RM). Napautus valitsee painon kirjaukseen.
@@ -35,6 +38,7 @@ Future<void> showPercentSheet(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
+  useSafeArea: true,
   builder: (_) => _PercentSheet(exercise: exercise, date: date, onPick: onPick),
 );
 
@@ -64,9 +68,13 @@ class _PercentSheetState extends State<_PercentSheet> {
         controller: scroll,
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
         children: [
-          Text(t('Prosenttia maksimista'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-          Text(exerciseLabel(widget.exercise), style: sub),
-          SectionLabel(t('Arvioitu maksimi (1 toisto)')),
+          SheetHead(Icons.percent, redText(context), t('Prosenttia maksimista'), sub: exerciseLabel(widget.exercise)),
+          SettingHead(
+            Icons.emoji_events_outlined,
+            yellowText(context),
+            t('Arvioitu maksimi (1 toisto)'),
+            padding: const EdgeInsets.only(bottom: 10),
+          ),
           ValueStepper(
             label: t('Arvioitu maksimi (1 toisto)'),
             value: fmtNum(_max),
@@ -90,50 +98,70 @@ class _PercentSheetState extends State<_PercentSheet> {
               textAlign: TextAlign.center,
             ),
           ),
-          const SizedBox(height: 8),
-          for (final p in const [95, 90, 85, 80, 75, 70, 65, 60, 50])
-            Builder(
-              builder: (_) {
-                final kg = _round(_max * p / 100, step);
-                final reps = repsAt(p / 100);
-                // Oma rivi ListTilen sijaan: pitkä toistoteksti (esim. saameksi) rivittyy eikä vie riviä yli.
-                return InkWell(
-                  onTap: widget.onPick == null
-                      ? null
-                      : () {
-                          widget.onPick!(kg);
-                          Navigator.pop(context);
-                        },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: 56,
-                          child: Text('$p %', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                        ),
-                        Expanded(
-                          child: Text(
-                            '${fmtNum(kg)} kg',
-                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                        Flexible(
-                          child: Text(
-                            reps == null ? '' : t('n. {0} toistoa', [reps]),
-                            textAlign: TextAlign.end,
-                            style: sub,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 14),
+          CardGroup(
+            children: [
+              for (final (i, p) in const [95, 90, 85, 80, 75, 70, 65, 60, 50].indexed) ...[
+                if (i > 0) const Divider(height: 1, indent: 14, endIndent: 14),
+                _row(context, p, step),
+              ],
+            ],
+          ),
+          const SizedBox(height: 10),
           Text(t('Toistomäärät ovat suuntaa antavia (Epleyn kaava). Napauta riviä käyttääksesi painoa.'), style: sub),
         ],
+      ),
+    );
+  }
+
+  /// Prosentti värillisenä merkkinä (raskas punainen, keskiraskas keltainen, kevyt vihreä), paino ja toistot. Jos
+  /// toistot eivät mahdu painon viereen (suuri teksti, saame), ne siirtyvät sen alle.
+  Widget _row(BuildContext context, int p, double step) {
+    final cs = Theme.of(context).colorScheme;
+    final kg = _round(_max * p / 100, step);
+    final reps = repsAt(p / 100);
+    final tone = p >= 85
+        ? redText(context)
+        : p >= 70
+        ? yellowText(context)
+        : greenText(context);
+    return InkWell(
+      onTap: widget.onPick == null
+          ? null
+          : () {
+              widget.onPick!(kg);
+              Navigator.pop(context);
+            },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        child: Row(
+          children: [
+            Container(
+              constraints: const BoxConstraints(minWidth: 58),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+              decoration: BoxDecoration(color: tone.withValues(alpha: .14), borderRadius: BorderRadius.circular(10)),
+              child: Text(
+                '$p %',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: tone),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                children: [
+                  Text('${fmtNum(kg)}\u00a0kg', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                  if (reps != null)
+                    Text(t('n. {0} toistoa', [reps]), style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant)),
+                ],
+              ),
+            ),
+            if (widget.onPick != null) Icon(Icons.chevron_right, size: 20, color: cs.onSurfaceVariant),
+          ],
+        ),
       ),
     );
   }

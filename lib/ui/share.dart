@@ -11,7 +11,7 @@ import '../share_text.dart';
 import '../l10n.dart';
 import 'landscape.dart';
 import 'share_card.dart';
-import 'widgets.dart' show ScrollSafeArea;
+import 'widgets.dart' show ScrollSafeArea, WordFit;
 import '../picker_guard.dart';
 
 /// Jaa treeni: kuvana, yhteenveto tekstinä tai .md-tiedostona.
@@ -25,20 +25,20 @@ Future<void> shareWorkout(BuildContext context, Workout w) async {
         children: [
           ListTile(
             leading: IconTile(Icons.image_outlined, blueText(ctx), size: 38),
-            title: Text(t('Jaa kuvana')),
-            subtitle: Text(t('Siisti kuva treenistä (WhatsApp ym.)')),
+            title: WordFit(t('Jaa kuvana')),
+            subtitle: WordFit(t('Siisti kuva treenistä (WhatsApp ym.)')),
             onTap: () => Navigator.pop(ctx, 'image'),
           ),
           ListTile(
             leading: IconTile(Icons.chat_outlined, greenText(ctx), size: 38),
-            title: Text(t('Jaa yhteenveto')),
-            subtitle: Text(t('Liikkeet, parhaat sarjat, ennätykset ja fiilis tekstinä')),
+            title: WordFit(t('Jaa yhteenveto')),
+            subtitle: WordFit(t('Liikkeet, parhaat sarjat, ennätykset ja fiilis tekstinä')),
             onTap: () => Navigator.pop(ctx, 'text'),
           ),
           ListTile(
             leading: IconTile(Icons.description_outlined, yellowText(ctx), size: 38),
-            title: Text(t('Jaa .md-tiedosto')),
-            subtitle: Text(t('Koko treeni tiedostona (aukeaa muistiinpanosovelluksissa)')),
+            title: WordFit(t('Jaa .md-tiedosto')),
+            subtitle: WordFit(t('Koko treeni tiedostona (aukeaa muistiinpanosovelluksissa)')),
             onTap: () => Navigator.pop(ctx, 'file'),
           ),
           const SizedBox(height: 8),

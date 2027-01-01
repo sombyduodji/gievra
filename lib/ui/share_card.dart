@@ -15,9 +15,10 @@ import '../program.dart';
 import '../session_compare.dart';
 import '../share_text.dart' show thousands;
 import '../theme.dart';
-import 'widgets.dart' show BarTitle, ScrollSafeArea, shortDate;
+import 'widgets.dart' show BarTitle, ScrollSafeArea, shortDate, WordFit;
 import '../picker_guard.dart';
 import 'landscape.dart';
+import 'program_template.dart' show safeProgramName;
 
 // Jaa kuvana (käyttäjä 16.11.: "WhatsApp ym., kauniisti, kuvakaappauksen tyyliin"). Kortti näytetään ensin
 // esikatseluna, ja Jaa tekee siitä PNG-kuvan (3 × tarkkuus) jakovalikkoon. Kortti on aina vaalea, ettei
@@ -86,7 +87,7 @@ class _CardFrame extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(t('treenipäiväkirja'), style: const TextStyle(fontSize: 12, color: _sub)),
+                  child: WordFit(t('treenipäiväkirja'), style: const TextStyle(fontSize: 12, color: _sub)),
                 ),
               ],
             ),
@@ -352,14 +353,14 @@ Future<void> shareProgram(BuildContext context, Program program) async {
         children: [
           ListTile(
             leading: IconTile(Icons.image_outlined, blueText(ctx), size: 38),
-            title: Text(t('Jaa kuvana')),
-            subtitle: Text(t('Siisti kuva viikon päivistä ja liikkeistä (WhatsApp ym.)')),
+            title: WordFit(t('Jaa kuvana')),
+            subtitle: WordFit(t('Siisti kuva viikon päivistä ja liikkeistä (WhatsApp ym.)')),
             onTap: () => Navigator.pop(ctx, 'image'),
           ),
           ListTile(
             leading: IconTile(Icons.description_outlined, yellowText(ctx), size: 38),
-            title: Text(t('Jaa ohjelmapohjana (.gmd)')),
-            subtitle: Text(t('Vastaanottaja voi ottaa ohjelman käyttöön omassa Gievrassaan')),
+            title: WordFit(t('Jaa ohjelmapohjana (.gmd)')),
+            subtitle: WordFit(t('Vastaanottaja voi ottaa ohjelman käyttöön omassa Gievrassaan')),
             onTap: () => Navigator.pop(ctx, 'file'),
           ),
           const SizedBox(height: 8),
@@ -370,8 +371,7 @@ Future<void> shareProgram(BuildContext context, Program program) async {
   if (choice == null || !context.mounted) return;
   final name = program.displayTitle.split(' · ').first;
   // Enintään 80 merkkiä: pitkä nimi (saamen kirjaimet 2 tavua) ylitti tiedostonimen 255 tavun rajan (yötesti 17.11.).
-  final safe = name.replaceAll(RegExp(r'[^\p{L}\p{N} _-]', unicode: true), '').characters.take(80).toString().trim();
-  final base = safe.isEmpty ? 'gievra' : safe;
+  final base = safeProgramName(name, empty: 'gievra');
   if (choice == 'image') {
     await Navigator.of(context).push(
       MaterialPageRoute(

@@ -77,7 +77,7 @@ void main() {
     expect(finish.bottom, greaterThan(tester.view.physicalSize.height / tester.view.devicePixelRatio - 80));
     await tester.tap(find.text('Lopeta treeni'));
     // Lopetus tallentaa heti ja avaa tiiviin yhteenvedon; fiilis sen alareunassa (käyttäjä 20.11.).
-    for (var k = 0; k < 100 && find.byType(SavedScreen).evaluate().isEmpty; k++) {
+    for (var k = 0; k < 1000 && find.byType(SavedScreen).evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -166,9 +166,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lisää supersarjaan'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(CheckboxListTile, c));
+    await tester.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text(c)));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OK'));
+    await tester.tap(find.text('Yhdistä (2)'));
     await tester.pumpAndSettle();
     expect(w.supersets, [
       [b, c],

@@ -545,8 +545,8 @@ class _PlacesScreenState extends State<PlacesScreen> {
         children: [
           ListTile(
             leading: IconTile(placeIcon(sel), placeColor(context, sel.group), size: 38),
-            title: Text(sel.name.isEmpty ? placeKindLabel(sel) : sel.name),
-            subtitle: Text(
+            title: WordFit(sel.name.isEmpty ? placeKindLabel(sel) : sel.name),
+            subtitle: WordFit(
               [
                 if (sel.name.isNotEmpty || sel is RoutePlace) placeKindText(sel),
                 if (here != null) placeDistance(sel.metersTo(here.$1, here.$2)),
@@ -639,7 +639,7 @@ class _PlacesScreenState extends State<PlacesScreen> {
             minVerticalPadding: 6,
             selected: identical(p, sel),
             leading: IconTile(placeIcon(p), placeColor(context, p.group), size: 38),
-            title: Text(p.name.isEmpty ? placeKindLabel(p) : p.name),
+            title: WordFit(p.name.isEmpty ? placeKindLabel(p) : p.name),
             subtitle: p.name.isEmpty && p is! RoutePlace ? null : Text(placeKindText(p), style: sub),
             trailing: Text(placeDistance(d), style: const TextStyle(fontSize: 14)),
             onTap: () => _select(p),

@@ -167,8 +167,8 @@ class _HrScreenState extends State<HrScreen> {
                       key: const ValueKey('hrProfile'),
                       contentPadding: EdgeInsets.zero,
                       leading: IconTile(Icons.local_fire_department_outlined, yellowText(context), size: 38),
-                      title: Text(t('Kalorit sykkeestä')),
-                      subtitle: Text(_profileText(), style: sub),
+                      title: WordFit(t('Kalorit sykkeestä')),
+                      subtitle: WordFit(_profileText(), style: sub),
                       trailing: const Icon(Icons.edit_outlined),
                       onTap: () async {
                         await askHrProfile(context);
@@ -180,8 +180,8 @@ class _HrScreenState extends State<HrScreen> {
                       key: const ValueKey('maxHr'),
                       contentPadding: EdgeInsets.zero,
                       leading: IconTile(Icons.speed, redText(context), size: 38),
-                      title: Text(t('Maksimisyke')),
-                      subtitle: Text(
+                      title: WordFit(t('Maksimisyke')),
+                      subtitle: WordFit(
                         settings.maxHr != null
                             ? t('{0} · oma mittaus', [settings.maxHr!])
                             : hrProfile() == null
@@ -216,8 +216,8 @@ class _HrScreenState extends State<HrScreen> {
                       contentPadding: EdgeInsets.zero,
                       value: settings.restByHr,
                       onChanged: (v) => setState(() => settings.setRestByHr(v)),
-                      title: Text(t('Palautus sykkeen mukaan')),
-                      subtitle: Text(
+                      title: WordFit(t('Palautus sykkeen mukaan')),
+                      subtitle: WordFit(
                         t(
                           'Sarjan jälkeen ajastin odottaa, kunnes syke laskee palautumisrajan alle, ja ilmoittaa '
                           'silloin. Jos palautuminen kestää yli 5 min, saat muistutuksen. Ilman sykettä käytetään '
@@ -314,8 +314,8 @@ class _HrScreenState extends State<HrScreen> {
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
                       leading: IconTile(Icons.monitor_heart_outlined, redText(context), size: 38),
-                      title: Text(d.name),
-                      subtitle: Text(d.address, style: sub),
+                      title: WordFit(d.name),
+                      subtitle: WordFit(d.address, style: sub),
                       trailing: d.address == hr.address ? Icon(Icons.check, color: greenText(context)) : null,
                       onTap: () async {
                         await hr.choose(d);
@@ -858,7 +858,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
         (_height.text.trim().isEmpty || _h != null) &&
         (_weight.text.trim().isEmpty || _w != null);
     InputDecoration dec(String label, String? suffix) =>
-        InputDecoration(labelText: label, suffixText: suffix, border: const OutlineInputBorder());
+        InputDecoration(label: FieldLabel(label), suffixText: suffix, border: const OutlineInputBorder());
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
@@ -940,7 +940,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
               keyboardType: TextInputType.number,
               decoration: dec(t('Oma maksimisyke'), t('lyöntiä/min')).copyWith(
                 helperText: t('Valinnainen: jos et ole mitannut, maksimi arvioidaan iästä.'),
-                helperMaxLines: 3,
+                helperMaxLines: 6,
                 errorText: _max.text.trim().isNotEmpty && _m == null ? '120–230' : null,
               ),
               onChanged: (_) => setState(() {}),

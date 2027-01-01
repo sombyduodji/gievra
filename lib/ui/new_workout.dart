@@ -171,8 +171,8 @@ class _NewWorkoutScreenState extends State<NewWorkoutScreen> {
                   child: ListTile(
                     key: const ValueKey('freeWorkout'),
                     leading: IconTile(Icons.add, redText(context), size: 38),
-                    title: Text(t('Vapaa treeni')),
-                    subtitle: Text(t('Valitse liikkeet itse, ilman ohjelmaa')),
+                    title: WordFit(t('Vapaa treeni')),
+                    subtitle: WordFit(t('Valitse liikkeet itse, ilman ohjelmaa')),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _askWarmup(null),
                   ),
@@ -436,7 +436,7 @@ class _DayAccordion extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
+                          child: WordFit(
                             [exerciseLabel(i.exercise), ...i.alts.map(exerciseLabel)].join(' ${t('tai')} '),
                             style: const TextStyle(fontSize: 14),
                           ),
@@ -559,7 +559,7 @@ Future<void> askWarmupAndStart(
                 // kaatui; debug-koonnissa ruutu jäi himmeäksi ilman paneelia, yötesti 18.11.).
                 Row(
                   children: [
-                    Expanded(flex: 2, child: Text(t('Kesto'))),
+                    Expanded(flex: 2, child: WordFit(t('Kesto'))),
                     Expanded(
                       flex: 5,
                       child: ValueStepper(

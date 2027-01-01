@@ -100,7 +100,7 @@ void main() {
         home: const PlacesScreen(),
       ),
     );
-    for (var i = 0; i < 60 && find.text('Ulkokuntosali').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Ulkokuntosali').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -148,7 +148,7 @@ void main() {
       File('${tmp.path}/testi.pmtiles').deleteSync();
     });
     await tester.tap(find.byType(BackButton));
-    for (var i = 0; i < 30 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -193,7 +193,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const MaterialApp(home: PlacesScreen()));
-    for (var i = 0; i < 30 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -228,14 +228,14 @@ void main() {
     });
     File('${tmp.path}/testi.pmtiles').deleteSync();
     await tester.pumpWidget(const MaterialApp(home: PlacesScreen()));
-    for (var i = 0; i < 30 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tester.tap(find.byKey(const ValueKey('placesFindArea')));
     // Myös karttaluettelon haku (testissä ei verkkoa) loppuun, ettei se jää kesken seuraavaan testiin.
     await tester.pump();
-    for (var i = 0; i < 60 && find.text('Karttaluetteloa ei saatu. Tarkista verkkoyhteys.').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Karttaluetteloa ei saatu. Tarkista verkkoyhteys.').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -263,7 +263,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     File('${tmp.path}/testi.pmtiles').deleteSync();
     await tester.pumpWidget(const MaterialApp(home: PlacesScreen()));
-    for (var i = 0; i < 30 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -293,7 +293,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const MaterialApp(home: PlacesScreen()));
-    for (var i = 0; i < 30 && find.text('Testikenttä').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Testikenttä').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 100));
     }

@@ -286,6 +286,7 @@ class HealthConnect {
   /// [import]: tehdyn liikunnan lisäys tarvitsee lisäksi matkan lukuluvan.
   /// [sleep]: Uni-kortti (unijaksot ja syke); [sleep] + [history]: vanhempi unihistoria.
   /// [heartRate]: Palautuminen-kortti (vain sykkeen luku).
+  /// Liikunnan tuonti ja kellon tiedot: vain harjoitukset ovat pakollisia; [all] = myös syke, kalorit, askeleet (ja matka).
   static Future<bool> granted({
     bool import = false,
     bool steps = false,
@@ -293,8 +294,10 @@ class HealthConnect {
     bool sleep = false,
     bool metrics = false,
     bool heartRate = false,
+    bool all = false,
   }) async =>
       await _ch.invokeMethod<bool>('granted', {
+        'all': all,
         'heartRate': heartRate,
         'import': import,
         'steps': steps,
@@ -577,7 +580,8 @@ bool isStrengthType(int? type) => type == 70 || type == 81 || type == 13;
 /// Uusi liikunta harjoituksesta [c] lajille [sport]: alku, tarkka kesto, matka, syke, kalorit ja askeleet.
 Workout workoutFromHealth(HealthCandidate c, String sport, {required int session}) {
   final sp = sportOf(sport);
-  final secs = c.duration.inSeconds;
+  // Enintään vuorokausi: virheellinen merkintä toisessa sovelluksessa ei saa tehdä viikkojen mittaista liikuntaa.
+  final secs = c.duration.inSeconds.clamp(0, 24 * 3600);
   final km = (c.meters ?? 0) > 0 && (sp?.distance ?? false) ? (c.meters! / 10).round() / 100 : null;
   final w = Workout(
     date: DateTime(c.start.year, c.start.month, c.start.day),

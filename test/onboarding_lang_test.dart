@@ -50,7 +50,11 @@ void main() {
             await tester.pumpAndSettle();
             await tester.tap(find.text('Kyllä · Juo'));
           }
-          await Future<void>.delayed(const Duration(milliseconds: 500)); // käännösten luku
+          // Käännösten luku: odotetaan kielen vaihtumista, ei kiinteää aikaa (kuormitetulla koneella 0,5 s ei riittänyt,
+          // yötesti 31.12.2026).
+          for (var i = 0; i < 1000 && uiLang != lang; i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 20));
+          }
         });
         await tester.pumpAndSettle();
         expect(uiLang, lang);

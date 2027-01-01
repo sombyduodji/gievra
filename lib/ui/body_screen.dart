@@ -84,6 +84,9 @@ class BodyScreen extends StatelessWidget {
       appBar: LandscapeBar(title: BarTitle(Text(t('Paino ja pituus')))),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _add(context),
+        // Matalalla näytöllä (vaaka) pelkkä +, ettei nappi peitä listan tekstiä.
+        isExtended: MediaQuery.sizeOf(context).height >= 480,
+        tooltip: t('Lisää punnitus'),
         icon: const Icon(Icons.add),
         // Suurimmalla tekstillä nappi oli näyttöä leveämpi: teksti kutistuu.
         label: ConstrainedBox(
@@ -104,8 +107,8 @@ class BodyScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: IconTile(Icons.height, blueText(context), size: 38),
-                    title: Text(t('Pituus')),
-                    subtitle: Text(
+                    title: WordFit(t('Pituus')),
+                    subtitle: WordFit(
                       b.heightCm == null ? t('Ei asetettu (tarvitaan painoindeksiin)') : '${b.heightCm} cm',
                     ),
                     trailing: const Icon(Icons.edit),
@@ -146,7 +149,7 @@ class BodyScreen extends StatelessWidget {
                         child: ListTile(
                           contentPadding: const EdgeInsets.only(left: 16, right: 4),
                           // Lyhyt päiväys: pitkä viikonpäivineen rivittyi kolmelle riville (Samsung 16.11.).
-                          title: Text(numDate(d, year: true)),
+                          title: WordFit(numDate(d, year: true)),
                           subtitle: b.heightCm == null
                               ? null
                               : Text('${t('painoindeksi')} ${fmtNum(bmi(kg, b.heightCm!))}'),

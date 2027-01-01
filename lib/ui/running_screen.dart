@@ -122,8 +122,8 @@ class RunningScreen extends StatelessWidget {
                 ListTile(
                   dense: true,
                   leading: const Text('🏆', style: TextStyle(fontSize: 20)),
-                  title: Text('${distName(b.km)}  ${fmtDurationSec(b.sec)}'),
-                  subtitle: Text(
+                  title: WordFit('${distName(b.km)}  ${fmtDurationSec(b.sec)}'),
+                  subtitle: WordFit(
                     '${fmtPace(b.run.paceSecPerKm!)} min/km · ${shortDateY(b.run.date)} · ${km(b.run.distanceKm!)} km',
                     style: sub,
                   ),
@@ -140,8 +140,8 @@ class RunningScreen extends StatelessWidget {
               ListTile(
                 dense: true,
                 leading: Text(intensityOf(r.intensity)?.$3 ?? '🏃', style: const TextStyle(fontSize: 20)),
-                title: Text('${km(r.distanceKm!)} km · ${fmtDurationSec(r.durationSec!)} · ${r.pace}'),
-                subtitle: Text(
+                title: WordFit('${km(r.distanceKm!)} km · ${fmtDurationSec(r.durationSec!)} · ${r.pace}'),
+                subtitle: WordFit(
                   [
                     shortDate(r.date),
                     if (intensityOf(r.intensity) != null) t(intensityOf(r.intensity)!.$2),

@@ -1,5 +1,6 @@
 package fi.somby.gievra
 
+import androidx.health.connect.client.permission.HealthPermission
 import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -26,6 +27,7 @@ class MainActivity : FlutterActivity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var healthResult: MethodChannel.Result? = null
     private var healthAsked: Set<String> = emptySet()
+    private var healthNeeded: Set<String> = emptySet() // kysytyistä pakolliset (ks. HealthBridge.requiredPermissions)
     private val healthContract = PermissionController.createRequestPermissionResultContract()
     private var saveResult: MethodChannel.Result? = null
     private var saveSource: String? = null
@@ -54,7 +56,7 @@ class MainActivity : FlutterActivity() {
         } catch (e: Exception) {
             emptySet()
         }
-        healthResult?.success(granted.containsAll(healthAsked))
+        healthResult?.success(granted.containsAll(healthNeeded))
         healthResult = null
     }
 
@@ -62,7 +64,7 @@ class MainActivity : FlutterActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != HEALTH_REQUEST) return
         val granted = permissions.filterIndexed { i, _ -> grantResults.getOrNull(i) == PackageManager.PERMISSION_GRANTED }.toSet()
-        healthResult?.success(granted.containsAll(healthAsked))
+        healthResult?.success(granted.containsAll(healthNeeded))
         healthResult = null
     }
 
@@ -510,14 +512,16 @@ class MainActivity : FlutterActivity() {
                 "historyAvailable" -> result.success(HealthBridge.historyAvailable(this))
                 "granted" -> scope.launch {
                     try {
+                        val all = call.argument<Boolean>("all") == true // myös vapaaehtoiset (syke, kalorit, askeleet, matka)
                         val need = when {
-                            call.argument<Boolean>("import") == true && call.argument<Boolean>("history") == true -> HealthBridge.importHistoryPermissions
+                            call.argument<Boolean>("import") == true && call.argument<Boolean>("history") == true -> HealthBridge.requiredPermissions + HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY
                             call.argument<Boolean>("sleep") == true && call.argument<Boolean>("history") == true -> HealthBridge.sleepHistoryPermissions
                             call.argument<Boolean>("sleep") == true -> HealthBridge.sleepPermissions
                             call.argument<Boolean>("metrics") == true -> HealthBridge.metricsPermissions(this@MainActivity)
                             call.argument<Boolean>("history") == true -> HealthBridge.historyPermissions
                             call.argument<Boolean>("heartRate") == true -> HealthBridge.heartRatePermissions
                             call.argument<Boolean>("steps") == true -> HealthBridge.stepsPermissions
+                            !all -> HealthBridge.requiredPermissions
                             call.argument<Boolean>("import") == true -> HealthBridge.importPermissions
                             else -> HealthBridge.readPermissions
                         }
@@ -542,6 +546,13 @@ class MainActivity : FlutterActivity() {
                         else -> HealthBridge.readPermissions
                     }
                     healthAsked = if (write) read + HealthBridge.writePermissions else read
+                    val needed = when {
+                        // Liikunnan tuonti ja kellon tiedot: vain harjoitukset ovat pakollisia.
+                        read == HealthBridge.importPermissions || read == HealthBridge.readPermissions -> HealthBridge.requiredPermissions
+                        read == HealthBridge.importHistoryPermissions -> HealthBridge.requiredPermissions + HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY
+                        else -> read
+                    }
+                    healthNeeded = if (write) needed + HealthBridge.writePermissions else needed
                     healthResult = result
                     try {
                         if (android.os.Build.VERSION.SDK_INT >= 34) {

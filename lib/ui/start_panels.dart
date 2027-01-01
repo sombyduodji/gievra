@@ -626,7 +626,7 @@ class _OutlineAction extends StatelessWidget {
   Widget build(BuildContext context) => OutlinedButton.icon(
     onPressed: onPressed,
     icon: Icon(icon, size: 18),
-    label: Text(label, textAlign: TextAlign.center),
+    label: WordFit(label, textAlign: TextAlign.center),
     style: OutlinedButton.styleFrom(
       foregroundColor: color,
       side: BorderSide(color: color, width: 1.5),

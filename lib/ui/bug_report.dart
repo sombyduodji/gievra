@@ -413,7 +413,7 @@ class _BugReportScreenState extends State<BugReportScreen> {
     contentPadding: EdgeInsets.zero,
     value: a.on,
     onChanged: (v) => setState(() => a.on = v ?? false),
-    title: Text(a.name),
+    title: WordFit(a.name),
     subtitle: a.warning == null ? null : Text(a.warning!, style: TextStyle(fontSize: 12, color: cs.error)),
     secondary: Icon(
       a.name.toLowerCase().endsWith('.md')
@@ -495,7 +495,8 @@ class _BugReportScreenState extends State<BugReportScreen> {
                   key: ValueKey('reportType_$id'),
                   // Ilman valintamerkkiä: pitkä teksti ei katkea (Samsung 16.11.: "…disappea").
                   showCheckmark: false,
-                  label: Text('$icon  $label', softWrap: true),
+                  // Siru näyttää oletuksena yhden rivin: pitkä nimi katkesi jo tekstikoolla 1,3.
+                  label: Text('$icon  $label', maxLines: 4, softWrap: true),
                   selected: _type == id,
                   onSelected: (_) => setState(() => _type = id),
                 ),
@@ -560,8 +561,11 @@ class _BugReportScreenState extends State<BugReportScreen> {
               contentPadding: EdgeInsets.zero,
               value: _zip,
               onChanged: (v) => setState(() => _zip = v ?? false),
-              title: Text(t('Lähetä tiedostot yhtenä zip-liitteenä')),
-              subtitle: Text(t('{0} tiedostoa yhteen liitteeseen; kuvakaappaukset erikseen.', [_zippable]), style: sub),
+              title: WordFit(t('Lähetä tiedostot yhtenä zip-liitteenä')),
+              subtitle: WordFit(
+                t('{0} tiedostoa yhteen liitteeseen; kuvakaappaukset erikseen.', [_zippable]),
+                style: sub,
+              ),
               secondary: const Icon(Icons.folder_zip_outlined, size: 20),
             ),
           const SizedBox(height: 6),

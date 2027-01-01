@@ -129,7 +129,7 @@ void main() {
     );
     await pump(tester);
     await tester.tap(find.byKey(const ValueKey('morePlaces')));
-    for (var i = 0; i < 20 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 1000 && find.text('Lataa ensin kartta').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

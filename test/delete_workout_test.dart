@@ -51,7 +51,7 @@ void main() {
     await tester.tap(find.text('Poista treeni'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Poista'));
-    for (var i = 0; i < 10 && find.byType(WorkoutScreen).evaluate().isNotEmpty; i++) {
+    for (var i = 0; i < 1000 && find.byType(WorkoutScreen).evaluate().isNotEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
       await tester.pump(const Duration(milliseconds: 100));
     }

@@ -6,6 +6,7 @@ import '../battery.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'landscape.dart';
+import 'widgets.dart';
 
 // Akunsäästön ohje: kerran päivityksen jälkeen ja aloituksessa (ehdotus), sitten Asetuksissa.
 
@@ -113,7 +114,7 @@ class BatteryHelpSheet extends StatelessWidget {
                   key: const ValueKey('batteryAllow'),
                   onPressed: allowBackground,
                   icon: const Icon(Icons.battery_charging_full),
-                  label: Text(t('Salli toiminta taustalla')),
+                  label: WordFit(t('Salli toiminta taustalla')),
                 ),
                 const SizedBox(height: 4),
                 Text(t('Puhelin kysyy vahvistusta: valitse OK tai Salli.'), style: sub),
@@ -184,8 +185,8 @@ class BatterySettingsTile extends StatelessWidget {
           ok ? greenText(context) : yellowText(context),
           size: 38,
         ),
-        title: Text(t('Toiminta taustalla')),
-        subtitle: Text(ok ? t('Sallittu') : t('Rajoitettu: akunsäästö voi pysäyttää treenin')),
+        title: WordFit(t('Toiminta taustalla')),
+        subtitle: WordFit(ok ? t('Sallittu') : t('Rajoitettu: akunsäästö voi pysäyttää treenin')),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => showBatteryHelp(context),
       );
@@ -221,7 +222,7 @@ class BatteryIntroSection extends StatelessWidget {
                         key: const ValueKey('introBatteryAllow'),
                         onPressed: allowBackground,
                         icon: const Icon(Icons.battery_charging_full),
-                        label: Text(t('Salli toiminta taustalla')),
+                        label: WordFit(t('Salli toiminta taustalla')),
                       ),
               ),
               TextButton(onPressed: () => showBatteryHelp(context), child: Text(t('Ohjeet'))),

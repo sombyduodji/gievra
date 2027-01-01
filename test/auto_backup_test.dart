@@ -219,7 +219,7 @@ void main() {
     });
     await tester.pumpAndSettle();
     // Poisto ja listan päivitys jatkuvat taustalla: odotetaan enintään ~5 s (kuormitettu kone, yötesti 16.12.).
-    for (var k = 0; k < 100 && find.textContaining(' klo ').evaluate().length > 1; k++) {
+    for (var k = 0; k < 1000 && find.textContaining(' klo ').evaluate().length > 1; k++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

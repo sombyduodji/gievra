@@ -251,8 +251,8 @@ class _SleepRecoveryStatsViewState extends State<SleepRecoveryStatsView> {
   Widget _nightTile(BuildContext context, SleepNight n, IconData icon) => ListTile(
     contentPadding: EdgeInsets.zero,
     leading: Icon(icon, color: Theme.of(context).colorScheme.onSurfaceVariant),
-    title: Text(fmtDuration(n.asleep.inMinutes), style: const TextStyle(fontWeight: FontWeight.w600)),
-    subtitle: Text(
+    title: WordFit(fmtDuration(n.asleep.inMinutes), style: const TextStyle(fontWeight: FontWeight.w600)),
+    subtitle: WordFit(
       '${shortDate(n.day)} · ${fmtClock(TimeOfDay.fromDateTime(n.bed))}–${fmtClock(TimeOfDay.fromDateTime(n.wake))}',
     ),
     trailing: const Icon(Icons.chevron_right),

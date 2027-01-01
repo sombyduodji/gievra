@@ -4,7 +4,7 @@ import '../app_state.dart';
 import '../l10n.dart';
 import '../models.dart';
 import '../running.dart';
-import 'widgets.dart' show selectedText;
+import 'widgets.dart' show selectedText, FieldLabel;
 
 /// Juoksun matkaryhmät etusivun Kehitys-korttiin (käyttäjä 17.11.): 1–3 ryhmää, kullakin oma matkaväli. Tyhjä yläraja =
 /// ei ylärajaa. Ryhmät saavat mennä päällekkäin (esim. vain 9–11 km kymppien seurantaan).
@@ -52,7 +52,11 @@ Future<void> editRunBands(BuildContext context) async {
                             key: ValueKey('runBandFrom_$i'),
                             controller: a,
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            decoration: InputDecoration(labelText: t('Vähintään'), suffixText: 'km', isDense: true),
+                            decoration: InputDecoration(
+                              label: FieldLabel(t('Vähintään')),
+                              suffixText: 'km',
+                              isDense: true,
+                            ),
                             onChanged: (_) => set(() => error = null),
                           ),
                         ),
@@ -62,7 +66,7 @@ Future<void> editRunBands(BuildContext context) async {
                             key: ValueKey('runBandTo_$i'),
                             controller: b,
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            decoration: InputDecoration(labelText: t('Alle'), suffixText: 'km', isDense: true),
+                            decoration: InputDecoration(label: FieldLabel(t('Alle')), suffixText: 'km', isDense: true),
                             onChanged: (_) => set(() => error = null),
                           ),
                         ),

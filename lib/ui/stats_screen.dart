@@ -376,8 +376,8 @@ class _StatsScreenState extends State<StatsScreen> {
             child: Card(
               child: ListTile(
                 leading: IconTile(Icons.directions_run, greenText(context), size: 38),
-                title: Text(t('Juoksun kehitys')),
-                subtitle: Text(t('Kilometrit, vauhti, ennätykset ja lenkkityypit'), style: sub),
+                title: WordFit(t('Juoksun kehitys')),
+                subtitle: WordFit(t('Kilometrit, vauhti, ennätykset ja lenkkityypit'), style: sub),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RunningScreen())),
               ),
@@ -637,7 +637,10 @@ class _StatsScreenState extends State<StatsScreen> {
               padding: const EdgeInsets.only(bottom: 10),
               child: Row(
                 children: [
-                  SizedBox(width: 130, child: Text(exerciseLabel(lt.exercise), style: const TextStyle(fontSize: 13))),
+                  SizedBox(
+                    width: 130,
+                    child: WordFit(exerciseLabel(lt.exercise), style: const TextStyle(fontSize: 13)),
+                  ),
                   Expanded(
                     child: SizedBox(
                       height: 30,
@@ -720,7 +723,7 @@ class _StatsScreenState extends State<StatsScreen> {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
-          Expanded(child: Text(label ?? g.label)),
+          Expanded(child: WordFit(label ?? g.label)),
           Text('${f?.$2 ?? ''} ${fmtDec(g.avg, 1)}', style: const TextStyle(fontWeight: FontWeight.w600)),
           SizedBox(
             width: 52,

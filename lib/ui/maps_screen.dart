@@ -542,8 +542,8 @@ class _MapsScreenState extends State<MapsScreen> {
                           contentPadding: EdgeInsets.zero,
                           value: settings.elevWithMaps,
                           onChanged: (v) => setState(() => settings.setElevWithMaps(v)),
-                          title: Text(t('Korkeustiedot karttojen mukana')),
-                          subtitle: Text(
+                          title: WordFit(t('Korkeustiedot karttojen mukana')),
+                          subtitle: WordFit(
                             t('Nousut ja korkeusprofiili reitille. Suomi: Maanmittauslaitos.'),
                             style: sub,
                           ),
@@ -599,8 +599,8 @@ class _MapsScreenState extends State<MapsScreen> {
                       if (c.all case final all?)
                         ListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(c.country == 'fi' ? t('Koko Suomi') : t('Koko maa: {0}', [c.label(uiLang)])),
-                          subtitle: Text(t('Yksi tiedosto, {0}', [fmtBytes(all.size)]), style: sub),
+                          title: WordFit(c.country == 'fi' ? t('Koko Suomi') : t('Koko maa: {0}', [c.label(uiLang)])),
+                          subtitle: WordFit(t('Yksi tiedosto, {0}', [fmtBytes(all.size)]), style: sub),
                           trailing: store.isInstalled(all)
                               ? TextButton(onPressed: busy ? null : () => _delete(all), child: Text(t('Poista')))
                               : OutlinedButton(
@@ -789,8 +789,8 @@ class _MapsScreenState extends State<MapsScreen> {
                     _outdated.any((x) => x.file == f) ? yellowText(context) : greenText(context),
                     size: 38,
                   ),
-                  title: Text(_fileLabel(f)),
-                  subtitle: Text(
+                  title: WordFit(_fileLabel(f)),
+                  subtitle: WordFit(
                     _outdated.any((x) => x.file == f)
                         ? t('{0} · uudempi versio saatavilla', [fmtBytes(size)])
                         : fmtBytes(size),
@@ -815,8 +815,8 @@ class _MapsScreenState extends State<MapsScreen> {
               SwitchListTile(
                 value: settings.mapGyms,
                 onChanged: (v) => setState(() => settings.setMapGyms(v)),
-                title: Text(t('Kuntosalit kartalla')),
-                subtitle: Text(
+                title: WordFit(t('Kuntosalit kartalla')),
+                subtitle: WordFit(
                   t('Kuntosalit ja ulkokuntosalit reittikartalla, kun lähennät. Napauta merkkiä, niin näet nimen.'),
                   style: sub,
                 ),
@@ -881,8 +881,8 @@ class _MapsScreenState extends State<MapsScreen> {
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       initiallyExpanded: _query.isNotEmpty,
-      title: Text(r),
-      subtitle: Text(
+      title: WordFit(r),
+      subtitle: WordFit(
         have == 0
             ? _count(c, packs.length, fmtBytes(size))
             : t('{0}/{1} ladattu · {2}', [have, packs.length, fmtBytes(size)]),
@@ -910,15 +910,15 @@ class _MapsScreenState extends State<MapsScreen> {
               ? ListTile(
                   dense: true,
                   leading: Icon(Icons.check_circle, color: greenText(context)),
-                  title: Text(x.label(uiLang)),
-                  subtitle: Text(fmtBytes(x.size), style: sub),
+                  title: WordFit(x.label(uiLang)),
+                  subtitle: WordFit(fmtBytes(x.size), style: sub),
                   trailing: TextButton(onPressed: busy ? null : () => _delete(x), child: Text(t('Poista'))),
                 )
               : CheckboxListTile(
                   dense: true,
                   value: _selected.contains(x.file),
-                  title: Text(x.label(uiLang)),
-                  subtitle: Text(fmtBytes(x.size), style: sub),
+                  title: WordFit(x.label(uiLang)),
+                  subtitle: WordFit(fmtBytes(x.size), style: sub),
                   onChanged: busy
                       ? null
                       : (v) => setState(() => v == true ? _selected.add(x.file) : _selected.remove(x.file)),

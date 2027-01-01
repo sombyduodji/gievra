@@ -282,11 +282,11 @@ class _DayScreen extends StatelessWidget {
                     key: const ValueKey('dayPause'),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     leading: Text(pz.injury ? '🩹' : (pz.sick ? '🤒' : '🏖'), style: const TextStyle(fontSize: 22)),
-                    title: Text(
+                    title: WordFit(
                       pz.injury ? t('Vammatauko') : (pz.sick ? t('Sairastauko') : t('Loma')),
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    subtitle: Text(
+                    subtitle: WordFit(
                       pz.end == null
                           ? t('alkoi {0}, jatkuu', [shortDate(pz.start)])
                           : '${shortDate(pz.start)}–${shortDate(pz.end!)}',
@@ -551,8 +551,8 @@ Future<void> _chooseSession(BuildContext context, DateTime d, List<Workout> ws) 
               leading: w.activity != null
                   ? IconTile(Icons.directions_run, greenText(ctx), size: 38)
                   : IconTile(Icons.fitness_center, redText(ctx), size: 38),
-              title: Text(w.activity != null ? sportName(w.activity!) : trName(w.title)),
-              subtitle: Text(
+              title: WordFit(w.activity != null ? sportName(w.activity!) : trName(w.title)),
+              subtitle: WordFit(
                 [
                   ?durationRounded(w),
                   if (w.distanceKm != null) '${fmtNum(w.distanceKm!)} km',
@@ -564,7 +564,7 @@ Future<void> _chooseSession(BuildContext context, DateTime d, List<Workout> ws) 
             ),
           ListTile(
             leading: IconTile(Icons.add, yellowText(ctx), size: 38),
-            title: Text(t('Lisää uusi treeni tälle päivälle')),
+            title: WordFit(t('Lisää uusi treeni tälle päivälle')),
             onTap: () => Navigator.pop(ctx, 'new'),
           ),
           const SizedBox(height: 8),
@@ -2715,7 +2715,7 @@ void showHomeHelp(BuildContext context) => showModalBottomSheet<void>(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+          WordFit(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
           if (body != null) ...[const SizedBox(height: 4), Text(body, style: sub)],
         ],
       ),
@@ -2743,7 +2743,7 @@ void showHomeHelp(BuildContext context) => showModalBottomSheet<void>(
         children: [
           SizedBox(width: 34, child: Center(child: w)),
           const SizedBox(width: 8),
-          Expanded(child: Text(text, style: sub)),
+          Expanded(child: WordFit(text, style: sub)),
         ],
       ),
     );
@@ -2885,11 +2885,11 @@ class _DayHealthRow extends StatelessWidget {
         color: Sami.green.withValues(alpha: .12),
         child: ListTile(
           leading: Icon(Icons.sync, color: fg),
-          title: Text(
+          title: WordFit(
             'HEALTH CONNECT',
             style: TextStyle(fontSize: 11, letterSpacing: .6, color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
-          subtitle: Text(
+          subtitle: WordFit(
             n == 1 ? t('1 uusi harjoitus') : t('{0} uutta harjoitusta', [n]),
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: fg),
           ),
@@ -2951,8 +2951,8 @@ class _DaySleepRowState extends State<_DaySleepRow> {
               ListTile(
                 key: ValueKey('nightSource_${n.app}'),
                 leading: Icon(n.app == cur?.app ? Icons.radio_button_checked : Icons.radio_button_off),
-                title: Text(n.app),
-                subtitle: Text(
+                title: WordFit(n.app),
+                subtitle: WordFit(
                   '${fmtClock(TimeOfDay.fromDateTime(n.bed))}–${fmtClock(TimeOfDay.fromDateTime(n.wake))}',
                 ),
                 trailing: Text(
@@ -2996,7 +2996,7 @@ class _DaySleepRowState extends State<_DaySleepRow> {
               key: const ValueKey('daySleepRow'),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               leading: IconTile(Icons.bedtime_outlined, blueText(context), size: 38),
-              title: Text(
+              title: WordFit(
                 t('Uni {0}', [fmtDuration(n.asleep.inMinutes)]),
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 
 import '../app_state.dart';
 import '../exercises.dart' show exerciseLabel;
@@ -34,6 +35,7 @@ Future<void> exportTemplate(BuildContext context, Program p) async {
           const SizedBox(height: 12),
           TextField(
             controller: name,
+            inputFormatters: programNameLimit,
             decoration: InputDecoration(labelText: t('Ohjelman nimi')),
           ),
           TextField(
@@ -52,7 +54,7 @@ Future<void> exportTemplate(BuildContext context, Program p) async {
   // Oletusnimi (tavoite käyttöliittymän kielellä) jätetään pois: vastaanottaja näkee sen omalla kielellään.
   final defaultName = p.displayTitle.split(' · ').first;
   final text = programToTemplate(p, name: name.text.trim() == defaultName ? null : name.text, author: author.text);
-  final base = name.text.trim().isEmpty ? 'ohjelma' : name.text.trim().replaceAll(RegExp(r'[^\w\-äöåÄÖÅ ]'), '');
+  final base = safeProgramName(name.text);
   final saved = await pickOnce(
     () => FilePicker.saveFile(
       dialogTitle: t('Tallenna ohjelmapohja'),
@@ -125,7 +127,17 @@ Future<bool> importTemplate(BuildContext context, {String? text, bool activate =
                   'H' => t('raskas, viikon mukaan'),
                   'V' => t('volyymi, viikon mukaan'),
                   _ => '${i.sets} × ${i.lo == i.hi ? i.lo : '${i.lo}–${i.hi}'}',
-                }}',
+                }}${(i.note ?? '').isEmpty ? '' : '\n      ${trNote(i.note!)}'}',
+              ),
+            const SizedBox(height: 6),
+          ],
+          // Ohjelman muistiinpanot ennen hyväksymistä: kaikki, mitä tiedosto tuo ohjelmaan, näkyy (käyttäjä 1.1.2027).
+          if (p.notes.isNotEmpty) ...[
+            Text(t('Muistiinpanot'), style: const TextStyle(fontWeight: FontWeight.w700)),
+            for (final n in p.notes)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text('•  ${tr(n)}', style: const TextStyle(fontSize: 13)),
               ),
             const SizedBox(height: 6),
           ],
@@ -167,10 +179,22 @@ Future<bool> importTemplate(BuildContext context, {String? text, bool activate =
 /// Tallennetut ohjelmat treenikansion ohjelmat/-kansiossa (.gmd). Treenit eivät muutu ohjelmaa vaihdettaessa.
 const savedProgramsDir = 'ohjelmat';
 
-String _safeName(String s) {
+/// Ohjelman nimen enimmäispituus: tiedostonimi saa olla enintään 255 tavua (käyttäjä 1.1.2027).
+const programNameMax = 80;
+
+/// Nimikentän raja (näppäily ja liittäminen).
+final programNameLimit = [LengthLimitingTextInputFormatter(programNameMax)];
+
+/// Ohjelman nimi tiedostonimeksi ilman päätettä.
+String safeProgramName(String s, {String empty = 'ohjelma'}) {
   // Kaikki kirjaimet säilyvät (testi 16.11.: saamen á, č, đ, ŋ, š, ŧ, ž katosivat tiedostonimestä).
   final n = s.trim().replaceAll(RegExp(r'[^\p{L}\p{N}_\- ]', unicode: true), '').trim();
-  return n.isEmpty ? 'ohjelma' : n;
+  var short = n.characters.take(programNameMax).toString().trim();
+  // Kirjoitusjärjestelmät, joissa merkki vie 3–4 tavua: raja myös tavuina (pääte ja väliaikainen tiedosto mahtuvat).
+  while (utf8.encode(short).length > 230) {
+    short = short.characters.skipLast(1).toString().trim();
+  }
+  return short.isEmpty ? empty : short;
 }
 
 /// Ennen ohjelman vaihtoa: tallennetaanko nykyinen myöhempää käyttöä varten? false = peruttiin.
@@ -197,6 +221,7 @@ Future<bool> askSaveCurrent(BuildContext context) async {
           const SizedBox(height: 10),
           TextField(
             controller: name,
+            inputFormatters: programNameLimit,
             decoration: InputDecoration(labelText: t('Ohjelman nimi')),
           ),
         ],
@@ -217,7 +242,7 @@ Future<bool> askSaveCurrent(BuildContext context) async {
 }
 
 /// Tallennetun ohjelman tiedostopolku nimelle.
-String savedProgramPath(String name) => '$savedProgramsDir/${_safeName(name)}.$templateExtension';
+String savedProgramPath(String name) => '$savedProgramsDir/${safeProgramName(name)}.$templateExtension';
 
 /// Tallentaa ohjelman nimellä (koko ohjelma maksimeineen ja aloituspäivineen, jotta viikot jatkuvat).
 Future<void> saveProgramAs(Program p, String name) async {

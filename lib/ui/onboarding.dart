@@ -196,10 +196,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         SwitchListTile(
                           key: const ValueKey('onbHealth'),
                           secondary: bigText ? null : const Text('❤️', style: TextStyle(fontSize: 22)),
-                          title: Text(
+                          title: WordFit(
                             bigText ? '❤️ ${t('Myös terveys ja hyvinvointi?')}' : t('Myös terveys ja hyvinvointi?'),
                           ),
-                          subtitle: Text(
+                          subtitle: WordFit(
                             t(
                               'Askeleet ja kehonpaino nyt, uni ja palautuminen myöhemmin asetuksista. Ilman tätä Gievra on '
                               'pelkkä treenipäiväkirja; kellon ja sykevyön treenitiedot toimivat silti.',
@@ -215,10 +215,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             // Suurella tekstillä kuvake otsikon alkuun: vasemman reunan kuvake ja kytkin kavensivat
                             // tekstin kahden sanan riveiksi (saame, Suuri, emulaattori 16.11.).
                             secondary: bigText ? null : const Text('👣', style: TextStyle(fontSize: 22)),
-                            title: Text(
+                            title: WordFit(
                               bigText ? '👣 ${t('Seurataanko päivän askeleita?')}' : t('Seurataanko päivän askeleita?'),
                             ),
-                            subtitle: Text(
+                            subtitle: WordFit(
                               t(
                                 'Askeleet päivittäin Health Connectista (puhelin, älysormus tai -kello) ilman päällekkäisyyksiä. '
                                 'Näkyvät etusivulla ja tilastoissa. Voit muuttaa tätä myöhemmin asetuksista.',
@@ -232,10 +232,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           SwitchListTile(
                             key: const ValueKey('onbBody'),
                             secondary: bigText ? null : const Text('⚖️', style: TextStyle(fontSize: 22)),
-                            title: Text(
+                            title: WordFit(
                               bigText ? '⚖️ ${t('Seurataanko kehonpainoa?')}' : t('Seurataanko kehonpainoa?'),
                             ),
-                            subtitle: Text(
+                            subtitle: WordFit(
                               t(
                                 'Valinnainen. Punnitse milloin haluat: päivittäin, viikoittain tai harvemmin. Näet painon kehityksen ja painoindeksin Tilastot-välilehdellä.',
                               ),
@@ -269,7 +269,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             key: const ValueKey('onbHeight'),
                             onChanged: (_) => setState(() {}),
                             decoration: InputDecoration(
-                              labelText: t('Pituus'),
+                              label: FieldLabel(t('Pituus')),
                               suffixText: 'cm',
                               border: const OutlineInputBorder(),
                               errorText: _showErrors && _heightBad ? t('Anna pituus 100–250 cm.') : null,
@@ -289,7 +289,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             key: const ValueKey('onbWeight'),
                             onChanged: (_) => setState(() {}),
                             decoration: InputDecoration(
-                              labelText: t('Paino nyt'),
+                              label: FieldLabel(t('Paino nyt')),
                               suffixText: 'kg',
                               border: const OutlineInputBorder(),
                               errorText: _showErrors && _weightBad ? t('Anna paino 20–400 kg.') : null,

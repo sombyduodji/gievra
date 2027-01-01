@@ -254,8 +254,8 @@ class BeltRestoreRow extends StatelessWidget {
           key: const ValueKey('beltRestore'),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           leading: IconTile(Icons.settings_backup_restore, blueText(context), size: 38),
-          title: Text(t('Palauta sykevyön tiedot')),
-          subtitle: Text(
+          title: WordFit(t('Palauta sykevyön tiedot')),
+          subtitle: WordFit(
             t('Vyö mittasi: {0}', [
               [
                 t('ka {0} · max {1}', [b.hrAvg ?? '–', b.hrMax ?? '–']),

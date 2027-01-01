@@ -90,7 +90,7 @@ class _MoveSelectScreenState extends State<MoveSelectScreen> {
             if ((_q.isNotEmpty || _cat == null || _cat == c.key) && c.value.any((x) => matchesSearch(x, _q))) ...[
               Padding(
                 padding: const EdgeInsets.only(top: 16, bottom: 4),
-                child: Text(
+                child: WordFit(
                   t(c.key).toUpperCase(),
                   style: TextStyle(fontSize: 12, letterSpacing: .6, color: cs.onSurfaceVariant),
                 ),

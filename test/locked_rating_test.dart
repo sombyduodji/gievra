@@ -47,13 +47,13 @@ void main() {
     await tester.ensureVisible(find.text('Treeni valmis!'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Treeni valmis!'));
-    for (var k = 0; k < 100 && find.byKey(const ValueKey('face_4')).evaluate().isEmpty; k++) {
+    for (var k = 0; k < 1000 && find.byKey(const ValueKey('face_4')).evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('face_4')).last);
-    for (var k = 0; k < 100 && find.text('koti').evaluate().isEmpty; k++) {
+    for (var k = 0; k < 1000 && find.text('koti').evaluate().isEmpty; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

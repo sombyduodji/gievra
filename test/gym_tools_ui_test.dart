@@ -260,18 +260,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Levylaskuri'), findsOneWidget);
     // 15 pois käytöstä: 20 + 20 + 1,25 (vähiten levyjä).
-    await tester.tap(find.widgetWithText(FilterChip, '15'));
+    await tester.tap(find.byKey(const ValueKey('plate_15')));
     await tester.pumpAndSettle();
     expect(settings.plates.contains(15), isFalse);
     expect(find.text('Levyt / puoli: 20 + 20 + 1,25'), findsWidgets, reason: 'vähiten levyjä');
     // Ei tarkalleen: 1,25 pois → lähin paino ja Käytä-painike.
-    await tester.tap(find.widgetWithText(FilterChip, '1,25'));
+    await tester.tap(find.byKey(const ValueKey('plate_1,25')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Lähin: 100 kg'), findsOneWidget);
     await tester.tap(find.text('Käytä 100 kg'));
     await tester.pumpAndSettle();
     expect(find.text('Levyt / puoli: 20 + 20'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Levylaskurin kuvat: viimeinen levy pysyy, tangon voi valita, ruudunlukija kuulee valinnan', (
+    tester,
+  ) async {
+    await tall(tester);
+    final plates = settings.plates, bar = settings.barKg;
+    addTearDown(() => settings.setPlates(plates, bar));
+    final semantics = tester.ensureSemantics();
+    settings.setPlates([20], 20);
+    await logger(tester, 'Takakyykky', sets: [SetEntry(60, 5)]);
+    await tester.tap(find.text('Levyt / puoli: 20'));
+    await tester.pumpAndSettle();
+    final plate = find.byKey(const ValueKey('plate_20'));
+    expect(tester.getSemantics(plate), isSemantics(label: '20', isButton: true, isSelected: true, hasTapAction: true));
+    await tester.tap(plate);
+    await tester.pumpAndSettle();
+    expect(settings.plates, [20], reason: 'ainakin yksi levy jää');
+    await tester.tap(find.byKey(const ValueKey('bar_15')));
+    await tester.pumpAndSettle();
+    expect(settings.barKg, 15);
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
   });
 
   testWidgets('Levyrivi vain tankoliikkeissä', (tester) async {
@@ -460,42 +483,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Supersarjat'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(CheckboxListTile, 'Pystypunnerrus'));
+    await tester.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text('Pystypunnerrus')));
     await tester.pump();
-    await tester.tap(find.widgetWithText(CheckboxListTile, 'Leuanveto'));
+    await tester.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text('Leuanveto')));
     await tester.pump();
     await tester.tap(find.text('Yhdistä (2)'));
-    await tester.pump();
-    await tester.tap(find.text('Valmis'));
-    await tester.pumpAndSettle();
-    expect(w.supersets, [
-      ['Pystypunnerrus', 'Leuanveto'],
-    ]);
-    expect(find.text('Supersarja A'), findsOneWidget);
-    expect(find.text('A1'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-  testWidgets('Supersarjan valinta säilyy, kun painaa Valmis ilman Yhdistä-painiketta', (tester) async {
-    await tall(tester);
-    final w = Workout(
-      date: DateTime(2026, 11, 12),
-      title: 'Veto',
-      exercises: [
-        ExerciseEntry('Leuanveto', [SetEntry(0, 8)]),
-        ExerciseEntry('Pystypunnerrus', [SetEntry(40, 8)]),
-      ],
-    );
-    await tester.pumpWidget(MaterialApp(home: WorkoutScreen(workout: w)));
-    await tester.pump();
-    await tester.tap(find.byType(PopupMenuButton<String>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Supersarjat'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(CheckboxListTile, 'Pystypunnerrus'));
-    await tester.pump();
-    await tester.tap(find.widgetWithText(CheckboxListTile, 'Leuanveto'));
-    await tester.pump();
-    await tester.tap(find.text('Valmis'));
     await tester.pumpAndSettle();
     expect(w.supersets, [
       ['Pystypunnerrus', 'Leuanveto'],

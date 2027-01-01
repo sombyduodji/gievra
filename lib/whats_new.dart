@@ -13,6 +13,24 @@ class NewFeature {
 // l10n: data
 const whatsNew = <NewFeature>[
   NewFeature(
+    '0.8.2',
+    Icons.repeat,
+    'Supersarja yhdellä sivulla',
+    'Kaikki supersarjan liikkeet näkyvät samalla sivulla. Kun tallennat sarjan, seuraava liike avautuu itsestään. Voit vaihtaa liikettä myös napauttamalla.',
+  ),
+  NewFeature(
+    '0.8.2',
+    Icons.calculate_outlined,
+    'Uusi levylaskuri',
+    'Levylaskuri näyttää tangon ja levyt kuvina. Myös prosenttilaskuri on uudistettu.',
+  ),
+  NewFeature(
+    '0.8.2',
+    Icons.favorite_outline,
+    'Health Connect vähemmillä luvilla',
+    'Harjoitusten tuontiin riittää nyt lupa harjoituksiin. Syke, kalorit, askeleet ja matka ovat valinnaisia, ja puuttuvat tiedot jäävät tyhjiksi.',
+  ),
+  NewFeature(
     '0.8',
     Icons.landscape_outlined,
     'Uusi ulkoasu',

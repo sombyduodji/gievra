@@ -329,14 +329,14 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                   contentPadding: EdgeInsets.zero,
                   value: gym,
                   onChanged: (v) => setDialog(() => gym = v ?? false),
-                  title: Text(t('Salitreenit: sarjat, painot ja toistot')),
+                  title: WordFit(t('Salitreenit: sarjat, painot ja toistot')),
                 ),
                 CheckboxListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   value: cardio,
                   onChanged: (v) => setDialog(() => cardio = v ?? false),
-                  title: Text(t('Liikunta: laji, kesto, matka, vauhti, syke')),
+                  title: WordFit(t('Liikunta: laji, kesto, matka, vauhti, syke')),
                 ),
                 if (hasBody)
                   CheckboxListTile(
@@ -344,8 +344,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                     contentPadding: EdgeInsets.zero,
                     value: body,
                     onChanged: (v) => setDialog(() => body = v ?? false),
-                    title: Text(t('Punnitukset ja pituus')),
-                    subtitle: Text(t('Terveystietoa: jaa harkiten.'), style: TextStyle(color: cs.error)),
+                    title: WordFit(t('Punnitukset ja pituus')),
+                    subtitle: WordFit(t('Terveystietoa: jaa harkiten.'), style: TextStyle(color: cs.error)),
                   ),
                 if (hasSteps)
                   CheckboxListTile(
@@ -353,8 +353,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                     contentPadding: EdgeInsets.zero,
                     value: steps,
                     onChanged: (v) => setDialog(() => steps = v ?? false),
-                    title: Text(t('Päivän askeleet')),
-                    subtitle: Text(t('Terveystietoa: jaa harkiten.'), style: TextStyle(color: cs.error)),
+                    title: WordFit(t('Päivän askeleet')),
+                    subtitle: WordFit(t('Terveystietoa: jaa harkiten.'), style: TextStyle(color: cs.error)),
                   ),
                 if (hasSleep)
                   CheckboxListTile(
@@ -363,16 +363,16 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                     contentPadding: EdgeInsets.zero,
                     value: sleep,
                     onChanged: (v) => setDialog(() => sleep = v ?? false),
-                    title: Text(t('Yöunet')),
-                    subtitle: Text(t('Terveystietoa: jaa harkiten.'), style: TextStyle(color: cs.error)),
+                    title: WordFit(t('Yöunet')),
+                    subtitle: WordFit(t('Terveystietoa: jaa harkiten.'), style: TextStyle(color: cs.error)),
                   ),
                 CheckboxListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   value: notes,
                   onChanged: (v) => setDialog(() => notes = v ?? false),
-                  title: Text(t('Muistiinpanot')),
-                  subtitle: Text(t('Omat tekstisi treeneistä: voivat olla yksityisiä.')),
+                  title: WordFit(t('Muistiinpanot')),
+                  subtitle: WordFit(t('Omat tekstisi treeneistä: voivat olla yksityisiä.')),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -518,8 +518,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                   controlAffinity: ListTileControlAffinity.leading,
                   value: enableTracker,
                   onChanged: (v) => setDialog(() => enableTracker = v ?? false),
-                  title: Text(t('Ota kehonpainon seuranta käyttöön')),
-                  subtitle: Text(t('Paino ja painoindeksi tilastoissa, tämän päivän paino etusivulla.')),
+                  title: WordFit(t('Ota kehonpainon seuranta käyttöön')),
+                  subtitle: WordFit(t('Paino ja painoindeksi tilastoissa, tämän päivän paino etusivulla.')),
                 ),
               if (injuries.isNotEmpty)
                 CheckboxListTile(
@@ -528,8 +528,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                   controlAffinity: ListTileControlAffinity.leading,
                   value: enableInjuries,
                   onChanged: (v) => setDialog(() => enableInjuries = v ?? false),
-                  title: Text(t('Ota vammatila käyttöön')),
-                  subtitle: Text(
+                  title: WordFit(t('Ota vammatila käyttöön')),
+                  subtitle: WordFit(
                     t('Varmuuskopiossa: {0}. Valitse vain, jos vaiva on yhä ajankohtainen.', [
                       {for (final id in injuries) injuryShortName(t(injuryById(id)!.name))}.join(', '),
                     ]),
@@ -695,8 +695,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
         child: ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           leading: IconTile(i, tone, size: 38),
-          title: Text(t, style: const TextStyle(fontWeight: FontWeight.w600)),
-          subtitle: Text(s, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+          title: WordFit(t, style: const TextStyle(fontWeight: FontWeight.w600)),
+          subtitle: WordFit(s, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
           onTap: _busy ? null : f,
         ),
       ),

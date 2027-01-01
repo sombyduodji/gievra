@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../exercises.dart';
 import '../l10n.dart';
 import '../models.dart';
 import '../plates.dart';
 import '../theme.dart';
+import 'choice_cards.dart';
+import 'landscape.dart';
 import 'widgets.dart';
 
 // Levylaskuri: tankoliikkeen painon alla levyt puolta kohden; napautus avaa kuvan ja omat levyt.
@@ -64,6 +67,7 @@ Future<void> showPlateSheet(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
+  useSafeArea: true,
   builder: (_) => ListenableBuilder(
     listenable: settings,
     builder: (context, _) => _PlateSheet(kg: kg, onPick: onPick, hex: hex, exercise: exercise),
@@ -79,115 +83,81 @@ class _PlateSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final sub = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
     final kg = this.kg;
     final own = settings.plates;
-    final bar = barFor(exercise, hex: hex) ?? settings.barKg;
     final ex = exercise;
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(t('Levylaskuri'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            SheetHead(
+              Icons.fitness_center,
+              redText(context),
+              t('Levylaskuri'),
+              sub: ex == null ? null : exerciseLabel(ex),
+            ),
             if (kg != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                '${fmtNum(kg)} kg',
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
+              _Result(
+                kg: kg,
+                bar: barFor(ex, hex: hex) ?? settings.barKg,
+                hex: hex,
+                onPick: onPick,
               ),
-              Builder(
-                builder: (_) {
-                  final (ps, rest) = platesPerSide(kg, bar, own);
-                  final near = loadableTotal(kg, bar, own);
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: 8),
-                      SizedBox(height: 96, child: _BarPicture(plates: ps)),
-                      const SizedBox(height: 8),
-                      Text(
-                        kg <= bar
-                            ? t('Pelkkä tanko')
-                            : t('Levyt / puoli: {0}', [
-                                platesText(ps.isEmpty ? const [0] : ps),
-                              ]),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                      ),
-                      Text(
-                        kg <= bar
-                            ? ''
-                            : hex
-                            ? t('{0} kg / puoli + hex bar {1} kg', [fmtNum((kg - bar) / 2), fmtNum(bar)])
-                            : t('{0} kg / puoli + tanko {1} kg', [fmtNum((kg - bar) / 2), fmtNum(bar)]),
-                        textAlign: TextAlign.center,
-                        style: sub,
-                      ),
-                      if (rest > 0 && kg > bar) ...[
-                        const SizedBox(height: 8),
-                        Text(
-                          t('Omilla levyillä ei saa tarkalleen. Lähin: {0} kg.', [fmtNum(near)]),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: cs.error),
-                        ),
-                        if (onPick != null)
-                          Center(
-                            child: TextButton(
-                              onPressed: () {
-                                onPick!(near);
-                                Navigator.pop(context);
-                              },
-                              child: Text(t('Käytä {0} kg', [fmtNum(near)])),
-                            ),
-                          ),
-                      ],
-                    ],
-                  );
-                },
-              ),
+              const SizedBox(height: 12),
             ],
             // Liikkeen oma tanko (käyttäjä 18.11.: esim. ranteen koukistus 10 kg:n tangolla). Kirjatut sarjat ovat
             // kokonaispainoja, joten vaihto ei muuta aiempia treenejä.
-            if (ex != null) _ExerciseBarPicker(exercise: ex, hex: hex),
-            SectionLabel(t('Omat levyt (kg)')),
-            Text(t('Laskuri käyttää vain valittuja levyjä, pareittain.'), style: sub),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final p in plateCatalog)
-                  FilterChip(
-                    label: Text(fmtNum(p)),
-                    selected: own.contains(p),
-                    onSelected: (on) {
-                      final next = [...own.where((x) => x != p), if (on) p];
-                      if (next.isNotEmpty) settings.setPlates(next, settings.barKg);
-                    },
-                  ),
-              ],
+            if (ex != null) ...[_ExerciseBarPicker(exercise: ex, hex: hex), const SizedBox(height: 12)],
+            _Section(
+              icon: Icons.album_outlined,
+              color: blueText(context),
+              title: t('Omat levyt (kg)'),
+              sub: t('Laskuri käyttää vain valittuja levyjä, pareittain.'),
+              child: PickGrid(
+                exclusive: false,
+                picks: [
+                  for (final p in plateCatalog)
+                    Pick(
+                      key: ValueKey('plate_${fmtNum(p)}'),
+                      label: fmtNum(p),
+                      art: PlateArt(plateArtSize(p), plateColor(p)),
+                      selected: own.contains(p),
+                      onTap: () {
+                        final next = [...own.where((x) => x != p), if (!own.contains(p)) p];
+                        if (next.isNotEmpty) settings.setPlates(next, settings.barKg);
+                      },
+                    ),
+                ],
+              ),
             ),
-            SectionLabel(ex == null ? t('Tanko (kg)') : t('Oletustanko (kg)')),
-            Wrap(
-              spacing: 6,
-              children: [
-                for (final b in const [20.0, 15.0, 10.0, 7.0])
-                  ChoiceChip(
-                    label: Text(fmtNum(b)),
-                    selected: settings.barKg == b,
-                    onSelected: (_) => settings.setPlates(own, b),
-                  ),
-              ],
-            ),
-            const HexBarPicker(),
             const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerRight,
-              child: FilledButton(onPressed: () => Navigator.pop(context), child: Text(t('Valmis'))),
+            _Section(
+              icon: Icons.fitness_center,
+              color: redText(context),
+              title: ex == null ? t('Tanko (kg)') : t('Oletustanko (kg)'),
+              child: PickGrid(
+                artHeight: 26,
+                picks: [
+                  for (final b in const [20.0, 15.0, 10.0, 7.0])
+                    Pick(
+                      key: ValueKey('bar_${fmtNum(b)}'),
+                      label: fmtNum(b),
+                      art: BarArt(width: _barWidth(b)),
+                      selected: settings.barKg == b,
+                      onTap: () => settings.setPlates(own, b),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            const HexBarPicker(),
+            const SizedBox(height: 16),
+            FilledButton(
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+              onPressed: () => Navigator.pop(context),
+              child: Text(t('Valmis')),
             ),
           ],
         ),
@@ -196,18 +166,134 @@ class _PlateSheet extends StatelessWidget {
   }
 }
 
-/// Tangon toinen puoli: levyt korkeuden ja värin mukaan (kilpailulevyjen värit, pienet harmaina).
+/// Tangon kuvan pituus painon mukaan: 20 kg pisin.
+double _barWidth(double kg) => 30 + 1.4 * kg.clamp(5, 25);
+
+/// Valintaryhmä omassa kortissaan: otsikko, selite ja vaihtoehdot kuvina (kuten asetuksissa).
+class _Section extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String? sub;
+  final Widget child;
+  const _Section({required this.icon, required this.color, required this.title, this.sub, required this.child});
+
+  @override
+  Widget build(BuildContext context) => CardGroup(
+    padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+    children: [
+      SettingHead(icon, color, title, padding: EdgeInsets.zero),
+      const SizedBox(height: 10),
+      if (sub != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Text(sub!, style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        ),
+      child,
+    ],
+  );
+}
+
+/// Tulos: paino ja levytanko tunturimaiseman edessä, alla levyt puolta kohden.
+class _Result extends StatelessWidget {
+  final double kg, bar;
+  final bool hex;
+  final ValueChanged<double>? onPick;
+  const _Result({required this.kg, required this.bar, required this.hex, this.onPick});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final (ps, rest) = platesPerSide(kg, bar, settings.plates);
+    final near = loadableTotal(kg, bar, settings.plates);
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Stack(
+            children: [
+              const Positioned.fill(child: Landscape(low: true, bell: false)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                child: Column(
+                  children: [
+                    Text(
+                      '${fmtNum(kg)} kg',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: Landscape.ink(context)),
+                    ),
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      height: 96,
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: ExcludeSemantics(child: _BarPicture(plates: ps)),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  kg <= bar
+                      ? t('Pelkkä tanko')
+                      : t('Levyt / puoli: {0}', [
+                          platesText(ps.isEmpty ? const [0] : ps),
+                        ]),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                ),
+                if (kg > bar) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    hex
+                        ? t('{0} kg / puoli + hex bar {1} kg', [fmtNum((kg - bar) / 2), fmtNum(bar)])
+                        : t('{0} kg / puoli + tanko {1} kg', [fmtNum((kg - bar) / 2), fmtNum(bar)]),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant),
+                  ),
+                ],
+                if (rest > 0 && kg > bar) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    t('Omilla levyillä ei saa tarkalleen. Lähin: {0} kg.', [fmtNum(near)]),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: redText(context)),
+                  ),
+                  if (onPick != null) ...[
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      onPressed: () {
+                        onPick!(near);
+                        Navigator.pop(context);
+                      },
+                      child: Text(t('Käytä {0} kg', [fmtNum(near)])),
+                    ),
+                  ],
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Koko levytanko: samat levyt molemmissa päissä, korkeus ja väri painon mukaan, lukitsimet ulompana.
 class _BarPicture extends StatelessWidget {
   final List<double> plates;
   const _BarPicture({required this.plates});
-
-  static Color _color(double p) => switch (p) {
-    >= 25 => Sami.red,
-    >= 20 => Sami.blue,
-    >= 15 => Sami.yellow,
-    >= 10 => Sami.green,
-    _ => Colors.grey,
-  };
 
   static double _height(double p) => switch (p) {
     >= 15 => 92,
@@ -219,25 +305,45 @@ class _BarPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final bar = Container(width: 40, height: 10, color: cs.outline);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        bar,
-        Container(width: 6, height: 26, color: cs.outline),
-        for (final p in plates)
-          Container(
-            width: p >= 10 ? 16 : 11,
-            height: _height(p),
-            margin: const EdgeInsets.only(left: 2),
-            decoration: BoxDecoration(
-              color: _color(p),
-              borderRadius: BorderRadius.circular(3),
-              border: Border.all(color: cs.outline, width: .5),
-            ),
+    final night = Theme.of(context).brightness == Brightness.dark;
+    final steel = night ? const [Color(0xFFE3E8F0), Color(0xFF8E99AC)] : const [Color(0xFF7C889B), Color(0xFF3A4252)];
+    Widget metal(double w, double h) => Container(
+      width: w,
+      height: h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(2),
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: steel),
+      ),
+    );
+    Widget plate(double p) {
+      final c = plateColor(p);
+      return Container(
+        width: p >= 10 ? 17 : 11,
+        height: _height(p),
+        margin: const EdgeInsets.symmetric(horizontal: 1),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: Colors.white.withValues(alpha: .7)),
+          gradient: LinearGradient(
+            colors: [Color.lerp(c, Colors.white, .25)!, c, Color.lerp(c, Colors.black, .2)!],
+            stops: const [0, .45, 1],
           ),
-        Container(width: 24, height: 10, margin: const EdgeInsets.only(left: 2), color: cs.outline),
+        ),
+      );
+    }
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        metal(20, 10),
+        if (plates.isNotEmpty) metal(7, 20),
+        for (final p in plates.reversed) plate(p),
+        metal(6, 26),
+        metal(104, 6),
+        metal(6, 26),
+        for (final p in plates) plate(p),
+        if (plates.isNotEmpty) metal(7, 20),
+        metal(20, 10),
       ],
     );
   }
@@ -253,50 +359,57 @@ class HexBarPicker extends StatelessWidget {
       ListenableBuilder(listenable: settings, builder: (context, _) => _build(context));
 
   Widget _build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final cur = settings.hexBarKg;
     const common = [20.0, 22.0, 25.0, 27.0, 30.0];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionLabel(t('Hex bar (kg)')),
-        Text(
-          t(
-            'Kuusikulmatanko: punnitse tai katso tangosta. Ilman painoa levylaskuri ei ole käytössä hex bar -liikkeissä.',
+    final other = cur != null && !common.contains(cur);
+    return _Section(
+      icon: Icons.hexagon_outlined,
+      color: greenText(context),
+      title: t('Hex bar (kg)'),
+      sub: t(
+        'Kuusikulmatanko: punnitse tai katso tangosta. Ilman painoa levylaskuri ei ole käytössä hex bar -liikkeissä.',
+      ),
+      child: PickGrid(
+        columns: bigText(context) ? 3 : 4,
+        artHeight: 28,
+        picks: [
+          Pick(
+            key: const ValueKey('hexBarNone'),
+            label: t('Ei asetettu'),
+            art: const _SmallIcon(Icons.block),
+            selected: cur == null,
+            onTap: () => settings.setHexBarKg(null),
           ),
-          style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-        ),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            ChoiceChip(
-              key: const ValueKey('hexBarNone'),
-              label: Text(t('Ei asetettu')),
-              selected: cur == null,
-              onSelected: (_) => settings.setHexBarKg(null),
+          for (final b in common)
+            Pick(
+              key: ValueKey('hexBar_${fmtNum(b)}'),
+              label: fmtNum(b),
+              art: const BarArt(hex: true),
+              selected: cur == b,
+              onTap: () => settings.setHexBarKg(b),
             ),
-            for (final b in common)
-              ChoiceChip(
-                key: ValueKey('hexBar_${fmtNum(b)}'),
-                label: Text(fmtNum(b)),
-                selected: cur == b,
-                onSelected: (_) => settings.setHexBarKg(b),
-              ),
-            ActionChip(
-              key: const ValueKey('hexBarOther'),
-              label: Text(cur != null && !common.contains(cur) ? '${fmtNum(cur)} ✓' : t('Muu…')),
-              onPressed: () async {
-                final v = await askNumber(context, t('Hex bar (kg)'), cur ?? 25, min: 5, max: 60);
-                if (v != null) settings.setHexBarKg(v);
-              },
-            ),
-          ],
-        ),
-      ],
+          Pick(
+            key: const ValueKey('hexBarOther'),
+            label: other ? fmtNum(cur) : t('Muu…'),
+            art: other ? const BarArt(hex: true) : const _SmallIcon(Icons.edit_outlined),
+            selected: other,
+            onTap: () async {
+              final v = await askNumber(context, t('Hex bar (kg)'), cur ?? 25, min: 5, max: 60);
+              if (v != null) settings.setHexBarKg(v);
+            },
+          ),
+        ],
+      ),
     );
   }
+}
+
+class _SmallIcon extends StatelessWidget {
+  final IconData icon;
+  const _SmallIcon(this.icon);
+
+  @override
+  Widget build(BuildContext context) => Icon(icon, size: 24, color: Theme.of(context).colorScheme.onSurfaceVariant);
 }
 
 /// Tämän liikkeen tanko: oletus (asetuksista) tai oma paino, joka muistetaan liikkeelle.
@@ -310,49 +423,49 @@ class _ExerciseBarPicker extends StatelessWidget {
       ListenableBuilder(listenable: settings, builder: (context, _) => _build(context));
 
   Widget _build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final own = settings.exerciseBars[exercise];
     final def = hex ? settings.hexBarKg : settings.barKg;
     final choices = hex ? const [20.0, 22.0, 25.0, 27.0, 30.0] : const [20.0, 15.0, 10.0, 7.0];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionLabel(t('Tämän liikkeen tanko (kg)')),
-        Text(
-          t(
-            'Muistetaan tälle liikkeelle. Kirjatut sarjat ovat kokonaispainoja, joten vaihto ei muuta aiempia treenejä.',
+    final other = own != null && !choices.contains(own);
+    Widget art(double kg) => hex ? const BarArt(hex: true) : BarArt(width: _barWidth(kg));
+    return _Section(
+      icon: Icons.push_pin_outlined,
+      color: yellowText(context),
+      title: t('Tämän liikkeen tanko (kg)'),
+      sub: t(
+        'Muistetaan tälle liikkeelle. Kirjatut sarjat ovat kokonaispainoja, joten vaihto ei muuta aiempia treenejä.',
+      ),
+      child: PickGrid(
+        columns: hex && !bigText(context) ? 4 : 3,
+        artHeight: 28,
+        picks: [
+          Pick(
+            key: const ValueKey('exerciseBarDefault'),
+            label: def == null ? t('Oletus (ei asetettu)') : t('Oletus ({0})', [fmtNum(def)]),
+            art: const _SmallIcon(Icons.settings_outlined),
+            selected: own == null,
+            onTap: () => settings.setExerciseBar(exercise, null),
           ),
-          style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-        ),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            ChoiceChip(
-              key: const ValueKey('exerciseBarDefault'),
-              label: Text(def == null ? t('Oletus (ei asetettu)') : t('Oletus ({0})', [fmtNum(def)])),
-              selected: own == null,
-              onSelected: (_) => settings.setExerciseBar(exercise, null),
+          for (final b in choices)
+            Pick(
+              key: ValueKey('exerciseBar_${fmtNum(b)}'),
+              label: fmtNum(b),
+              art: art(b),
+              selected: own == b,
+              onTap: () => settings.setExerciseBar(exercise, b),
             ),
-            for (final b in choices)
-              ChoiceChip(
-                key: ValueKey('exerciseBar_${fmtNum(b)}'),
-                label: Text(fmtNum(b)),
-                selected: own == b,
-                onSelected: (_) => settings.setExerciseBar(exercise, b),
-              ),
-            ActionChip(
-              key: const ValueKey('exerciseBarOther'),
-              label: Text(own != null && !choices.contains(own) ? '${fmtNum(own)} ✓' : t('Muu…')),
-              onPressed: () async {
-                final v = await askNumber(context, t('Tämän liikkeen tanko (kg)'), own ?? def ?? 20, min: 1, max: 60);
-                if (v != null) settings.setExerciseBar(exercise, v);
-              },
-            ),
-          ],
-        ),
-      ],
+          Pick(
+            key: const ValueKey('exerciseBarOther'),
+            label: other ? fmtNum(own) : t('Muu…'),
+            art: other ? art(own) : const _SmallIcon(Icons.edit_outlined),
+            selected: other,
+            onTap: () async {
+              final v = await askNumber(context, t('Tämän liikkeen tanko (kg)'), own ?? def ?? 20, min: 1, max: 60);
+              if (v != null) settings.setExerciseBar(exercise, v);
+            },
+          ),
+        ],
+      ),
     );
   }
 }

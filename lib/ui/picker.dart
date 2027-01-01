@@ -298,7 +298,7 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
                       key: const ValueKey('createOwn'),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       leading: IconTile(Icons.add, greenText(context), size: 38),
-                      title: Text(
+                      title: WordFit(
                         _q.isEmpty ? t('Luo oma liike') : t('Luo oma liike "{0}"', [_q]),
                         style: TextStyle(color: yellowText(context), fontWeight: FontWeight.w600),
                       ),

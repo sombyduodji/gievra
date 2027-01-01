@@ -727,7 +727,7 @@ class _StepsStatsViewState extends State<StepsStatsView> {
             if (dailySteps.needsPermission)
               Card(
                 child: ListTile(
-                  title: Text(t('Salli askelten luku Health Connectista.')),
+                  title: WordFit(t('Salli askelten luku Health Connectista.')),
                   trailing: TextButton(onPressed: dailySteps.requestPermission, child: Text(t('Salli'))),
                 ),
               ),
@@ -785,8 +785,8 @@ class _StepsStatsViewState extends State<StepsStatsView> {
                     ListTile(
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                       dense: true,
-                      title: Text(shortDate(d)),
-                      subtitle: Text(
+                      title: WordFit(shortDate(d)),
+                      subtitle: WordFit(
                         [
                           if (d == today) t('tähän mennessä') else if (stepsMayChange(d)) t('voi vielä päivittyä'),
                           ...?dailySteps.apps[d],
@@ -1045,8 +1045,8 @@ class _StepsHistoryTileState extends State<StepsHistoryTile> {
       leading: _busy
           ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
           : const Icon(Icons.history),
-      title: Text(t('Hae vanhemmat askeleet')),
-      subtitle: Text(
+      title: WordFit(t('Hae vanhemmat askeleet')),
+      subtitle: WordFit(
         t(
           'Health Connect antaa ilman erillistä lupaa vain noin 30 päivää ennen luvan antamista. Tämä pyytää luvan '
           'vanhempiin tietoihin ja hakee askeleet kahden vuoden ajalta.',

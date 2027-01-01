@@ -358,15 +358,17 @@ void main() {
     };
     dailySteps.debugRange = (s, e) async => 200;
     // Testin oma kello ja oikeat tiedostotoiminnot vuorotellen.
-    Future<void> settle([int rounds = 15]) async {
-      for (var i = 0; i < rounds; i++) {
+    // [until]: jatketaan, kunnes päivän askeleet ovat tämä (kuormitetulla koneella 15 kierrosta ei riittänyt, yötesti
+    // 1.1.2027); väärä luku jää silti kiinni expectiin.
+    Future<void> settle({int rounds = 15, int? Function()? until}) async {
+      for (var i = 0; i < rounds || (until != null && dailySteps.today != until() && i < 1000); i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
         await tester.pump(const Duration(milliseconds: 50));
       }
     }
 
     await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
-    await settle();
+    await settle(until: () => 1746);
     expect(dailySteps.today, 1746);
     final walk = Workout(date: today, title: 'Kävely')
       ..activity = 'Kävely'
@@ -375,7 +377,7 @@ void main() {
       ..steps = 6000
       ..healthSource = 'WalkingPad';
     await tester.runAsync(() => store.save(walk));
-    await settle();
+    await settle(until: () => 1746 + 6000 - 200);
     expect(dailySteps.today, 1746 + 6000 - 200);
     expect(find.textContaining(RegExp(r'^7.?546$')), findsWidgets, reason: 'etusivulla ilman alas vetämistä');
     // Muu muutos (muistiinpano) ei hae askeleita turhaan.
@@ -391,12 +393,12 @@ void main() {
       await store.save(walk.copy()..steps = 7000);
       await f;
     });
-    await settle(30);
+    await settle(rounds: 30, until: () => 1746 + 7000 - 200);
     expect(dailySteps.today, 1746 + 7000 - 200);
     // Poisto: maton askeleet pois, vaikka Health Connectissa ei olisi päivältä muuta.
     dailySteps.debugSource = (a, b) async => {};
     await tester.runAsync(() => store.delete(today));
-    await settle();
+    await settle(until: () => null);
     expect(dailySteps.today, isNull);
     expect(tester.takeException(), isNull);
   });

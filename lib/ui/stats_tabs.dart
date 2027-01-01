@@ -350,12 +350,12 @@ class RecordsTab extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   dense: true,
                   leading: Text(v >= top ? '🏆' : '·', style: const TextStyle(fontSize: 18)),
-                  title: Text(
+                  title: WordFit(
                     measureOf(exercise) == Measure.reps
                         ? '${fmtNum(shownKg(exercise, s.kg))} $unit × ${s.reps}'
                         : fmtSetHand(exercise, s),
                   ),
-                  subtitle: Text(shortDateY(w.date)),
+                  subtitle: WordFit(shortDateY(w.date)),
                   // Arvioitu maksimi vain toistoliikkeissä (kantamisessa paino on jo ennätys).
                   trailing: measureOf(exercise) == Measure.reps
                       ? Text(
@@ -412,7 +412,7 @@ class _LiftCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant), maxLines: 3),
+            WordFit(label, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
             const SizedBox(height: 2),
             // Uusi-merkki arvon perässä (testi 23.11.: nimen perässä se rivitti nimen kolmelle riville).
             Row(
@@ -427,7 +427,7 @@ class _LiftCard extends StatelessWidget {
                 if (isNew) badge(),
               ],
             ),
-            Text(detail, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+            WordFit(detail, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
             if (note != null) Text(note, style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
           ],
         ),

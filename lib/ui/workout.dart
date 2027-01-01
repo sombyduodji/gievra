@@ -42,6 +42,7 @@ import '../heart_rate.dart' show hr, applyHeartRate, activeKcal, hrProfile;
 import '../l10n.dart';
 import '../time_zone.dart';
 import 'landscape.dart';
+import 'superset_view.dart';
 
 /// Käynnissä oleva / muokattava treeni. Tallentuu automaattisesti jokaisen muutoksen jälkeen.
 class WorkoutScreen extends StatefulWidget {
@@ -213,7 +214,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
           for (final n in it.choices)
             ListTile(
               title: ExName(n),
-              subtitle: Text(switch (store.lastBefore(n, w.date, w.session)) {
+              subtitle: WordFit(switch (store.lastBefore(n, w.date, w.session)) {
                 null => t('ei vielä tehty'),
                 final last => t('viimeksi {0}', [shortDateY(last.$1)]),
               }, style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant)),
@@ -230,8 +231,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     w.skipMoves.remove(e.name); // poistettu liike lisätty takaisin
     final it = _planItem(e.name);
     final p = settings.program;
-    final group = supersetOf(w, e.name);
-    // Paluuarvo: true = liike merkitty valmiiksi, liikkeen nimi = supersarjan seuraava liike.
+    if (supersetOf(w, e.name) case final group?) return _openSuperset(group, e.name);
+    // Paluuarvo: true = liike merkitty valmiiksi.
     final result = await Navigator.of(context).push<Object?>(
       MaterialPageRoute(
         builder: (_) => SetLoggerScreen(
@@ -241,8 +242,6 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
           onChanged: _save,
           target: it == null || p == null ? null : targetFor(p, it, w.date),
           note: it?.note,
-          superset: group,
-          supersetNext: group == null ? null : () => supersetNext(w, e.name, planned: _planned),
         ),
       ),
     );
@@ -277,14 +276,63 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     if (result == true && e.sets.isNotEmpty) w.doneMoves.add(e.name);
     setState(() {});
     await _save();
-    if (result is String && mounted) await _logByName(result);
+  }
+
+  /// Ohjelman liikkeet, joiden vaihtoehto on jo valittu supersarjaan tässä treenissä.
+  final _altChosen = <PlanItem>{};
+
+  /// Supersarja yhdellä sivulla, [start] auki. Ohjelman vaihtoehdot (esim. penkki tai vinopenkki) kysytään ensin.
+  Future<void> _openSuperset(List<String> group, String start) async {
+    final p = settings.program;
+    for (final n in [...group]) {
+      final it = _planItem(n);
+      final begun = w.exercises.any((e) => e.sets.isNotEmpty && (it?.covers(e.name) ?? false));
+      if (it == null || it.alts.isEmpty || begun || _altChosen.contains(it)) continue;
+      final to = await _chooseAlt(it);
+      if (!mounted) return;
+      if (to == null) {
+        setState(() => w.exercises.removeWhere((x) => x.sets.isEmpty));
+        return;
+      }
+      _altChosen.add(it);
+      if (to != n && supersetOf(w, to) == null) {
+        group[group.indexOf(n)] = to;
+        w.exercises.removeWhere((e) => e.name == n && e.sets.isEmpty);
+        if (start == n) start = to;
+      }
+    }
+    final opened = start;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => SupersetScreen(
+          workout: w,
+          group: group,
+          start: opened,
+          onSave: _save,
+          targetOf: (n) => switch (_planItem(n)) {
+            final it? when p != null => targetFor(p, it, w.date),
+            _ => null,
+          },
+          noteOf: (n) => _planItem(n)?.note,
+          planned: _planned,
+          names: () => _moveNames,
+          onSwapped: (from) {
+            if (_planItem(from) case final it?) w.skipMoves.add(it.exercise);
+          },
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => w.exercises.removeWhere((x) => x.sets.isEmpty));
+    await _save();
   }
 
   /// Liike tehty: merkitty valmiiksi tai ohjelman työsarjat täynnä.
   bool _isDone(ExerciseEntry e) {
     if (w.doneMoves.contains(e.name)) return true;
     final it = _planItem(e.name);
-    return it != null && e.workSets.length >= it.sets;
+    final n = supersetOf(w, e.name) == null ? e.workSets.length : supersetCount(w, e.name);
+    return it != null && n >= it.sets;
   }
 
   Future<void> _rename() async {
@@ -465,7 +513,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                     ),
                   ),
                   // Sarjapisteet (luonnos T1): täytetty = tehty sarja.
-                  _SetDots(done: e.workSets.length, total: e.workSets.length, color: greenText(context)),
+                  SetDots(done: e.workSets.length, total: e.workSets.length, color: greenText(context)),
                   Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
                 ],
               ),
@@ -625,7 +673,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _SetDots(done: 0, total: it.sets, color: greenText(context)),
+            SetDots(done: 0, total: it.sets, color: greenText(context)),
             const Icon(Icons.chevron_right),
           ],
         ),
@@ -644,7 +692,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
               .where((i) => !w.skipMoves.contains(i.exercise) && !done.any((e) => i.covers(e.name)))
               .toList()
         : <PlanItem>[];
-    final order = [...done.map((e) => e.name), ...planned.map((i) => i.exercise)];
+    // Supersarjaan voi olla valittu ohjelman liikkeen vaihtoehto: sama paikka listassa.
+    final grouped = w.supersets.expand((g) => g).toList();
+    final order = [
+      ...done.map((e) => e.name),
+      ...planned.map((i) => grouped.where(i.covers).firstOrNull ?? i.exercise),
+    ];
     final out = <Widget>[];
     final shown = <List<String>>{};
     for (final n in order) {
@@ -655,6 +708,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       }
       final e = done.where((x) => x.name == n).firstOrNull;
       out.add(e != null ? _doneCard(e, cs) : _planTile(planned.firstWhere((i) => i.exercise == n), cs));
+    }
+    // Juuri luotu supersarja, jonka liikkeissä ei ole vielä sarjoja.
+    if (!_locked) {
+      for (final g in w.supersets) {
+        if (shown.add(g)) out.add(_groupCard(g, cs));
+      }
     }
     return out;
   }
@@ -668,91 +727,79 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
 
   /// Supersarja tai kiertoharjoittelu yhtenä korttina: jäsenet järjestyksessä, seuraava korostettuna.
   Widget _groupCard(List<String> g, ColorScheme cs) {
-    final label = supersetLabel(w, g.first).substring(0, 1);
-    final current = supersetCurrent(w, g, planned: _planned);
-    final round = supersetRound(w, g, planned: _planned);
-    final rounds = g.map(_planned).whereType<int>().fold<int>(0, (a, b) => a > b ? a : b);
+    final planned = supersetPlan(g, _planned);
+    final current = supersetCurrent(w, g, planned: planned);
+    final started = g.any((n) => supersetCount(w, n) > 0);
+    String sub(String n) {
+      final sets = w.exercises.where((x) => x.name == n).firstOrNull?.workSets ?? const <SetEntry>[];
+      if (sets.isNotEmpty) return fmtSetsUnit(n, sets);
+      final it = _planItem(n);
+      final p = settings.program;
+      return it != null && p != null ? targetFor(p, it, w.date).text : t('ei vielä sarjoja');
+    }
+
     return Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+        padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
         decoration: BoxDecoration(
+          color: cs.surfaceContainerLow,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: cs.primary, width: 1.5),
+          border: Border.all(color: current == null ? greenText(context) : cs.primary, width: 1.5),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Icon(Icons.link, size: 18, color: redText(context)),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    g.length > 2 ? t('Kiertoharjoittelu {0}', [label]) : t('Supersarja {0}', [label]),
-                    style: TextStyle(fontWeight: FontWeight.w700, color: redText(context)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: [
+                  Icon(Icons.link, size: 18, color: redText(context)),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      supersetTitle(w, g),
+                      style: TextStyle(fontWeight: FontWeight.w700, color: redText(context)),
+                    ),
                   ),
-                ),
-                Text(
-                  current == null
-                      ? t('valmis ✓')
-                      : rounds > 0
-                      ? t('kierros {0} / {1}', [round, rounds])
-                      : t('kierros {0}', [round]),
-                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-                ),
-              ],
+                  Text(
+                    current == null ? t('valmis ✓') : supersetRoundText(w, g, planned),
+                    style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 4),
             for (final n in g)
-              Builder(
-                builder: (_) {
-                  final e = w.exercises.where((x) => x.name == n).firstOrNull;
-                  final sets = e?.workSets ?? const <SetEntry>[];
-                  final it = _planItem(n);
-                  final finished = e != null && _isDone(e);
-                  final next = n == current;
-                  return Material(
-                    color: next ? cs.primary.withValues(alpha: .10) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: () => _logByName(n),
-                      onLongPress: () => _moveMenu(n),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 30,
-                              child: Text(supersetLabel(w, n), style: const TextStyle(fontWeight: FontWeight.w700)),
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  ExName(n, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                  Text(
-                                    sets.isNotEmpty
-                                        ? fmtSetsUnit(n, sets)
-                                        : it != null && settings.program != null
-                                        ? targetFor(settings.program!, it, w.date).text
-                                        : t('ei vielä sarjoja'),
-                                    style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (finished)
-                              Icon(Icons.check_circle, color: greenText(context), size: 20)
-                            else if (next)
-                              Text(t('seuraava ›'), style: TextStyle(fontSize: 12, color: redText(context))),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
+              SupersetRow(
+                w: w,
+                group: g,
+                name: n,
+                planned: planned,
+                now: !_locked && n == current,
+                sub: sub(n),
+                onTap: () => rest.justClosed ? null : _logByName(n),
+                onLongPress: () => _moveMenu(n),
+              ),
+            if (current != null && !_locked)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                child: FilledButton(
+                  key: const ValueKey('supersetContinue'),
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                    backgroundColor: Sami.yellow,
+                    foregroundColor: Colors.black,
+                  ),
+                  onPressed: () => rest.justClosed ? null : _logByName(current),
+                  child: Text(
+                    started
+                        ? t('Jatka: {0}', [exerciseDisplay(current)])
+                        : t('Aloita: {0}', [exerciseDisplay(current)]),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                ),
               ),
           ],
         ),
@@ -789,23 +836,23 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             if (group == null)
               ListTile(
                 leading: IconTile(Icons.link, blueText(context), size: 38),
-                title: Text(t('Lisää supersarjaan')),
+                title: WordFit(t('Lisää supersarjaan')),
                 onTap: () => Navigator.pop(ctx, 'superset'),
               )
             else
               ListTile(
                 leading: IconTile(Icons.link_off, yellowText(context), size: 38),
-                title: Text(t('Pura supersarja')),
+                title: WordFit(t('Pura supersarja')),
                 onTap: () => Navigator.pop(ctx, 'unlink'),
               ),
             ListTile(
               leading: IconTile(Icons.delete_outline, redText(context), size: 38),
-              title: Text(t('Poista tästä treenistä'), style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
+              title: WordFit(t('Poista tästä treenistä'), style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
               onTap: () => Navigator.pop(ctx, 'delete'),
             ),
             ListTile(
               leading: IconTile(Icons.close, Theme.of(ctx).colorScheme.onSurfaceVariant, size: 38),
-              title: Text(t('Peruuta')),
+              title: WordFit(t('Peruuta')),
               onTap: () => Navigator.pop(ctx),
             ),
           ],
@@ -832,51 +879,16 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
 
   /// Supersarja liikkeestä [n]: valitaan liikkeet, jotka tehdään vuorotellen sen kanssa (valintajärjestyksessä).
   Future<void> _addToSuperset(String n) async {
-    final free = _moveNames.where((x) => x != n && supersetOf(w, x) == null).toList();
-    final picked = <String>[];
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) => AlertDialog(
-          title: Text(t('Lisää supersarjaan')),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  t('Valitse liikkeet, jotka tehdään vuorotellen tämän kanssa. Tauko vasta kierroksen jälkeen.'),
-                  style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 6),
-                Text('1. ${exerciseLabel(n)}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                if (free.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(t('Lisää ensin vähintään kaksi liikettä.')),
-                  ),
-                for (final x in free)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    dense: true,
-                    value: picked.contains(x),
-                    title: Text(
-                      picked.contains(x) ? '${picked.indexOf(x) + 2}. ${exerciseLabel(x)}' : exerciseLabel(x),
-                    ),
-                    onChanged: (v) => set(() => v == true ? picked.add(x) : picked.remove(x)),
-                  ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('Peruuta'))),
-            FilledButton(onPressed: picked.isEmpty ? null : () => Navigator.pop(ctx, true), child: Text(t('OK'))),
-          ],
-        ),
-      ),
+    final picked = await showSupersetSheet(
+      context,
+      title: t('Lisää supersarjaan'),
+      fixed: [n],
+      free: () => _moveNames.where((x) => x != n && supersetOf(w, x) == null).toList(),
     );
-    if (ok != true || !mounted) return;
-    setState(() => w.supersets.add([n, ...picked]));
+    // Haettu liike voi olla jo toisessa supersarjassa.
+    final free = picked?.where((x) => supersetOf(w, x) == null).toList() ?? const [];
+    if (free.isEmpty || !mounted) return;
+    setState(() => w.supersets.add([n, ...free]));
     await _save();
   }
 
@@ -908,83 +920,20 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     await _save();
   }
 
+  /// ⋮ → Supersarjat: uusi supersarja ja nykyisten purku.
   Future<void> _editSupersets() async {
-    final names = {
-      ...w.exercises.where((e) => e.sets.isNotEmpty).map((e) => e.name),
-      ...?widget.planDay?.items.map((i) => i.exercise),
-    }.toList();
-    final picked = <String>[];
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) {
-          final free = names.where((n) => supersetOf(w, n) == null).toList();
-          return AlertDialog(
-            title: Text(t('Supersarjat')),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    t('Valitut liikkeet tehdään vuorotellen valintajärjestyksessä, tauko vasta kierroksen jälkeen.'),
-                    style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant),
-                  ),
-                  for (final g in w.supersets)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: IconTile(Icons.link, blueText(context), size: 38),
-                      title: Text(g.map(exerciseLabel).join(' → ')),
-                      trailing: IconButton(
-                        tooltip: t('Pura supersarja'),
-                        icon: const Icon(Icons.link_off),
-                        onPressed: () => set(() => w.supersets.remove(g)),
-                      ),
-                    ),
-                  if (free.length >= 2) ...[
-                    const Divider(),
-                    for (final n in free)
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        dense: true,
-                        value: picked.contains(n),
-                        title: Text(
-                          picked.contains(n) ? '${picked.indexOf(n) + 1}. ${exerciseLabel(n)}' : exerciseLabel(n),
-                        ),
-                        onChanged: (v) => set(() => v == true ? picked.add(n) : picked.remove(n)),
-                      ),
-                  ] else if (w.supersets.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(t('Lisää ensin vähintään kaksi liikettä.')),
-                    ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  // Valitut talteen myös ilman Yhdistä-painiketta: ennen valinta katosi hiljaa (30.12.).
-                  if (picked.length >= 2) w.supersets.add([...picked]);
-                  Navigator.pop(ctx);
-                },
-                child: Text(t('Valmis')),
-              ),
-              if (picked.length >= 2)
-                FilledButton(
-                  onPressed: () => set(() {
-                    w.supersets.add([...picked]);
-                    picked.clear();
-                  }),
-                  child: Text(t('Yhdistä ({0})', [picked.length])),
-                ),
-            ],
-          );
-        },
-      ),
+    final picked = await showSupersetSheet(
+      context,
+      title: t('Uusi supersarja'),
+      free: () => _moveNames.where((x) => supersetOf(w, x) == null).toList(),
+      groups: () => w.supersets,
+      onUnlink: (g) {
+        setState(() => w.supersets.remove(g));
+        _save();
+      },
     );
-    if (!mounted) return;
-    setState(() {});
+    if (picked == null || !mounted) return;
+    setState(() => w.supersets.add([...picked]));
     await _save();
   }
 
@@ -1121,7 +1070,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                 ],
               ),
             ),
-          if (done.isEmpty && widget.planDay == null)
+          if (done.isEmpty && widget.planDay == null && w.supersets.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: EmptyCard(Icons.fitness_center, redText(context), t('Ei vielä liikkeitä.')),
@@ -1882,8 +1831,8 @@ class _SavedScreenState extends State<SavedScreen> {
                     key: const ValueKey('fetchWatch'),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     leading: IconTile(Icons.favorite_border, redText(context), size: 38),
-                    title: Text(t('Hae kellon tiedot')),
-                    subtitle: Text(t('Kalorit ja syke Health Connectista tai käsin'), style: sub),
+                    title: WordFit(t('Hae kellon tiedot')),
+                    subtitle: WordFit(t('Kalorit ja syke Health Connectista tai käsin'), style: sub),
                     trailing: Icon(Icons.chevron_right, color: yellowText(context)),
                     onTap: _editWatch,
                   ),
@@ -1964,7 +1913,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   feel?.$2 ?? '🙂',
                   style: TextStyle(fontSize: 26, color: feel == null ? cs.outline : null),
                 ),
-                title: Text(feel == null ? t('Miltä tuntui?') : t('Fiilis: {0}', [t(feel.$3).toLowerCase()])),
+                title: WordFit(feel == null ? t('Miltä tuntui?') : t('Fiilis: {0}', [t(feel.$3).toLowerCase()])),
                 subtitle: workout.activity != null && intensity != null && workout.distanceKm != null
                     ? Text('${intensity.$3} ${t(intensity.$2)}', style: sub)
                     // Sali: liian raskaiksi merkityt liikkeet (Treeni valmis -ikkunan Mikä tuntui raskaalta?).
@@ -1998,7 +1947,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   key: const ValueKey('summaryNotes'),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   leading: IconTile(Icons.notes, blueText(context), size: 38),
-                  title: Text(t('Muistiinpanot'), style: sub),
+                  title: WordFit(t('Muistiinpanot'), style: sub),
                   subtitle: Text(
                     workout.notes.trim(),
                     maxLines: _notesOpen ? null : 4,
@@ -2049,8 +1998,8 @@ class _SavedScreenState extends State<SavedScreen> {
                     key: const ValueKey('fetchWatch'),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     leading: IconTile(Icons.favorite_border, redText(context), size: 38),
-                    title: Text(t('Hae kellon tiedot')),
-                    subtitle: Text(t('Kalorit ja syke Health Connectista tai käsin'), style: sub),
+                    title: WordFit(t('Hae kellon tiedot')),
+                    subtitle: WordFit(t('Kalorit ja syke Health Connectista tai käsin'), style: sub),
                     trailing: Icon(Icons.chevron_right, color: yellowText(context)),
                     onTap: _editWatch,
                   ),
@@ -2079,7 +2028,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   feel?.$2 ?? '🙂',
                   style: TextStyle(fontSize: 26, color: feel == null ? cs.outline : null),
                 ),
-                title: Text(feel == null ? t('Miltä tuntui?') : t('Fiilis: {0}', [t(feel.$3).toLowerCase()])),
+                title: WordFit(feel == null ? t('Miltä tuntui?') : t('Fiilis: {0}', [t(feel.$3).toLowerCase()])),
                 subtitle: workout.activity != null && intensity != null && workout.distanceKm != null
                     ? Text('${intensity.$3} ${t(intensity.$2)}', style: sub)
                     // Sali: liian raskaiksi merkityt liikkeet (Treeni valmis -ikkunan Mikä tuntui raskaalta?).
@@ -2396,41 +2345,6 @@ class _DashedBorder extends CustomPainter {
 
   @override
   bool shouldRepaint(_DashedBorder old) => old.color != color;
-}
-
-/// Sarjapisteet liikkeen rivillä: [done] täytettyä, loput ontoina (enintään 6 näkyvissä).
-class _SetDots extends StatelessWidget {
-  final int done, total;
-  final Color color;
-  const _SetDots({required this.done, required this.total, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    final n = total.clamp(0, 6);
-    if (n == 0) return const SizedBox.shrink();
-    final off = Theme.of(context).colorScheme.outlineVariant;
-    return ExcludeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.only(right: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < n; i++)
-              Container(
-                width: 8,
-                height: 8,
-                margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: i < done ? color : null,
-                  border: i < done ? null : Border.all(color: off, width: 1.5),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 /// Sarja pillinä tallennetun salitreenin yhteenvedossa: paino × toistot (yksikkö liikkeen otsikossa), lämmittely

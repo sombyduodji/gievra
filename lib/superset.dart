@@ -12,19 +12,37 @@ String supersetLabel(Workout w, String name) {
   return '${String.fromCharCode(65 + gi % 26)}${w.supersets[gi].indexOf(name) + 1}';
 }
 
-int _count(Workout w, String name) => w.exercises.where((e) => e.name == name).firstOrNull?.workSets.length ?? 0;
+/// Liikkeen kierrokset: pudotussarja kuuluu edelliseen sarjaan eikä ole oma kierros (ennen se sekoitti järjestyksen).
+int supersetCount(Workout w, String name) {
+  final sets = w.exercises.where((e) => e.name == name).firstOrNull?.workSets ?? const <SetEntry>[];
+  return [
+    for (var i = 0; i < sets.length; i++)
+      if (i == 0 || sets[i].kind != dropSet) i,
+  ].length;
+}
+
+/// Käyttäjän lisäämät kierrokset (Yksi kierros lisää), vain muistissa.
+final _extra = Expando<int>('supersetExtra');
+void addSupersetRound(List<String> group) => _extra[group] = (_extra[group] ?? 0) + 1;
+
+/// Ryhmän sarjamäärät: ohjelman ulkopuolinen jäsen tehdään yhtä monta kertaa kuin muut; null = ei rajaa.
+int? Function(String) supersetPlan(List<String> group, int? Function(String) planned) => (name) {
+  final most = group.map(planned).whereType<int>().fold<int?>(null, (a, b) => a == null || b > a ? b : a);
+  final n = planned(name) ?? most;
+  return n == null ? null : n + (_extra[group] ?? 0);
+};
 
 /// Liike tehty ryhmässä: merkitty valmiiksi tai ohjelman sarjat täynnä ([planned] null = ei rajaa).
-bool _finished(Workout w, String name, int? Function(String)? planned) {
+bool supersetDone(Workout w, String name, int? Function(String)? planned) {
   if (w.doneMoves.contains(name)) return true;
   final p = planned?.call(name);
-  return p != null && _count(w, name) >= p;
+  return p != null && supersetCount(w, name) >= p;
 }
 
 /// Kierros, joka on menossa (1…): pienin tehtyjen sarjojen määrä keskeneräisistä + 1.
 int supersetRound(Workout w, List<String> group, {int? Function(String)? planned}) {
-  final open = group.where((x) => !_finished(w, x, planned)).toList();
-  final counts = (open.isEmpty ? group : open).map((x) => _count(w, x));
+  final open = group.where((x) => !supersetDone(w, x, planned)).toList();
+  final counts = (open.isEmpty ? group : open).map((x) => supersetCount(w, x));
   return counts.reduce((a, b) => a < b ? a : b) + (open.isEmpty ? 0 : 1);
 }
 
@@ -35,22 +53,22 @@ int supersetRound(Workout w, List<String> group, {int? Function(String)? planned
 (String?, bool) supersetNext(Workout w, String name, {int? Function(String)? planned}) {
   final g = supersetOf(w, name);
   if (g == null) return (null, false);
-  final r = _count(w, name);
+  final r = supersetCount(w, name);
   final i = g.indexOf(name);
   for (var k = 1; k < g.length; k++) {
     final x = g[(i + k) % g.length];
-    if (!_finished(w, x, planned) && _count(w, x) < r) return (x, false);
+    if (!supersetDone(w, x, planned) && supersetCount(w, x) < r) return (x, false);
   }
-  final open = g.where((x) => !_finished(w, x, planned)).toList();
+  final open = g.where((x) => !supersetDone(w, x, planned)).toList();
   if (open.isEmpty) return (null, true);
-  final low = open.map((x) => _count(w, x)).reduce((a, b) => a < b ? a : b);
-  return (open.firstWhere((x) => _count(w, x) == low), true);
+  final low = open.map((x) => supersetCount(w, x)).reduce((a, b) => a < b ? a : b);
+  return (open.firstWhere((x) => supersetCount(w, x) == low), true);
 }
 
 /// Seuraavaksi tehtävä liike ryhmässä (korostus treenin näkymässä); null = ryhmä tehty.
 String? supersetCurrent(Workout w, List<String> group, {int? Function(String)? planned}) {
-  final open = group.where((x) => !_finished(w, x, planned)).toList();
+  final open = group.where((x) => !supersetDone(w, x, planned)).toList();
   if (open.isEmpty) return null;
-  final low = open.map((x) => _count(w, x)).reduce((a, b) => a < b ? a : b);
-  return open.firstWhere((x) => _count(w, x) == low);
+  final low = open.map((x) => supersetCount(w, x)).reduce((a, b) => a < b ? a : b);
+  return open.firstWhere((x) => supersetCount(w, x) == low);
 }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:treenipaivakirja/program.dart';
 import 'package:treenipaivakirja/ui/program_template.dart';
@@ -45,6 +47,19 @@ void main() {
   test('tallennetun ohjelman tiedostonimi säilyttää saamen kirjaimet (testi 16.11.)', () {
     expect(savedProgramPath('Čielggis ŋ-prográmma/../x:*?'), 'ohjelmat/Čielggis ŋ-prográmmax.gmd');
     expect(savedProgramPath(' ../ '), 'ohjelmat/ohjelma.gmd');
+  });
+
+  test('pitkä nimi: tiedostonimi enintään 80 merkkiä ja alle 255 tavua, koko nimi säilyy tiedostossa (1.1.2027)', () {
+    final long = List.filled(60, 'Čielggis').join(' ');
+    final f = savedProgramPath(long).split('/').last;
+    expect(f.length, lessThanOrEqualTo(80 + '.gmd'.length));
+    expect(f, isNot(contains(' .gmd')), reason: 'ei välilyöntiä ennen päätettä');
+    for (final n in [long, 'ก' * 300, '𐐷' * 300, 'x' * 300]) {
+      expect(utf8.encode(savedProgramPath(n).split('/').last).length, lessThan(255));
+    }
+    expect(savedProgramPath('Kesä'), 'ohjelmat/Kesä.gmd', reason: 'tavallinen nimi ennallaan');
+    expect(safeProgramName('', empty: 'gievra'), 'gievra');
+    expect(parseProgram(programToMarkdown(program(), name: long))!.name, long);
   });
 
   test('yhden päivän ohjelma yksikössä', () {

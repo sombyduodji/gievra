@@ -7,6 +7,7 @@ import '../auto_backup.dart';
 import '../l10n.dart';
 import '../whats_new.dart';
 import '../theme.dart';
+import 'widgets.dart' show WordFit;
 
 // "Uutta tässä versiossa" kerran päivityksen jälkeen. OK kuittaa, eikä ikkuna tule uudelleen ennen kuin
 // uudempi versio tuo uusia ominaisuuksia. Uusi asennus ei näe sitä (aloitus esittelee sovelluksen).
@@ -63,9 +64,9 @@ Future<void> showWhatsNew(BuildContext context, List<NewFeature> items, String v
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(t(f.title), style: const TextStyle(fontWeight: FontWeight.w700)),
+                          WordFit(t(f.title), style: const TextStyle(fontWeight: FontWeight.w700)),
                           const SizedBox(height: 2),
-                          Text(t(f.text), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+                          WordFit(t(f.text), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
                         ],
                       ),
                     ),

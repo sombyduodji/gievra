@@ -22,6 +22,8 @@ import 'percent_sheet.dart';
 import '../plates.dart';
 import 'exercise_guide.dart';
 import 'landscape.dart';
+import '../superset.dart';
+import 'superset_view.dart';
 
 /// Sarjojen kirjaus yhdelle liikkeelle.
 class SetLoggerScreen extends StatefulWidget {
@@ -34,10 +36,9 @@ class SetLoggerScreen extends StatefulWidget {
   final Target? target;
   final String? note;
 
-  /// Supersarja: ryhmän liikkeet järjestyksessä (otsikkoon) ja seuraava liike juuri kirjatun sarjan jälkeen
-  /// (seuraava, kierros valmis). Kesken kierroksen ei palautusajastinta.
-  final List<String>? superset;
-  final (String?, bool) Function()? supersetNext;
+  /// Supersarja samalla sivulla: muut liikkeet riveinä, tallennus avaa seuraavan. Kesken kierroksen ei
+  /// palautusajastinta.
+  final SupersetHost? host;
   const SetLoggerScreen({
     super.key,
     required this.date,
@@ -46,8 +47,7 @@ class SetLoggerScreen extends StatefulWidget {
     required this.onChanged,
     this.target,
     this.note,
-    this.superset,
-    this.supersetNext,
+    this.host,
   });
 
   /// Näin pian edellisen jälkeen tullut tallennusnapautus on vahinkotoisto (testit voivat lyhentää).
@@ -56,6 +56,42 @@ class SetLoggerScreen extends StatefulWidget {
 
   @override
   State<SetLoggerScreen> createState() => _SetLoggerScreenState();
+}
+
+/// Supersarjassa tallennuksen jälkeen auennut liike ei ota vastaan saman napautuksen toistoa (pidempi väli, koska
+/// painikkeet ovat samassa kohdassa).
+bool savedJustNow(DateTime? last) =>
+    last != null && DateTime.now().difference(last).abs() < SetLoggerScreen.repeatGuard * 2;
+
+/// Raskain työsarja, saman painon sisällä eniten toistoja tai pisin aika.
+SetEntry? _bestSet(List<SetEntry>? sets) {
+  if (sets == null || sets.isEmpty) return null;
+  final work = sets.where((s) => !s.warmup);
+  SetEntry? b;
+  for (final s in work.isEmpty ? sets : work) {
+    if (b == null || s.kg > b.kg || (s.kg == b.kg && s.reps > b.reps)) b = s;
+  }
+  return b;
+}
+
+Suggestion? _suggestion(String name, DateTime date, int session, Target? target) =>
+    target != null ? suggestForTarget(name, date, target, session: session) : suggestNext(name, date, session: session);
+
+/// Ensimmäisen sarjan esitäyttö asetuksen mukaan: ehdotus, 6 viikon paras tai edellisen kerran paras (käyttäjä 25.11.).
+Suggestion? startSet(String name, DateTime date, int session, Target? target) {
+  Suggestion? of(SetEntry? b) => b == null ? null : Suggestion(b.kg, b.reps, '');
+  SetEntry? last() => _bestSet(store.lastBefore(name, date, session)?.$2.sets);
+  return switch (settings.suggestMode) {
+    'suggest' => _suggestion(name, date, session, target),
+    'best' => of(store.bestWithin(name, date, session)?.$2 ?? last()),
+    _ => of(last()),
+  };
+}
+
+/// Viimeisin työsarja, pudotussarjoja lukuun ottamatta (niiden kevyt paino ei ole seuraavan sarjan paino).
+SetEntry? lastMainSet(ExerciseEntry? e) {
+  final work = e?.workSets ?? const <SetEntry>[];
+  return work.where((s) => s.kind != dropSet).lastOrNull ?? work.lastOrNull;
 }
 
 /// Sarja ilman huonoja rivinvaihtoja: luku ja yksikkö yhdessä ("21,25 kg/käsi"), kertomerkki lukunsa kanssa
@@ -92,21 +128,9 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
   ExerciseEntry get e => widget.entry;
   late final _last = store.lastBefore(e.name, widget.date, widget.session);
   late final double _bestBefore = store.maxKgBefore(e.name, widget.date, session: widget.session);
-  late final Suggestion? _calc = widget.target != null
-      ? suggestForTarget(e.name, widget.date, widget.target!, session: widget.session)
-      : suggestNext(e.name, widget.date, session: widget.session);
 
-  /// Edellisen kerran paras työsarja: raskain, saman painon sisällä eniten toistoja tai pisin aika.
-  late final SetEntry? _lastBest = () {
-    final sets = _last?.$2.sets;
-    if (sets == null || sets.isEmpty) return null;
-    final work = sets.where((s) => !s.warmup);
-    SetEntry? b;
-    for (final s in work.isEmpty ? sets : work) {
-      if (b == null || s.kg > b.kg || (s.kg == b.kg && s.reps > b.reps)) b = s;
-    }
-    return b;
-  }();
+  /// Edellisen kerran paras työsarja.
+  late final SetEntry? _lastBest = _bestSet(_last?.$2.sets);
 
   /// Paras sarja 6 viikon ajalta (Paras 6 vk -tila); jos liikettä ei ole tehty 6 viikkoon, edellisen kerran paras.
   late final (DateTime, SetEntry)? _best6 =
@@ -114,11 +138,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
 
   /// Painon esitäyttö ja Käytä: asetuksen mukaan laskettu ehdotus, 6 viikon paras sarja tai edellisen kerran paras
   /// sarja (käyttäjä 25.11.).
-  late final Suggestion? _sugg = switch (settings.suggestMode) {
-    'suggest' => _calc,
-    'best' => _best6 == null ? null : Suggestion(_best6.$2.kg, _best6.$2.reps, ''),
-    _ => _lastBest == null ? null : Suggestion(_lastBest.kg, _lastBest.reps, ''),
-  };
+  late final Suggestion? _sugg = startSet(e.name, widget.date, widget.session, widget.target);
   late final InjuryStatus _inj = injuryStatus(e.name, settings.injuries);
 
   /// Tämän liikkeen lihakset, jotka kuormittuivat jo tänään toisessa salitreenissä (käyttäjä 16.11.).
@@ -146,11 +166,12 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
 
   /// Liike valmis. Jos viimeinen sarja on vielä tallentamatta (tai sarjoja ei ole), ilmoitus ja takaisin
   /// kirjaukseen: sarja tallennetaan vastaamalla, jäikö varaa.
-  Future<void> _markDone() async {
+  Future<void> _markDone([bool all = false]) async {
     if (rest.justClosed) return; // palkki sulkeutui juuri sormen alta
     // Viimeisen sarjan tuplanapautus: "Liike valmis" tulee tallennuspainikkeiden paikalle.
     if (_lastSave != null && DateTime.now().difference(_lastSave!).abs() < SetLoggerScreen.repeatGuard) return;
-    if (_edited || e.sets.isEmpty) {
+    if (savedJustNow(widget.host?.lastSave)) return;
+    if (_edited || (e.sets.isEmpty && !all)) {
       // OK palaa kirjaukseen; "Merkitse silti" ei jätä umpikujaa (esim. vahingossa painettu + ja −).
       final anyway = await showDialog<bool>(
         context: context,
@@ -167,7 +188,9 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     }
     // Liike valmis: tämän liikkeen palautusta ei enää tarvita (ei muistutusta sarjojen väliin).
     if (rest.running && rest.exercise == e.name) rest.stop();
-    if (mounted) Navigator.pop(context, true);
+    if (!mounted) return;
+    if (widget.host case final h?) return all ? h.finish() : h.markDone(e.name);
+    Navigator.pop(context, true);
   }
 
   /// Tietokortin lisätiedot (ehdotuksen peruste, koko edellinen kerta, jakso ja tauko).
@@ -175,7 +198,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
 
   /// Suunnitellut sarjat tehty (ulkoasun kohennus 16.11.): kirjauskortin tilalla "Kaikki sarjat tehty" ja
   /// Lisää sarja; alareunassa "✓ Liike valmis" (palaa listaan). Supersarjassa ei (vuorottelu jatkuu).
-  bool get _allDone => widget.superset == null && widget.target != null && e.workSets.length >= widget.target!.sets;
+  bool get _allDone => widget.host == null && widget.target != null && e.workSets.length >= widget.target!.sets;
 
   /// Lisäsarja auki (Lisää sarja painettu).
   bool _extra = false;
@@ -185,9 +208,14 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
   /// Seuraavan sarjan tyyppi: null tavallinen, pudotus tai AMRAP.
   String? _kind;
 
-  /// Supersarjassa seuraavaksi tehtävä liike ja tuleeko ensin palautus (kierros valmis).
-  String? _next;
-  bool _nextAfterRest = false;
+  /// Supersarjassa vuorossa oleva toinen liike, kun tämän liikkeen osuus kierroksesta on jo tehty (pudotussarjan
+  /// jälkeen tai kun tehtyyn on palattu): keltainen painike.
+  String? get _pending {
+    final h = widget.host;
+    if (h == null) return null;
+    final next = supersetCurrent(h.w, h.group, planned: h.planned);
+    return next == null || next == e.name || supersetCount(h.w, e.name) <= supersetCount(h.w, next) ? null : next;
+  }
 
   /// Aikasarjan ajastin (sekuntiliikkeet): jäljellä sekunteja, null = ei käynnissä.
   Timer? _cd;
@@ -239,7 +267,14 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
   @override
   void dispose() {
     _cd?.cancel();
-    final draft = _edited || _kind != null ? _Draft(_kg, _reps, _kind, _edited, _kgEdited, e.sets.length) : null;
+    // Supersarjassa toiseen liikkeeseen siirtyminen kesken ajastimen: tehty aika talteen.
+    if (_cdLeft case final left? when widget.host != null) {
+      _reps = (_cdTotal - left).clamp(1, 9999);
+      _edited = true;
+    }
+    final draft = _edited || (_kind != null && widget.host == null)
+        ? _Draft(_kg, _reps, _kind, _edited, _kgEdited, e.sets.length)
+        : null;
     _drafts[e] = draft;
     if (draft != null && e.sets.isEmpty) {
       _emptyDrafts[_draftKey] = draft;
@@ -260,10 +295,17 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     return line != null && rest.exercise != e.name ? '${exerciseLabel(e.name)} · $line' : line;
   }
 
+  /// Tavoitteeseen laskettavat sarjat. Supersarjassa pudotussarja kuuluu edelliseen sarjaan, kuten kierroksissa ja
+  /// pisteissä (puhelintesti 1.1.: pisteet 1/2, mutta luku 2/2 ja "Tavoitteen sarjat tehty").
+  int get _towardsTarget => switch (widget.host) {
+    final host? => supersetCount(host.w, e.name),
+    _ => e.workSets.length,
+  };
+
   String? _restNextLine() {
-    if (_next != null && _nextAfterRest) return t('Seuraavaksi: {0}', [exerciseLabel(_next!)]);
+    if (_pending case final next?) return t('Seuraavaksi: {0}', [exerciseLabel(next)]);
     final set = fmtSetHand(e.name, SetEntry(_kg, _reps, kind: _kind));
-    final done = e.sets.where((s) => !s.warmup).length;
+    final done = _towardsTarget;
     final target = widget.target;
     if (target != null && target.sets > 0) {
       if (done >= target.sets) return t('Tavoitteen sarjat tehty ✓');
@@ -307,7 +349,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
   @override
   void initState() {
     super.initState();
-    final src = e.sets.isNotEmpty ? e.sets.last : _last?.$2.sets.last;
+    final src = e.sets.isNotEmpty ? lastMainSet(e) ?? e.sets.last : _last?.$2.sets.last;
     if (src != null) {
       _kg = src.kg;
       _reps = src.reps;
@@ -343,7 +385,49 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     _drafts[e] = null;
     // Toisen liikkeen palautus käynnissä: palkki näyttää tämän liikkeen ensimmäisen sarjan (tauon jälkeen tämä).
     if (rest.running && rest.exercise != e.name) rest.nextFn = _restNext;
+    // Pitkässä kierrossa, suurella tekstillä tai matalalla näytöllä vuorossa oleva kortti näkyviin.
+    if (widget.host case final h? when h.group.indexOf(e.name) >= 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final c = _activeKey.currentContext;
+        if (c == null || !c.mounted) return;
+        final tight = !_saveBelow || MediaQuery.textScalerOf(c).scale(10) > 12.5;
+        if (tight || h.group.indexOf(e.name) >= 2) Scrollable.ensureVisible(c);
+      });
+    }
   }
+
+  final _activeKey = GlobalKey();
+
+  /// Supersarjan kirjauskortti: keltainen reuna, tunnus ja nimi; muuten sisältö sellaisenaan.
+  List<Widget> _active(List<Widget> xs) {
+    final h = widget.host;
+    if (h == null) return xs;
+    return [
+      Container(
+        key: _activeKey,
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Sami.yellow, width: 2),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              container: true,
+              child: SupersetRow(w: h.w, group: h.group, name: e.name, planned: h.planned, now: true),
+            ),
+            const SizedBox(height: 4),
+            // Ruudunlukija lukee osat erikseen (yhtenä listan osana ne sulautuisivat yhdeksi pitkäksi tekstiksi).
+            for (final x in xs) Semantics(container: true, child: x),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  void _swap(ExerciseSwap s) => widget.host == null ? Navigator.pop(context, s) : widget.host!.swap(e.name, s);
 
   String get _draftKey => '${widget.date.year}-${widget.date.month}-${widget.date.day}|${widget.session}|${e.name}';
 
@@ -432,7 +516,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
           // Yksi sana ei katkea keskeltä (saame 1,3: "Geardduheam⏎it"), vaan pienenee hieman; monisanainen otsikko
           // rivittyy sanojen välistä.
           if (main.contains(' '))
-            Text(main, style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant))
+            WordFit(main, style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant))
           else
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -503,7 +587,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
         Padding(
           padding: const EdgeInsets.only(left: 8),
           child: Text(
-            '${e.workSets.length}/${target.sets}',
+            '$_towardsTarget/${target.sets}',
             key: const ValueKey('targetCount'),
             style: sub,
             textAlign: TextAlign.end,
@@ -591,7 +675,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
                   ),
                 if (target != null)
                   Text(
-                    '${t('{0} · tehty {1}/{2}', [target.label, e.workSets.length, target.sets])} · '
+                    '${t('{0} · tehty {1}/{2}', [target.label, _towardsTarget, target.sets])} · '
                     '${t('tauko {0} min', [fmtNum(target.restSec / 60)])}',
                     style: sub,
                   ),
@@ -610,31 +694,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
   }
 
   /// Ennätys = raskaampi kuin mikään aiempi sarja tässä liikkeessä (myös tämän päivän aiemmat).
-  void _recomputePr() {
-    var best = _bestBefore;
-    // Aika-, askel- ja matkaliikkeissä ilman lisäpainoa ennätys = pisin/eniten.
-    final byValue = _m != Measure.reps && e.sets.every((s) => s.kg == 0);
-    if (byValue) {
-      var b = 0;
-      for (final w in store.workouts.where((w) => w.date.isBefore(widget.date))) {
-        for (final x in w.exercises.where((x) => x.name == e.name)) {
-          for (final s in x.sets) {
-            if (s.reps > b) b = s.reps;
-          }
-        }
-      }
-      var cur = b;
-      for (final s in e.sets) {
-        s.pr = b > 0 && s.reps > cur;
-        if (s.reps > cur) cur = s.reps;
-      }
-      return;
-    }
-    for (final s in e.sets) {
-      s.pr = !s.warmup && _bestBefore > 0 && s.kg > best;
-      if (!s.warmup && s.kg > best) best = s.kg;
-    }
-  }
+  void _recomputePr() => recomputePr(e, widget.date, widget.session);
 
   DateTime? _lastSave;
 
@@ -644,7 +704,11 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     // Vahinkotuplanapautus (hikinen sormi, napautus kahteen kertaan) ei tallenna samaa sarjaa kahdesti.
     final now = DateTime.now();
     if (_lastSave != null && now.difference(_lastSave!).abs() < SetLoggerScreen.repeatGuard) return;
+    final host = widget.host;
+    if (savedJustNow(host?.lastSave)) return;
     _lastSave = now;
+    host?.lastSave = now;
+    final drop = !warmup && _kind == dropSet;
     setState(() {
       _extra = false; // lisäsarjan kortti sulkeutuu tallennuksen jälkeen
       _edited = false;
@@ -666,20 +730,13 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
     // sarjaluettelossa (yötesti 25.11.): kahden käsipainon liikkeissä kättä kohden ("10 kg/käsi × 8"), aika- ja
     // matkaliikkeissä yksikkö ("45 s").
     final last = e.sets.last;
-    SemanticsService.sendAnnouncement(
-      View.of(context),
-      t('Sarja tallennettu: {0}', [fmtSetHand(e.name, last)]),
-      Directionality.of(context),
-    );
     // Supersarja: kesken kierroksen suoraan seuraavaan liikkeeseen, palautus vasta kierroksen jälkeen.
     var restNow = true;
-    if (widget.supersetNext != null && !e.sets.last.warmup) {
-      final (next, roundDone) = widget.supersetNext!();
+    String? next;
+    if (host != null && !last.warmup) {
+      final (n, roundDone) = supersetNext(host.w, e.name, planned: host.planned);
+      next = n;
       restNow = roundDone;
-      setState(() {
-        _next = next == e.name ? null : next;
-        _nextAfterRest = roundDone;
-      });
       if (!roundDone && rest.running) rest.stop();
     }
     if (settings.restTimer && restNow) {
@@ -697,36 +754,31 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
       );
       rest.nextFn = _restNext;
     }
-    await widget.onChanged();
-    if (mounted && e.sets.last.pr) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(t('🏆 Uusi ennätys: {0}! Giitu, hienoa!', [fmtSetHand(e.name, e.sets.last)]))),
+    // Pudotussarjat jatkuvat samassa liikkeessä; keltainen painike vie seuraavaan.
+    final move = host != null && !warmup && !drop && next != e.name;
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      [
+        t('Sarja tallennettu: {0}', [fmtSetHand(e.name, last)]),
+        if (move && next != null) t('Seuraavaksi: {0}', [exerciseLabel(next)]),
+      ].join('. '),
+      Directionality.of(context),
+    );
+    final messenger = ScaffoldMessenger.of(context);
+    final changed = widget.onChanged;
+    if (move) host.saved(next);
+    await changed();
+    if (messenger.mounted && last.pr) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(t('🏆 Uusi ennätys: {0}! Giitu, hienoa!', [fmtSetHand(e.name, last)]))),
       );
     }
   }
 
   /// Väärin kirjatun sarjan korjaus: napauta sarjaa listassa.
   Future<void> _editSet(int i) async {
-    final r = await showModalBottomSheet<_EditResult>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      // Sama numerointi kuin listassa: lämmittelysarjat eivät kasvata numeroa (17.11.: lista Sarja 1, ikkuna Sarja 3).
-      builder: (_) => _EditSetSheet(
-        name: e.name,
-        index: i - e.sets.take(i).where((s) => s.warmup).length,
-        set: e.sets[i],
-        measure: _m,
-      ),
-    );
-    if (r == null) return;
-    if (r.delete) return _removeSet(i);
-    setState(() {
-      e.sets[i] = r.warmup
-          ? SetEntry(r.kg, r.reps, warmup: true)
-          : SetEntry(r.kg, r.reps, rir: r.rir, rpe: e.sets[i].rpe, kind: r.kind);
-      _recomputePr();
-    });
+    if (!await editSavedSet(context, e, i, widget.date, widget.session)) return;
+    if (mounted) setState(() {});
     await widget.onChanged();
   }
 
@@ -931,7 +983,9 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
             ),
       appBar: LandscapeBar(
         tint: Sami.red,
-        title: BarExName(e.name),
+        title: widget.host == null
+            ? BarExName(e.name)
+            : BarTitle(Text(supersetTitle(widget.host!.w, widget.host!.group))),
         actions: [
           // Prosenttilaskuri painoliikkeissä (napautus valitsee painon).
           if (_m == Measure.reps)
@@ -954,259 +1008,276 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
           // Sykevyö: syke ja alue myös sarjan aikana.
           const HrLiveStrip(),
           const SizedBox(height: 12),
-          if (widget.superset case final g?)
-            Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: cs.primary),
+          if (widget.host case final h?) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _cap(supersetRoundText(h.w, h.group, h.planned)),
+                    key: const ValueKey('supersetRound'),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                  ),
+                  Text(
+                    t('Tauko vasta kierroksen jälkeen.'),
+                    style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                  ),
+                ],
               ),
-              child: Text.rich(
-                TextSpan(
+            ),
+            ...h.rows(context, h.group.takeWhile((x) => x != e.name)),
+          ],
+          ..._active([
+            if (_inj.flagged || widget.note != null || (_sameDay.isNotEmpty && e.workSets.isEmpty))
+              Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: (_inj.avoid.isNotEmpty ? Sami.red : Sami.yellow).withValues(alpha: .12),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  [
+                    if (_inj.avoid.isNotEmpty)
+                      '⚠️ ${t('Vammatila ({0}): tätä liikettä kannattaa välttää.', [_inj.avoid.map(t).join(', ')])}'
+                          '${_inj.substitute != null ? ' ${t('Kokeile: {0}.', [exerciseLabel(_inj.substitute!)])}' : ''}',
+                    if (widget.note != null) '🩹 ${trNote(widget.note!)}' else ..._inj.modify.map((m) => '🩹 ${t(m)}'),
+                    if (settings.injuries.isNotEmpty)
+                      t('Kipua enintään 3–5/10, ja sen pitää rauhoittua aamuun mennessä.'),
+                    if (_sameDay.isNotEmpty && e.workSets.isEmpty)
+                      '💡 ${t('Tänään toisessa treenissä kuormittui jo {0}. Jätä enemmän varaa.', [_sameDay.map(t).join(', ')])}',
+                  ].join('\n'),
+                  style: const TextStyle(fontSize: 13),
+                ),
+              ),
+            // Vammatilan merkitsemä liike (esim. selkä ja maastaveto): vaihto tähän treeniin ennen ensimmäistä sarjaa (käyttäjä 16.11.).
+            // Ohjelma ei muutu; valinta koskee vain tätä treeniä.
+            if (_inj.flagged && e.workSets.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    TextSpan(
-                      text: g.length > 2 ? t('Kiertoharjoittelu: ') : t('Supersarja: '),
-                      style: TextStyle(fontWeight: FontWeight.w700, color: redText(context)),
-                    ),
-                    for (var i = 0; i < g.length; i++) ...[
-                      if (i > 0) const TextSpan(text: ' → '),
-                      TextSpan(
-                        text: exerciseLabel(g[i]),
-                        style: g[i] == e.name ? const TextStyle(fontWeight: FontWeight.w700) : null,
+                    if (_inj.substitute != null)
+                      FilledButton.tonalIcon(
+                        key: const ValueKey('injurySwap'),
+                        onPressed: () => _swap(ExerciseSwap(_inj.substitute)),
+                        icon: const Icon(Icons.swap_horiz),
+                        label: Text(t('Vaihda: {0}', [exerciseLabel(_inj.substitute!)])),
                       ),
-                    ],
-                    TextSpan(
-                      text: '\n${t('Tauko vasta kierroksen jälkeen.')}',
-                      style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                    OutlinedButton.icon(
+                      key: const ValueKey('injuryPick'),
+                      onPressed: () => _swap(const ExerciseSwap(null)),
+                      icon: const Icon(Icons.list),
+                      label: Text(t('Valitse muu liike')),
                     ),
                   ],
                 ),
-                style: const TextStyle(fontSize: 13),
               ),
-            ),
-          if (_inj.flagged || widget.note != null || (_sameDay.isNotEmpty && e.workSets.isEmpty))
-            Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: (_inj.avoid.isNotEmpty ? Sami.red : Sami.yellow).withValues(alpha: .12),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Text(
-                [
-                  if (_inj.avoid.isNotEmpty)
-                    '⚠️ ${t('Vammatila ({0}): tätä liikettä kannattaa välttää.', [_inj.avoid.map(t).join(', ')])}'
-                        '${_inj.substitute != null ? ' ${t('Kokeile: {0}.', [exerciseLabel(_inj.substitute!)])}' : ''}',
-                  if (widget.note != null) '🩹 ${trNote(widget.note!)}' else ..._inj.modify.map((m) => '🩹 ${t(m)}'),
-                  if (settings.injuries.isNotEmpty)
-                    t('Kipua enintään 3–5/10, ja sen pitää rauhoittua aamuun mennessä.'),
-                  if (_sameDay.isNotEmpty && e.workSets.isEmpty)
-                    '💡 ${t('Tänään toisessa treenissä kuormittui jo {0}. Jätä enemmän varaa.', [_sameDay.map(t).join(', ')])}',
-                ].join('\n'),
-                style: const TextStyle(fontSize: 13),
-              ),
-            ),
-          // Vammatilan merkitsemä liike (esim. selkä ja maastaveto): vaihto tähän treeniin ennen ensimmäistä sarjaa (käyttäjä 16.11.).
-          // Ohjelma ei muutu; valinta koskee vain tätä treeniä.
-          if (_inj.flagged && e.workSets.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  if (_inj.substitute != null)
-                    FilledButton.tonalIcon(
-                      key: const ValueKey('injurySwap'),
-                      onPressed: () => Navigator.pop(context, ExerciseSwap(_inj.substitute)),
-                      icon: const Icon(Icons.swap_horiz),
-                      label: Text(t('Vaihda: {0}', [exerciseLabel(_inj.substitute!)])),
-                    ),
-                  OutlinedButton.icon(
-                    key: const ValueKey('injuryPick'),
-                    onPressed: () => Navigator.pop(context, const ExerciseSwap(null)),
-                    icon: const Icon(Icons.list),
-                    label: Text(t('Valitse muu liike')),
-                  ),
-                ],
-              ),
-            ),
-          _infoCard(cs),
-          const SizedBox(height: 12),
-          // Kaikki suunnitellut sarjat tehty: yhteenveto ja Lisää sarja (avaa kirjauksen lisäsarjalle).
-          if (_allDone && !_extra) ...[
-            Container(
-              key: const ValueKey('allSetsDone'),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: greenText(context), width: 2),
-              ),
-              child: Column(
-                children: [
-                  Icon(Icons.check_rounded, color: greenText(context), size: 32),
-                  const SizedBox(height: 4),
-                  Text(
-                    t('Kaikki {0} sarjaa tehty', [e.workSets.length]),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                  ),
-                  if (e.sets.any((x) => x.pr))
-                    Text('🏆 ${t('uusi ennätys')}', style: TextStyle(fontSize: 13, color: yellowText(context))),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-            FilledButton.tonalIcon(
-              key: const ValueKey('addExtraSet'),
-              style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
-              onPressed: () => setState(() => _extra = true),
-              icon: const Icon(Icons.add),
-              label: Text(t('Lisää sarja ({0}.)', [e.workSets.length + 1]), style: const TextStyle(fontSize: 15)),
-            ),
-          ] else
-            // Sarjan kirjaus omana korttinaan (käyttäjä 15.11., mockup A): paino, toistot, sarjatyyppi ja tallennus.
-            // Merkitse liike valmiiksi on tehtyjen sarjojen jälkeen, kaukana tallennuspainikkeista (ei vahinkonapautusta).
-            Container(
-              key: const ValueKey('setCard'),
-              padding: const EdgeInsets.fromLTRB(6, 10, 6, 12),
-              decoration: BoxDecoration(
-                color: cs.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: cs.outlineVariant.withValues(alpha: .6)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-                    child: Text(
-                      _extra
-                          ? t('Sarja {0} · lisäsarja', [e.sets.where((s) => !s.warmup).length + 1])
-                          : t('Sarja {0}', [e.sets.where((s) => !s.warmup).length + 1]),
+            _infoCard(cs),
+            const SizedBox(height: 12),
+            // Kaikki suunnitellut sarjat tehty: yhteenveto ja Lisää sarja (avaa kirjauksen lisäsarjalle).
+            if (_allDone && !_extra) ...[
+              Container(
+                key: const ValueKey('allSetsDone'),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: greenText(context), width: 2),
+                ),
+                child: Column(
+                  children: [
+                    Icon(Icons.check_rounded, color: greenText(context), size: 32),
+                    const SizedBox(height: 4),
+                    Text(
+                      t('Kaikki {0} sarjaa tehty', [e.workSets.length]),
+                      textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: _CompactStepper(
-                          label:
-                              weightTitle(e.name) ?? (_m == Measure.reps ? t('Paino') : t('Lisäpaino (0 = oma paino)')),
-                          value: fmtNum(_kg),
-                          unit: 'kg',
-                          onMinus: () => _setKg((_kg - step).clamp(0, 1000)),
-                          onPlus: () => _setKg((_kg + step).clamp(0, 1000)),
-                          onTap: () async {
-                            final v = await askNumber(context, t('Paino (kg)'), _kg, min: 0, max: 1000);
-                            if (v != null && v >= 0 && v <= 1000) _setKg(v);
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _CompactStepper(
-                          label: _cap(t(_m.label)) + (perSideExercises.contains(e.name) ? t(' (per puoli)') : ''),
-                          value: '$_reps',
-                          unit: _m == Measure.reps ? '' : _m.unit,
-                          onMinus: () => _setReps((_reps - _m.step).clamp(1, 9999)),
-                          onPlus: () => _setReps((_reps + _m.step).clamp(1, 9999)),
-                          onTap: () async {
-                            final v = await askNumber(
-                              context,
-                              t(_m.label),
-                              _reps.toDouble(),
-                              decimals: false,
-                              min: 1,
-                              max: 9999,
-                            );
-                            if (v != null && v >= 1 && v <= 9999) _setReps(v.round());
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (weightTotal(e.name, _kg) != null)
+                    if (e.sets.any((x) => x.pr))
+                      Text('🏆 ${t('uusi ennätys')}', style: TextStyle(fontSize: 13, color: yellowText(context))),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              FilledButton.tonalIcon(
+                key: const ValueKey('addExtraSet'),
+                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
+                onPressed: () => setState(() => _extra = true),
+                icon: const Icon(Icons.add),
+                label: Text(t('Lisää sarja ({0}.)', [e.workSets.length + 1]), style: const TextStyle(fontSize: 15)),
+              ),
+            ] else
+              // Sarjan kirjaus omana korttinaan (käyttäjä 15.11., mockup A): paino, toistot, sarjatyyppi ja tallennus.
+              // Merkitse liike valmiiksi on tehtyjen sarjojen jälkeen, kaukana tallennuspainikkeista (ei vahinkonapautusta).
+              Container(
+                key: const ValueKey('setCard'),
+                padding: const EdgeInsets.fromLTRB(6, 10, 6, 12),
+                decoration: BoxDecoration(
+                  color: cs.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: cs.outlineVariant.withValues(alpha: .6)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: 6),
+                      padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                       child: Text(
-                        weightTotal(e.name, _kg)!,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                        _extra
+                            ? t('Sarja {0} · lisäsarja', [e.sets.where((s) => !s.warmup).length + 1])
+                            : t('Sarja {0}', [e.sets.where((s) => !s.warmup).length + 1]),
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
                     ),
-                  if (isBarbell(e.name) && _kg > 0) PlateLine(kg: _kg, exercise: e.name, onPick: (v) => _setKg(v)),
-                  // Hex bar: levylaskuri vain, kun tangon paino on asetettu; muuten linkki asetukseen.
-                  if (isHexBar(e.name))
-                    barFor(e.name, hex: true) != null
-                        ? PlateLine(kg: _kg, hex: true, exercise: e.name, onPick: (v) => _setKg(v))
-                        : Center(
-                            child: TextButton.icon(
-                              key: const ValueKey('hexBarSet'),
-                              onPressed: () async {
-                                await showPlateSheet(context, kg: _kg > 0 ? _kg : null, hex: true, exercise: e.name);
-                                final b = barFor(e.name, hex: true);
-                                if (mounted && b != null && _kg == 0) _setKg(b);
-                                if (mounted) setState(() {});
-                              },
-                              icon: const Icon(Icons.fitness_center, size: 16),
-                              label: Text(t('Aseta hex barin paino'), style: const TextStyle(fontSize: 13)),
-                            ),
-                          ),
-                  const SizedBox(height: 14),
-                  ...[
-                    // Aikaliikkeet: ajastin laskee alas, lopussa ääni ja värinä.
-                    if (_m == Measure.seconds) ...[_countdown(cs), const SizedBox(height: 14)],
-                    if (_m == Measure.reps) ...[
-                      SetKindPicker(value: _kind, onChanged: _setKind),
-                      if (_kind != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            _kind == dropSet
-                                ? t('Pudotus: kevyempi paino heti edellisen sarjan perään, ilman taukoa.')
-                                : t('AMRAP: niin monta toistoa kuin jaksat. Päivittää arvioidun maksimin.'),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: _CompactStepper(
+                            label:
+                                weightTitle(e.name) ??
+                                (_m == Measure.reps ? t('Paino') : t('Lisäpaino (0 = oma paino)')),
+                            value: fmtNum(_kg),
+                            unit: 'kg',
+                            onMinus: () => _setKg((_kg - step).clamp(0, 1000)),
+                            onPlus: () => _setKg((_kg + step).clamp(0, 1000)),
+                            onTap: () async {
+                              final v = await askNumber(context, t('Paino (kg)'), _kg, min: 0, max: 1000);
+                              if (v != null && v >= 0 && v <= 1000) _setKg(v);
+                            },
                           ),
                         ),
-                      const SizedBox(height: 12),
-                    ],
-                    // Oma lämmittely (käyttäjä 17.11.: uudessa liikkeessä ei ole valmista lämmittelyä, ja kolme
-                    // kevyttä sarjaa täytti tavoitteen): näkyy, kunnes liikkeen ensimmäinen työsarja on tehty.
-                    if (_manualWarmup && _kind != amrapSet) ...[
-                      OutlinedButton.icon(
-                        key: const ValueKey('saveWarmupSet'),
-                        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
-                        onPressed: () => _saveSet(null, true),
-                        icon: const Icon(Icons.local_fire_department_outlined, size: 20),
-                        label: Text(t('Tallenna lämmittelysarjana')),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _CompactStepper(
+                            label: _cap(t(_m.label)) + (perSideExercises.contains(e.name) ? t(' (per puoli)') : ''),
+                            value: '$_reps',
+                            unit: _m == Measure.reps ? '' : _m.unit,
+                            onMinus: () => _setReps((_reps - _m.step).clamp(1, 9999)),
+                            onPlus: () => _setReps((_reps + _m.step).clamp(1, 9999)),
+                            onTap: () async {
+                              final v = await askNumber(
+                                context,
+                                t(_m.label),
+                                _reps.toDouble(),
+                                decimals: false,
+                                min: 1,
+                                max: 9999,
+                              );
+                              if (v != null && v >= 1 && v <= 9999) _setReps(v.round());
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (weightTotal(e.name, _kg) != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          weightTotal(e.name, _kg)!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                        ),
                       ),
-                      if (!_saveBelow) const SizedBox(height: 12),
+                    if (isBarbell(e.name) && _kg > 0) PlateLine(kg: _kg, exercise: e.name, onPick: (v) => _setKg(v)),
+                    // Hex bar: levylaskuri vain, kun tangon paino on asetettu; muuten linkki asetukseen.
+                    if (isHexBar(e.name))
+                      barFor(e.name, hex: true) != null
+                          ? PlateLine(kg: _kg, hex: true, exercise: e.name, onPick: (v) => _setKg(v))
+                          : Center(
+                              child: TextButton.icon(
+                                key: const ValueKey('hexBarSet'),
+                                onPressed: () async {
+                                  await showPlateSheet(context, kg: _kg > 0 ? _kg : null, hex: true, exercise: e.name);
+                                  final b = barFor(e.name, hex: true);
+                                  if (mounted && b != null && _kg == 0) _setKg(b);
+                                  if (mounted) setState(() {});
+                                },
+                                icon: const Icon(Icons.fitness_center, size: 16),
+                                label: Text(t('Aseta hex barin paino'), style: const TextStyle(fontSize: 13)),
+                              ),
+                            ),
+                    const SizedBox(height: 14),
+                    ...[
+                      // Aikaliikkeet: ajastin laskee alas, lopussa ääni ja värinä.
+                      if (_m == Measure.seconds) ...[_countdown(cs), const SizedBox(height: 14)],
+                      if (_m == Measure.reps) ...[
+                        SetKindPicker(value: _kind, onChanged: _setKind),
+                        if (_kind != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(
+                              _kind == dropSet
+                                  ? t('Pudotus: kevyempi paino heti edellisen sarjan perään, ilman taukoa.')
+                                  : t('AMRAP: niin monta toistoa kuin jaksat. Päivittää arvioidun maksimin.'),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                            ),
+                          ),
+                        const SizedBox(height: 12),
+                      ],
+                      // Oma lämmittely (käyttäjä 17.11.: uudessa liikkeessä ei ole valmista lämmittelyä, ja kolme
+                      // kevyttä sarjaa täytti tavoitteen): näkyy, kunnes liikkeen ensimmäinen työsarja on tehty.
+                      if (_manualWarmup && _kind != amrapSet) ...[
+                        OutlinedButton.icon(
+                          key: const ValueKey('saveWarmupSet'),
+                          style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
+                          onPressed: () => _saveSet(null, true),
+                          icon: const Icon(Icons.local_fire_department_outlined, size: 20),
+                          label: Text(t('Tallenna lämmittelysarjana')),
+                        ),
+                        if (!_saveBelow) const SizedBox(height: 12),
+                      ],
+                      if (!_saveBelow) ..._saveButtons(cs),
                     ],
-                    if (!_saveBelow) ..._saveButtons(cs),
                   ],
-                ],
+                ),
+              ),
+          ]),
+          if (_pending case final next?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: FilledButton.icon(
+                key: const ValueKey('supersetNext'),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                  backgroundColor: Sami.yellow,
+                  foregroundColor: Colors.black,
+                ),
+                onPressed: () => rest.justClosed ? null : widget.host!.select(next),
+                icon: const Icon(Icons.arrow_forward),
+                label: Text(
+                  rest.running
+                      ? t('Tauon jälkeen: {0}', [exerciseDisplay(next)])
+                      : t('Seuraavaksi: {0}', [exerciseDisplay(next)]),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                ),
               ),
             ),
-          if (_next != null) ...[
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 18),
-                backgroundColor: Sami.yellow,
-                foregroundColor: Colors.black,
-              ),
-              onPressed: () => Navigator.pop(context, _next),
-              icon: const Icon(Icons.arrow_forward),
-              label: Text(
-                _nextAfterRest
-                    ? t('Tauon jälkeen: {0}', [exerciseLabel(_next!)])
-                    : t('Seuraavaksi: {0}', [exerciseLabel(_next!)]),
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-              ),
+          if (widget.host case final h?) ...[
+            ...h.rows(context, h.group.skipWhile((x) => x != e.name).skip(1)),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              children: [
+                TextButton.icon(
+                  key: const ValueKey('supersetAdd'),
+                  onPressed: h.add,
+                  icon: const Icon(Icons.add, size: 20),
+                  label: Text(t('Lisää liike')),
+                ),
+                TextButton.icon(
+                  key: const ValueKey('supersetFinish'),
+                  style: TextButton.styleFrom(foregroundColor: greenText(context)),
+                  onPressed: () => _markDone(true),
+                  icon: const Icon(Icons.check, size: 20),
+                  label: Text(t('{0} valmis', [supersetTitle(h.w, h.group)])),
+                ),
+              ],
             ),
           ],
           if (e.sets.isNotEmpty) SectionLabel(t('Tehdyt sarjat · {0}', [e.sets.where((s) => !s.warmup).length])),
@@ -1294,7 +1365,7 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
               ),
             ),
           // Ennen suunniteltujen sarjojen loppua: aina näkyvä Merkitse liike valmiiksi (lopetus 1–2 sarjan jälkeenkin).
-          if (!_allDone || (_extra && _saveBelow)) ...[
+          if ((!_allDone || (_extra && _saveBelow)) && (widget.host == null || e.sets.isNotEmpty)) ...[
             const SizedBox(height: 14),
             // Ohuempi reunapainike listan lopussa: löytyy viimeisen sarjan jälkeen, mutta ei osu vahingossa.
             OutlinedButton.icon(
@@ -1316,6 +1387,61 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
       ),
     );
   }
+}
+
+/// Ennätysmerkit liikkeen sarjoihin.
+void recomputePr(ExerciseEntry e, DateTime date, int session) {
+  final before = store.maxKgBefore(e.name, date, session: session);
+  var best = before;
+  // Aika-, askel- ja matkaliikkeissä ilman lisäpainoa ennätys = pisin/eniten.
+  if (measureOf(e.name) != Measure.reps && e.sets.every((s) => s.kg == 0)) {
+    var b = 0;
+    for (final w in store.workouts.where((w) => w.date.isBefore(date))) {
+      for (final x in w.exercises.where((x) => x.name == e.name)) {
+        for (final s in x.sets) {
+          if (s.reps > b) b = s.reps;
+        }
+      }
+    }
+    var cur = b;
+    for (final s in e.sets) {
+      s.pr = b > 0 && s.reps > cur;
+      if (s.reps > cur) cur = s.reps;
+    }
+    return;
+  }
+  for (final s in e.sets) {
+    s.pr = !s.warmup && before > 0 && s.kg > best;
+    if (!s.warmup && s.kg > best) best = s.kg;
+  }
+}
+
+/// Tallennetun sarjan korjaus tai poisto; true = muuttui (kutsuja tallentaa).
+Future<bool> editSavedSet(BuildContext context, ExerciseEntry e, int i, DateTime date, int session) async {
+  final set = e.sets[i];
+  final r = await showModalBottomSheet<_EditResult>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    // Sama numerointi kuin listassa: lämmittelysarjat eivät kasvata numeroa (17.11.: lista Sarja 1, ikkuna Sarja 3).
+    builder: (_) => _EditSetSheet(
+      name: e.name,
+      index: i - e.sets.take(i).where((s) => s.warmup).length,
+      set: set,
+      measure: measureOf(e.name),
+    ),
+  );
+  final at = e.sets.indexOf(set);
+  if (r == null || at < 0) return false;
+  if (r.delete) {
+    e.sets.removeAt(at);
+  } else {
+    e.sets[at] = r.warmup
+        ? SetEntry(r.kg, r.reps, warmup: true)
+        : SetEntry(r.kg, r.reps, rir: r.rir, rpe: set.rpe, kind: r.kind);
+  }
+  recomputePr(e, date, session);
+  return true;
 }
 
 class _EditResult {
@@ -1399,8 +1525,8 @@ class _EditSetSheetState extends State<_EditSetSheet> {
           SwitchListTile(
             key: const ValueKey('editWarmup'),
             contentPadding: EdgeInsets.zero,
-            title: Text(t('Lämmittelysarja')),
-            subtitle: Text(
+            title: WordFit(t('Lämmittelysarja')),
+            subtitle: WordFit(
               t('Ei lasketa työsarjoihin eikä ehdotuksiin.'),
               style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),

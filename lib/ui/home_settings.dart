@@ -16,7 +16,7 @@ import 'recovery_card.dart' show RecoveryTilesSettings, recoveryTileName;
 import 'run_bands.dart';
 import 'start_panels.dart' show goalLabel;
 import 'tap_guard.dart' show NavTapGuard;
-import 'widgets.dart' show bigText, selectedText;
+import 'widgets.dart' show bigText, selectedText, WordFit;
 import '../theme.dart';
 import 'landscape.dart';
 
@@ -93,8 +93,8 @@ class HomeLayoutSettings extends StatelessWidget {
         ListTile(
           key: const ValueKey('stepsGoalTile'),
           leading: IconTile(Icons.directions_walk, blueText(context), size: 38),
-          title: Text(t('Askeltavoite')),
-          subtitle: Text(t('{0} askelta päivässä', [thousands(settings.stepsGoal)]), style: sub),
+          title: WordFit(t('Askeltavoite')),
+          subtitle: WordFit(t('{0} askelta päivässä', [thousands(settings.stepsGoal)]), style: sub),
           trailing: const Icon(Icons.edit_outlined),
           onTap: () async {
             final v = await editStepsGoal(context, settings.stepsGoal);
@@ -139,7 +139,7 @@ class HomeLayoutSettings extends StatelessWidget {
                           size: 38,
                         ),
                       ),
-                title: Text(
+                title: WordFit(
                   g.kind == 'pace'
                       ? t('Juoksuvauhdin kehitys')
                       : g.kind == 'hrpace'
@@ -166,7 +166,7 @@ class HomeLayoutSettings extends StatelessWidget {
           ListTile(
             key: const ValueKey('goalAdd'),
             leading: IconTile(Icons.add, greenText(context), size: 38),
-            title: Text(t('Lisää tavoite')),
+            title: WordFit(t('Lisää tavoite')),
             onTap: () async {
               final v = await editGoal(context, null);
               if (v != null) settings.setGoals([...goals, v]);
@@ -213,8 +213,8 @@ class HomeLayoutSettings extends StatelessWidget {
                     if (!bigText(context)) _cardIcon(context, id),
                   ],
                 ),
-                title: Text(cardTitle(id)),
-                subtitle: Text(cardSub(id), style: sub),
+                title: WordFit(cardTitle(id)),
+                subtitle: WordFit(cardSub(id), style: sub),
                 onTap: id == 'running' ? () => editRunBands(context) : null,
                 // Kytkimelle kortin nimi: TalkBack luki pelkän "Kytkin, päällä" (uiautomator: nimetön Switch, 18.11.).
                 trailing: Semantics(
@@ -238,8 +238,8 @@ class HomeLayoutSettings extends StatelessWidget {
         SwitchListTile(
           key: const ValueKey('homeCardSwitch_night'),
           contentPadding: const EdgeInsets.only(left: 56, right: 16),
-          title: Text(t('Yöarvot Palautuminen-kortissa')),
-          subtitle: Text(cardSub('night'), style: sub),
+          title: WordFit(t('Yöarvot Palautuminen-kortissa')),
+          subtitle: WordFit(cardSub('night'), style: sub),
           value: settings.homeCardOn('night'),
           onChanged: (v) => _setNight(context, v),
         ),
@@ -249,8 +249,8 @@ class HomeLayoutSettings extends StatelessWidget {
           ListTile(
             key: const ValueKey('recoveryTilesRow'),
             contentPadding: const EdgeInsets.only(left: 56, right: 16),
-            title: Text(t('Palautumisen ruudut')),
-            subtitle: Text(
+            title: WordFit(t('Palautumisen ruudut')),
+            subtitle: WordFit(
               [
                 for (final k in settings.recoveryOrder)
                   if (settings.nightTiles.contains(k)) recoveryTileName(k).$1,
@@ -291,8 +291,8 @@ class HomeLayoutSettings extends StatelessWidget {
               return ListTile(
                 key: const ValueKey('sleepSource'),
                 leading: IconTile(Icons.watch_outlined, blueText(context), size: 38),
-                title: Text(t('Unen lähde')),
-                subtitle: Text(
+                title: WordFit(t('Unen lähde')),
+                subtitle: WordFit(
                   settings.sleepApp ?? (cur == null ? t('Automaattinen') : t('Automaattinen ({0})', [cur])),
                   style: sub,
                 ),
@@ -309,8 +309,8 @@ class HomeLayoutSettings extends StatelessWidget {
             builder: (context, _) => ListTile(
               key: const ValueKey('sleepHistory'),
               leading: IconTile(Icons.history, blueText(context), size: 38),
-              title: Text(t('Hae vanhempi unihistoria')),
-              subtitle: Text(
+              title: WordFit(t('Hae vanhempi unihistoria')),
+              subtitle: WordFit(
                 t(
                   '{0} yötä tallennettu. Tavallinen taso lasketaan 4 viimeisestä viikosta; vanhemmat yöt tilastoihin ja vientiin.',
                   [sleepData.nights.length],
@@ -396,7 +396,7 @@ Future<void> _pickSleepSourceOnce(BuildContext context) async {
         return ListTile(
           key: ValueKey('sleepSource_${app ?? 'auto'}'),
           leading: Icon(on ? Icons.radio_button_checked : Icons.radio_button_off, color: on ? cs.primary : null),
-          title: Text(app ?? t('Automaattinen')),
+          title: WordFit(app ?? t('Automaattinen')),
           subtitle: app == null ? Text(t('Sovellus, jolla on eniten öitä.')) : null,
           onTap: () => Navigator.pop(ctx, app ?? ''),
         );
@@ -658,7 +658,7 @@ Future<int?> editStepsGoal(BuildContext context, int current) {
                 labelText: t('Askelta päivässä'),
                 errorText: error,
                 helperText: t('Terveyshyöty tasaantuu noin 6 000–10 000 askeleessa päivässä.'),
-                helperMaxLines: 3,
+                helperMaxLines: 6,
               ),
               onChanged: (_) => set(() => error = null),
             ),

@@ -47,6 +47,12 @@ object HealthBridge {
         HealthPermission.getReadPermission(StepsRecord::class),
     )
 
+    /**
+     * Ainoa pakollinen lupa liikunnan tuonnissa ja kellon tietojen haussa: harjoitukset. Muut (syke, kalorit,
+     * askeleet, matka) kysytään samalla, mutta käyttäjä voi kieltää ne; kielletty tieto jää tyhjäksi (1.1.2027).
+     */
+    val requiredPermissions = setOf(HealthPermission.getReadPermission(ExerciseSessionRecord::class))
+
     /** Palautuminen-kortti: vain sykkeen luku (yön alin syke; testi 18.11.: kytkin ei kysynyt lupaa lainkaan). */
     val heartRatePermissions = setOf(HealthPermission.getReadPermission(HeartRateRecord::class))
 
@@ -224,7 +230,9 @@ object HealthBridge {
      */
     private suspend fun stats(context: Context, start: Instant, end: Instant, origin: String? = null): Map<String, Any?> {
         val c = client(context)
-        val hr = c.readRecords(
+        // Sykkeen lupa voi puuttua: luetaan vain luvalla, jotta muut virheet (esim. lukurajoitus) näkyvät edelleen.
+        val hrAllowed = HealthPermission.getReadPermission(HeartRateRecord::class) in granted(context)
+        val hr = if (!hrAllowed) emptyList() else c.readRecords(
             ReadRecordsRequest(HeartRateRecord::class, TimeRangeFilter.between(start, end), pageSize = 5000),
         ).records.flatMap { r -> r.samples.filter { !it.time.isBefore(start) && !it.time.isAfter(end) } }
         val span = TimeRangeFilter.between(start, end)

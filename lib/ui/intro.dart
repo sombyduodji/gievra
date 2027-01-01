@@ -265,7 +265,7 @@ class _IntroScreenState extends State<IntroScreen> {
         child: ListTile(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           leading: icon == null ? null : Text(icon, style: const TextStyle(fontSize: 26)),
-          title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+          title: WordFit(label, style: const TextStyle(fontWeight: FontWeight.w600)),
           subtitle: sub == null ? null : Text(sub, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
           onTap: () {
             onTap();
@@ -296,7 +296,7 @@ class _IntroScreenState extends State<IntroScreen> {
                   const Icon(Icons.bolt_rounded, color: Sami.yellow, size: 28),
                   const SizedBox(width: 8),
                   Flexible(
-                    child: Text(
+                    child: WordFit(
                       t('Pikaohjelma'),
                       style: const TextStyle(
                         color: Colors.white,
@@ -319,7 +319,7 @@ class _IntroScreenState extends State<IntroScreen> {
                 alignment: Alignment.center,
                 constraints: const BoxConstraints(minHeight: 48),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-                child: Text(
+                child: WordFit(
                   t('Aloita pikaohjelma'),
                   style: TextStyle(color: Sami.redDark, fontSize: 17, fontWeight: FontWeight.w700),
                 ),

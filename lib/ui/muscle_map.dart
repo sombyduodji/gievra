@@ -200,7 +200,7 @@ class _MuscleMapState extends State<MuscleMap> {
             children: [
               for (final (v, l) in [(false, widget.doneLabel), (true, t('suunniteltu'))])
                 ChoiceChip(
-                  label: Text(l, style: const TextStyle(fontSize: 12)),
+                  label: Text(l, style: const TextStyle(fontSize: 12), maxLines: 3, softWrap: true),
                   visualDensity: VisualDensity.compact,
                   selected: _plan == v,
                   onSelected: (_) => setState(() => _plan = v),

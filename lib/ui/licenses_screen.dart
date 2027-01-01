@@ -82,13 +82,14 @@ class LicensesScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                            Text(what, style: sub),
+                            // Pakettien nimissä on alaviivoja, ei välejä: kutistuvat yhdelle riville.
+                            for (final n in name.split(', '))
+                              WordFit(n, style: const TextStyle(fontWeight: FontWeight.w600)),
+                            WordFit(what, style: sub),
+                            WordFit(lic, style: sub.copyWith(fontWeight: FontWeight.w600)),
                           ],
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Text(lic, style: sub),
                     ],
                   ),
                 ),

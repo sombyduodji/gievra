@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n.dart';
 import '../theme.dart';
 
 // Sivukuvan tikku-ukko liikeohjeisiin. Kaikki kulmat asteina, absoluuttisina segmentin suuntina:
@@ -198,6 +199,7 @@ class Motion {
   final bool bothLoads; // kahvakuula myös toisessa kädessä
   final Offset? cableFrom2; // toinen väkipyörä (kaapeliristikkäis)
   final double? footPlate; // jalkaprässin alusta jalkojen mukana: alustan suunta asteina
+  final bool hold; // pito (lankku, roikunta): alku ja loppu ovat lähes sama asento, paikallaan riittää yksi kuva
   const Motion({
     required this.anchor,
     required this.start,
@@ -215,7 +217,11 @@ class Motion {
     this.bothLoads = false,
     this.cableFrom2,
     this.footPlate,
+    this.hold = false,
   });
+
+  /// Hetket, jotka näytetään vierekkäin, kun animaatiot on poistettu: alku, väliasennot ja loppu; pidosta vain alku.
+  List<double> get stills => hold ? const [0] : [for (var i = 0; i <= mids.length + 1; i++) i / (mids.length + 1)];
 
   /// Seisaaltaan jalkaterät ovat lattiaa pitkin eivätkä käänny säären mukana.
   bool get _flatFeet => anchor == Anchor.feet && !front && [start, ...mids, end].every((p) => p.shin.abs() <= 65);
@@ -557,8 +563,8 @@ class FigurePainter extends CustomPainter {
   bool shouldRepaint(covariant FigurePainter old) => old.t != t || old.m != m || old.body != body;
 }
 
-/// Toistuva animaatio: alku -> loppu -> alku, pehmeä kiihdytys. Kun puhelimen "Poista animaatiot" on päällä, alku ja
-/// loppu näkyvät vierekkäin paikallaan.
+/// Toistuva animaatio: alku -> loppu -> alku, pehmeä kiihdytys. Kun puhelimen "Poista animaatiot" on päällä, alku,
+/// väliasennot ja loppu näkyvät vierekkäin paikallaan ([Motion.stills]), yli kolme kuvaa kahdella rivillä.
 class FigureAnimation extends StatefulWidget {
   final Motion motion;
   final double size;
@@ -603,23 +609,33 @@ class _FigureAnimationState extends State<FigureAnimation> with SingleTickerProv
         floor: cs.outlineVariant,
       ),
     );
+    final Widget child;
     if (_still) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final t in [0.0, 1.0])
-            Flexible(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: widget.size, maxHeight: widget.size),
-                child: AspectRatio(aspectRatio: 1, child: figure(t)),
-              ),
-            ),
-        ],
+      final ts = widget.motion.stills;
+      final perRow = ts.length <= 3 ? ts.length : (ts.length / 2).ceil();
+      child = LayoutBuilder(
+        builder: (_, box) {
+          final side = math.min(widget.size, box.maxWidth / perRow); // kaikki kuvat samankokoisia
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < ts.length; i += perRow)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final t in ts.skip(i).take(perRow)) SizedBox.square(dimension: side, child: figure(t)),
+                  ],
+                ),
+            ],
+          );
+        },
+      );
+    } else {
+      child = SizedBox.square(
+        dimension: widget.size,
+        child: AnimatedBuilder(animation: _c, builder: (_, _) => figure(Curves.easeInOut.transform(_c.value))),
       );
     }
-    return SizedBox.square(
-      dimension: widget.size,
-      child: AnimatedBuilder(animation: _c, builder: (_, _) => figure(Curves.easeInOut.transform(_c.value))),
-    );
+    return Semantics(container: true, image: true, label: t('Kuva liikkeestä'), child: child);
   }
 }

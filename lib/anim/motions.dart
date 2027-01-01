@@ -701,6 +701,7 @@ final _walk = Motion(
 
 // --- Keskivartalo ----------------------------------------------------------
 final _plank = Motion(
+  hold: true,
   anchor: Anchor.feet,
   seconds: 3,
   start: const Pose(torso: 99, thigh: -81, shin: -81, arm: 0, fore: 90, anchorAt: Offset(.06, .868)),
@@ -992,6 +993,7 @@ final _bwLegCurl = Motion(
   ),
 );
 final _hollow = Motion(
+  hold: true,
   anchor: Anchor.hip,
   seconds: 3,
   start: const Pose(torso: -103, thigh: 100, shin: 100, arm: -112, fore: -112, anchorAt: Offset(.5, .89)),
@@ -1139,6 +1141,7 @@ final _negativePullUp = Motion(
   end: _hang,
 );
 final _deadHang = Motion(
+  hold: true,
   anchor: Anchor.hands,
   seconds: 3,
   scale: .68,
@@ -1156,6 +1159,7 @@ final _scapPull = Motion(
   end: const Pose(torso: 176, thigh: 10, shin: -75, arm: 178, fore: 180, shrug: -.015, anchorAt: _onBar),
 );
 final _wallSit = Motion(
+  hold: true,
   anchor: Anchor.feet,
   seconds: 3,
   props: const [Prop(rect: Rect.fromLTRB(.16, .2, .2, _floor))],
@@ -1316,6 +1320,7 @@ final _nordic = Motion(
 );
 // Kylkilankku kasvot katsojaan päin: kyynärpää hartian alla, kyynärvarsi kohti katsojaa, toinen käsi lantiolla.
 final _sidePlank = Motion(
+  hold: true,
   anchor: Anchor.feet,
   seconds: 3,
   start: const Pose(

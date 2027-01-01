@@ -59,6 +59,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
         content: TextField(
           controller: c,
           autofocus: true,
+          inputFormatters: programNameLimit,
           decoration: InputDecoration(labelText: t('Ohjelman nimi')),
         ),
         actions: [
@@ -140,7 +141,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                 children: [
                   ListTile(
                     leading: IconTile(Icons.check_circle_outline, greenText(context), size: 38),
-                    title: Text(cur?.displayTitle ?? t('Treenaat vapaasti')),
+                    title: WordFit(cur?.displayTitle ?? t('Treenaat vapaasti')),
                     // Painike omalla rivillään: vieressä se katkaisi ohjelman nimen keskeltä sanaa (30.12.).
                     subtitle: saveAs == null ? null : Align(alignment: AlignmentDirectional.centerStart, child: saveAs),
                   ),
@@ -158,8 +159,8 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                   margin: const EdgeInsets.only(bottom: 10),
                   child: ListTile(
                     leading: IconTile(Icons.event_note_outlined, redText(context), size: 38),
-                    title: Text(name),
-                    subtitle: Text(p.kindTitle, style: const TextStyle(fontSize: 12)),
+                    title: WordFit(name),
+                    subtitle: WordFit(p.kindTitle, style: const TextStyle(fontSize: 12)),
                     onTap: () async {
                       await switchToSaved(context, path, p);
                       _refresh();

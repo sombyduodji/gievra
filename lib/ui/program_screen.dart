@@ -10,7 +10,7 @@ import 'program_view.dart';
 import 'programs_screen.dart';
 import 'share_card.dart';
 import '../l10n.dart';
-import 'widgets.dart' show BarTitle;
+import 'widgets.dart' show BarTitle, WordFit;
 import 'injury_screen.dart';
 import 'drawer.dart' show showPauseDialog, stopPause;
 import '../injuries.dart' show knownInjuries;
@@ -106,8 +106,8 @@ class _SavedProgramsState extends State<_SavedPrograms> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: IconTile(Icons.swap_horiz, greenText(context), size: 38),
-              title: Text(name),
-              subtitle: Text(p.kindTitle, style: const TextStyle(fontSize: 12)),
+              title: WordFit(name),
+              subtitle: WordFit(p.kindTitle, style: const TextStyle(fontSize: 12)),
               onTap: () async {
                 await switchToSaved(context, path, p);
                 if (mounted) setState(() => _list = savedPrograms());
@@ -221,7 +221,7 @@ class _ManageCard extends StatelessWidget {
         ListTile(
           key: ValueKey(key),
           leading: IconTile(icon, color ?? _manageTone(context, key), size: 38),
-          title: Text(
+          title: WordFit(
             title,
             style: TextStyle(color: color, fontWeight: FontWeight.w500),
           ),

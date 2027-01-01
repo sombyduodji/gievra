@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'sport_picker.dart';
 
@@ -8,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../exercises.dart';
+import '../health.dart' show HealthConnect;
 import '../models.dart';
 import '../theme.dart';
 import 'choice_cards.dart';
@@ -702,11 +704,178 @@ class WordFit extends StatelessWidget {
     // Vain tavallinen väli tekee tekstistä monisanaisen: sitova väli (\u00A0, esim. "52\u00A0min" kellon ruuduissa) pitää
     // luvun ja yksikön yhtenä sanana, joka pienenee. RegExp(r'\s') täsmäisi myös sitovaan väliin, jolloin teksti ei
     // pienentyisi eikä voisi rivittyä välistä vaan katkeaisi keskeltä ("52 mi⏎n").
-    if (text.trim().contains(RegExp('[ \t\n\r]'))) return Text(text, style: style, textAlign: textAlign);
+    if (text.trim().contains(RegExp('[ \t\n\r]'))) {
+      return LongestWordFit(
+        child: Text(text, style: style, textAlign: textAlign),
+      );
+    }
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: textAlign == TextAlign.center ? Alignment.center : AlignmentDirectional.centerStart,
       child: Text(text, style: style, textAlign: textAlign, maxLines: 1, softWrap: false),
+    );
+  }
+}
+
+/// Health Connectin luvista puuttuu osa (esim. syke tai kalorit): tuonti toimii, mutta kielletyt tiedot jäävät tyhjiksi.
+/// Kerrotaan se ja tie lupiin; muuten ei mitään (käyttäjä 1.1.2027).
+class HcPartialNote extends StatefulWidget {
+  final bool import;
+  const HcPartialNote({super.key, this.import = false});
+
+  @override
+  State<HcPartialNote> createState() => _HcPartialNoteState();
+}
+
+class _HcPartialNoteState extends State<HcPartialNote> with WidgetsBindingObserver {
+  bool _missing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _check();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Luvat on voitu muuttaa Health Connectissa sillä välin.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _check();
+  }
+
+  Future<void> _check() async {
+    final all = await HealthConnect.granted(import: widget.import, all: true).catchError((_) => true);
+    if (mounted && _missing == all) setState(() => _missing = !all);
+  }
+
+  @override
+  Widget build(BuildContext context) => !_missing
+      ? const SizedBox.shrink()
+      : Padding(
+          key: const ValueKey('hcPartial'),
+          padding: const EdgeInsets.only(top: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                t('Kaikkia tietoja ei ole sallittu (syke, kalorit, askeleet tai matka). Puuttuvat jäävät tyhjiksi.'),
+                style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+              TextButton(
+                onPressed: () => HealthConnect.openSettings().catchError((_) {}),
+                child: Text(t('Avaa Health Connect')),
+              ),
+            ],
+          ),
+        );
+}
+
+/// Kirjoituskentän nimi: pienenee kapeassa kentässä eikä katkea kolmeen pisteeseen.
+class FieldLabel extends StatelessWidget {
+  final String text;
+  const FieldLabel(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: Text(text, maxLines: 1, softWrap: false),
+  );
+}
+
+/// Monisanainen teksti, jonka pisin sana ei mahdu leveyteen: koko teksti pienenee juuri sen verran, ettei sana katkea
+/// keskeltä (suuri tekstikoko, pitkät saamen ja suomen sanat). Muuten lapsi piirtyy sellaisenaan. Toisin kuin
+/// [LayoutBuilder], toimii myös ikkunoissa, jotka mittaavat sisältönsä leveyden etukäteen.
+class LongestWordFit extends SingleChildRenderObjectWidget {
+  const LongestWordFit({super.key, required Widget super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => RenderLongestWordFit();
+}
+
+class RenderLongestWordFit extends RenderProxyBox {
+  double _scale = 1;
+
+  double _scaleFor(BoxConstraints c) {
+    if (!c.hasBoundedWidth || c.maxWidth <= 0) return 1;
+    // Kappaleen pienin leveys on sen pisin sana.
+    final longest = child!.getMinIntrinsicWidth(double.infinity);
+    return longest > c.maxWidth ? c.maxWidth / longest : 1;
+  }
+
+  BoxConstraints _inner(BoxConstraints c, double k) =>
+      k == 1 ? c : BoxConstraints(minWidth: c.minWidth / k, maxWidth: c.maxWidth / k + .01);
+
+  @override
+  void performLayout() {
+    _scale = _scaleFor(constraints);
+    child!.layout(_inner(constraints, _scale), parentUsesSize: true);
+    size = constraints.constrain(child!.size * _scale);
+  }
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final k = _scaleFor(constraints);
+    return constraints.constrain(child!.getDryLayout(_inner(constraints, k)) * k);
+  }
+
+  @override
+  double? computeDryBaseline(BoxConstraints constraints, TextBaseline baseline) {
+    final k = _scaleFor(constraints);
+    final b = child!.getDryBaseline(_inner(constraints, k), baseline);
+    return b == null ? null : b * k;
+  }
+
+  @override
+  double? computeDistanceToActualBaseline(TextBaseline baseline) {
+    final b = child!.getDistanceToActualBaseline(baseline);
+    return b == null ? null : b * _scale;
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) => _height(width, child!.getMinIntrinsicHeight);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) => _height(width, child!.getMaxIntrinsicHeight);
+
+  double _height(double width, double Function(double) of) {
+    final k = _scaleFor(BoxConstraints(maxWidth: width));
+    return of(width / k) * k;
+  }
+
+  Matrix4 get _matrix => Matrix4.diagonal3Values(_scale, _scale, 1);
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) {
+    if (_scale != 1) transform.multiply(_matrix);
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => result.addWithPaintTransform(
+    transform: _matrix,
+    position: position,
+    hitTest: (r, p) => child!.hitTest(r, position: p),
+  );
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (_scale == 1) {
+      layer = null;
+      context.paintChild(child!, offset);
+      return;
+    }
+    layer = context.pushTransform(
+      needsCompositing,
+      offset,
+      _matrix,
+      (c, o) => c.paintChild(child!, o),
+      oldLayer: layer as TransformLayer?,
     );
   }
 }
@@ -729,7 +898,7 @@ class ExName extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         WordFit(exerciseDisplay(name), style: style),
-        Text(
+        WordFit(
           '($second)',
           style: TextStyle(fontSize: 11, color: secondColor ?? Theme.of(context).colorScheme.onSurfaceVariant),
         ),

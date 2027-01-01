@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../theme.dart';
 import 'landscape.dart';
-import 'widgets.dart' show LangFlag, WordFitText;
+import 'widgets.dart' show LangFlag, WordFitText, WordFit;
 
 // Kuvalliset valinnat ja aloituspainikkeet (käyttäjä 30.12.: teema, tekstin koko, liikkeiden nimet ym. samaan tyyliin).
 
@@ -32,79 +32,198 @@ class ChoiceCards<T> extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return LayoutBuilder(
-      builder: (context, box) => _cards(context, cs, (box.maxWidth - 8 * (choices.length - 1)) / choices.length - 14),
-    );
-  }
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final room = (box.maxWidth - 8 * (choices.length - 1)) / choices.length - 14;
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, c) in choices.indexed) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: _ChoiceTile(
+                  label: c.label,
+                  art: c.art,
+                  selected: c.value == value,
+                  exclusive: true,
+                  room: room,
+                  artHeight: artHeight,
+                  onTap: () {
+                    if (c.value != value) onChanged(c.value);
+                  },
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    },
+  );
+}
 
-  /// [room]: nimen leveys kortissa. Monisanainen nimi rivittyy, liian pitkä sana pienenee.
-  Widget _cards(BuildContext context, ColorScheme cs, double room) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+/// Yksi kuvallinen valinta ruudukossa ([PickGrid]).
+class Pick {
+  final Key? key;
+  final String label;
+  final Widget art;
+  final bool selected;
+  final VoidCallback onTap;
+  const Pick({this.key, required this.label, required this.art, required this.selected, required this.onTap});
+}
+
+/// Monta vaihtoehtoa kuvina usealla rivillä (levyt ja tangot). [exclusive]: vain yksi kerrallaan.
+class PickGrid extends StatelessWidget {
+  final List<Pick> picks;
+  final int columns;
+  final bool exclusive;
+  final double artHeight;
+  const PickGrid({super.key, required this.picks, this.columns = 4, this.exclusive = true, this.artHeight = 40});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final room = (box.maxWidth - 8 * (columns - 1)) / columns - 14;
+      return Column(
         children: [
-          for (final (i, c) in choices.indexed) ...[
-            if (i > 0) const SizedBox(width: 8),
-            Expanded(
-              child: Semantics(
-                button: true,
-                selected: c.value == value,
-                inMutuallyExclusiveGroup: true,
-                label: c.label,
-                onTap: () => _pick(c.value),
-                excludeSemantics: true,
-                child: Material(
-                  color: c.value == value ? Sami.yellow.withValues(alpha: .16) : cs.surfaceContainer,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    side: BorderSide(
-                      color: c.value == value ? Sami.yellow : cs.outlineVariant,
-                      width: c.value == value ? 2 : 1,
-                    ),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: () => _pick(c.value),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(6, 10, 6, 9),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            height: artHeight,
-                            child: Center(
-                              child: FittedBox(fit: BoxFit.scaleDown, child: c.art),
-                            ),
-                          ),
-                          const SizedBox(height: 7),
-                          WordFitText(
-                            c.label,
-                            width: room,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 13,
-                              height: 1.2,
-                              fontWeight: c.value == value ? FontWeight.w700 : FontWeight.w500,
-                            ),
-                          ),
-                        ],
+          for (var i = 0; i < picks.length; i += columns)
+            Padding(
+              padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var j = i; j < i + columns; j++) ...[
+                      if (j > i) const SizedBox(width: 8),
+                      Expanded(
+                        child: j >= picks.length
+                            ? const SizedBox()
+                            : _ChoiceTile(
+                                key: picks[j].key,
+                                label: picks[j].label,
+                                art: picks[j].art,
+                                selected: picks[j].selected,
+                                exclusive: exclusive,
+                                room: room,
+                                artHeight: artHeight,
+                                onTap: picks[j].onTap,
+                              ),
                       ),
-                    ),
-                  ),
+                    ],
+                  ],
                 ),
               ),
             ),
-          ],
         ],
+      );
+    },
+  );
+}
+
+/// Valintakortti: kuva ja nimi, valittu keltaisella kehyksellä.
+class _ChoiceTile extends StatelessWidget {
+  final String label;
+  final Widget art;
+  final bool selected, exclusive;
+
+  /// Nimen leveys kortissa. Monisanainen nimi rivittyy, liian pitkä sana pienenee.
+  final double room;
+  final double artHeight;
+  final VoidCallback onTap;
+  const _ChoiceTile({
+    super.key,
+    required this.label,
+    required this.art,
+    required this.selected,
+    required this.exclusive,
+    required this.room,
+    required this.artHeight,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: exclusive ? true : null,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? Sami.yellow.withValues(alpha: .16) : cs.surfaceContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: selected ? Sami.yellow : cs.outlineVariant, width: selected ? 2 : 1),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(6, 10, 6, 9),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  height: artHeight,
+                  child: Center(
+                    child: FittedBox(fit: BoxFit.scaleDown, child: art),
+                  ),
+                ),
+                const SizedBox(height: 7),
+                WordFitText(
+                  label,
+                  width: room,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13, height: 1.2, fontWeight: selected ? FontWeight.w700 : FontWeight.w500),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
+}
 
-  void _pick(T v) {
-    if (v != value) onChanged(v);
-  }
+/// Paneelin otsikko: kuvakelaatta, nimi ja pieni lisärivi.
+class SheetHead extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String? sub;
+  const SheetHead(this.icon, this.color, this.title, {super.key, this.sub});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Row(
+      children: [
+        IconTile(icon, color),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: LayoutBuilder(
+                  builder: (context, box) => WordFitText(
+                    title,
+                    width: box.maxWidth,
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+              if (sub != null)
+                Text(sub!, style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Asetuksen otsikko: pieni kuvakelaatta ja nimi.
@@ -131,7 +250,7 @@ class SettingHead extends StatelessWidget {
           IconTile(icon, color, size: 30),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            child: WordFit(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -302,6 +421,78 @@ class _Plate extends CustomPainter {
 
   @override
   bool shouldRepaint(_Plate old) => old.color != color;
+}
+
+/// Levyn väri painon mukaan (kilpailulevyjen värit; 50 kg tumma, pienet harmaina).
+Color plateColor(double kg) => switch (kg) {
+  >= 50 => const Color(0xFF4A5468),
+  >= 25 => Sami.red,
+  >= 20 => Sami.blue,
+  >= 15 => const Color(0xFFE0A800),
+  >= 10 => const Color(0xFF00843D),
+  _ => const Color(0xFF8792A6),
+};
+
+/// Levyn koko omien levyjen ruudukossa.
+double plateArtSize(double kg) => switch (kg) {
+  >= 20 => 40,
+  >= 15 => 38,
+  >= 10 => 35,
+  >= 5 => 30,
+  >= 2 => 26,
+  >= 1 => 22,
+  _ => 18,
+};
+
+/// Tanko ilman levyjä: suora tai kuusikulma (hex bar), pituus painon mukaan.
+class BarArt extends StatelessWidget {
+  final double width;
+  final bool hex;
+  const BarArt({super.key, this.width = 56, this.hex = false});
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size(width, hex ? 26 : 14), painter: _Bar(Theme.of(context).colorScheme.onSurfaceVariant, hex));
+}
+
+class _Bar extends CustomPainter {
+  final Color color;
+  final bool hex;
+  const _Bar(this.color, this.hex);
+
+  @override
+  void paint(Canvas c, Size s) {
+    final y = s.height / 2, w = s.width;
+    final thin = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = 3;
+    final sleeve = Paint()..color = color;
+    void box(double l, double width, double h) =>
+        c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(l, y - h / 2, width, h), const Radius.circular(2)), sleeve);
+    final end = w * .2;
+    box(0, end, 6);
+    box(w - end, end, 6);
+    box(end, 3, 13);
+    box(w - end - 3, 3, 13);
+    if (!hex) return c.drawLine(Offset(end, y), Offset(w - end, y), thin);
+    final l = end + 3, r = w - end - 3, d = (r - l) * .25;
+    c.drawPath(
+      Path()
+        ..moveTo(l, y)
+        ..lineTo(l + d, 2)
+        ..lineTo(r - d, 2)
+        ..lineTo(r, y)
+        ..lineTo(r - d, s.height - 2)
+        ..lineTo(l + d, s.height - 2)
+        ..close(),
+      thin,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Bar old) => old.color != color || old.hex != hex;
 }
 
 /// Kevennysviikko: nousevat viikot ja viimeinen matala.

@@ -701,7 +701,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             secondary: const Icon(Icons.route_outlined),
-            title: Text(t('Korjaa reitti poluille')),
+            title: WordFit(t('Korjaa reitti poluille')),
             value: on,
             onChanged: noMaps
                 ? null
@@ -853,13 +853,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
     return workoutToMarkdown(w);
   }
 
-  /// Heti tallentuva muutos (kellon tiedot käsin tai kellosta, sykevyön palautus): poistuttaessa ei enää kysytä
-  /// tallennusta eikä luvata hylätä jo tallennettua (yötestit 28.12. ja 29.12.).
-  Future<void> _saveApplied() async {
-    final snap = _snapshot();
-    await store.save(w);
-    if (_baseline != null) _baseline = snap;
-  }
+  /// "Kumoa"-ilmoitus (sykevyön palautus, kellon tiedot) koskee vain tätä muokkausta: pois, kun se tallennetaan tai
+  /// hylätään, ettei myöhäinen Kumoa lupaa muuttaa jo suljettua.
+  void _dropUndo() => ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
 
   bool get _dirty =>
       _swStart != null || _swAcc > Duration.zero || _swDone || _baseline == null || _snapshot() != _baseline;
@@ -884,6 +880,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     );
     if (!mounted) return;
     if (v == 'discard') {
+      _dropUndo();
       Navigator.of(context).pop();
     } else if (v == 'save') {
       await _save();
@@ -1005,6 +1002,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     w.notes = _notes.text;
     if (!isRun(w.activity)) w.runType = null;
     w.title = w.activity ?? 'Liikunta'; // tiedostoon aina suomeksi
+    if (wasSaved && mounted) _dropUndo();
     await store.save(w);
     _saved = true;
     _draftTick?.cancel();
@@ -1580,8 +1578,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
             leading: const Text('📍', style: TextStyle(fontSize: 22)),
             // Poisto vain tallentamattomalle reitille (polulle korjaus asettaa routeGpx:n myös
             // tallennetulle treenille, jonka reittitiedosto jää ennalleen).
-            title: Text(w.routeGpx != null && w.route == null ? t('Reitti tallennettu') : t('Reitti')),
-            subtitle: Text(t('GPS-reitti tallentuu .gpx-tiedostona treenin viereen.')),
+            title: WordFit(w.routeGpx != null && w.route == null ? t('Reitti tallennettu') : t('Reitti')),
+            subtitle: WordFit(t('GPS-reitti tallentuu .gpx-tiedostona treenin viereen.')),
             trailing: w.routeGpx != null && w.route == null
                 ? TextButton(
                     onPressed: () => setState(() {
@@ -1825,14 +1823,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
                   _group([
                     WatchCard(
                       w: w,
-                      onChanged: () async {
-                        setState(() {});
-                        // Jo tallennettu liikunta: kellon tiedot (Health Connect tai käsin) tiedostoon heti, ettei
-                        // takaisin-painike hukkaa niitä. Uusi kirjaus tallentuu Treeni valmis -painikkeella.
-                        if (store.onDay(w.date).any((x) => x.session == w.session && x.activity != null)) {
-                          await _saveApplied();
-                        }
-                      },
+                      // Kellon tiedot ja sykevyön palautus ovat muokkauksia muiden joukossa: tiedostoon vasta
+                      // Tallenna-painikkeella, ja poistuttaessa kysytään (käyttäjä 1.1.2027).
+                      onChanged: () => setState(() {}),
                     ),
                   ]),
                 // Health Connect: tallennettuun liikuntaan uutta kellolta (rivi vain, kun uutta on).
@@ -1842,7 +1835,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       key: ValueKey('hc_${w.date}_${w.session}'),
                       w: w,
                       onApplied: () async {
-                        await _saveApplied();
                         if (mounted) setState(() {});
                       },
                     ),
@@ -1852,9 +1844,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
                   BeltRestoreRow(
                     w,
                     onChanged: () async {
-                      if (store.onDay(w.date).any((x) => x.session == w.session && x.activity != null)) {
-                        await _saveApplied();
-                      }
                       if (mounted) setState(() {});
                     },
                   ),

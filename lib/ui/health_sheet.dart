@@ -146,6 +146,11 @@ class _HealthSheetState extends State<_HealthSheet> {
                 'Tiedot pysyvät puhelimessa.',
               ),
             ),
+            const SizedBox(height: 6),
+            Text(
+              t('Vain harjoitusten lupa on pakollinen. Muut tiedot jäävät tyhjiksi, jos et salli niitä.'),
+              style: sub,
+            ),
             const SizedBox(height: 12),
             FilledButton(onPressed: _ask, child: Text(t('Anna lupa'))),
           ],
@@ -170,6 +175,7 @@ class _HealthSheetState extends State<_HealthSheet> {
               const SizedBox(height: 6),
               Text(t('Lisää liikunnalle aloitusaika, niin askeleet haetaan sen ajalta.'), style: sub),
             ],
+            const HcPartialNote(),
             const SizedBox(height: 14),
             FilledButton.icon(
               onPressed: _check,
@@ -261,6 +267,7 @@ class _HealthSheetState extends State<_HealthSheet> {
                 ),
               ),
             ),
+            const HcPartialNote(),
             const SizedBox(height: 12),
             Row(
               children: [

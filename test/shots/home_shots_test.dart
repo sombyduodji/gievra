@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' show max, min;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -31,6 +32,7 @@ import 'package:treenipaivakirja/ui/program_screen.dart';
 import 'package:treenipaivakirja/ui/programs_screen.dart';
 import 'package:treenipaivakirja/ui/running_screen.dart';
 import 'package:treenipaivakirja/ui/set_logger.dart';
+import 'package:treenipaivakirja/ui/superset_view.dart';
 import 'package:treenipaivakirja/ui/stats_screen.dart';
 import 'package:treenipaivakirja/ui/workout.dart';
 import 'package:treenipaivakirja/ui/steps_ui.dart';
@@ -61,6 +63,71 @@ import 'package:treenipaivakirja/ui/plate_sheet.dart';
 // Etusivun kuvat uuden ilmeen tarkistukseen (ei kuulu tavalliseen ajoon): GIEVRA_SHOTS=<kansio> flutter test
 // test/shots/home_shots_test.dart. Keksityt treenit.
 final _out = Platform.environment['GIEVRA_SHOTS'];
+
+// GIEVRA_WORDS=<tiedosto>: samat sivut ilman kuvia suurilla teksteillä ja kaikilla kielillä; tiedostoon ylivuodot ja
+// kesken sanan katkenneet tekstit.
+final _words = Platform.environment['GIEVRA_WORDS'];
+
+List<String> _brokenWords(RenderObject root) {
+  final out = <String>{};
+  void visit(RenderObject o) {
+    if (o is RenderParagraph && o.hasSize && !o.debugNeedsLayout) {
+      final text = o.text.toPlainText(includeSemanticsLabels: false);
+      // Myös reunasta häivytetty tai leikattu yksirivinen teksti.
+      final cut =
+          !o.softWrap &&
+          o.overflow != TextOverflow.visible &&
+          o.getMaxIntrinsicWidth(double.infinity) > o.size.width + 1;
+      if (o.didExceedMaxLines || cut) {
+        out.add('KATKAISTU <${text.replaceAll('\n', ' / ').substring(0, min(60, text.length))}>');
+      }
+      for (final m in RegExp(r'[A-Za-zÀ-ž0-9]+').allMatches(text)) {
+        final tops = {
+          for (final b in o.getBoxesForSelection(TextSelection(baseOffset: m.start, extentOffset: m.end)))
+            b.top.round(),
+        };
+        // Eri korkuiset osat samalla rivillä eroavat vain vähän.
+        if (tops.length > 1 && tops.reduce(max) - tops.reduce(min) > 8) {
+          out.add('${m[0]} <${text.replaceAll('\n', ' / ').substring(0, min(60, text.length))}>');
+        }
+      }
+    }
+    o.visitChildrenForSemantics(visit);
+  }
+
+  visit(root);
+  return out.toList();
+}
+
+Workout _legs() =>
+    Workout(
+        date: dateOnly(DateTime.now()),
+        title: 'Jalat',
+        exercises: [
+          ExerciseEntry('Reiden ojennus', [SetEntry(40, 6, rir: 1), SetEntry(40, 6, rir: 1)]),
+          ExerciseEntry('Reiden koukistus', [SetEntry(35, 8, rir: 1)]),
+          ExerciseEntry('Jalkaprässi', [SetEntry(120, 10, rir: 1)]),
+        ],
+      )
+      ..supersets = [
+        ['Reiden ojennus', 'Reiden koukistus'],
+      ];
+
+Widget _superset(String start, {bool done = false}) {
+  final w = _legs();
+  if (done) w.exercises[1].sets.add(SetEntry(35, 8));
+  return SupersetScreen(
+    workout: w,
+    group: w.supersets.first,
+    start: done ? null : start,
+    onSave: () async {},
+    targetOf: (_) => null,
+    noteOf: (_) => null,
+    planned: (_) => done ? 2 : 3,
+    names: () => const [],
+    onSwapped: (_) {},
+  );
+}
 
 void _data() {
   final today = dateOnly(DateTime.now());
@@ -94,8 +161,8 @@ void _data() {
 
 void main() {
   setUpAll(() async {
-    if (_out == null) return;
-    Directory(_out!).createSync(recursive: true);
+    if (_out == null && _words == null) return;
+    if (_out != null) Directory(_out!).createSync(recursive: true);
     final tmp = Directory.systemTemp.createTempSync('gievra-shots').path;
     // Laitteen kanavat puuttuvat testistä: lupa myönnetty ja keksitty versiotieto.
     for (final (name, reply) in [
@@ -203,6 +270,9 @@ void main() {
       target: Target(3, 5, 8, '1–2', 120, ''),
     ),
     'treeni': () => WorkoutScreen(workout: live()),
+    'supersarja_treeni': () => WorkoutScreen(workout: _legs()),
+    'supersarja': () => _superset('Reiden koukistus'),
+    'supersarja_valmis': () => _superset('Reiden ojennus', done: true),
     'valmis': () => SavedScreen(workout: store.workouts.first, history: true),
     'uusi': () => NewWorkoutScreen(date: dateOnly(DateTime.now())),
     'liike': () => const ExercisePickerScreen(),
@@ -232,6 +302,11 @@ void main() {
   };
   // Ikkunat, paneelit ja valikot: avataan näkymän päälle (30.12.: jokainen sivu ja ikkuna katsotaan läpi).
   final windows = <String, void Function(BuildContext)>{
+    'supersarja_luonti': (c) => showSupersetSheet(
+      c,
+      title: 'Uusi supersarja',
+      free: () => ['Reiden ojennus', 'Reiden koukistus', 'Jalkaprässi', 'Pohjenousu'],
+    ),
     for (final g in SettingsGroup.values) 'asetus_${g.name}': (c) => openSettingsGroup(c, g),
     'paiva': (c) => showDay(c, dateOnly(DateTime.now())),
     'valikko': (c) => showMenu<String>(
@@ -259,8 +334,11 @@ void main() {
     'vauhtialueet': editRunBands,
     'luku': (c) => askNumber(c, t('Oma maksimisyke (0 = arvio iästä)'), 185, decimals: false),
     'paivays': (c) => pickDate(c, initial: DateTime.now(), first: DateTime(2020), last: DateTime(2030)),
-    'prosentit': (c) => showPercentSheet(c, exercise: 'Takakyykky', date: DateTime.now()),
-    'levyt': (c) => showPlateSheet(c, kg: 80),
+    'prosentit': (c) => showPercentSheet(c, exercise: 'Takakyykky', date: DateTime.now(), onPick: (_) {}),
+    'levyt': (c) => showPlateSheet(c, kg: 142.5, exercise: 'Takakyykky', onPick: (_) {}),
+    'levyt_ei_tasan': (c) => showPlateSheet(c, kg: 101, onPick: (_) {}),
+    'levyt_asetus': (c) => showPlateSheet(c),
+    'levyt_hex': (c) => showPlateSheet(c, kg: 100, exercise: 'Farmer walk hex barilla', hex: true),
     'lopetus': showFinishSheet,
     'liikunta': (c) => Navigator.of(c).push(
       MaterialPageRoute<void>(
@@ -289,13 +367,19 @@ void main() {
     ('tumma', Brightness.dark, 1.0, const Size(390, 844), 'en'),
     ('iso', Brightness.light, 2.0, const Size(360, 760), 'se'),
     ('vaaka', Brightness.dark, 1.0, const Size(850, 390), 'fi'),
+    if (_words != null)
+      for (final lang in ['fi', 'en', 'se']) ...[
+        ('teksti13_$lang', Brightness.light, 1.3, const Size(360, 760), lang),
+        ('teksti20_$lang', Brightness.light, 2.0, const Size(360, 760), lang),
+        ('kapea_$lang', Brightness.light, 1.3, const Size(320, 640), lang),
+      ],
   ]) {
     for (final (name, make, open) in [
       for (final e in screens.entries) (e.key, e.value, null as void Function(BuildContext)?),
       for (final e in windows.entries) ('w_${e.key}', () => const ProgramScreen() as Widget, e.value),
     ]) {
       if (open != null && mode == 'vaaka') continue;
-      testWidgets('näkymä $name: $mode', skip: _out == null, (tester) async {
+      testWidgets('näkymä $name: $mode', skip: _out == null && _words == null, (tester) async {
         SharedPreferences.setMockInitialValues({});
         debugDefaultTargetPlatformOverride = TargetPlatform.android;
         tester.view.physicalSize = size * 2;
@@ -337,17 +421,30 @@ void main() {
           }
         }
         final error = tester.takeException();
-        await tester.runAsync(() async {
-          final img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 1.4);
-          final png = await img.toByteData(format: ui.ImageByteFormat.png);
-          File('$_out/${mode}_$name.png').writeAsBytesSync(png!.buffer.asUint8List());
-        });
+        if (_words != null) {
+          final bad = [
+            if (error != null) 'VIRHE ${'$error'.split('\n').first}',
+            ..._brokenWords(key.currentContext!.findRenderObject()!),
+          ];
+          for (final x in bad) {
+            File(_words!).writeAsStringSync('$mode\t$name\t$x\n', mode: FileMode.append);
+          }
+        }
+        if (_out != null) {
+          await tester.runAsync(() async {
+            final img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(
+              pixelRatio: 1.4,
+            );
+            final png = await img.toByteData(format: ui.ImageByteFormat.png);
+            File('$_out/${mode}_$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+          });
+        }
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(seconds: 2));
         debugStepsSupported = null;
         debugDefaultTargetPlatformOverride = null;
         debugSetCatalog('fi', const {});
-        expect(error, isNull);
+        if (_words == null) expect(error, isNull);
       });
     }
   }

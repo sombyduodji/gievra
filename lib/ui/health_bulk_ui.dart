@@ -287,8 +287,8 @@ class _HealthBulkImportScreenState extends State<HealthBulkImportScreen> with Wi
         gym ? '🏋️' : sportOf(sport ?? 'Muu liikunta')?.icon ?? '✨',
         style: const TextStyle(fontSize: 24),
       ),
-      title: Text(name),
-      subtitle: Text(
+      title: WordFit(name),
+      subtitle: WordFit(
         [
           '${shortDateY(c.start)} ${_hm(c.start)} · ${fmtDurationSec(c.duration.inSeconds)}',
           if (c.app.isNotEmpty) c.app,
@@ -384,6 +384,7 @@ class _HealthBulkImportScreenState extends State<HealthBulkImportScreen> with Wi
               ),
             ),
           ],
+          const HcPartialNote(import: true),
           if (kDebugMode)
             TextButton(onPressed: _debugFill, child: const Text('Kehitysversio: lisää 40 testiharjoitusta')),
           const SizedBox(height: 8),
@@ -498,6 +499,8 @@ class _HealthBulkImportScreenState extends State<HealthBulkImportScreen> with Wi
             ),
             style: sub,
           ),
+          const SizedBox(height: 6),
+          Text(t('Vain harjoitusten lupa on pakollinen. Muut tiedot jäävät tyhjiksi, jos et salli niitä.'), style: sub),
           const SizedBox(height: 12),
           FilledButton(onPressed: _ask, child: Text(t('Anna lupa'))),
           if (_asked) ...[

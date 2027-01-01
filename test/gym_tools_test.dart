@@ -178,9 +178,9 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: WorkoutScreen(workout: w)));
     await tester.pump();
     expect(find.text('Supersarja A'), findsOneWidget);
-    expect(find.text('A1'), findsOneWidget);
+    expect(find.byIcon(Icons.check), findsOneWidget, reason: 'A1 tehty tällä kierroksella');
     expect(find.text('A2'), findsOneWidget);
-    expect(find.text('seuraava ›'), findsOneWidget);
+    expect(find.textContaining('Jatka: Pystypunnerrus'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

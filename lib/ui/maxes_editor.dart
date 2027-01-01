@@ -57,7 +57,7 @@ class MaxesEditor extends StatelessWidget {
                 child: ListTile(
                   tileColor: cs.surfaceContainer,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  title: Text(exerciseLabel(l), style: const TextStyle(fontWeight: FontWeight.w600)),
+                  title: WordFit(exerciseLabel(l), style: const TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: pr == null
                       ? Text(t('Oma arvio'), style: sub)
                       : Column(

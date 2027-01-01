@@ -6,6 +6,7 @@ import 'package:treenipaivakirja/exercises.dart';
 import 'package:treenipaivakirja/l10n.dart';
 import 'package:treenipaivakirja/program.dart';
 import 'package:treenipaivakirja/program_check.dart';
+import 'package:treenipaivakirja/program_edit.dart';
 import 'package:treenipaivakirja/ui/exercise_guide.dart';
 import 'package:treenipaivakirja/ui/picker.dart';
 import 'package:treenipaivakirja/ui/program_view.dart';
@@ -119,7 +120,42 @@ void main() {
     expect(find.text('1 / 2'), findsOneWidget, reason: 'keskivartalo');
     expect(find.textContaining(' · '), findsNothing, reason: 'vanha "suunniteltu · tehty" poistui');
     expect(find.text('6 / 3 ✓'), findsNothing, reason: 'alariveillä ei suositusta');
-    expect(tester.widgetList(bars).length, planned * 2, reason: 'jokaiselle riville sininen palkki');
+    final empty = weeklyLoad(program()).where((m) => m.sets == 0).length;
+    expect(empty, 3, reason: 'rivit, joille ei ole suunniteltu eikä tehty mitään');
+    expect(tester.widgetList(bars).length, planned * 2 - empty, reason: 'muille riveille sininen palkki');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('viikon kuorma: alarivi piilossa, kun mitään ei ole suunniteltu eikä tehty ("0 / 0", 1.1.2027)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 5000);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    final p = program();
+    p.plan.single.items.removeWhere((i) => i.exercise != 'Pystypunnerrus');
+    Future<void> show(Map<String, double>? done) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: WeeklyLoadCard(program: p, done: done),
+          ),
+        ),
+      ),
+    );
+    for (final done in <Map<String, double>?>[null, {}]) {
+      await show(done);
+      expect(find.text('etuolkapää'), findsOneWidget, reason: 'suunniteltu näkyy, vaikka ei vielä tehty');
+      expect(find.text('selkä'), findsOneWidget, reason: 'päärivi näyttää suosituksen');
+      for (final x in ['alaselkä', 'lähentäjät', 'kyynärvarret', 'keskivartalo']) {
+        expect(find.text(x), findsNothing, reason: x);
+      }
+      expect(find.text('0 / 0'), findsNothing, reason: 'alarivit');
+    }
+    // Ohjelman ulkopuolella tehty näkyy.
+    await show({'alaselkä': 2, 'vatsa': 3});
+    expect(find.text('2 / 0'), findsOneWidget);
+    expect(find.text('keskivartalo'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -310,7 +310,7 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
               : sportOf(sport)?.icon ?? '✨',
           style: const TextStyle(fontSize: 28),
         ),
-        title: Text(
+        title: WordFit(
           gym
               ? t('Salitreeni')
               : c.stepsOnly
@@ -319,7 +319,7 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
               ? (c.title ?? t('tuntematon laji'))
               : sportName(sport),
         ),
-        subtitle: Text(
+        subtitle: WordFit(
           [
             '${_hm(c.start)}–${_hm(c.end)} · ${fmtDurationSec(c.duration.inSeconds)}',
             if (details.isNotEmpty) details,
@@ -388,6 +388,11 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
                   ),
                   style: sub,
                 ),
+                const SizedBox(height: 6),
+                Text(
+                  t('Vain harjoitusten lupa on pakollinen. Muut tiedot jäävät tyhjiksi, jos et salli niitä.'),
+                  style: sub,
+                ),
                 const SizedBox(height: 12),
                 FilledButton(onPressed: _ask, child: Text(t('Anna lupa'))),
               ],
@@ -411,6 +416,7 @@ class _HealthImportScreenState extends State<HealthImportScreen> {
                   ),
                 ],
                 for (final c in _fresh) _item(c, sub),
+                const HcPartialNote(import: true),
                 if (kDebugMode)
                   TextButton(onPressed: _debugInsert, child: const Text('Kehitysversio: lisää testikävely')),
                 if (kDebugMode)

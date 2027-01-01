@@ -67,7 +67,8 @@ void main() {
 
   // Tallennus kirjoittaa oikeisiin tiedostoihin: annetaan oikean ajan kulua välillä.
   Future<void> settle(WidgetTester tester) async {
-    for (var k = 0; k < 200; k++) {
+    // Raja vain jumittuneelle testille: hitaalla levyllä kolmen treenin tallennus kesti yli 4 s (yötesti 1.1.2027).
+    for (var k = 0; k < 2000; k++) {
       await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
       await tester.pump(const Duration(milliseconds: 50));
       if (k > 10 &&

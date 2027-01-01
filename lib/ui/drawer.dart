@@ -157,7 +157,7 @@ class MoreScreen extends StatelessWidget {
       Widget row(IconData icon, Color tone, String title, VoidCallback onTap, {String? subtitle, Key? key}) => ListTile(
         key: key,
         leading: IconTile(icon, tone, size: 38),
-        title: Text(title),
+        title: WordFit(title),
         subtitle: subtitle == null ? null : Text(subtitle, style: sub),
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
@@ -231,8 +231,8 @@ class MoreScreen extends StatelessWidget {
               child: ListTile(
                 key: const ValueKey('moreCoffee'),
                 leading: const Text('☕', style: TextStyle(fontSize: 22)),
-                title: Text(t('Tarjoa kahvit')),
-                subtitle: Text(t('Vapaaehtoinen tuki kehitykselle'), style: sub),
+                title: WordFit(t('Tarjoa kahvit')),
+                subtitle: WordFit(t('Vapaaehtoinen tuki kehitykselle'), style: sub),
                 trailing: const Icon(Icons.open_in_new, size: 18),
                 onTap: () => _open(AppInfo.coffee),
               ),
@@ -319,7 +319,7 @@ class _PlacesCard extends StatelessWidget {
             ),
             ListTile(
               title: WordFit(t('Liikuntapaikat'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-              subtitle: Text(
+              subtitle: WordFit(
                 t('Salit, kentät, rannat ja laavut lähellä'),
                 style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
               ),
@@ -507,8 +507,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     for (final (_, icon, tone, _) in groups.where((x) => x.$1 == g))
                       ListTile(
                         leading: IconTile(icon, tone, size: 38),
-                        title: Text(t(k)),
-                        subtitle: Text(SettingsScreen.title(g), style: sub),
+                        title: WordFit(t(k)),
+                        subtitle: WordFit(SettingsScreen.title(g), style: sub),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => _open(g),
                       ),
@@ -523,8 +523,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   for (final (g, icon, tone, text) in groups)
                     ListTile(
                       leading: IconTile(icon, tone, size: 38),
-                      title: Text(SettingsScreen.title(g)),
-                      subtitle: Text(text, style: sub),
+                      title: WordFit(SettingsScreen.title(g)),
+                      subtitle: WordFit(text, style: sub),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => _open(g),
                     ),
@@ -564,7 +564,7 @@ class AboutScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(AppInfo.fullName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                          const WordFit(AppInfo.fullName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                           Text(
                             t('Tekijä: {0}', [AppInfo.author]),
                             style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
@@ -581,14 +581,14 @@ class AboutScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: IconTile(Icons.info_outline, blueText(context), size: 38),
-                    title: Text(t('Tietoa')),
+                    title: WordFit(t('Tietoa')),
                     onTap: () => showAbout(context),
                   ),
                   // Uusimman version uudet ominaisuudet uudelleen luettaviksi.
                   if (latestFeatures(AutoBackup.shortVersion(version)).isNotEmpty)
                     ListTile(
                       leading: IconTile(Icons.new_releases_outlined, yellowText(context), size: 38),
-                      title: Text(t('Uutta tässä versiossa')),
+                      title: WordFit(t('Uutta tässä versiossa')),
                       onTap: () {
                         final v = AutoBackup.shortVersion(version);
                         showWhatsNew(context, latestFeatures(v), latestFeatures(v).first.version);
@@ -596,7 +596,7 @@ class AboutScreen extends StatelessWidget {
                     ),
                   ListTile(
                     leading: IconTile(Icons.code, cs.onSurfaceVariant, size: 38),
-                    title: Text(t('Avoin lähdekoodi ja lisenssit')),
+                    title: WordFit(t('Avoin lähdekoodi ja lisenssit')),
                     onTap: () => push(builder: (_) => LicensesScreen(version: version)),
                   ),
                 ],
@@ -606,14 +606,14 @@ class AboutScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: IconTile(Icons.mail_outline, greenText(context), size: 38),
-                    title: Text(t('Lähetä palautetta')),
+                    title: WordFit(t('Lähetä palautetta')),
                     onTap: () => showFeedback(context),
                   ),
                   if (!isDemo)
                     ListTile(
                       leading: IconTile(Icons.bug_report_outlined, redText(context), size: 38),
-                      title: Text(t('Ilmoita ongelmasta')),
-                      subtitle: Text(t('Tallennus, tuonti, vienti… liitteineen'), style: sub),
+                      title: WordFit(t('Ilmoita ongelmasta')),
+                      subtitle: WordFit(t('Tallennus, tuonti, vienti… liitteineen'), style: sub),
                       onTap: () => push(builder: (_) => const BugReportScreen()),
                     ),
                 ],
@@ -623,7 +623,7 @@ class AboutScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: IconTile(Icons.favorite_outline, redText(context), size: 38),
-                    title: Text(t('Osallistu ja tue')),
+                    title: WordFit(t('Osallistu ja tue')),
                     onTap: () => showSupport(context),
                   ),
                 ],
@@ -772,7 +772,7 @@ class _AutoBackupsState extends State<_AutoBackups> {
               alignment: AlignmentDirectional.centerStart,
               child: Text(_title(f), maxLines: 1),
             ),
-            subtitle: Text(() {
+            subtitle: WordFit(() {
               final parsed = AutoBackup.parseName(p.basename(f.path));
               return parsed == null
                   ? fmtBytes(size)
@@ -1016,7 +1016,7 @@ class _SettingsSection extends StatelessWidget {
               ListTile(
                 leading: IconTile(Icons.fitness_center, redText(context), size: 38),
                 title: RowTitle(t('Levyt ja tanko')),
-                subtitle: Text(
+                subtitle: WordFit(
                   [
                     t('Levylaskuri: {0} · tanko {1} kg', [
                       settings.plates.map(fmtNum).join(', '),
@@ -1034,7 +1034,7 @@ class _SettingsSection extends StatelessWidget {
               ListTile(
                 leading: IconTile(Icons.directions_bike, greenText(context), size: 38),
                 title: RowTitle(t('Lämmittelylaitteet')),
-                subtitle: Text(settings.equipment.map((e) => t(e.name)).join(', '), style: sub),
+                subtitle: WordFit(settings.equipment.map((e) => t(e.name)).join(', '), style: sub),
                 trailing: TextButton(
                   onPressed: () => settings.setEquipment([...Settings.defaultEquipment]),
                   child: Text(t('Palauta')),
@@ -1076,7 +1076,7 @@ class _SettingsSection extends StatelessWidget {
               SwitchListTile(
                 secondary: bigText(context) ? null : IconTile(Icons.lightbulb_outline, yellowText(context), size: 38),
                 title: RowTitle(t('Vinkit ja edistyminen')),
-                subtitle: Text(t('Edistyminen etusivulla ja kevennysviikon ehdotukset.'), style: sub),
+                subtitle: WordFit(t('Edistyminen etusivulla ja kevennysviikon ehdotukset.'), style: sub),
                 value: settings.tips,
                 onChanged: settings.setTips,
               ),
@@ -1099,7 +1099,7 @@ class _SettingsSection extends StatelessWidget {
               SwitchListTile(
                 secondary: bigText(context) ? null : IconTile(Icons.timer_outlined, blueText(context), size: 38),
                 title: RowTitle(t('Palautusajastin')),
-                subtitle: Text(
+                subtitle: WordFit(
                   t(
                     'Sarjan tallennus käynnistää palautuksen: raskaissa ja lähellä maksimia pidempi, kevennysviikolla lyhyempi. Ohjelman liikkeillä ohjelman tauko.',
                   ),
@@ -1162,7 +1162,7 @@ class _SettingsSection extends StatelessWidget {
                       ? null
                       : IconTile(Icons.notifications_outlined, redText(context), size: 38),
                   title: RowTitle(t('Ilmoitus käynnissä olevasta treenistä')),
-                  subtitle: Text(
+                  subtitle: WordFit(
                     t('Pudotusvalikossa näkyy esim. "Salitreeni käynnissä" ja kulunut aika, kunnes treeni on valmis.'),
                     style: sub,
                   ),
@@ -1178,7 +1178,7 @@ class _SettingsSection extends StatelessWidget {
                   key: const ValueKey('birthSexSettings'),
                   leading: IconTile(Icons.cake_outlined, yellowText(context), size: 38),
                   title: RowTitle(t('Syntymävuosi ja sukupuoli')),
-                  subtitle: Text(
+                  subtitle: WordFit(
                     settings.birthYear == null
                         ? t('Valinnainen: tarkempi maksimisyke ja kalorit')
                         : [
@@ -1196,7 +1196,7 @@ class _SettingsSection extends StatelessWidget {
                     ? null
                     : IconTile(Icons.monitor_weight_outlined, blueText(context), size: 38),
                 title: RowTitle(t('Kehonpainon seuranta')),
-                subtitle: Text(
+                subtitle: WordFit(
                   t('Aamupaino kysytään etusivulla kerran päivässä. Painon kehitys ja painoindeksi tilastoissa.'),
                   style: sub,
                 ),
@@ -1208,7 +1208,7 @@ class _SettingsSection extends StatelessWidget {
                 ListTile(
                   leading: IconTile(Icons.monitor_weight_outlined, blueText(context), size: 38),
                   title: RowTitle(t('Paino ja pituus')),
-                  subtitle: Text(
+                  subtitle: WordFit(
                     settings.body.isEmpty
                         ? t('Lisää punnitus ja pituus')
                         : [
@@ -1224,7 +1224,7 @@ class _SettingsSection extends StatelessWidget {
               SwitchListTile(
                 secondary: bigText(context) ? null : IconTile(Icons.watch_outlined, greenText(context), size: 38),
                 title: RowTitle(t('Sykemittari ja älykello')),
-                subtitle: Text(
+                subtitle: WordFit(
                   t('Kirjaa kellosta kesto, kalorit sekä keski- ja maksimisyke treeneihin ja liikuntaan.'),
                   style: sub,
                 ),
@@ -1239,7 +1239,7 @@ class _SettingsSection extends StatelessWidget {
                   key: const ValueKey('hrProfileSettings'),
                   leading: IconTile(Icons.favorite_border, redText(context), size: 38),
                   title: RowTitle(t('Sykealueet ja kalorit')),
-                  subtitle: Text(hrProfileSummary(), style: sub),
+                  subtitle: WordFit(hrProfileSummary(), style: sub),
                   trailing: const Icon(Icons.edit_outlined),
                   onTap: () => askHrProfile(context), // osio kuuntelee asetuksia: rivi päivittyy tallennuksesta
                 ),
@@ -1254,7 +1254,7 @@ class _SettingsSection extends StatelessWidget {
                     child: ListTile(
                       leading: IconTile(Icons.monitor_heart_outlined, redText(context), size: 38),
                       title: RowTitle(t('Sykevyö')),
-                      subtitle: Text(
+                      subtitle: WordFit(
                         hr.name ?? t('Polar H10, Verity Sense, Garmin HRM ym. Bluetoothilla: syke treenin aikana.'),
                         style: sub,
                       ),
@@ -1268,7 +1268,7 @@ class _SettingsSection extends StatelessWidget {
                 SwitchListTile(
                   secondary: bigText(context) ? null : IconTile(Icons.directions_walk, blueText(context), size: 38),
                   title: RowTitle(t('Päivän askeleet')),
-                  subtitle: Text(
+                  subtitle: WordFit(
                     t(
                       'Askeleet päivittäin Health Connectista (esim. puhelin ja Oura) ilman päällekkäisyyksiä: etusivulla '
                       'ja tilastoissa. Vain luku; treeneihin ei kosketa.',
@@ -1290,7 +1290,7 @@ class _SettingsSection extends StatelessWidget {
                 SwitchListTile(
                   secondary: bigText(context) ? null : IconTile(Icons.sync, greenText(context), size: 38),
                   title: RowTitle(t('Lisää tehty liikunta Health Connectista')),
-                  subtitle: Text(
+                  subtitle: WordFit(
                     t(
                       'Etusivulle painike, josta kellon tai muun sovelluksen Health Connectiin tallentama liikunta '
                       'lisätään Gievraan: laji, aika, matka, syke, kalorit ja askeleet.',
@@ -1362,7 +1362,7 @@ Widget _h(String t) => Semantics(
   container: true,
   child: Padding(
     padding: const EdgeInsets.only(top: 16, bottom: 6),
-    child: Text(t, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+    child: WordFit(t, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
   ),
 );
 
@@ -1401,7 +1401,7 @@ Future<void> showAbout(BuildContext context) async {
       icon: const AppLogo(size: 56),
       title: Column(
         children: [
-          const Text(AppInfo.fullName, textAlign: TextAlign.center),
+          const WordFit(AppInfo.fullName, textAlign: TextAlign.center),
           // Iskulause käännettynä (tarkistus 17.11.: oli suomeksi kaikilla kielillä).
           Text(
             t('Sinun treenisi, sinun tiedostosi.'),
@@ -1416,7 +1416,7 @@ Future<void> showAbout(BuildContext context) async {
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          WordFit(
             t('Maksuton ja avoin treenipäiväkirja salille ja kuntoiluun.'),
             style: TextStyle(fontStyle: FontStyle.italic),
           ),
@@ -1433,7 +1433,7 @@ Future<void> showAbout(BuildContext context) async {
             ],
           ),
           _h(t('Treenit ovat sinun')),
-          Text(
+          WordFit(
             t(
               'Jokainen treeni tallentuu tavallisena Markdown-tiedostona (.md) valitsemaasi kansioon, '
               'yksi tiedosto treeniä kohden. Tiedostot aukeavat millä tahansa tekstieditorilla tai '
@@ -1825,7 +1825,7 @@ Future<void> showPauseDialog(BuildContext context, {Pause? edit}) async {
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, set) => AlertDialog(
-        title: Text(edit == null ? t('Tauko treenaamisesta') : t('Muokkaa taukoa')),
+        title: WordFit(edit == null ? t('Tauko treenaamisesta') : t('Muokkaa taukoa')),
         // Suurella tekstillä matalalla näytöllä sisältö vierii (ei ylivuotoa alareunassa).
         content: SingleChildScrollView(
           child: Column(
@@ -2221,13 +2221,14 @@ class _NotificationsBlockedTileState extends State<NotificationsBlockedTile> wit
     return ListTile(
       key: const ValueKey('notificationsBlocked'),
       leading: IconTile(Icons.notifications_off_outlined, cs.error, size: 38),
-      title: Text(t('Ilmoitukset estetty')),
-      subtitle: Text(
+      title: WordFit(t('Ilmoitukset estetty')),
+      subtitle: WordFit(
         t(
           'Palautusajastimen ja käynnissä olevan treenin ilmoitukset eivät näy. Salli ilmoitukset sovelluksen asetuksista.',
         ),
       ),
-      trailing: TextButton(onPressed: _fix, child: Text(t('Avaa asetukset'))),
+      // Koko rivi on painike; pitkä painiketeksti vei rivin lopussa puolet leveydestä ja teksti rivittyi kapeaksi.
+      trailing: const Icon(Icons.chevron_right),
       onTap: _fix,
     );
   }

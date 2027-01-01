@@ -347,6 +347,9 @@ class WeeklyLoadCard extends StatelessWidget {
   /// Alarivin toteutunut: tällä viikolla tekemätön on 0 (ei puuttuva), kun toteutunut näytetään.
   double? _doneOf(String key) => done == null ? null : (done![key] ?? 0);
 
+  /// Alarivi näkyy, kun osalle on suunniteltu tai tehty sarjoja: "0 / 0" ei kerro mitään (käyttäjä 1.1.2027).
+  bool _has(String key, double planned) => planned > 0 || (_doneOf(key) ?? 0) > 0;
+
   /// Alarivin ohut palkki.
   Widget _thinBar(BuildContext context, double f, Color color) => ClipRRect(
     borderRadius: BorderRadius.circular(4),
@@ -559,7 +562,7 @@ class WeeklyLoadCard extends StatelessWidget {
                       children: [
                         // Täysi palkki = suosituksen yläraja (molemmissa sama mittakaava).
                         bar(m.hi <= 0 ? 0 : m.sets / m.hi, levelColor(m), done == null ? 10 : 8),
-                        if (done != null) ...[
+                        if (done != null && _has(m.muscle, m.sets)) ...[
                           const SizedBox(height: 3),
                           bar(m.hi <= 0 ? 0 : (done![m.muscle] ?? 0) / m.hi, blueText(context), 8),
                         ],
@@ -583,7 +586,7 @@ class WeeklyLoadCard extends StatelessWidget {
                             style: TextStyle(fontSize: done == null ? 13 : 12, fontWeight: FontWeight.w600),
                           ),
                         ),
-                        if (done != null)
+                        if (done != null && _has(m.muscle, m.sets))
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.centerEnd,
@@ -602,11 +605,11 @@ class WeeklyLoadCard extends StatelessWidget {
             ),
             // Olkapään ja selän osat pieninä alariveinä (käyttäjä 16.11.): vain sarjamäärä, sama mittakaava kuin pääpalkissa.
             for (final x in subMuscles[m.muscle] ?? const <String>[])
-              _subRow(context, t(x), sub[x] ?? 0, _doneOf(x), m.hi, small),
+              if (_has(x, sub[x] ?? 0)) _subRow(context, t(x), sub[x] ?? 0, _doneOf(x), m.hi, small),
             // Tietorivit ryhmän lopussa: kyynärvarret käsivarsiin, lähentäjät jalkoihin (ei suositusta).
-            if (m.muscle == 'ojentaja')
+            if (m.muscle == 'ojentaja' && _has('kyynärvarret', sub['kyynärvarret'] ?? 0))
               _subRow(context, t('kyynärvarret'), sub['kyynärvarret'] ?? 0, _doneOf('kyynärvarret'), m.hi, small),
-            if (m.muscle == 'pohje')
+            if (m.muscle == 'pohje' && _has('lähentäjät', sub['lähentäjät'] ?? 0))
               _subRow(
                 context,
                 t('lähentäjät'),
@@ -617,18 +620,20 @@ class WeeklyLoadCard extends StatelessWidget {
               ),
           ],
           // Keskivartalo omana rivinään: tieto, ei suositusrajaa eikä varoitusta.
-          Divider(height: 18, color: cs.outlineVariant),
-          _coreRow(context, core, _doneOf('vatsa'), small),
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(
-              t(
-                'Keskivartalo: suorat liikkeet (esim. Pallof press, lankku, jalannosto roikkuen). Kyykky ja maastaveto '
-                'kuormittavat sitä myös, mutta niitä ei lasketa. Ei suositusrajaa.',
+          if (_has('vatsa', core)) ...[
+            Divider(height: 18, color: cs.outlineVariant),
+            _coreRow(context, core, _doneOf('vatsa'), small),
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                t(
+                  'Keskivartalo: suorat liikkeet (esim. Pallof press, lankku, jalannosto roikkuen). Kyykky ja maastaveto '
+                  'kuormittavat sitä myös, mutta niitä ei lasketa. Ei suositusrajaa.',
+                ),
+                style: small,
               ),
-              style: small,
             ),
-          ),
+          ],
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
@@ -843,8 +848,8 @@ class _ItemSheetState extends State<_ItemSheet> {
             if (m == Measure.reps) ...[
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(t('Paino prosentteina maksimista')),
-                subtitle: Text(
+                title: WordFit(t('Paino prosentteina maksimista')),
+                subtitle: WordFit(
                   t('Sovellus laskee painon arvioidusta maksimista (e1RM).'),
                   style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                 ),

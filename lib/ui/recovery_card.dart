@@ -10,6 +10,7 @@ import '../session_compare.dart' show fmtDuration;
 import '../sleep.dart';
 import '../theme.dart';
 import 'landscape.dart';
+import 'widgets.dart' show BarTitle;
 import 'home_extras_ui.dart' show NightHrData, NightMetricsCard, hrvHint, nightHrNights;
 import 'sleep_stages_ui.dart';
 import 'tile_trend.dart';
@@ -136,7 +137,7 @@ class RecoveryTilesSettings extends StatelessWidget {
   static Future<void> open(BuildContext context) => Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => Scaffold(
-        appBar: LandscapeBar(title: Text(t('Palautumisen ruudut'))),
+        appBar: LandscapeBar(title: BarTitle(Text(t('Palautumisen ruudut')))),
         body: const RecoveryTilesSettings(),
       ),
     ),

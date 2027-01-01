@@ -148,28 +148,71 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('Liikunnan sivu: palautus on jo tallennettu, joten poistuttaessa ei luvata hylätä sitä', (tester) async {
+  /// Takaisin muokkauksesta: kysytään, ja [answer] on painike.
+  Future<void> leave(WidgetTester tester, String answer) async {
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.text('Tallennetaanko muutokset?'), findsOneWidget);
+    await tester.tap(find.text(answer).last);
+    await settle(tester);
+  }
+
+  // Käyttäjä 1.1.2027: muokkauksessa palautus ja kellon tiedot odottavat Tallenna-painiketta. Ennen ne tallentuivat heti
+  // ja veivät mukanaan muutkin keskeneräiset muutokset.
+  for (final (answer, hr) in [('Hylkää', 118), ('Tallenna', 140)]) {
+    testWidgets('Liikunnan sivu: palautus odottaa tallennusta ($answer)', (tester) async {
+      await openRun(tester);
+      await tester.tap(row);
+      await settle(tester);
+      expect(find.text('Kumoa'), findsOneWidget);
+      expect(row, findsNothing, reason: 'palautettu näkyy muokkauksessa');
+      expect((stored()!.hrAvg, stored()!.belt?.hrAvg), (118, 140), reason: 'tiedostossa vielä ennallaan');
+      await leave(tester, answer);
+      await until(tester, () => stored()!.hrAvg == hr);
+      expect(stored()!.hrAvg, hr);
+      expect(stored()!.hrSource, answer == 'Tallenna' ? 'sykevyö' : 'käsin');
+      expect(stored()!.belt?.hrAvg, answer == 'Tallenna' ? null : 140);
+      expect(find.text('avaa'), findsOneWidget);
+      expect(find.text('Kumoa'), findsNothing, reason: 'suljettua ei enää kumota');
+    });
+  }
+
+  testWidgets('Liikunnan sivu: palautus ja Kumoa: ei muutoksia, joten poistuttaessa ei kysytä', (tester) async {
     await openRun(tester);
     await tester.tap(row);
-    await until(tester, () => stored()!.hrAvg == 140 && find.text('Kumoa').evaluate().isNotEmpty);
-    expect(stored()!.hrAvg, 140);
+    await settle(tester);
+    await tester.tap(find.text('Kumoa'));
+    await settle(tester);
+    expect(row, findsOneWidget);
     await tester.binding.handlePopRoute();
     await settle(tester);
     expect(find.text('Tallennetaanko muutokset?'), findsNothing);
     expect(find.text('avaa'), findsOneWidget);
+    expect((stored()!.hrAvg, stored()!.belt?.hrAvg), (118, 140));
   });
 
-  testWidgets('Liikunnan sivu: käsin muutettu syke on jo tallennettu, joten poistuttaessa ei kysytä', (tester) async {
+  for (final (answer, hr) in [('Hylkää', 118), ('Tallenna', 101)]) {
+    testWidgets('Liikunnan sivu: käsin muutettu syke odottaa tallennusta ($answer)', (tester) async {
+      await openRun(tester);
+      await tester.tap(find.text('keskisyke').first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '101');
+      await tester.tap(find.text('OK'));
+      await settle(tester);
+      expect(stored()!.hrAvg, 118, reason: 'tiedostossa vielä ennallaan');
+      await leave(tester, answer);
+      await until(tester, () => stored()!.hrAvg == hr);
+      expect(stored()!.hrAvg, hr);
+    });
+  }
+
+  testWidgets('Liikunnan sivu: palautuksen hylkäys hylkää muutkin muutokset (muistiinpano)', (tester) async {
     await openRun(tester);
-    await tester.tap(find.text('keskisyke').first);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, '101');
-    await tester.tap(find.text('OK'));
-    await until(tester, () => stored()?.hrAvg == 101);
-    expect(stored()!.hrAvg, 101);
-    await tester.binding.handlePopRoute();
+    await tester.enterText(find.byType(TextField).last, 'keskeneräinen');
+    await tester.tap(row);
     await settle(tester);
-    expect(find.text('Tallennetaanko muutokset?'), findsNothing);
-    expect(find.text('avaa'), findsOneWidget);
+    await leave(tester, 'Hylkää');
+    expect(stored()!.notes, isNot(contains('keskeneräinen')));
+    expect(stored()!.hrAvg, 118);
   });
 }
