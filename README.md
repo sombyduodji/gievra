@@ -25,6 +25,8 @@
 <p align="center">
   <img src="docs/screenshots/koti.png" width="200" alt="Etusivu">
   <img src="docs/screenshots/sarja.png" width="200" alt="Sarjan kirjaus">
+  <img src="docs/screenshots/supersarja.png" width="200" alt="Supersarja yhdellä sivulla">
+  <img src="docs/screenshots/levylaskuri.png" width="200" alt="Levylaskuri">
   <img src="docs/screenshots/ohjelma.png" width="200" alt="Treeniohjelma ja viikon kuorma">
   <img src="docs/screenshots/tilastot.png" width="200" alt="Tilastot: kehitys">
   <img src="docs/screenshots/kalorit.png" width="200" alt="Liikunnan yhteenveto ja kalorirengas">
