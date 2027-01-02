@@ -135,7 +135,13 @@ void main() {
       await io(tester);
       await tester.pump(const Duration(milliseconds: 300));
     }
-    final d = await tester.runAsync(ActivityDraft.load);
+    // Luonnos voi olla juuri kirjoitettavana: luetaan uudelleen (kuormitettu kone, yötesti 2.1.2027).
+    var d = await tester.runAsync(ActivityDraft.load);
+    for (var i = 0; i < 100 && d == null; i++) {
+      await io(tester);
+      await tester.pump(const Duration(milliseconds: 50));
+      d = await tester.runAsync<(Workout, Map<String, Object?>)?>(ActivityDraft.load);
+    }
     expect(d?.$1.activity, 'Koripallo', reason: 'käynnissä olevan luonnos säilyi');
     expect(Ongoing.activity?.sport, 'Koripallo');
     expect(find.byKey(const ValueKey('runningBar')), findsOneWidget);

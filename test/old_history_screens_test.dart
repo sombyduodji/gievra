@@ -16,6 +16,18 @@ import 'package:treenipaivakirja/ui/workout.dart';
 // historian näkymissä (etusivu, tilastot, juoksun kehitys, salitreeni, liikunta, tallennettu treeni).
 // Tiedostot ovat kunkin version omalla koodilla kirjoitettuja (keksityt arvot):
 // test/fixtures/old_imports/<versio> ja varmuuskopiot test/fixtures/old_backups/<versio>.zip.
+/// Näkymän taustatallennus voi vielä kirjoittaa kansioon kesken poiston (yötesti 2.1.2027: "Directory not empty").
+Future<void> removeDir(Directory dir) async {
+  for (var i = 0; ; i++) {
+    try {
+      return dir.deleteSync(recursive: true);
+    } on FileSystemException {
+      if (i == 20) rethrow;
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+}
+
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   tearDown(() {
@@ -58,7 +70,7 @@ void main() {
     testWidgets('$v: kansio luetaan ja jokainen treeni aukeaa historiassa', (tester) async {
       final src = Directory('test/fixtures/old_imports/$v');
       final dir = Directory.systemTemp.createTempSync('gievra-hist');
-      addTearDown(() => dir.deleteSync(recursive: true));
+      addTearDown(() => removeDir(dir));
       final mds = <String, String>{};
       for (final f in src.listSync(recursive: true).whereType<File>()) {
         final rel = f.path.substring(src.path.length + 1);
@@ -82,7 +94,7 @@ void main() {
   for (final v in ['v0.1.2', 'v0.2.6', 'v0.4.2']) {
     testWidgets('$v-varmuuskopio uuteen puhelimeen: jokainen treeni aukeaa historiassa', (tester) async {
       final dir = Directory.systemTemp.createTempSync('gievra-hist');
-      addTearDown(() => dir.deleteSync(recursive: true));
+      addTearDown(() => removeDir(dir));
       settings.folder = dir.path;
       store.workouts = [];
       final r = readZip(File('test/fixtures/old_backups/$v.zip').readAsBytesSync());

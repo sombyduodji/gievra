@@ -65,6 +65,22 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('uusi'), findsNWidgets(2));
+    // Suuri teksti: laatikko loppuu sisällön alle (2.1.2027: puolet laatikosta oli tyhjää). Pienennetyn luvun verran saa
+    // jäädä väliä.
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    await tester.pumpAndSettle();
+    final gaps = [
+      for (final k in ['recordHeavy_Takakyykky', 'recordNow_Takakyykky'])
+        tester.getBottomLeft(find.byKey(ValueKey(k))).dy -
+            tester
+                .widgetList<Text>(find.descendant(of: find.byKey(ValueKey(k)), matching: find.byType(Text)))
+                .map((w) => tester.getBottomLeft(find.byWidget(w)).dy)
+                .reduce((a, b) => a > b ? a : b),
+    ];
+    expect(gaps.reduce((a, b) => a < b ? a : b), lessThan(45), reason: '$gaps');
+    tester.platformDispatcher.clearTextScaleFactorTestValue();
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('record_Takakyykky')));
     await tester.pumpAndSettle();
     expect(find.text('Paras sarja joka kerralta'), findsOneWidget);

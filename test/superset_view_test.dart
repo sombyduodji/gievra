@@ -358,6 +358,53 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  for (final (lang, scale, width) in [('fi', 1.0, 360.0), ('fi', 2.0, 320.0), ('en', 2.0, 320.0), ('se', 2.0, 320.0)]) {
+    testWidgets('Sarjan korjaus: Poista, Peruuta ja Tallenna mahtuvat ($lang, teksti $scale, $width dp)', (
+      tester,
+    ) async {
+      debugSetCatalog(lang, lang == 'fi' ? const {} : parsePo(File('assets/l10n/$lang.po').readAsStringSync()));
+      addTearDown(() => debugSetCatalog('fi', const {}));
+      tester.view.physicalSize = Size(width, 700);
+      tester.view.devicePixelRatio = 1;
+      tester.view.padding = const FakeViewPadding(top: 40);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(Brightness.light),
+          builder: (c, child) => MediaQuery(
+            data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+            child: child!,
+          ),
+          home: Builder(
+            builder: (c) => Scaffold(
+              body: TextButton(
+                onPressed: () => editSavedSet(c, ExerciseEntry(a, [SetEntry(40, 6)]), 0, DateTime(2026, 11, 12), 1),
+                child: const Text('avaa'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('avaa'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(tester.getRect(find.byType(BottomSheet)).top, greaterThanOrEqualTo(40), reason: 'ei tilarivin alle');
+      await tester.ensureVisible(find.text(t('Tallenna')).last);
+      await tester.pumpAndSettle();
+      final row = [
+        for (final s in ['Poista', 'Peruuta', 'Tallenna']) tester.getRect(find.text(t(s)).last),
+      ];
+      for (final r in row) {
+        expect(r.width, greaterThan(20));
+        expect(r.left >= 18 && r.right <= width - 18, isTrue, reason: '$r');
+      }
+      if (scale == 1) {
+        expect(row[0].center.dy, moreOrLessEquals(row[2].center.dy, epsilon: 2), reason: 'samalla rivillä');
+        expect(row[2].right, greaterThan(width - 50), reason: 'Tallenna oikeassa reunassa');
+      }
+    });
+  }
+
   // Satunnaisia nopeita napautuksia, vierityksiä ja paluita: ei poikkeuksia, ylivuotoja eikä hukattuja sarjoja.
   for (final (lang, scale, size, seed) in [
     ('fi', 1.0, const Size(390, 844), 1),

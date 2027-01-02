@@ -52,4 +52,27 @@ void main() {
     File('${tmp.path}/liikunta-luonnos.json').writeAsStringSync('{ei jsonia');
     expect(await ActivityDraft.load(), isNull);
   });
+
+  test('Kesken jäänyt kirjoitus: edellinen luonnos palautuu, ja poisto siivoaa jäänteet', () async {
+    await ActivityDraft.clear();
+    await ActivityDraft.save(Workout(date: DateTime(2026, 11, 8), activity: 'Juoksu', title: 'Juoksu')..seconds = 600);
+    for (var i = 0; i < 4; i++) {
+      File('${tmp.path}/liikunta-luonnos.json.tmp$i').writeAsStringSync('{"saved": "2026-');
+    }
+    expect((await ActivityDraft.load())!.$1.seconds, 600);
+    await ActivityDraft.clear();
+    expect(tmp.listSync(), isEmpty);
+  });
+
+  test('Päällekkäiset tallennukset ja poisto: uusin jää, poistettu ei palaa', () async {
+    Workout run(int s) => Workout(date: DateTime(2026, 11, 8), activity: 'Juoksu', title: 'Juoksu')..seconds = s;
+    for (var round = 0; round < 20; round++) {
+      await Future.wait([for (var i = 1; i <= 6; i++) ActivityDraft.save(run(round * 10 + i))]);
+      expect((await ActivityDraft.load())!.$1.seconds, round * 10 + 6);
+      final late = [for (var i = 1; i <= 3; i++) ActivityDraft.save(run(5000 + round * 10 + i))];
+      await ActivityDraft.clear();
+      await Future.wait(late);
+      expect(tmp.listSync(), isEmpty, reason: 'kierros $round');
+    }
+  });
 }

@@ -275,8 +275,14 @@ Future<TimeOfDay?> pickTime(BuildContext context, TimeOfDay initial, {required S
   helpText: title,
   cancelText: t('Peruuta'),
   confirmText: 'OK',
-  builder: (context, child) =>
-      MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
+  // Suurin teksti: kellotaulun 24 numeroa menivät päällekkäin (2.1.2027), joten ikkunan teksti suurenee enintään 1,3.
+  builder: (context, child) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(
+      alwaysUse24HourFormat: true,
+      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
+    ),
+    child: child!,
+  ),
 );
 
 /// Kellonaika tekstinä: englanniksi 18:45, suomeksi ja saameksi 18.45.

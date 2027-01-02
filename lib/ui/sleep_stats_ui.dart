@@ -428,7 +428,12 @@ class _Stat extends StatelessWidget {
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
-                    child: Text(value, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+                    child: Text(
+                      value,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+                    ),
                   ),
                   if (note != null) ...[
                     const SizedBox(height: 2),

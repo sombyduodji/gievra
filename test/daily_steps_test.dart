@@ -314,6 +314,24 @@ void main() {
       expect(dailySteps.days, {...saved, today: 900, ago(1): 9100, ago(2): 7000});
     });
 
+    test('Puhelin vaihdettu kesken päivän: palautettu suurempi luku pysyy, kunnes synkronointi ohittaa sen', () async {
+      dailySteps.days.clear();
+      await dailySteps.mergeFrom(stepsToMarkdown(saved, {ago(1): const ['Oura']}));
+      dailySteps.debugSource = source({today: 500, ago(1): 700});
+      for (var i = 0; i < 2; i++) {
+        await dailySteps.refresh();
+        expect(dailySteps.days, saved, reason: 'haku ${i + 1}');
+      }
+      expect(dailySteps.apps[ago(1)], ['Oura']);
+      // Sormus synkronoi koko päivän: suurempi luku korvaa, ja sen jälkeen korjaus alaspäin toimii taas.
+      dailySteps.debugSource = source({today: 8200, ago(1): 9100});
+      await dailySteps.refresh();
+      expect(dailySteps.days, {...saved, today: 8200, ago(1): 9100});
+      dailySteps.debugSource = source({today: 8100, ago(1): 9000});
+      await dailySteps.refresh();
+      expect(dailySteps.days, {...saved, today: 8100, ago(1): 9000});
+    });
+
     test('Poistettu Health Connectista: päivä poistuu yhä', () async {
       // Aiemmalta päivältä on tietoja, joten nolla tarkoittaa poistoa.
       dailySteps.debugSource = source({...saved}..remove(ago(2)));

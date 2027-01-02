@@ -421,7 +421,13 @@ class _LiftCard extends StatelessWidget {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
-                    child: Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                    // Yksi rivi: muuten IntrinsicHeight mittaa rivittyvän luvun ja laatikon alle jää iso tyhjä tila.
+                    child: Text(
+                      value,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                    ),
                   ),
                 ),
                 if (isNew) badge(),

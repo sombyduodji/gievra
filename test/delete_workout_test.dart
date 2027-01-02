@@ -134,7 +134,7 @@ void main() {
     // Ennen kysymys nimesi aina päivän ensimmäisen tiedoston (vvvv-kk-pp.md).
     expect(find.text('Tiedosto ${isoDate(d)}-2.md poistetaan.'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, 'Poista'));
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 10 || (i < 1000 && f2.existsSync()); i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 50));
     }

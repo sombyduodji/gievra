@@ -297,6 +297,44 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('Sarjan korjaus: levyt liikkeen omalla tangolla, ja tangon vaihto näkyy heti (yötesti 2.1.2027)', (
+    tester,
+  ) async {
+    await tall(tester);
+    addTearDown(() => settings.setExerciseBar('Takakyykky', null));
+    settings.setExerciseBar('Takakyykky', 10);
+    await logger(tester, 'Takakyykky', sets: [SetEntry(60, 5)]);
+    expect(find.text('Levyt / puoli: 25'), findsOneWidget);
+    await tester.tap(find.text('Sarja 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Levyt / puoli: 25'), findsNWidgets(2), reason: 'kirjaus ja korjaus samalla tangolla');
+    await tester.tap(find.byType(PlateLine).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('exerciseBar_20')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Valmis').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Levyt / puoli: 20'), findsNWidgets(2));
+  });
+
+  testWidgets('Levyrivi ja laskuri: tankoa kevyempi, liian pieni lisä ja mahdoton paino tiedostosta', (tester) async {
+    await tall(tester);
+    Future<void> at(double kg) async {
+      await tester.pumpWidget(const SizedBox());
+      await logger(tester, 'Takakyykky', sets: [SetEntry(kg, 5)]);
+    }
+
+    await at(10);
+    await tester.tap(find.byType(PlateLine));
+    await tester.pumpAndSettle();
+    expect(find.text('Kevyempi kuin tanko (20 kg)'), findsNWidgets(2), reason: 'rivi ja laskuri sanovat saman');
+    await at(21);
+    expect(find.text('Levyt / puoli: 0 · ei tarkalleen'), findsOneWidget);
+    await at(99999999);
+    expect(find.textContaining('Levyt / puoli'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Levyrivi vain tankoliikkeissä', (tester) async {
     await tall(tester);
     await logger(tester, 'Hauiskääntö', sets: [SetEntry(12, 10)]);

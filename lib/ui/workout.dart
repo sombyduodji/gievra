@@ -1369,9 +1369,8 @@ class _SavedScreenState extends State<SavedScreen> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
+                child: WordFit(
                   t('Giitu! {0} tehty', [name]),
-                  maxLines: 2,
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -1431,28 +1430,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   for (final e in shown)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              '${e.sets.any((x) => x.pr) ? '🏆 ' : ''}${exerciseLabel(e.name)}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            e.workSets.length == 1 ? t('1 sarja') : t('{0} sarjaa', [e.workSets.length]),
-                            style: sub,
-                          ),
-                          const SizedBox(width: 6),
-                          _SetPill(
-                            exercise: e.name,
-                            set: e.workSets.reduce((a, b) => b.kg > a.kg || (b.kg == a.kg && b.reps > a.reps) ? b : a),
-                          ),
-                        ],
-                      ),
+                      child: _DoneMove(e, style: sub),
                     ),
                   if (moves.length > 3)
                     TextButton(
@@ -1641,7 +1619,7 @@ class _SavedScreenState extends State<SavedScreen> {
                       style: TextStyle(fontSize: size, fontWeight: FontWeight.w700),
                     ),
                   ),
-                  Text(l, style: sub),
+                  WordFit(l, style: sub, textAlign: TextAlign.center),
                 ],
               ),
             ),
@@ -1774,7 +1752,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    WordFit(
                       widget.history
                           ? (workout.activity != null ? sportName(workout.activity!) : trName(workout.title))
                           : t('Giitu! {0} tehty', [
@@ -1782,7 +1760,7 @@ class _SavedScreenState extends State<SavedScreen> {
                             ]),
                       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                     ),
-                    Text(when, style: sub),
+                    WordFit(when, style: sub),
                   ],
                 ),
               ),
@@ -1875,7 +1853,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
-                            child: Text(
+                            child: WordFit(
                               exerciseLabel(e.name),
                               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                             ),
@@ -2345,6 +2323,44 @@ class _DashedBorder extends CustomPainter {
 
   @override
   bool shouldRepaint(_DashedBorder old) => old.color != color;
+}
+
+/// Yhteenvedon liikerivi: nimi, sarjojen määrä ja paras sarja. Suurella tekstillä nimi omalla rivillään (muuten siitä jäi
+/// vain "…", 2.1.2027 OnePlus tekstikoolla 2,0).
+class _DoneMove extends StatelessWidget {
+  final ExerciseEntry e;
+  final TextStyle style;
+  const _DoneMove(this.e, {required this.style});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = '${e.sets.any((x) => x.pr) ? '🏆 ' : ''}${exerciseLabel(e.name)}';
+    const nameStyle = TextStyle(fontSize: 14, fontWeight: FontWeight.w600);
+    final sets = Text(setsLabel(e.workSets.length), style: style);
+    final best = _SetPill(
+      exercise: e.name,
+      set: e.workSets.reduce((a, b) => b.kg > a.kg || (b.kg == a.kg && b.reps > a.reps) ? b : a),
+    );
+    if (textScale(context) > 1.5) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          WordFit(label, style: nameStyle),
+          const SizedBox(height: 2),
+          Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [sets, best]),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: nameStyle)),
+        const SizedBox(width: 6),
+        sets,
+        const SizedBox(width: 6),
+        best,
+      ],
+    );
+  }
 }
 
 /// Sarja pillinä tallennetun salitreenin yhteenvedossa: paino × toistot (yksikkö liikkeen otsikossa), lämmittely

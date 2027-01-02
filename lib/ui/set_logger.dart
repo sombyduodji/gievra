@@ -552,7 +552,9 @@ class _SetLoggerScreenState extends State<SetLoggerScreen> {
         // hieman. Pitkät yksikkösanat ("ovddas ruovttoluotta") rivittyvät edelleen sanojen välistä.
         child: extra == null && !bound.contains(' ')
             ? FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: rich)
-            : rich,
+            // Tavoite ja vara ("2 × 6–10 varaa 2–3"): rivittyy osien välistä, mutta luku ei katkea ("6–1⏎0", 2.1.2027
+            // OnePlus tekstikoolla 2,0).
+            : LongestWordFit(child: rich),
       );
     }
 
@@ -1423,6 +1425,7 @@ Future<bool> editSavedSet(BuildContext context, ExerciseEntry e, int i, DateTime
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
+    useSafeArea: true, // suuri teksti: ikkuna ei mene tilarivin alle (yötesti 2.1.2027)
     // Sama numerointi kuin listassa: lämmittelysarjat eivät kasvata numeroa (17.11.: lista Sarja 1, ikkuna Sarja 3).
     builder: (_) => _EditSetSheet(
       name: e.name,
@@ -1508,7 +1511,8 @@ class _EditSetSheetState extends State<_EditSetSheet> {
                 style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
-          if (isBarbell(widget.name) && _kg > 0) PlateLine(kg: _kg, onPick: (v) => setState(() => _kg = v)),
+          if (isBarbell(widget.name) && _kg > 0)
+            PlateLine(kg: _kg, exercise: widget.name, onPick: (v) => setState(() => _kg = v)),
           SectionLabel(t(_m.label)[0].toUpperCase() + t(_m.label).substring(1)),
           ValueStepper(
             label: t(_m.label)[0].toUpperCase() + t(_m.label).substring(1),
@@ -1550,33 +1554,34 @@ class _EditSetSheetState extends State<_EditSetSheet> {
             ),
           ],
           const SizedBox(height: 18),
-          Row(
+          // Kapea näyttö tai suuri teksti: napit omille riveilleen. Ennen Poista kutistui näkymättömiin ja rivi vuoti yli
+          // (saame, teksti 2,0, yötesti 2.1.2027).
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 4,
             children: [
-              // Kapea näyttö (360 dp) tai suuri teksti: Poista kapenee, ettei rivi vuoda yli (yötesti 16.11.).
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8)),
-                    onPressed: () => Navigator.pop(context, const _EditResult(0, 0, null, delete: true)),
-                    icon: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
-                    label: Text(
-                      t('Poista'),
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
-                    ),
-                  ),
-                ),
-              ),
-              TextButton(
+              TextButton.icon(
                 style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8)),
-                onPressed: () => Navigator.pop(context),
-                child: Text(t('Peruuta')),
+                onPressed: () => Navigator.pop(context, const _EditResult(0, 0, null, delete: true)),
+                icon: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
+                label: Text(t('Poista'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
               ),
-              const SizedBox(width: 4),
-              FilledButton(
-                onPressed: () => Navigator.pop(context, _EditResult(_kg, _reps, _rir, kind: _kind, warmup: _warmup)),
-                child: Text(t('Tallenna')),
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
+                children: [
+                  TextButton(
+                    style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8)),
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(t('Peruuta')),
+                  ),
+                  FilledButton(
+                    onPressed: () =>
+                        Navigator.pop(context, _EditResult(_kg, _reps, _rir, kind: _kind, warmup: _warmup)),
+                    child: Text(t('Tallenna')),
+                  ),
+                ],
               ),
             ],
           ),

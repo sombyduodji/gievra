@@ -32,8 +32,14 @@ class PlateLine extends StatelessWidget {
   final String? exercise;
   const PlateLine({super.key, required this.kg, this.onPick, this.hex = false, this.exercise});
 
+  // Tangon tai levyjen vaihto levylaskurissa päivittää rivin heti (muokkausikkunassa vanha luku jäi näkyviin, 2.1.2027).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: settings, builder: (context, _) => _build(context));
+
+  Widget _build(BuildContext context) {
+    // Yli kirjauksen ylärajan vain virheellisestä tiedostosta: levyjen laskenta voisi viedä koko muistin.
+    if (kg > 1000) return const SizedBox.shrink();
     final cs = Theme.of(context).colorScheme;
     final barKg = barFor(exercise, hex: hex) ?? settings.barKg;
     final (ps, rest) = platesPerSide(kg, barKg, settings.plates);
@@ -43,7 +49,8 @@ class PlateLine extends StatelessWidget {
     } else if (ps.isEmpty && rest == 0) {
       text = t('Pelkkä tanko');
     } else {
-      text = t('Levyt / puoli: {0}', [platesText(ps)]) + (rest > 0 ? ' · ${t('ei tarkalleen')}' : '');
+      final side = platesText(ps.isEmpty ? const [0] : ps);
+      text = t('Levyt / puoli: {0}', [side]) + (rest > 0 ? ' · ${t('ei tarkalleen')}' : '');
     }
     return Center(
       child: TextButton.icon(
@@ -245,7 +252,9 @@ class _Result extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  kg <= bar
+                  kg < bar
+                      ? t('Kevyempi kuin tanko ({0} kg)', [fmtNum(bar)])
+                      : kg == bar
                       ? t('Pelkkä tanko')
                       : t('Levyt / puoli: {0}', [
                           platesText(ps.isEmpty ? const [0] : ps),

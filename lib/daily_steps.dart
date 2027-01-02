@@ -34,6 +34,9 @@ const stepsHistoryDays = 731;
 const stepsRuleDays = 60;
 const _ruleKey = 'stepsRule';
 
+/// Varmuuskopiosta palautetut päivät (ISO-päivä=luku), jotka Health Connect ei ole vielä ohittanut, ks. [DailySteps.refresh].
+const _restoredKey = 'stepsRestored';
+
 /// Päivä, joka voi vielä muuttua (tänään ja eilen: Ouran yösynkronointi).
 bool stepsMayChange(DateTime day, {DateTime? now}) =>
     !dateOnly(day).isBefore(addDays(dateOnly(now ?? DateTime.now()), -1));
@@ -295,6 +298,10 @@ class DailySteps extends ChangeNotifier {
       for (final e in got.entries) {
         if (e.value.$1 > 0 && (firstData == null || e.key.isBefore(firstData))) firstData = e.key;
       }
+      // Varmuuskopiosta palautettu päivä: uusi puhelin tuntee päivästä ehkä vain loppuosan (puhelin vaihdettu kesken
+      // päivän), joten pienempi luku ei korvaa palautettua. Kellon tai sormuksen synkronoima suurempi luku korvaa.
+      final restored = {for (final x in sp.getStringList(_restoredKey) ?? const <String>[]) x};
+      final wasRestored = restored.length;
       var changed = false;
       for (var d = start; !d.isAfter(end); d = addDays(d, 1)) {
         var r = got[d];
@@ -333,6 +340,16 @@ class DailySteps extends ChangeNotifier {
           added.remove(d);
           continue;
         }
+        final saved = days[d];
+        if (saved != null && restored.contains('${isoDate(d)}=$saved')) {
+          if (n < saved) {
+            hcTotal.remove(d);
+            added.remove(d);
+            skipped.remove(d);
+            continue;
+          }
+          restored.remove('${isoDate(d)}=$saved');
+        }
         if (days[d] != n || !listEquals(apps[d], r!.$2)) {
           days[d] = n;
           if (r!.$2.isEmpty) {
@@ -345,6 +362,7 @@ class DailySteps extends ChangeNotifier {
       }
       lastRefresh = DateTime.now();
       if (changed) await files.write(stepsFileName, stepsToMarkdown(days, apps));
+      if (restored.length != wasRestored) await sp.setStringList(_restoredKey, restored.toList());
       await sp.setInt(_ruleKey, stepsRule);
     } catch (e) {
       error = '$e';
@@ -400,13 +418,21 @@ class DailySteps extends ChangeNotifier {
     if (!_loaded) await load();
     final (d, a) = parseSteps(md);
     var changed = false;
+    final restored = <String>[];
+    final first = addDays(dateOnly(DateTime.now()), -(stepsRuleDays - 1));
     for (final e in d.entries) {
       if (days.containsKey(e.key)) continue;
       days[e.key] = e.value;
       if (a[e.key] case final x?) apps[e.key] = x;
+      if (!e.key.isBefore(first)) restored.add('${isoDate(e.key)}=${e.value}');
       changed = true;
     }
     if (changed) {
+      if (restored.isNotEmpty) {
+        final sp = await SharedPreferences.getInstance();
+        final old = (sp.getStringList(_restoredKey) ?? const []).where((x) => x.compareTo(isoDate(first)) >= 0);
+        await sp.setStringList(_restoredKey, {...old, ...restored}.toList());
+      }
       await files.write(stepsFileName, stepsToMarkdown(days, apps));
       notifyListeners();
     }

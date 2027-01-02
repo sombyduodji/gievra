@@ -321,7 +321,12 @@ class _Tile extends StatelessWidget {
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
-                    child: Text(tile.value, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                    child: Text(
+                      tile.value,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                    ),
                   ),
                   if (tile.sub.isNotEmpty)
                     Text(tile.sub, style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant), maxLines: 2),

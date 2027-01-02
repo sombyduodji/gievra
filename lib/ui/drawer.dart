@@ -158,7 +158,7 @@ class MoreScreen extends StatelessWidget {
         key: key,
         leading: IconTile(icon, tone, size: 38),
         title: WordFit(title),
-        subtitle: subtitle == null ? null : Text(subtitle, style: sub),
+        subtitle: subtitle == null ? null : WordFit(subtitle, style: sub),
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       );

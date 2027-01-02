@@ -105,8 +105,8 @@ void main() {
       await tester.tap(find.text('Hyvä'));
       await tester.pumpAndSettle();
       expect(find.text('Kevyt'), findsNothing, reason: 'rasitusta ei valita (käyttäjä 20.11.)');
-      // Odotetaan tallennusta (enintään ~5 s; kuormitetulla koneella 0,5 s ei riittänyt, yötesti 14.12.).
-      for (var k = 0; k < 100 && store.workouts.single.feeling != 4; k++) {
+      // Odotetaan tallennusta (enintään ~50 s; kuormitetulla levyllä 5 s ei riittänyt, yötesti 2.1.2027).
+      for (var k = 0; k < 1000 && store.workouts.single.feeling != 4; k++) {
         await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
         await tester.pump(const Duration(milliseconds: 50));
       }
@@ -114,7 +114,7 @@ void main() {
       await tester.enterText(find.byType(TextField).last, 'Kävelymatto');
       await tester.pumpAndSettle();
       await tester.pageBack();
-      for (var k = 0; k < 100 && store.workouts.firstWhere((x) => x.hcId == 'testi-2').notes != 'Kävelymatto'; k++) {
+      for (var k = 0; k < 1000 && store.workouts.firstWhere((x) => x.hcId == 'testi-2').notes != 'Kävelymatto'; k++) {
         await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
         await tester.pump(const Duration(milliseconds: 50));
       }

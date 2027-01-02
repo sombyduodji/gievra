@@ -1439,7 +1439,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, height: 1.2),
                         ),
                       ),
-                      Text(when, style: sub.copyWith(fontSize: 13)),
+                      WordFit(when, style: sub.copyWith(fontSize: 13)),
                     ],
                   ),
                 ),

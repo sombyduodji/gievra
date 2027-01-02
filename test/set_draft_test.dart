@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:treenipaivakirja/app_state.dart';
@@ -169,6 +170,37 @@ void main() {
       .toPlainText()
       .replaceAll('\u00A0', ' ')
       .replaceAll('\u2060', '');
+
+  testWidgets('Tavoiterivi suurella tekstillä kapealla näytöllä: luku ei katkea keskeltä', (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    for (final width in [320.0, 360.0, 411.0]) {
+      tester.view.physicalSize = Size(width, 800);
+      for (final scale in [1.0, 1.3, 2.0]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey('$width $scale'),
+            builder: (c, w) => MediaQuery(
+              data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+              child: w!,
+            ),
+            home: SetLoggerScreen(
+              date: DateTime(2026, 11, 17),
+              entry: ExerciseEntry('Takakyykky', []),
+              target: Target(2, 6, 10, '2–3', 90, '2 × 6–10'),
+              onChanged: () async {},
+            ),
+          ),
+        );
+        await tester.pump();
+        final p = tester.renderObject<RenderParagraph>(
+          find.descendant(of: find.byKey(const ValueKey('targetRow')), matching: find.byType(RichText)),
+        );
+        // Kappaleen pienin leveys on pisin katkeamaton osa.
+        expect(p.getMinIntrinsicWidth(double.infinity), lessThanOrEqualTo(p.size.width + .5), reason: '$width $scale');
+      }
+    }
+  });
 
   testWidgets('kahden käsipainon ehdotus kättä kohden otsikossa, Käytä täyttää yhteispainon (käyttäjä 24.–25.11.)', (
     tester,
